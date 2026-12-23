@@ -3,13 +3,6 @@ import { constants } from 'node:fs';
 import { access, chmod, mkdir, mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import {
-  type handleClientStreamingCall,
-  type handleUnaryCall,
-  Server,
-  ServerCredentials,
-  status,
-} from '@grpc/grpc-js';
 import { RE2JS } from 're2js';
 import type { Command } from '../api/types.ts';
 import { ArgoError, errorMessage, wrapError } from '../errors.ts';
@@ -19,23 +12,20 @@ import { matchPath } from '../glob/index.ts';
 import { quote } from '../gotemplate/strconv.ts';
 import { stringifyJson } from '../json/index.ts';
 import { type Logger, silentLogger } from '../log.ts';
+import type { ServerCall } from '../rpc/call.ts';
+import { Dispatcher, type ServiceImplementations } from '../rpc/dispatch.ts';
+import { HealthService } from '../rpc/health.ts';
+import type { AppStreamRequest, ManifestRequestMetadata } from '../rpc/messages.ts';
+import { reflectionMethods } from '../rpc/reflection.ts';
+import { RpcServer } from '../rpc/server.ts';
+import type { ConfigManagementPluginService } from '../rpc/services.ts';
+import { RpcError, Status } from '../rpc/status.ts';
 import { fileErrorText, isInside, lstatIfExists, resolveDirectory, walk } from './files.ts';
 import { parseUserJson } from './json-text.ts';
 import { readManifests } from './manifests.ts';
+import type { PluginMatch } from './plugin-client.ts';
 import { type PluginConfig, type PluginDiscovery, readAnnouncements } from './plugin-config.ts';
-import {
-  checkConfiguration,
-  generateManifest,
-  getParameters,
-  matchRepository,
-  messageLimits,
-  type PluginConfiguration,
-  type PluginFileMetadata,
-  type PluginMatch,
-  type PluginMethod,
-  type PluginRequest,
-  pluginSocketsFromEnv,
-} from './plugin-protocol.ts';
+import { maxMessageSize, PLUGIN_SERVICE, pluginSocketsFromEnv } from './plugin-protocol.ts';
 import { receiveArchive } from './stream.ts';
 import { commandLine } from './tools.ts';
 import type { ParameterAnnouncement } from './types.ts';
@@ -44,6 +34,8 @@ import type { ParameterAnnouncement } from './types.ts';
 const TIMEOUT_BUFFER_MS = 100;
 /** Time that a command has to clean up after an abort. */
 const GRACE_MS = 5000;
+/** Longest time that a timer of Node can wait: 24.8 days. */
+const MAX_TIMER_MS = 2 ** 31 - 1;
 
 /** Options of {@link PluginServer.start}. */
 export interface PluginServerOptions {
@@ -54,13 +46,15 @@ export interface PluginServerOptions {
   workDirectory?: string;
   /** Environment of the commands; that of this process when left out. */
   env?: Environment;
+  /** More gRPC services on the same socket. */
+  services?: ServiceImplementations;
   logger?: Logger;
 }
 
 /** The files of one request and what to do with them. */
 interface Job {
   root: string;
-  metadata: PluginFileMetadata;
+  metadata: ManifestRequestMetadata;
   signal: AbortSignal;
 }
 
@@ -72,7 +66,7 @@ export class PluginServer {
   readonly #workDirectory: string;
   readonly #env: Environment;
   readonly #logger: Logger;
-  readonly #server = new Server(messageLimits());
+  readonly #server: RpcServer;
 
   private constructor(options: PluginServerOptions) {
     const { config, env = process.env, logger = silentLogger } = options;
@@ -84,6 +78,12 @@ export class PluginServer {
     this.#workDirectory = options.workDirectory ?? join(env['ARGOCD_CMP_WORKDIR'] || tmpdir(), '_cmp_server');
     this.#env = env;
     this.#logger = logger;
+    const dispatcher: Dispatcher = new Dispatcher({
+      services: { ...options.services, [PLUGIN_SERVICE]: this.#service() },
+      methods: [...new HealthService().methods, ...reflectionMethods(() => dispatcher.serviceNames)],
+      logger,
+    });
+    this.#server = new RpcServer({ dispatcher, maxMessageSize: maxMessageSize(env), logger });
   }
 
   /** Starts to listen. */
@@ -97,84 +97,61 @@ export class PluginServer {
     await rm(this.#workDirectory, { recursive: true, force: true });
     await mkdir(this.#workDirectory, { recursive: true, mode: 0o700 });
     await rm(this.socketPath, { force: true });
-    this.#addMethods();
-    await new Promise<void>((resolve, reject) => {
-      this.#server.bindAsync(`unix:${this.socketPath}`, ServerCredentials.createInsecure(), (error) => {
-        if (error) reject(new ArgoError('INTERNAL', `listen unix ${this.socketPath}: ${error.message}`));
-        else resolve();
-      });
+    await this.#server.listen({ path: this.socketPath }).catch((error: unknown) => {
+      throw wrapError(`listen unix ${this.socketPath}`, error);
     });
     // The repo server can run as another user of the same group.
     await chmod(this.socketPath, 0o775);
     this.#logger.info(`argocd-cmp-server serving on ${this.socketPath}`);
   }
 
-  #addMethods(): void {
+  #service(): ConfigManagementPluginService<[call: ServerCall]> {
     const { discover, provideGitCreds = false } = this.#config.spec;
     const configuration = { isDiscoveryConfigured: isDiscoveryConfigured(discover), provideGitCreds };
-    const configure: handleUnaryCall<object, PluginConfiguration> = (_call, callback) =>
-      callback(null, configuration);
-    this.#add(checkConfiguration, configure);
-    this.#add(
-      generateManifest,
-      this.#handler('generate manifest error receiving stream', async (job) => ({
+    return {
+      checkPluginConfiguration: async () => configuration,
+      generateManifest: this.#handler('generate manifest error receiving stream', async (job) => ({
         manifests: await wrapped('error generating manifests', this.#generate(job)),
       })),
-    );
-    this.#add(
-      matchRepository,
-      this.#handler('match repository error receiving stream', (job) =>
+      matchRepository: this.#handler('match repository error receiving stream', (job) =>
         wrapped('match repository error', this.#match(job)),
       ),
-    );
-    this.#add(
-      getParameters,
-      this.#handler('parameters announcement error receiving stream', async (job) => ({
-        parameterAnnouncements: await wrapped('get parameters announcement error', this.#parameters(job)),
-      })),
-    );
-  }
-
-  #add<Request, Response>(
-    { path, requestStream, request, response }: PluginMethod<Request, Response>,
-    handler: handleUnaryCall<Request, Response> | handleClientStreamingCall<Request, Response>,
-  ): void {
-    const definition = {
-      path,
-      requestStream,
-      responseStream: false,
-      requestSerialize: request.encode,
-      requestDeserialize: request.decode,
-      responseSerialize: response.encode,
-      responseDeserialize: response.decode,
+      getParametersAnnouncement: this.#handler(
+        'parameters announcement error receiving stream',
+        async (job) => ({
+          parameterAnnouncements: await wrapped('get parameters announcement error', this.#parameters(job)),
+        }),
+      ),
     };
-    this.#server.addService({ [path]: definition }, { [path]: handler });
   }
 
   /** A handler that receives the files into a directory of their own and deletes them afterwards. */
   #handler<Response>(
     context: string,
     work: (job: Job) => Promise<Response>,
-  ): handleClientStreamingCall<PluginRequest, Response> {
-    return (call, callback) => {
+  ): (messages: AsyncIterable<AppStreamRequest>, call: ServerCall) => Promise<Response> {
+    return async (messages, call) => {
       const controller = new AbortController();
       const abort = (): void => controller.abort();
-      call.once('cancelled', abort);
-      const deadline = Number(call.getDeadline()) - Date.now() - TIMEOUT_BUFFER_MS;
-      const timer = Number.isFinite(deadline) ? setTimeout(abort, Math.max(0, deadline)) : undefined;
-      const { signal } = controller;
-      this.#withFiles(call, context, signal, work)
-        .then((answer) => callback(null, answer))
-        .catch((error: unknown) => {
-          this.#logger.error(errorMessage(error));
-          callback({ code: status.UNKNOWN, details: errorMessage(error) });
-        })
-        .finally(() => clearTimeout(timer));
+      call.signal.addEventListener('abort', abort, { once: true });
+      if (call.signal.aborted) abort();
+      const left = (call.deadline ?? Number.POSITIVE_INFINITY) - Date.now() - TIMEOUT_BUFFER_MS;
+      const timer = left < MAX_TIMER_MS ? setTimeout(abort, Math.max(0, left)) : undefined;
+      try {
+        return await this.#withFiles(messages, context, controller.signal, work);
+      } catch (error) {
+        this.#logger.error(errorMessage(error));
+        // The original does not tell apart what went wrong.
+        throw new RpcError(Status.Unknown, errorMessage(error), { cause: error });
+      } finally {
+        clearTimeout(timer);
+        call.signal.removeEventListener('abort', abort);
+      }
     };
   }
 
   async #withFiles<T>(
-    messages: AsyncIterable<PluginRequest>,
+    messages: AsyncIterable<AppStreamRequest>,
     context: string,
     signal: AbortSignal,
     work: (job: Job) => Promise<T>,
@@ -199,7 +176,7 @@ export class PluginServer {
 
   async #match(job: Job): Promise<PluginMatch> {
     const { fileName, find } = this.#config.spec.discover ?? {};
-    const directory = await resolveDirectory(job.root, job.metadata.appRelPath, this.#logger);
+    const directory = await resolveDirectory(job.root, job.metadata.appRelPath ?? '', this.#logger);
     if (fileName) {
       return { isSupported: await hasFile(directory, fileName), isDiscoveryEnabled: true };
     }
@@ -236,7 +213,7 @@ export class PluginServer {
   async #run(command: Command, directory: string, { metadata, signal }: Job): Promise<string> {
     const [program = '', ...rest] = command.command ?? [];
     const args = [...rest, ...(command.args ?? [])];
-    const own = metadata.env.filter(({ name }) => name !== '').map(({ name, value }) => [name, value]);
+    const own = (metadata.env ?? []).flatMap(({ name, value = '' }) => (name ? [[name, value]] : []));
     const output = await runCommand(program, args, {
       cwd: directory,
       env: { ...this.#env, ...Object.fromEntries(own) },
@@ -252,7 +229,7 @@ export class PluginServer {
 
   /** Stops the server. Commands that still run are stopped too. */
   async close(): Promise<void> {
-    this.#server.forceShutdown();
+    await this.#server.close(0);
     await rm(this.socketPath, { force: true });
   }
 
@@ -273,11 +250,11 @@ async function wrapped<T>(context: string, work: Promise<T>): Promise<T> {
 }
 
 async function receiveFiles(
-  messages: AsyncIterable<PluginRequest>,
+  messages: AsyncIterable<AppStreamRequest>,
   root: string,
   keepMode: boolean,
   signal: AbortSignal,
-): Promise<PluginFileMetadata> {
+): Promise<ManifestRequestMetadata> {
   const iterator = messages[Symbol.asyncIterator]();
   const first = await iterator.next();
   const metadata = first.done ? undefined : first.value.metadata;
@@ -286,11 +263,11 @@ async function receiveFiles(
     for (let next = await iterator.next(); !next.done; next = await iterator.next()) {
       const { file } = next.value;
       if (!file) throw new ArgoError('INVALID_ARGUMENT', 'stream request file is nil');
-      yield file.chunk;
+      yield file.chunk ?? new Uint8Array();
     }
   };
   await receiveArchive(pieces(), root, {
-    checksum: metadata.checksum,
+    checksum: metadata.checksum ?? '',
     maxSize: Number.POSITIVE_INFINITY,
     maxExtractedSize: Number.POSITIVE_INFINITY,
     keepMode,
@@ -301,7 +278,7 @@ async function receiveFiles(
 }
 
 function appDirectoryOf({ root, metadata }: Job): string {
-  const path = join(root, metadata.appRelPath);
+  const path = join(root, metadata.appRelPath ?? '');
   if (!isInside(path, root)) {
     throw new ArgoError('INVALID_ARGUMENT', 'illegal appPath: out of workDir bound');
   }

@@ -1,6 +1,7 @@
 /** Access tokens for repositories from GitHub Apps, Google Cloud and Azure, kept until shortly before they expire. */
 import { createHash, createPrivateKey, createSign, type KeyObject } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { orAborted } from '../async.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
 import { getNumber, getString, type JsonObject, parseJsonObject, stringifyJson } from '../json/index.ts';
 import { type Logger, silentLogger } from '../log.ts';
@@ -326,7 +327,7 @@ export class TokenSource {
       const entry = isOwn ? { value: fetchToken(), expiresAt: Number.POSITIVE_INFINITY } : existing;
       if (isOwn) this.#cache.set(key, entry);
       try {
-        const token = await untilAborted(entry.value, signal);
+        const token = await orAborted(entry.value, signal);
         entry.expiresAt = token.expiresAt;
         this.#evict();
         return token;
@@ -343,18 +344,6 @@ export class TokenSource {
     const now = Date.now();
     for (const [key, entry] of this.#cache) if (entry.expiresAt <= now) this.#cache.delete(key);
   }
-}
-
-/** Stops waiting for shared work when the own caller gives up; the work itself goes on for the others. */
-function untilAborted<T>(work: Promise<T>, signal: AbortSignal | undefined): Promise<T> {
-  if (!signal) return work;
-  return new Promise((resolve, reject) => {
-    const onAbort = (): void =>
-      reject(new ArgoError('ABORTED', 'context canceled', { cause: signal.reason }));
-    if (signal.aborted) onAbort();
-    signal.addEventListener('abort', onAbort, { once: true });
-    void work.then(resolve, reject).finally(() => signal.removeEventListener('abort', onAbort));
-  });
 }
 
 const GITHUB_MEDIA_TYPE = 'application/vnd.github.v3+json';

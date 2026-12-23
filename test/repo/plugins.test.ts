@@ -172,12 +172,18 @@ test('announces parameters', async () => {
   const list = '[{"name": "dynamic-a"}, {"name": "dynamic-b", "unknown": 1}]';
   deepEqual(await parameters(dynamic(list)), [{ name: 'dynamic-a' }, { name: 'dynamic-b' }, ...fixed]);
   await rejects(parameters(dynamic('[')), /unexpected end of JSON input/);
-  await rejects(parameters(dynamic('[{"name": 1}]')), /name: string expected/);
+  await rejects(
+    parameters(dynamic('[{"name": 1}]')),
+    /cannot unmarshal number into Go struct field ParameterAnnouncement.name of type string/,
+  );
   await rejects(
     parameters({ dynamic: run(['exit'], ['1']) }),
     /error executing dynamic parameter output command/,
   );
-  throws(() => config({ parameters: { static: [{ name: ['a'] }] } }), /name: string expected/);
+  throws(
+    () => config({ parameters: { static: [{ name: ['a'] }] } }),
+    /cannot unmarshal array into Go struct field ParameterAnnouncement.name of type string/,
+  );
 });
 
 test('stops commands when the caller gives up', async () => {
@@ -309,7 +315,7 @@ test('talks to plugin servers of the original', { skip: withoutOriginal }, async
     });
     await rejects(
       ask(socketPath, (client, files) => client.parameters(files), []),
-      /^ArgoError: rpc error: code = Unknown desc = get parameters announcement error: error executing dynamic/,
+      /^RpcError: rpc error: code = Unknown desc = get parameters announcement error: error executing dynamic/,
     );
   } finally {
     // It ignores other signals.

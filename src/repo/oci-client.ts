@@ -10,9 +10,9 @@ import { throwIfAborted } from '../async.ts';
 import { ArgoError, errorMessage, withContext, wrapError } from '../errors.ts';
 import { type CredentialContext, proxyOf } from '../git/creds.ts';
 import { isVersionConstraint, maxVersion } from '../git/revision.ts';
+import type { KeyedMutex } from '../locks.ts';
 import { type Logger, silentLogger } from '../log.ts';
 import { helmTls } from './helm-creds.ts';
-import type { KeyedMutex } from './locks.ts';
 import {
   algorithmOf,
   type Descriptor,

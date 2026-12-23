@@ -6,6 +6,7 @@ import { ArgoError, errorMessage, withContext, wrapError } from '../errors.ts';
 import { type CredentialContext, proxyOf } from '../git/creds.ts';
 import { tryParseUrl } from '../git/url.ts';
 import { getArray, getString, isObject, type JsonObject } from '../json/index.ts';
+import { KeyedMutex } from '../locks.ts';
 import { isSourcePermitted } from '../project/permissions.ts';
 import { StatusError } from '../settings/status-error.ts';
 import { parseYaml } from '../yaml/index.ts';
@@ -19,7 +20,6 @@ import {
 } from './helm-command.ts';
 import { helmCredentials } from './helm-creds.ts';
 import { resolveFile, resolveValueFiles, type ValueFileContext } from './helm-values.ts';
-import { KeyedMutex } from './locks.ts';
 import { readManifests } from './manifests.ts';
 import { apiVersionsOf, inlineValues, kubeVersionOf, namespaceOf, plainKubeVersion } from './source.ts';
 import type { ManifestRequest } from './types.ts';

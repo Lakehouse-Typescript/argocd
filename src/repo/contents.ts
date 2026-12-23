@@ -13,11 +13,11 @@ import { causeText, StatusError } from '../settings/status-error.ts';
 import type { SourceCheckout } from './checkout.ts';
 import { fileError, resolveInside, statIfExists, walk } from './files.ts';
 import type { GitRepositories } from './git-repositories.ts';
-import type { Release } from './locks.ts';
 import type { RepoMetrics } from './metrics.ts';
 import type { OciClient } from './oci-client.ts';
 import type { TemporaryFiles } from './packages.ts';
 import { cacheKeys, type RepoCache } from './repo-cache.ts';
+import type { Release } from './repository-lock.ts';
 import type {
   GitDirectoriesRequest,
   GitDirectoriesResponse,

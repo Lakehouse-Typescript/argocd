@@ -6,16 +6,11 @@
 import { randomUUID } from 'node:crypto';
 import { chmod, rm } from 'node:fs/promises';
 import { extname, join } from 'node:path';
-import {
-  makeGenericClientConstructor,
-  Server,
-  ServerCredentials,
-  type ServiceDefinition,
-  status,
-  type UntypedServiceImplementation,
-} from '@grpc/grpc-js';
-import protobuf from 'protobufjs';
-import { ArgoError } from '../errors.ts';
+import { getString } from '../json/index.ts';
+import { Dispatcher, type Method } from '../rpc/dispatch.ts';
+import { RpcServer } from '../rpc/server.ts';
+import { RpcError, Status } from '../rpc/status.ts';
+import { DELIMITED, readFields, WireWriter } from '../rpc/wire.ts';
 import { SecretDirectory, shellQuote } from './temp.ts';
 
 /** Stores credentials for as long as a command needs them. */
@@ -28,35 +23,38 @@ export interface CredentialStore {
   environment(id: string): Record<string, string>;
 }
 
-const root = protobuf.Root.fromJSON({
-  nested: {
-    askpass: {
-      nested: {
-        CredentialsRequest: { fields: { nonce: { type: 'string', id: 1 } } },
-        CredentialsResponse: {
-          fields: { username: { type: 'string', id: 1 }, password: { type: 'string', id: 2 } },
-        },
-      },
-    },
+type Credentials = Readonly<{ username: string; password: string }>;
+
+/** The only method of the service: exchanges an id for credentials. */
+const getCredentials = (credentials: ReadonlyMap<string, Credentials>): Method => ({
+  path: '/askpass.AskPassService/GetCredentials',
+  isClientStream: false,
+  isServerStream: false,
+  decode(bytes) {
+    let nonce = '';
+    readFields(bytes, 'CredentialsRequest', (number, reader) => {
+      const isNonce = number === 1 && reader.wireType === DELIMITED;
+      if (isNonce) nonce = reader.text();
+      return isNonce;
+    });
+    return { nonce };
+  },
+  encode(message) {
+    const writer = new WireWriter();
+    const password = getString(message, 'password');
+    const username = getString(message, 'username');
+    if (password) writer.textField(2, password);
+    if (username) writer.textField(1, username);
+    return writer.finish();
+  },
+  handle(_request, { request }) {
+    const nonce = getString(request ?? {}, 'nonce');
+    if (!nonce) throw new RpcError(Status.InvalidArgument, 'missing nonce');
+    const found = credentials.get(nonce);
+    if (!found) throw new RpcError(Status.NotFound, 'unknown nonce');
+    return found;
   },
 });
-const RequestType = root.lookupType('askpass.CredentialsRequest');
-const ResponseType = root.lookupType('askpass.CredentialsResponse');
-
-const service: ServiceDefinition = {
-  GetCredentials: {
-    path: '/askpass.AskPassService/GetCredentials',
-    requestStream: false,
-    responseStream: false,
-    requestSerialize: (value: object) => Buffer.from(RequestType.encode(value).finish()),
-    requestDeserialize: (data: Buffer) => RequestType.toObject(RequestType.decode(data)),
-    responseSerialize: (value: object) => Buffer.from(ResponseType.encode(value).finish()),
-    responseDeserialize: (data: Buffer) => ResponseType.toObject(ResponseType.decode(data)),
-  },
-};
-
-/** Client of the service, for tests and other processes. */
-export const AskPassClient = makeGenericClientConstructor(service, 'askpass.AskPassService');
 
 /** Options of {@link AskPassServer.start}. */
 export interface AskPassOptions {
@@ -67,15 +65,17 @@ export interface AskPassOptions {
 /** The credential store of a server process. */
 export class AskPassServer implements CredentialStore {
   readonly socketPath: string;
-  readonly #credentials = new Map<string, { username: string; password: string }>();
+  readonly #credentials = new Map<string, Credentials>();
   readonly #directory: SecretDirectory;
-  readonly #server = new Server();
+  readonly #server: RpcServer;
   readonly #helper: string;
 
   private constructor(directory: SecretDirectory, helper: string, socketPath: string) {
     this.#directory = directory;
     this.#helper = helper;
     this.socketPath = socketPath;
+    const dispatcher = new Dispatcher({ services: {}, methods: [getCredentials(this.#credentials)] });
+    this.#server = new RpcServer({ dispatcher });
   }
 
   /** Starts to listen on the socket. */
@@ -101,26 +101,7 @@ export class AskPassServer implements CredentialStore {
 
   async #listen(): Promise<void> {
     await rm(this.socketPath, { force: true });
-    const implementation: UntypedServiceImplementation = {
-      GetCredentials: (
-        call: { request: { nonce?: string } },
-        callback: (error: { code: status; details: string } | null, value?: object) => void,
-      ) => {
-        const { nonce } = call.request;
-        const credentials = nonce ? this.#credentials.get(nonce) : undefined;
-        if (!nonce) callback({ code: status.INVALID_ARGUMENT, details: 'missing nonce' });
-        else if (!credentials) callback({ code: status.NOT_FOUND, details: 'unknown nonce' });
-        else callback(null, credentials);
-      },
-    };
-    this.#server.addService(service, implementation);
-    await new Promise<void>((resolve, reject) => {
-      this.#server.bindAsync(`unix:${this.socketPath}`, ServerCredentials.createInsecure(), (error) => {
-        if (error)
-          reject(new ArgoError('INTERNAL', `cannot listen for credential requests: ${error.message}`));
-        else resolve();
-      });
-    });
+    await this.#server.listen({ path: this.socketPath });
     await chmod(this.socketPath, 0o700);
   }
 
@@ -147,7 +128,7 @@ export class AskPassServer implements CredentialStore {
   /** Stops the server and forgets all credentials. */
   async close(): Promise<void> {
     this.#credentials.clear();
-    this.#server.forceShutdown();
+    await this.#server.close(0);
     await rm(this.socketPath, { force: true });
     await this.#directory.close();
   }

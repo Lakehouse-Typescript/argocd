@@ -19,6 +19,8 @@ import { command, createCertificate, serve, temporaryDirectory } from './support
 const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const pem = privateKey.export({ type: 'pkcs1', format: 'pem' }).toString();
 
+/** Plays the helper when its environment says so. */
+const ORIGINAL = '/opt/oracle/bin/argocd';
 const store = await AskPassServer.start();
 after(() => store.close());
 const trust = { tlsDirectory: '/nonexistent', knownHostsFile: '/config/ssh_known_hosts' };
@@ -69,6 +71,15 @@ describe('HTTPS', () => {
     const { variables, close } = await credentialsOf({ username: 'jane', password: 'pw' }).environment();
     await close();
     await assert.rejects(login(variables));
+  });
+
+  test('serves the helper of the original', { skip: !existsSync(ORIGINAL) }, async () => {
+    const variables = await variablesOf({ username: 'jane', password: 'pässword' });
+    const ask = (prompt: string, changes = {}): Promise<string> =>
+      runCommand(ORIGINAL, [prompt], { env: { PATH: process.env['PATH'], ...variables, ...changes } });
+    assert.equal(await ask("Username for 'https://example.com': "), 'jane');
+    assert.equal(await ask("Password for 'https://jane@example.com': "), 'pässword');
+    await assert.rejects(ask('Username', { ARGOCD_GIT_ASKPASS_NONCE: 'other' }), /unknown nonce/);
   });
 
   test('sends headers when asked to', async () => {

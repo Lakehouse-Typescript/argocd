@@ -2,7 +2,8 @@
 import { deepEqual, equal, rejects } from 'node:assert/strict';
 import { test } from 'node:test';
 import { sleep } from '../../src/async.ts';
-import { KeyedMutex, type Release, RepositoryLock, Semaphore } from '../../src/repo/locks.ts';
+import { KeyedMutex, Semaphore } from '../../src/locks.ts';
+import { type Release, RepositoryLock } from '../../src/repo/repository-lock.ts';
 
 const PENDING = 'pending';
 

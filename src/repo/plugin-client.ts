@@ -1,25 +1,16 @@
 /** Talks to the servers of config management plugins, which run as sidecars and listen on Unix sockets. */
-import { once } from 'node:events';
 import { readdir } from 'node:fs/promises';
 import { connect as connectSocket } from 'node:net';
 import { basename, relative } from 'node:path';
-import { Client, type ClientWritableStream, credentials, Metadata, type ServiceError } from '@grpc/grpc-js';
-import { retry, throwIfAborted } from '../async.ts';
-import { ArgoError, isArgoError } from '../errors.ts';
+import { throwIfAborted } from '../async.ts';
+import { ArgoError } from '../errors.ts';
 import { numberFromEnv } from '../git/env.ts';
+import type { CallOptions } from '../rpc/call.ts';
+import { RpcClient } from '../rpc/client.ts';
+import type { AppStreamRequest } from '../rpc/messages.ts';
+import type { ConfigManagementPluginService } from '../rpc/services.ts';
 import { wrapCause } from '../settings/status-error.ts';
-import {
-  callError,
-  checkConfiguration,
-  generateManifest,
-  getParameters,
-  matchRepository,
-  messageLimits,
-  type PluginConfiguration,
-  type PluginMatch,
-  type PluginMethod,
-  type PluginRequest,
-} from './plugin-protocol.ts';
+import { maxMessageSize, PLUGIN_SERVICE } from './plugin-protocol.ts';
 import { archivePieces } from './stream.ts';
 import { packDirectory } from './tar.ts';
 import type { ParameterAnnouncement } from './types.ts';
@@ -29,7 +20,7 @@ const pieceSize = (): number => numberFromEnv(process.env, 'ARGOCD_CMP_CHUNK_SIZ
 
 /** Files that are ready to be sent to a plugin. Close it to delete the archive. */
 export interface PluginFiles {
-  messages(): AsyncIterable<PluginRequest>;
+  messages(): AsyncIterable<AppStreamRequest>;
   close(): Promise<void>;
 }
 
@@ -83,12 +74,35 @@ export async function listSockets(directory: string): Promise<string[]> {
     .sort();
 }
 
+/** What a plugin tells about its configuration. */
+export interface PluginConfiguration {
+  /** The plugin can tell which sources it supports. */
+  isDiscoveryConfigured: boolean;
+  /** The plugin gets the credentials of the repository. */
+  provideGitCreds: boolean;
+}
+
+/** Whether a plugin supports a source. */
+export interface PluginMatch {
+  isSupported: boolean;
+  isDiscoveryEnabled: boolean;
+}
+
+const callOptions = (signal: AbortSignal | undefined): CallOptions => (signal ? { signal } : {});
+
 /** A connection to the server of one plugin. */
 export class PluginClient {
-  readonly #client: Client;
+  readonly #client: RpcClient;
+  readonly #service: ConfigManagementPluginService;
 
   private constructor(socketPath: string) {
-    this.#client = new Client(`unix:${socketPath}`, credentials.createInsecure(), messageLimits());
+    this.#client = new RpcClient({
+      address: `unix:${socketPath}`,
+      tls: false,
+      maxMessageSize: maxMessageSize(),
+      attempts: 3,
+    });
+    this.#service = this.#client.service(PLUGIN_SERVICE);
   }
 
   /** Connects to a socket. Throws when nothing listens there. */
@@ -98,94 +112,34 @@ export class PluginClient {
   }
 
   /** Asks for the configuration of the plugin. */
-  configuration(signal?: AbortSignal): Promise<PluginConfiguration> {
-    const isRetryable = (error: unknown): boolean => isArgoError(error, 'UNAVAILABLE');
-    return retry(() => this.#ask(signal), { attempts: 3, delayMs: 1000, isRetryable, signal });
+  async configuration(signal?: AbortSignal): Promise<PluginConfiguration> {
+    const { isDiscoveryConfigured = false, provideGitCreds = false } =
+      await this.#service.checkPluginConfiguration(callOptions(signal));
+    return { isDiscoveryConfigured, provideGitCreds };
   }
 
   /** Asks whether the plugin supports the files. */
-  matches(files: PluginFiles, signal?: AbortSignal): Promise<PluginMatch> {
-    return this.#send(matchRepository, files, signal);
+  async matches(files: PluginFiles, signal?: AbortSignal): Promise<PluginMatch> {
+    const answer = await this.#service.matchRepository(files.messages(), callOptions(signal));
+    const { isSupported = false, isDiscoveryEnabled = false } = answer;
+    return { isSupported, isDiscoveryEnabled };
   }
 
   /** Generates manifests; each text can hold several. */
   async manifests(files: PluginFiles, signal?: AbortSignal): Promise<string[]> {
-    return (await this.#send(generateManifest, files, signal)).manifests;
+    return (await this.#service.generateManifest(files.messages(), callOptions(signal))).manifests ?? [];
   }
 
   /** Asks which parameters the plugin accepts. */
   async parameters(files: PluginFiles, signal?: AbortSignal): Promise<ParameterAnnouncement[]> {
-    return (await this.#send(getParameters, files, signal)).parameterAnnouncements ?? [];
+    const answer = await this.#service.getParametersAnnouncement(files.messages(), callOptions(signal));
+    return answer.parameterAnnouncements ?? [];
   }
 
   /** Closes the connection. */
-  close(): void {
-    this.#client.close();
+  close(): Promise<void> {
+    return this.#client.close();
   }
-
-  #ask(signal: AbortSignal | undefined): Promise<PluginConfiguration> {
-    const { path, request, response } = checkConfiguration;
-    return answered(signal, (callback) =>
-      this.#client.makeUnaryRequest(path, request.encode, response.decode, {}, callback),
-    );
-  }
-
-  async #send<T>(
-    method: PluginMethod<PluginRequest, T>,
-    files: PluginFiles,
-    signal: AbortSignal | undefined,
-  ): Promise<T> {
-    const { path, request, response } = method;
-    const done = new AbortController();
-    let sending: Promise<void> | undefined;
-    try {
-      return await answered(signal, (callback) => {
-        const { encode } = request;
-        const call = this.#client.makeClientStreamRequest(
-          path,
-          encode,
-          response.decode,
-          new Metadata(),
-          callback,
-        );
-        // The server may answer before it has all files.
-        sending = sendAll(call, files, done.signal).catch(() => call.cancel());
-        return call;
-      });
-    } finally {
-      done.abort();
-      await sending;
-    }
-  }
-}
-
-async function sendAll(
-  call: ClientWritableStream<PluginRequest>,
-  files: PluginFiles,
-  signal: AbortSignal,
-): Promise<void> {
-  for await (const message of files.messages()) {
-    if (signal.aborted) return;
-    if (!call.write(message)) await once(call, 'drain', { signal });
-  }
-  call.end();
-}
-
-/** Waits for the answer to a call, which is canceled on abort. */
-function answered<T>(
-  signal: AbortSignal | undefined,
-  start: (callback: (error: ServiceError | null, value?: T) => void) => { cancel(): void },
-): Promise<T> {
-  throwIfAborted(signal);
-  return new Promise((resolve, reject) => {
-    const onAbort = (): void => call.cancel();
-    const call = start((error, value) => {
-      signal?.removeEventListener('abort', onAbort);
-      if (value !== undefined && !error) resolve(value);
-      else reject(callError(error?.code ?? 2, error?.details ?? 'no answer'));
-    });
-    signal?.addEventListener('abort', onAbort, { once: true });
-  });
 }
 
 /** Without this, calls to a plugin that is gone would wait for it. */

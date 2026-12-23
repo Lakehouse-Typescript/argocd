@@ -1,6 +1,6 @@
 /** A small client for Redis: what Argo CD needs, with TLS, Sentinel, pipelining and reconnection. */
 import { createSecureContext, type SecureContext } from 'node:tls';
-import { retry, sleep, throwIfAborted } from '../async.ts';
+import { orAborted, retry, sleep, throwIfAborted } from '../async.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
 import { type Logger, silentLogger } from '../log.ts';
 import {
@@ -232,9 +232,9 @@ export class RedisClient implements PubSub, AsyncDisposable {
 
   async #exchange(command: readonly CommandArgument[], signal: AbortSignal | undefined): Promise<Reply> {
     const present = this.#connection;
-    const connection = present?.isOpen ? present : await untilAborted(this.#connect(), signal);
+    const connection = present?.isOpen ? present : await orAborted(this.#connect(), signal);
     try {
-      return await untilAborted(connection.send(command), signal);
+      return await orAborted(connection.send(command), signal);
     } catch (error) {
       // The address may lead to the new master by now.
       if (error instanceof RedisReplyError && error.kind === 'READONLY') connection.close(error);
@@ -319,15 +319,4 @@ function secureContext({ ca, certificate, key }: RedisTls): SecureContext {
     const reason = errorMessage(error);
     throw new ArgoError('CONFIG_INVALID', `the certificates for Redis are not valid: ${reason}`);
   }
-}
-
-/** Waits for work that others share, so it goes on when this caller gives up. */
-function untilAborted<T>(work: Promise<T>, signal: AbortSignal | undefined): Promise<T> {
-  if (!signal) return work;
-  return new Promise((resolve, reject) => {
-    const onAbort = (): void =>
-      reject(new ArgoError('ABORTED', 'operation was aborted', { cause: signal.reason }));
-    signal.addEventListener('abort', onAbort, { once: true });
-    work.then(resolve, reject).finally(() => signal.removeEventListener('abort', onAbort));
-  });
 }

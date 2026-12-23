@@ -7,13 +7,14 @@ import { GitClient } from '../git/client.ts';
 import { type CredentialContext, gitCredentials, isInsecure, proxyOf } from '../git/creds.ts';
 import type { Environment } from '../git/env.ts';
 import { normalizeGitUrl } from '../git/url.ts';
+import { KeyedMutex } from '../locks.ts';
 import type { Logger } from '../log.ts';
 import { causeText, StatusError } from '../settings/status-error.ts';
 import { fileErrorText, findEscapingLink, isMissing, TempPaths } from './files.ts';
-import { KeyedMutex, type Release, RepositoryLock } from './locks.ts';
 import type { RepoMetrics } from './metrics.ts';
 import { PACKAGES_PREFIX } from './packages.ts';
 import type { RepoCache } from './repo-cache.ts';
+import { type Release, RepositoryLock } from './repository-lock.ts';
 
 /** Options of {@link GitRepositories}. */
 export interface GitRepositoriesOptions {

@@ -3,11 +3,12 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Command } from '../api/types.ts';
 import { ArgoError } from '../errors.ts';
-import { getPath, isObject } from '../json/index.ts';
+import { getPath, isObject, stringifyJson } from '../json/index.ts';
+import { fromJson } from '../rpc/json-reader.ts';
+import { messageType } from '../rpc/schema.ts';
 import { wrapCause } from '../settings/status-error.ts';
 import { parseYaml } from '../yaml/index.ts';
 import { fileErrorText } from './files.ts';
-import { announcementProblem } from './plugin-protocol.ts';
 import type { ParameterAnnouncement } from './types.ts';
 
 /** How a plugin finds out whether it supports a source. The first field that is set counts. */
@@ -126,9 +127,6 @@ function commandAt(config: unknown, ...path: string[]): Command {
 export function readAnnouncements(value: unknown): ParameterAnnouncement[] {
   if (value === null) return [];
   if (!Array.isArray(value)) throw new ArgoError('CONFIG_INVALID', 'a list of parameters was expected');
-  return value.filter(isObject).map((item) => {
-    const problem = announcementProblem(item);
-    if (problem !== null) throw new ArgoError('CONFIG_INVALID', problem);
-    return item;
-  });
+  const type = messageType('reposerver.ParameterAnnouncement');
+  return value.filter(isObject).map((item) => fromJson(type, stringifyJson(item)));
 }
