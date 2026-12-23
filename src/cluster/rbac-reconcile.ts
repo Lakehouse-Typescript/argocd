@@ -56,7 +56,8 @@ async function reconcileOnce(
   { dryRun, signal }: { dryRun: boolean; signal?: AbortSignal | undefined },
 ): Promise<ReconcileResult> {
   const isRole = type.name === 'roles' || type.name === 'clusterroles';
-  const namespace = namespaceOf(expected);
+  // The namespace of the application can be set on objects that belong to no namespace, too.
+  const namespace = type.namespaced ? namespaceOf(expected) : '';
   const name = nameOf(expected);
   for (let attempt = 0; attempt < 3; attempt++) {
     const existing = await client.get(type, name, { namespace, signal }).catch((error: unknown) => {
