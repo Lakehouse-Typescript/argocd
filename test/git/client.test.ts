@@ -285,8 +285,10 @@ describe('fetch and checkout', () => {
       config: `[remote "origin"]\n\turl = .\n\tuploadpack = "touch ${marker}; git-upload-pack"\n`,
     });
     attacker.commit();
+    // Settings of the machine would hide what the client sets itself.
+    const env = { ...process.env, GIT_CONFIG_NOSYSTEM: '1' };
     for (const builtInConfig of [true, false]) {
-      const client = await fetched(attacker, { builtInConfig });
+      const client = await fetched(attacker, { builtInConfig, env });
       await client.checkout('master', { clean: true });
       // This is what writing through a link to `.git/HEAD` can do.
       writeFileSync(join(client.root, '.git', 'HEAD'), 'patches: []\n');

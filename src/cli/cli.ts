@@ -3,6 +3,7 @@
 import { isAbsolute, join } from 'node:path';
 import type { Environment } from '../env.ts';
 import { readUserFile } from '../files.ts';
+import { Resources } from '../resources.ts';
 import { alignColumns, type TableOptions } from '../table.ts';
 import type { ApiClient, ClientSettings } from './client.ts';
 import type { Defaults } from './defaults.ts';
@@ -35,7 +36,7 @@ export class Cli {
   readonly flags: FlagSet;
   readonly prompt: Prompter;
   #options: GlobalOptions | undefined;
-  readonly #resources: (AsyncDisposable | Disposable)[] = [];
+  readonly #resources = new Resources();
 
   constructor(context: CliContext) {
     this.io = context.io;
@@ -128,10 +129,9 @@ export class Cli {
     return this.use(await connect(this, settings));
   }
 
-  /** Closes something at the end of the command. */
+  /** Closes something at the end of the command, or at once if that has passed; then it throws ABORTED. */
   use<T extends AsyncDisposable | Disposable>(resource: T): T {
-    this.#resources.push(resource);
-    return resource;
+    return this.#resources.use(resource);
   }
 
   /** Asks a yes-or-no question if the user wants to be asked; otherwise the answer is yes. */
@@ -155,15 +155,7 @@ export class Cli {
   }
 
   /** Closes what the command has opened, the last one first. */
-  async close(): Promise<void> {
-    const errors: unknown[] = [];
-    for (const resource of this.#resources.splice(0).reverse())
-      try {
-        if (Symbol.asyncDispose in resource) await resource[Symbol.asyncDispose]();
-        else resource[Symbol.dispose]();
-      } catch (error) {
-        errors.push(error);
-      }
-    if (errors.length > 0) throw errors.length === 1 ? errors[0] : new AggregateError(errors);
+  close(): Promise<void> {
+    return this.#resources[Symbol.asyncDispose]();
   }
 }

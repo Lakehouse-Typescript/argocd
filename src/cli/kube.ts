@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { KubeClient } from '../cluster/client.ts';
 import type { Impersonation } from '../cluster/config.ts';
-import { type ClusterConnection, inClusterConnection } from '../cluster/config.ts';
+import { type ClusterConnection, inClusterConnection, inClusterNamespace } from '../cluster/config.ts';
 import {
   contextNamespace,
   type Kubeconfig,
@@ -45,14 +45,19 @@ export function kubeConnection(cli: Cli): Omit<KubeAccess, 'client'> {
   const namespace = kubeNamespace(cli);
   const isEmpty = kubeconfig.clusters.size === 0 && options.server === '';
   if (isEmpty && cli.env['KUBERNETES_SERVICE_HOST'])
-    return { connection: inClusterConnection({ env: { ...cli.env } }), namespace: podNamespace(options) };
+    return { connection: inClusterConnection({ env: { ...cli.env } }), namespace };
   return { connection: withOverrides(cli, connectionOf(kubeconfig, context, options), options), namespace };
 }
 
-/** The namespace that the flags or the kubeconfig choose. */
+/** The namespace that the flags or the kubeconfig choose, or else that of the pod in which the program runs. */
 export function kubeNamespace(cli: Cli): string {
   const { options, kubeconfig, context } = kubeChoice(cli);
-  return options.namespace || contextNamespace(kubeconfig, context || kubeconfig.currentContext);
+  return (
+    options.namespace ||
+    contextNamespace(kubeconfig, context || kubeconfig.currentContext) ||
+    inClusterNamespace({ env: { ...cli.env } }) ||
+    'default'
+  );
 }
 
 function kubeChoice(cli: Cli): { options: KubeOptions; kubeconfig: Kubeconfig; context: string } {
@@ -66,15 +71,6 @@ function kubeChoice(cli: Cli): { options: KubeOptions; kubeconfig: Kubeconfig; c
 export function readKubeconfig(cli: Cli, path = ''): Kubeconfig {
   const { HOME = '', KUBECONFIG = join(HOME, '.kube', 'config') } = cli.env;
   return loadKubeconfig({ path: path === '' ? '' : cli.path(path), env: { KUBECONFIG } });
-}
-
-function podNamespace({ namespace }: KubeOptions): string {
-  if (namespace !== '') return namespace;
-  try {
-    return readFileSync('/var/run/secrets/kubernetes.io/serviceaccount/namespace', 'utf8').trim();
-  } catch {
-    return 'default';
-  }
 }
 
 function connectionOf(kubeconfig: Kubeconfig, context: string, options: KubeOptions): ClusterConnection {

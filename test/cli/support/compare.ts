@@ -416,9 +416,13 @@ async function recordingFor(name: string, cases: readonly (readonly [string, Cas
 }
 
 /** Defines one test per case: our client must do the same as the original. */
-export function compareWithOriginal(name: string, cases: Readonly<Record<string, Case>>): void {
+export function compareWithOriginal(
+  name: string,
+  cases: Readonly<Record<string, Case>>,
+  { skip = false }: { skip?: string | false } = {},
+): void {
   const list = Object.entries(cases);
-  describe(name, () => {
+  describe(name, { skip }, () => {
     let recording: Promise<Recording> | undefined;
     list.forEach(([title, item], index) => {
       it(title, async () => {

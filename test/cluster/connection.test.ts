@@ -11,6 +11,7 @@ import {
   type ClusterConnection,
   connectionForCluster,
   inClusterConnection,
+  inClusterNamespace,
 } from '../../src/cluster/config.ts';
 import {
   contextNamespace,
@@ -164,7 +165,9 @@ test('kubeconfig files give the same connection or the same error', (t) => {
     try {
       const kubeconfig = loadKubeconfig({ env: { KUBECONFIG } });
       const connection = describeConnection(selectConnection(kubeconfig, overrides));
-      return { result: { ...connection, namespace: contextNamespace(kubeconfig, overrides.context) } };
+      return {
+        result: { ...connection, namespace: contextNamespace(kubeconfig, overrides.context) || 'default' },
+      };
     } catch (error) {
       if (!(error instanceof ArgoError)) throw error;
       return { error: error.message };
@@ -256,6 +259,21 @@ test('the service account of a pod is used inside of the cluster', (t) => {
     message:
       'unable to load in-cluster configuration, KUBERNETES_SERVICE_HOST and KUBERNETES_SERVICE_PORT must be defined',
   });
+});
+
+test('the namespace of a pod is used inside of the cluster', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'service-account-'));
+  t.after(() => rmSync(directory, { recursive: true }));
+  const env = { KUBERNETES_SERVICE_HOST: '10.0.0.1', KUBERNETES_SERVICE_PORT: '443' };
+  const namespace = (more: NodeJS.ProcessEnv = {}) =>
+    inClusterNamespace({ env: { ...env, ...more }, directory });
+  assert.equal(namespace(), undefined, 'there is no token');
+  writeFileSync(join(directory, 'token'), 'abc');
+  assert.equal(namespace(), 'default');
+  writeFileSync(join(directory, 'namespace'), 'argocd\n');
+  assert.equal(namespace(), 'argocd');
+  assert.equal(namespace({ POD_NAMESPACE: 'other' }), 'other');
+  assert.equal(namespace({ KUBERNETES_SERVICE_HOST: '' }), undefined);
 });
 
 test('failure answers give the same errors', async (t) => {

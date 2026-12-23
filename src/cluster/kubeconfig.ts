@@ -107,9 +107,9 @@ export interface KubeconfigOverrides {
   user?: string;
 }
 
-/** The namespace a context selects, `default` if it names none. */
+/** The namespace a context selects, or an empty text if it names none. */
 export function contextNamespace(kubeconfig: Kubeconfig, context = kubeconfig.currentContext): string {
-  return getString(kubeconfig.contexts.get(context)?.value, 'namespace') || 'default';
+  return getString(kubeconfig.contexts.get(context)?.value, 'namespace') ?? '';
 }
 
 /** Builds the connection for a context, the current one by default. */

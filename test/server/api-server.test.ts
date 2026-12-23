@@ -270,7 +270,8 @@ const exchange = (port: number, text: string): Promise<string> =>
     socket.on('data', (chunk) => {
       answer += chunk.toString('latin1');
     });
-    socket.on('error', reject);
+    // The server may reset the connection after its answer when it has not read everything.
+    socket.on('error', (error) => (answer === '' ? reject(error) : resolve(answer)));
     socket.on('close', () => resolve(answer));
   });
 

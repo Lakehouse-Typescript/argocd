@@ -6,7 +6,7 @@ import { Readable, Writable } from 'node:stream';
 import type { TestContext } from 'node:test';
 import type { CliIo } from '../../src/cli/io.ts';
 import type { Environment } from '../../src/env.ts';
-import { loadProgram } from '../../src/programs/index.ts';
+import { loadProgram, type ProgramRunner } from '../../src/programs/index.ts';
 
 /** What a program has done. */
 export interface Outcome {
@@ -59,9 +59,9 @@ class Output extends Writable {
   }
 }
 
-/** Starts a program. */
+/** Starts a program by its name, or one that is made for a test. */
 export function startProgram(
-  name: string,
+  name: string | ProgramRunner,
   args: readonly string[],
   { env = {}, cwd = '/' }: { env?: Environment; cwd?: string } = {},
 ): RunningProgram {
@@ -80,7 +80,7 @@ export function startProgram(
     openBrowser: async () => undefined,
   };
   const run = async (): Promise<Outcome> => {
-    const program = await loadProgram(name);
+    const program = typeof name === 'string' ? await loadProgram(name) : name;
     const status = await program(args, io);
     return { status, stdout: stdout.text, stderr: stderr.text };
   };
@@ -91,7 +91,7 @@ export function startProgram(
     logs: (text) => {
       const ended = done.then(({ stderr }) => {
         if (!stderr.includes(text))
-          throw new Error(`${name} has ended without logging "${text}":\n${stderr}`);
+          throw new Error(`the program has ended without logging "${text}":\n${stderr}`);
       });
       return Promise.race([stderr.until(text), ended]);
     },

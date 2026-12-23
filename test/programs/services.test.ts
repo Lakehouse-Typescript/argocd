@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { text } from 'node:stream/consumers';
 import { describe, it, type TestContext } from 'node:test';
 import type { ConnectionOptions } from 'node:tls';
+import { program, serviceCommand } from '../../src/programs/program.ts';
 import { RpcClient } from '../../src/rpc/client.ts';
 import { generateSelfSigned } from '../../src/settings/key-pair.ts';
 import { Installation, NAMESPACE } from '../controller/support/installation.ts';
@@ -190,6 +191,34 @@ spec:
 
 /** Nothing listens there, and it is not needed. */
 const REPO_SERVER = '127.0.0.1:1';
+
+describe('a service that is stopped while it starts', () => {
+  const service = (start: Parameters<typeof serviceCommand>[0]['start']): RunningProgram =>
+    startProgram(program(serviceCommand({ name: 'service', flags: () => ({}), start })), []);
+
+  it('closes what it opens afterwards', async () => {
+    const closed: string[] = [];
+    let open = (): void => undefined;
+    const opening = new Promise<void>((resolve) => {
+      open = resolve;
+    });
+    const running = service(async (cli) => {
+      cli.use({ [Symbol.dispose]: () => closed.push('first') });
+      await opening;
+      cli.use({ [Symbol.dispose]: () => closed.push('late') });
+      closed.push('not reached');
+      return undefined;
+    });
+    setTimeout(open, 50);
+    assert.equal((await running.stop()).status, 0);
+    assert.deepEqual(closed, ['first', 'late']);
+  });
+
+  it('does not wait for ever', async () => {
+    const running = service(() => new Promise(() => undefined));
+    assert.equal((await running.stop()).status, 0);
+  });
+});
 
 describe('programs in a cluster', () => {
   it('make applications from an ApplicationSet', async (t) => {

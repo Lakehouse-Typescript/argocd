@@ -1,5 +1,5 @@
 /** What the server programs have in common: flags with defaults from the environment, a log, and an orderly end. */
-import { orAborted } from '../async.ts';
+import { orAborted, sleep } from '../async.ts';
 import type { Cli } from '../cli/cli.ts';
 import { programCompletion } from '../cli/completion/program.ts';
 import type { CliIo } from '../cli/io.ts';
@@ -71,14 +71,28 @@ export const logStart = (cli: Cli, component: string, fields: LogFields = {}): v
 export const serviceCommand = <F extends Flags>({ start, ...definition }: ServiceCommand<F>): Command =>
   serverCommand({ ...definition, run: (cli, flags) => runService(cli, () => start(cli, flags)) });
 
+/** How long to wait for a start that does not notice the end. */
+const LATE_START_MS = 1000;
+
+/** A start that was stopped may go on until it opens something, which has to be closed as well. */
+async function closeLate(cli: Cli, starting: Promise<unknown>): Promise<void> {
+  const timer = new AbortController();
+  const ends = [starting, sleep(LATE_START_MS, timer.signal)];
+  await Promise.race(ends.map((end) => end.catch(() => undefined)));
+  timer.abort();
+  await cli.close();
+}
+
 /** Starts a service and closes it after a signal, also when the signal comes before the service has started. */
 async function runService(cli: Cli, start: () => Promise<RunningService | undefined>): Promise<void> {
+  const starting = start();
   try {
-    const service = await orAborted(start(), cli.signal);
+    const service = await orAborted(starting, cli.signal);
     await orAborted(service?.done ?? new Promise<never>(() => undefined), cli.signal);
   } catch (error) {
     if (!cli.signal.aborted) throw error;
   }
   await cli.close();
+  await closeLate(cli, starting);
   cli.log.info('clean shutdown');
 }

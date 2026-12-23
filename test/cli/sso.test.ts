@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { type Case, compareWithOriginal } from './support/compare.ts';
 import { type Answers, Failure, type Page, type PageAnswer } from './support/scripted-server.ts';
@@ -179,4 +180,5 @@ refresh('no settings', 'account list', {
   answers: { 'SettingsService/Get': new Failure('Unavailable', 'no') },
 });
 
-compareWithOriginal('sso', cases);
+const { error } = spawnSync('curl', ['--version']);
+compareWithOriginal('sso', cases, { skip: error !== undefined && 'curl is not installed' });

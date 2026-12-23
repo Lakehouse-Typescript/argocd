@@ -1,5 +1,5 @@
 /** How to reach an API server: what a cluster secret, a kubeconfig or the pod's service account say about it. */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import type { ClusterConfig } from '../api/types.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
 import { loadKubeconfig, readConfigFile, selectConnection } from './kubeconfig.ts';
@@ -36,7 +36,7 @@ const SERVICE_ACCOUNT_DIR = '/var/run/secrets/kubernetes.io/serviceaccount';
 /** Options of {@link inClusterConnection}. */
 export interface InClusterOptions {
   env?: NodeJS.ProcessEnv;
-  /** Directory with `token` and `ca.crt`. */
+  /** Directory with `token`, `ca.crt` and `namespace`. */
   directory?: string;
 }
 
@@ -60,6 +60,20 @@ export function inClusterConnection(options: InClusterOptions = {}): ClusterConn
     },
     tokenFile,
   };
+}
+
+/** The namespace of the pod in which this process runs, or `undefined` outside of a cluster. */
+export function inClusterNamespace(options: InClusterOptions = {}): string | undefined {
+  const { env = process.env, directory = SERVICE_ACCOUNT_DIR } = options;
+  const isInCluster = Boolean(env.KUBERNETES_SERVICE_HOST && env.KUBERNETES_SERVICE_PORT);
+  if (!isInCluster || !existsSync(`${directory}/token`)) return undefined;
+  const { POD_NAMESPACE: name = '' } = env;
+  if (name !== '') return name;
+  try {
+    return readFileSync(`${directory}/namespace`, 'utf8').trim() || 'default';
+  } catch {
+    return 'default';
+  }
 }
 
 /** Without a readable CA file the system's certificates count, like in the original. */
