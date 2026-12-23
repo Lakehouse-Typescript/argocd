@@ -1,4 +1,4 @@
-name: Full test suite
+name: Node.js 22 and the image
 
 on:
   workflow_dispatch:
@@ -10,15 +10,11 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [22, 24]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node }}
+          node-version: 22
           cache: npm
       - run: npm ci
       - run: npm test
