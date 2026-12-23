@@ -4,7 +4,7 @@
  * The result is not a plain comparison: it predicts what the live object would look like after `kubectl apply` and
  * compares that prediction with the live object, so fields that the cluster added never count as drift.
  */
-import { isArgoError } from '../errors.ts';
+import { ArgoError, isArgoError } from '../errors.ts';
 import {
   cloneJson,
   deletePath,
@@ -64,7 +64,9 @@ export function diffResource(
 ): DiffResult {
   const target = desired ? normalizeResource(cloneJson(canonicalize(desired)), options) : undefined;
   const actual = live ? normalizeResource(cloneJson(canonicalize(live)), options) : undefined;
-  if (!target || !actual) return createOrDeleteResult(target, actual);
+  if (!desired || !live) return { ...createOrDeleteResult(target, actual), modified: Boolean(desired) };
+  if (!isObject(target) || !isObject(actual))
+    throw new ArgoError('INVALID_ARGUMENT', 'the ignore rules leave nothing to compare');
   const lastApplied = lastAppliedConfiguration(actual);
   if (lastApplied) {
     const original = normalizeResource(lastApplied, options);
@@ -204,7 +206,7 @@ export function normalizeResource(object: JsonObject, options: DiffOptions = {})
     if (options.ignoreAggregatedRoles && isObject(own(object, 'aggregationRule'))) object.rules = null;
     else if (Array.isArray(object.rules) && object.rules.length === 0) object.rules = null;
   }
-  return options.normalize?.(object) ?? object;
+  return options.normalize ? options.normalize(object) : object;
 }
 
 /** Moves `stringData` into `data`, in place, as the API server does. */

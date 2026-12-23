@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { ResourceIgnoreDifferences, ResourceOverride } from '../../src/api/types.ts';
 import { annotatedIgnores, createNormalizer, trustedManagers } from '../../src/diff/ignore.ts';
-import { cloneJson, equalJson, isObject, type JsonObject } from '../../src/json/index.ts';
-import { escapePointerToken } from '../../src/json/patch.ts';
+import { cloneJson, equalJson, type JsonObject } from '../../src/json/index.ts';
 import { originalAnswers, Random, SEED } from '../support/conformance.ts';
 import { differences } from '../support/differences.ts';
+import { randomJq, randomPointer } from '../support/ignore-generator.ts';
 import { randomObject } from '../support/kube-generator.ts';
 
 const random = new Random(SEED);
@@ -15,40 +15,6 @@ type Case = { object: JsonObject; ignores: ResourceIgnoreDifferences[]; override
 
 const asMap = (overrides: Overrides): Map<string, ResourceOverride> =>
   new Map(Object.entries(overrides) as [string, ResourceOverride][]);
-
-/** Every place in the object, as reference tokens. */
-function places(value: unknown, path: string[] = []): string[][] {
-  if (Array.isArray(value)) return value.flatMap((item, i) => places2(item, [...path, String(i)]));
-  if (isObject(value)) return Object.keys(value).flatMap((key) => places2(value[key], [...path, key]));
-  return [];
-}
-const places2 = (value: unknown, path: string[]): string[][] => [path, ...places(value, path)];
-
-const jqPath = (path: readonly string[]): string =>
-  path.map((token) => (/^\d+$/.test(token) ? `[${random.pick([token, ''])}]` : `["${token}"]`)).join('') ||
-  '.';
-
-function randomPointer(object: JsonObject): string {
-  const path = random.pick(places(object));
-  if (random.chance(0.1))
-    return random.pick(['', 'spec', 'x/spec', '/', '/spec/none', '/metadata/labels/a~1b', '/kind']);
-  return `/${path.map((token) => (random.chance(0.05) ? random.pick(['-1', '+0', '99', 'x']) : escapePointerToken(token))).join('/')}`;
-}
-
-function randomJq(object: JsonObject): string {
-  const path = `.${jqPath(random.pick(places(object)))}`;
-  return random.pick([
-    path,
-    path,
-    `${path}?`,
-    `.spec.template.spec.containers[] | select(.name == "a")`,
-    `${path}, .metadata.labels`,
-    '.metadata.annotations | keys[]',
-    '.. | select(type == "string")?',
-    '.',
-    '.metadata.labels["app"], .metadata.labels["b"]',
-  ]);
-}
 
 function randomCase(): Case {
   const [apiVersion, kind] = random.pick([
@@ -72,8 +38,10 @@ function randomCase(): Case {
       group: random.pick([group, group, '*', '', 'app*']),
       kind: random.pick([kind, kind, '*', 'Deploy*']),
       ...(random.chance(0.2) ? { name: random.pick(['web', 'x']) } : {}),
-      ...(random.chance(0.6) ? { jsonPointers: [randomPointer(object), randomPointer(object)] } : {}),
-      ...(random.chance(0.4) ? { jqPathExpressions: [randomJq(object)] } : {}),
+      ...(random.chance(0.6)
+        ? { jsonPointers: [randomPointer(random, object), randomPointer(random, object)] }
+        : {}),
+      ...(random.chance(0.4) ? { jqPathExpressions: [randomJq(random, object)] } : {}),
     }),
   );
   const overrides: Overrides = {};
@@ -81,8 +49,8 @@ function randomCase(): Case {
   if (random.chance(0.5)) {
     overrides[key] = {
       IgnoreDifferences: {
-        jsonPointers: [randomPointer(object)],
-        jqPathExpressions: random.chance(0.3) ? [randomJq(object)] : [],
+        jsonPointers: [randomPointer(random, object)],
+        jqPathExpressions: random.chance(0.3) ? [randomJq(random, object)] : [],
         managedFieldsManagers: null,
       },
       KnownTypeFields: random.chance(0.5)

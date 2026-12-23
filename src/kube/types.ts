@@ -94,9 +94,12 @@ export const nameOf = (object: unknown): string => getString(object, 'metadata',
 /** `metadata.namespace`, or an empty string. */
 export const namespaceOf = (object: unknown): string => getString(object, 'metadata', 'namespace');
 
+/** Like in the original, one value that is not a string makes the whole map invalid, which counts as empty. */
 function stringMap(object: unknown, field: string): Record<string, string> {
   const map = getObject(object, 'metadata', field);
-  return (map ?? {}) as Record<string, string>;
+  if (!map) return {};
+  for (const key in map) if (typeof map[key] !== 'string') return {};
+  return map as Record<string, string>;
 }
 
 /** `metadata.annotations`, never undefined. */
@@ -105,16 +108,12 @@ export const annotationsOf = (object: unknown): Record<string, string> => string
 export const labelsOf = (object: unknown): Record<string, string> => stringMap(object, 'labels');
 
 /** One annotation, or `undefined`. */
-export function annotationOf(object: unknown, name: string): string | undefined {
-  const value = own(own(own(object, 'metadata'), 'annotations'), name);
-  return typeof value === 'string' ? value : undefined;
-}
+export const annotationOf = (object: unknown, name: string): string | undefined =>
+  own(annotationsOf(object), name) as string | undefined;
 
 /** One label, or `undefined`. */
-export function labelOf(object: unknown, name: string): string | undefined {
-  const value = own(own(own(object, 'metadata'), 'labels'), name);
-  return typeof value === 'string' ? value : undefined;
-}
+export const labelOf = (object: unknown, name: string): string | undefined =>
+  own(labelsOf(object), name) as string | undefined;
 
 /** Returns a copy with a label or annotation set, or removed when `value` is undefined. */
 function withMetadataEntry<T extends object>(

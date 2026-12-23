@@ -20,6 +20,8 @@ export type ResourceOverrides = ReadonlyMap<string, ResourceOverride>;
 export interface NormalizerOptions {
   /** Longest run of one jq expression. Default 1 second. */
   jqTimeoutMs?: number;
+  /** Log when the rules leave no valid object and return what is left, instead of throwing. */
+  lenient?: boolean;
   logger?: Logger;
 }
 
@@ -40,7 +42,7 @@ export function createNormalizer(
   overrides: ResourceOverrides,
   options: NormalizerOptions = {},
 ): Normalizer {
-  const { jqTimeoutMs = 1000, logger = silentLogger } = options;
+  const { jqTimeoutMs = 1000, lenient = false, logger = silentLogger } = options;
   const fromSettings = [...overrides].map(([key, override]) => ({
     ...groupKindOf(key),
     jsonPointers: override.IgnoreDifferences?.jsonPointers ?? [],
@@ -52,24 +54,25 @@ export function createNormalizer(
   return (object) => {
     let result = object;
     const matching = rules.filter((rule) => matches(rule, object));
+    const context = { ...gvkOf(object), name: nameOf(object), namespace: namespaceOf(object) };
     for (const rule of matching) {
       try {
         result = rule.apply(result);
       } catch (error) {
         if (!isArgoError(error)) throw error;
-        if (error.code !== 'NOT_FOUND') {
-          logger.debug(`Failed to apply normalization patch: ${error.message}`, {
-            ...gvkOf(object),
-            name: nameOf(object),
-            namespace: namespaceOf(object),
-          });
-        }
+        if (error.code !== 'NOT_FOUND')
+          logger.debug(`Failed to apply normalization patch: ${error.message}`, context);
       }
     }
-    if (matching.length > 0 && getString(result, 'kind') === '')
-      throw new ArgoError('INVALID_ARGUMENT', "Object 'Kind' is missing after removing the ignored fields");
-    for (const { path, type } of knownFields.get(groupKindText(result)) ?? [])
-      decodeField(result, path, type);
+    try {
+      if (matching.length > 0 && getString(result, 'kind') === '')
+        throw new ArgoError('INVALID_ARGUMENT', "Object 'Kind' is missing after removing the ignored fields");
+      for (const { path, type } of knownFields.get(groupKindText(result)) ?? [])
+        decodeField(result, path, type);
+    } catch (error) {
+      if (!lenient || !isArgoError(error)) throw error;
+      logger.error(`Failed to normalize: ${error.message}`, context);
+    }
     return result;
   };
 }
