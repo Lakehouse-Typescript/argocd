@@ -63,7 +63,6 @@ test('programs that never end run out of time', () => {
     `${LISTS}f("lol", 30)`,
     `${LISTS}std.toString(f("lol", 30))`,
     `${LISTS}std.manifestYamlDoc(f("lol", 30))`,
-    `std.parseYaml(${JSON.stringify(YAML_ALIASES)})`,
     'std.length(std.set(std.range(1, 3e6), function(x) std.md5(std.toString(x))))',
   ];
   for (const program of programs) {
@@ -73,6 +72,12 @@ test('programs that never end run out of time', () => {
     assert.equal(kind, 'budget', `${program}: ${reason}`);
     assert.ok(elapsed < 3000, `${program} took ${elapsed} ms`);
   }
+});
+
+test('YAML documents that grow without end through aliases are refused', () => {
+  const { kind, reason } = failure(`std.parseYaml(${JSON.stringify(YAML_ALIASES)})`, {});
+  assert.equal(kind, 'runtime');
+  assert.match(reason, /document contains excessive aliasing/);
 });
 
 test('huge arrays and strings are refused before they are created', () => {

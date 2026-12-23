@@ -12,11 +12,6 @@ const OTHER_TEXT: ReadonlyMap<string, RegExp> = new Map([
   ['error.recursive_object_non_term', /^RUNTIME ERROR: max stack frames exceeded\.\n/],
   // The original does not limit the nesting of the source.
   ['error.parse.deep_array_nesting', /Expressions are nested more than 500 levels deep/],
-  // The YAML parsers describe syntax errors in their own words.
-  [
-    'error.std_parseYaml1',
-    /^RUNTIME ERROR: failed to parse YAML: error converting YAML to JSON: yaml: line \d/,
-  ],
 ]);
 
 const EXPECTED_COUNTS: Readonly<Record<string, readonly [succeed: number, fail: number]>> = {
@@ -54,10 +49,6 @@ for (const [name, suite] of Object.entries(suites)) {
 type Case = [program: string, expected: string | { error: string } | { crash: true }];
 
 const OTHER_STD_TEXT: ReadonlyMap<string, RegExp> = new Map([
-  ['std.parseYaml(":")', /unsupported map key of type: null/],
-  ['std.parseYaml("@")', /yaml: line 1: end of the stream or a document separator is expected/],
-  ['std.parseYaml("`")', /yaml: line 1: end of the stream or a document separator is expected/],
-  ['std.parseYaml("NULL: 1x\\n")', /unsupported map key of type: null/],
   // One stack frame less at the very end, exactly at the limit.
   [
     'local f(n) = if n == 0 then 0 else 1 + f(n - 1); f(600)',

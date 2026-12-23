@@ -2477,6 +2477,10 @@ export interface ApplicationSourcePluginParameter {
   name?: string;
   /** String_ is the value of a string type parameter. */
   string?: string;
+  /** Map is the value of a map type parameter. */
+  map?: Record<string, string>;
+  /** Array is the value of an array type parameter. */
+  array?: string[];
 }
 
 /** EnvEntry represents an entry in the application's environment */
@@ -2586,16 +2590,6 @@ export interface ApplicationMatchExpression {
 export interface KustomizeSelector extends KustomizeResId {
   annotationSelector?: string;
   labelSelector?: string;
-}
-
-export interface OptionalArray {
-  /** Array is the value of an array type parameter. */
-  array: string[] | null;
-}
-
-export interface OptionalMap {
-  /** Map is the value of a map type parameter. */
-  map: Record<string, string>;
 }
 
 export type SourceIntegrityGitPolicyGPGMode = string;

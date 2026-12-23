@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { isArgoError } from '../../src/errors.ts';
-import { parseJson, stringifyJson } from '../../src/json/index.ts';
-import { parseYaml, parseYamlDocuments, stringifyYaml } from '../../src/yaml/index.ts';
+import { stringifyJson } from '../../src/json/index.ts';
+import { parseYaml, stringifyYaml } from '../../src/yaml/index.ts';
 import { originalAnswers, Random } from '../support/conformance.ts';
+import { answersTo, assertLikeOriginal } from './support.ts';
 
 const SCALARS =
   `yes no on off y n Y N Yes NO True FALSE true false null Null ~ NULL nil .inf -.inf .NaN +.INF 0 1 -1 +1 007 0400 0o17
@@ -106,59 +106,100 @@ describe('YAML input', () => {
     'a:\n- b\n- c:\n    d: e\n  f: g\n-\n  - h\n',
     'a: 1 # comment\nb: "x" # y\n',
     'a:   \n  b:   c   \n',
+    // What the original accepts although the specification does not, or the other way round.
+    'a:\n  b: [\n1,\n2\n]\n',
+    'a:\n  b: {\nc: 1\n}\n',
+    "a:\n  b: 'x\ny\n\nz'\nc: 1\n",
+    'a:\n  b: "x\ny"\n',
+    'a: "x\n--- y"\n',
+    '[]: a\n',
+    '{}: a\n',
+    '[? : a]\n',
+    '{? a, b, c: }\n',
+    '[a: b, ? c : d]\n',
+    '- - a\n -b\n',
+    'a: x\n\ty\n',
+    'a:\tb\n',
+    '-\ta\n-\t- b\n',
+    'a: &x !!str\nb: *x\n',
+    'a: !!int\n',
+    'a: !!null x\n',
+    'a: ! 12\n',
+    'a: !<tag:yaml.org,2002:int> 0x1f\n',
+    'a: !e!x 1\n',
+    '%TAG !e! tag:yaml.org,2002:\n---\na: !e!int "7"\n',
+    '%YAML 1.1\n%YAML 1.1\n---\n',
+    '%YAML 1.2\n---\na: 1\n',
+    '%YAML 1.1\na: 1\n',
+    'a: 1\n---\nb: [\n',
+    'a: 1\n...\nb: 1\n',
+    '[a] b: c\n',
+    '"a" "b"\n',
+    '\ufeffa: 1\n',
+    'a: 1\n\ufeffb: 2\n',
+    'a: \ufeffb\n',
+    'a: 1\r\nb: |\r\n  x\r\n  y\r\n',
+    'a: 1\rb: 2\r',
+    'a: 1\x85b: 2\u2028c: 3\u2029',
+    'a: |\n  x\u2028  y\x85  z\n',
+    'a: "\\ud800"\n',
+    'a: "\\U0001F600\\N\\_\\L\\P\\e\\/"\n',
+    'a: \x07\n',
+    `${'x '.repeat(400)}\x07`,
+    `a: ${'x'.repeat(2000)}\n`,
+    `${'x'.repeat(1024)}: 1\n`,
+    `${'x'.repeat(1025)}: 1\n`,
+    `? ${'x'.repeat(1025)}\n: 1\n`,
+    '1: a\n1.5: b\ntrue: c\n1e400: d\n1e300: e\n-0.0: f\n.nan: g\n',
+    // A column is a number of characters, not of UTF-16 units.
+    'a:\n - b: [\n😀], c\n',
+    'a:\n  - b: "\n😀😀" , c\n',
+    'a:\n  - b: [x\n😀] - c\n',
+    '? "😀" : a\n  b: c\n',
+    '- "😀": - a\n',
+    '- [😀]: b\n  c: d\n',
+    '- [😀] : {😀: 😀}\n  "😀" : d\n',
+    '? {1.5: a, .nan: b, .inf: c, -.inf: d, 0.5: e, x: f}\n: g\n',
+    '? {.nan: a, 1.5: b, .nan: a}\n: c\n',
+    '18446744073709551615: a\n',
+    '-0.0: a\n0.: b\n',
+    '0.0: a\n-0.0: b\n0: c\n',
+    '? {-0.0: a, 0.0: b}\n: c\n',
+    '~: a\n',
+    '? {a: [1.0, "x", ~, 1e20]}\n: b\n',
+    'a: {{ .Values.x }}\n',
+    'a: [.nan, .inf]\n',
+    'b: .nan\na: -.inf\n',
+    'a: &a [*a]\n',
+    'a: &a 1\nb:\n  <<: *a\n',
+    'a: &a 1\n*a: 2\n',
+    'a:\n  <<: [{b: 1, c: 1}, {b: 2, d: 2}]\n  b: 3\n',
+    'a:\n  b: 3\n  <<: {b: 1}\n',
+    'a: {"<<": {b: 1}, ! << : {c: 1}, !!merge "<<": {d: 1}}\n',
+    'a: !!binary "gICA"\nb: !!binary "4oI="\nc: !!binary |\n  aGVs\n  bG8=\n',
+    'a: !!binary x\n',
+    '!!binary kpvd: !!binary 4oI=\n',
+    'é: 1\n!!binary kpvd: 2\n',
+    '~: [!!binary kpvdw6k=, "é"]\n',
+    '? {!!binary 7aCA: a, "\\uffff": b, !!binary /w==: c}\n: d\n',
   ];
-  const answers = originalAnswers(
-    'yaml/input',
-    texts.map((p) => ({ op: 'yamlToJSON', p })),
-  );
-
-  // Flow collections with indicators glued to words: the two YAML scanners disagree on malformed or odd input.
-  const scannerQuirks = new Set(
-    [
-      'a: [-, b]\n',
-      'a: [!x, b]\n',
-      '&x: 1\n',
-      'a: [?x, b]\n',
-      'a: [:x, b]\n',
-      'a: [?:, b]\n',
-      'a: [x:, b]\n',
-    ].concat('a: [http://a.b/c?d=e#f, b]\n'),
-  );
-
   it(`parses ${texts.length} documents like sigs.k8s.io/yaml`, () => {
-    const wrong: string[] = [];
-    texts.forEach((text, i) => {
-      if (scannerQuirks.has(text)) return;
-      const expected = answers[i]!;
-      let actual: string;
-      try {
-        actual = stringifyJson(parseYaml(text));
-      } catch (error) {
-        assert.ok(isArgoError(error, 'YAML_INVALID'), String(error));
-        actual = 'error';
-      }
-      const want =
-        expected.error === undefined ? stringifyJson(parseJson(expected.result as string)) : 'error';
-      // Infinity and NaN have no JSON form: Go fails when it converts, we print null.
-      if (actual !== want && !(want === 'error' && /unsupported value/.test(expected.error!))) {
-        wrong.push(`${JSON.stringify(text)}: got ${actual}, want ${want} ${expected.error ?? ''}`);
-      }
-    });
-    assert.deepEqual(wrong, []);
-  });
-
-  it('splits multi-document streams and drops empty documents', () => {
-    assert.deepEqual(parseYamlDocuments('a: 1\n---\n---\n# x\n---\nb: "---"\nc: |\n  ---\n'), [
-      { a: 1 },
-      { b: '---', c: '---\n' },
-    ]);
-    assert.deepEqual(parseYamlDocuments('{"a":1}\n{"b":"}"}'), [{ a: 1 }, { b: '}' }]);
+    const answers = answersTo('yamlToJSON', texts, 'yaml/input');
+    assertLikeOriginal(answers, 'yamlToJSON', texts, (text) => stringifyJson(parseYaml(text)));
   });
 
   it('never touches Object.prototype', () => {
-    const parsed = parseYaml('__proto__: {polluted: true}\nconstructor: 1\n') as Record<string, unknown>;
+    const text = '__proto__: {polluted: true}\nconstructor: 1\nb: {<<: {__proto__: {polluted: true}}}\n';
+    const parsed = parseYaml(text) as Record<string, unknown>;
     assert.equal(({} as Record<string, unknown>).polluted, undefined);
-    assert.deepEqual(Object.keys(parsed).sort(), ['__proto__', 'constructor']);
+    assert.deepEqual(Object.keys(parsed).sort(), ['__proto__', 'b', 'constructor']);
+    assert.deepEqual(Object.keys(parsed.b as object), ['__proto__']);
+  });
+
+  it('gives every use of an anchor a value of its own', () => {
+    const { a, b } = parseYaml('a: &a {x: [1]}\nb: *a\n') as Record<string, unknown>;
+    assert.deepEqual(a, b);
+    assert.notEqual(a, b);
   });
 });
 

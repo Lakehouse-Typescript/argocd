@@ -25,16 +25,7 @@ const fixtures = {
   files: {} as Record<string, unknown>,
 };
 
-function read(file: string): unknown {
-  const text = readFileSync(path.join(root, file), 'utf8');
-  try {
-    return parseYaml(text);
-  } catch {
-    // Go accepts quoted text whose following lines are not indented enough. Put it on one line.
-    const quoted = /(: )'((?:[^']|'')*)'(?=\n)/g;
-    return parseYaml(text.replace(quoted, (_, colon, body) => `${colon}'${body.replace(/\s*\n\s*/g, ' ')}'`));
-  }
-}
+const read = (file: string): unknown => parseYaml(readFileSync(path.join(root, file), 'utf8'));
 
 /** Adds the resources that the tests refer to. */
 function addInputs(dir: string, tests: Record<string, string>[] = []): void {

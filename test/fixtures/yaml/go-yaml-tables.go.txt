@@ -1,0 +1,98 @@
+// Prints the input texts in the test tables of go-yaml v2 as JSON. See README.md.
+package main
+
+import (
+	"encoding/json"
+	"go/ast"
+	"go/parser"
+	"go/token"
+	"os"
+	"strconv"
+	"strings"
+	"unicode/utf8"
+)
+
+// text evaluates a string literal, "a"+"b" and strings.Repeat("a", 3).
+func text(expr ast.Expr) (string, bool) {
+	switch e := expr.(type) {
+	case *ast.BasicLit:
+		if e.Kind == token.STRING {
+			s, err := strconv.Unquote(e.Value)
+			return s, err == nil
+		}
+	case *ast.BinaryExpr:
+		x, ok := text(e.X)
+		y, ok2 := text(e.Y)
+		return x + y, ok && ok2
+	case *ast.CallExpr:
+		if len(e.Args) == 2 {
+			s, ok := text(e.Args[0])
+			if n, isLit := e.Args[1].(*ast.BasicLit); ok && isLit {
+				count, err := strconv.Atoi(n.Value)
+				return strings.Repeat(s, count), err == nil
+			}
+		}
+	case *ast.KeyValueExpr:
+		if key, ok := e.Key.(*ast.Ident); ok && key.Name == "data" {
+			return text(e.Value)
+		}
+	}
+	return "", false
+}
+
+func main() {
+	file, err := parser.ParseFile(token.NewFileSet(), os.Args[1], nil, 0)
+	if err != nil {
+		panic(err)
+	}
+	tables := map[string][]string{}
+	ast.Inspect(file, func(n ast.Node) bool {
+		spec, ok := n.(*ast.ValueSpec)
+		if !ok || len(spec.Values) != 1 {
+			return true
+		}
+		name := spec.Names[0].Name
+		if s, ok := text(spec.Values[0]); ok && name == "mergeTests" {
+			tables[name] = []string{s}
+		}
+		table, ok := spec.Values[0].(*ast.CompositeLit)
+		if !ok {
+			return true
+		}
+		for _, row := range table.Elts {
+			first := row
+			if fields, ok := row.(*ast.CompositeLit); ok && len(fields.Elts) > 0 {
+				first = fields.Elts[0]
+			}
+			// The texts in UTF-16 are left out: a JavaScript string is already decoded.
+			if s, ok := text(first); ok && utf8.ValidString(s) {
+				tables[name] = append(tables[name], s)
+			}
+		}
+		return true
+	})
+	// TestFuzzCrashers has its table inside the function.
+	ast.Inspect(file, func(n ast.Node) bool {
+		fn, ok := n.(*ast.FuncDecl)
+		if !ok || fn.Name.Name != "TestFuzzCrashers" {
+			return true
+		}
+		ast.Inspect(fn, func(n ast.Node) bool {
+			if list, ok := n.(*ast.CompositeLit); ok {
+				for _, item := range list.Elts {
+					if s, ok := text(item); ok && utf8.ValidString(s) {
+						tables["fuzzCrashers"] = append(tables["fuzzCrashers"], s)
+					}
+				}
+			}
+			return true
+		})
+		return false
+	})
+	out := json.NewEncoder(os.Stdout)
+	out.SetEscapeHTML(false)
+	out.SetIndent("", "  ")
+	if err := out.Encode(tables); err != nil {
+		panic(err)
+	}
+}

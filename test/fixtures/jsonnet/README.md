@@ -48,7 +48,6 @@ crashes on it.
   they reach it: `f(n - 1, x + 1)` works up to a depth of 498 instead of 248. Nothing is known to stop earlier than in
   go-jsonnet. The trace of a program that exceeds the stack can lack the innermost frame.
 - Expressions in the source may be nested 500 levels deep; go-jsonnet has no such limit.
-- Syntax errors in `std.parseYaml` are described in the words of another YAML parser.
 - `std.removeAt` with an index out of range is an ordinary error; go-jsonnet reports an internal error.
 - The arguments of `tailstrict` calls are evaluated from left to right. go-jsonnet does it in random order, which
   shows when more than one of them fails. `random.json.gz` has no such programs.

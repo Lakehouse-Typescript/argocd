@@ -142,7 +142,7 @@ func main() {
 		// Collect dependencies with a dry run.
 		switch t := d.spec.Type.(type) {
 		case *ast.StructType:
-			for _, f := range t.Fields.List { typ(f.Type) }
+			for _, f := range t.Fields.List { if len(f.Names) > 0 || f.Tag == nil || !strings.HasPrefix(tag(f).Get("json"), ",omitempty") { typ(f.Type) } }
 		default:
 			typ(d.spec.Type)
 		}
@@ -182,7 +182,17 @@ func main() {
 				parts := strings.Split(j, ",")
 				n := parts[0]
 				if n == "-" { continue }
-				if n == "" { if len(f.Names) == 0 { continue }; n = f.Names[0].Name; if n[0] >= 'a' { continue } }
+				if n == "" && len(f.Names) == 0 {
+					// The fields of an embedded pointer are missing when there is no such pointer.
+					embedded, ok := types[typ(f.Type)].spec.Type.(*ast.StructType)
+					if !ok { continue }
+					for _, inner := range embedded.Fields.List {
+						doc("  ", comment(inner.Doc, inner.Comment))
+						fmt.Printf("  %s?: %s;\n", strings.Split(tag(inner).Get("json"), ",")[0], typ(inner.Type))
+					}
+					continue
+				}
+				if n == "" { n = f.Names[0].Name; if n[0] >= 'a' { continue } }
 				doc("  ", comment(f.Doc, f.Comment))
 				opt := ""
 				if strings.Contains(j, "omitempty") { opt = "?" }
