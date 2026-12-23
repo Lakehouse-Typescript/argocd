@@ -121,6 +121,8 @@ export interface ApplicationControllerOptions {
   metrics?: ControllerMetricsRecorder;
   /** Port for metrics and health checks; none by default. 0 picks a free one. */
   metricsPort?: number;
+  /** Time after which the metrics start again from nothing; never by default. */
+  metricsExpirationMs?: number;
   logger?: Logger;
 }
 
@@ -345,7 +347,7 @@ export class ApplicationController implements AsyncDisposable {
 
   async #start(): Promise<void> {
     const { signal } = this.#abort;
-    const { metricsPort, settings } = this.#options;
+    const { metricsPort, metricsExpirationMs = 0, settings } = this.#options;
     const { statusWorkers, operationWorkers, clusterInfoMs, resyncMs, hardResyncMs } = this.#tuning;
 
     await Promise.all([
@@ -381,6 +383,8 @@ export class ApplicationController implements AsyncDisposable {
         checkHealth: () => this.#keeper?.checkHealth(),
         logger: this.#logger,
       });
+    if (metricsExpirationMs > 0)
+      this.#running.push(repeat(metricsExpirationMs, async () => this.#metrics.expire(), signal));
 
     const { refreshes, operations, projects, comparisons } = this.#queues;
     this.#running.push(

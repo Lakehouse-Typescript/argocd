@@ -22,8 +22,6 @@ export interface MetricInfo {
 interface Metric {
   readonly name: string;
   render(): string[];
-  /** Forgets all values. */
-  reset(): void;
 }
 
 /** All metrics of a process, or of a part of it. */
@@ -47,18 +45,13 @@ export class MetricsRegistry {
 
   /** Adds a gauge whose values are looked up when the metrics are read. */
   collector(info: MetricInfo, collect: () => Iterable<Sample>): void {
-    this.#add({ name: info.name, render: () => renderSamples(info, 'gauge', collect()), reset() {} });
+    this.#add({ name: info.name, render: () => renderSamples(info, 'gauge', collect()) });
   }
 
   /** The metrics as text, sorted by name. Metrics without a value are left out. */
   render(): string {
     const metrics = [...this.#metrics.values()].sort((a, b) => compareStrings(a.name, b.name));
     return metrics.flatMap((metric) => metric.render()).join('');
-  }
-
-  /** Forgets the values of all metrics, so that those of things that are long gone take no memory. */
-  reset(): void {
-    for (const metric of this.#metrics.values()) metric.reset();
   }
 
   #add<T extends Metric>(metric: T): T {
@@ -114,6 +107,7 @@ export class Counter implements Metric {
     return renderSamples(this.#info, 'counter', this.#values);
   }
 
+  /** Forgets all values. */
   reset(): void {
     this.#values.clear();
   }
@@ -151,6 +145,7 @@ export class Gauge implements Metric {
     return renderSamples(this.#info, 'gauge', this.#values);
   }
 
+  /** Forgets all values. */
   reset(): void {
     this.#values.clear();
   }
@@ -188,6 +183,7 @@ export class Histogram implements Metric {
     series.count += 1;
   }
 
+  /** Forgets all values. */
   reset(): void {
     this.#series.clear();
   }

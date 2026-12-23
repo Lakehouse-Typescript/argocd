@@ -46,6 +46,19 @@ export class KubeClientMetrics implements ClientMetrics {
     );
   }
 
+  /** Forgets all values. */
+  reset(): void {
+    for (const metric of [
+      this.#requests,
+      this.#retries,
+      this.#duration,
+      this.#waited,
+      this.#sentBytes,
+      this.#receivedBytes,
+    ])
+      metric.reset();
+  }
+
   waited(host: string, request: SentRequest, milliseconds: number): void {
     this.#waited.observe([host, describeRequest(request).verb], milliseconds / 1000);
   }

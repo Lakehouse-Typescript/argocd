@@ -151,6 +151,26 @@ export class ControllerMetricsRecorder implements ControllerMetrics, RedisMetric
     );
   }
 
+  /** Forgets everything that was counted, so that applications and clusters that are long gone take no memory. */
+  expire(): void {
+    this.#logger.info('Resetting metrics because of their expiration');
+    for (const metric of [
+      this.#syncs,
+      this.#syncDuration,
+      this.#requests,
+      this.#commands,
+      this.#reconciliations,
+      this.#clusterEvents,
+      this.#redisRequests,
+      this.#redisDuration,
+      this.#orphans,
+      this.#eventsDuration,
+      this.#eventsNumber,
+    ])
+      metric.reset();
+    this.clients.reset();
+  }
+
   countOperation(application: Application, server: string, state: OperationState): void {
     const labels = [...labelsOf(application), server];
     this.#syncs.add([...labels, state.phase, isDryRun(application)]);

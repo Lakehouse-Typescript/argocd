@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { connect } from 'node:net';
 import { test } from 'node:test';
+import { ControllerMetricsRecorder } from '../../src/controller/metrics.ts';
 import { MetricsRegistry, metricLabels } from '../../src/metrics/registry.ts';
 import { MetricsServer } from '../../src/metrics/server.ts';
 
@@ -27,9 +28,21 @@ test('metrics come in the text format of Prometheus, sorted, with escaped labels
       'syncs_total{app="",name="a"} 2.5\nsyncs_total{app="say \\"hi\\"\\\\\\n",name="b"} 1\n',
     ].join(''),
   );
-  registry.reset();
-  assert.equal(registry.render(), '');
   assert.deepEqual(metricLabels('label', ['team-name', 'a.b/c']), ['label_team_name', 'label_a_b_c']);
+});
+
+test('metrics of the controller can expire', () => {
+  const metrics = new ControllerMetricsRecorder({ version: '1.2.3' });
+  const info = metrics.registry.render();
+  assert.match(info, /^argocd_info\{version="1.2.3"\} 1$/m);
+  metrics.countCommand('apply');
+  metrics.countClusterEvent('https://example.com', 'apps', 'Deployment');
+  metrics.redisRequest('get', false, 3);
+  const request = { method: 'GET', path: '/api/v1/pods', query: {}, body: undefined, statusCode: 200 };
+  metrics.clients.sent('example.com', request, 5, 0);
+  assert.match(metrics.registry.render(), /^argocd_kubectl_requests_total\{.*\} 1$/m);
+  metrics.expire();
+  assert.equal(metrics.registry.render(), info);
 });
 
 test('the server answers with metrics and health, and survives odd requests', async (t) => {
