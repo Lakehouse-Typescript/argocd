@@ -19,6 +19,7 @@ import {
   nameOf,
   namespaceOf,
   toApiVersion,
+  withNamespace,
 } from '../kube/types.ts';
 import { type Logger, silentLogger } from '../log.ts';
 import type { ApiResource, ApplyOptions, DryRun, PropagationPolicy, SyncCluster } from '../sync/types.ts';
@@ -301,7 +302,10 @@ export class ResourceOperations implements SyncCluster {
     };
   }
 
-  /** Looks up the resource of an object. `defaultNamespace` is set on namespaced objects that have none. */
+  /**
+   * Looks up the resource of an object. `defaultNamespace` is set on namespaced objects that have none, and objects of
+   * the cluster lose their namespace.
+   */
   async #target(object: KubernetesObject, signal: Signal, defaultNamespace = ''): Promise<Target> {
     const gvk = gvkOf(object);
     const name = nameOf(object);
@@ -316,11 +320,10 @@ export class ResourceOperations implements SyncCluster {
         `resource mapping not found for name: ${JSON.stringify(name)} namespace: ${JSON.stringify(namespaceOf(object))} from ${SOURCE}: no matches for kind ${JSON.stringify(gvk.kind)} in version ${JSON.stringify(version)}\nensure CRDs are installed first`,
       );
     }
-    const namespace = namespaceOf(object);
-    if (!resource.namespaced || namespace !== '' || defaultNamespace === '')
-      return { object, resource, name, namespace: scoped(resource, namespace) };
-    const placed = { ...object, metadata: { ...object.metadata, namespace: defaultNamespace } };
-    return { object: placed, resource, name, namespace: defaultNamespace };
+    const given = namespaceOf(object);
+    const namespace = resource.namespaced ? given || defaultNamespace : '';
+    const placed = namespace === given ? object : withNamespace(object, namespace);
+    return { object: placed, resource, name, namespace };
   }
 
   #read({ resource, name, namespace }: Target, signal: Signal): Promise<KubernetesObject> {

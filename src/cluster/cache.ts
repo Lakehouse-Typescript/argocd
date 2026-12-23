@@ -759,6 +759,8 @@ export class ClusterCache implements AsyncDisposable {
     signal?: AbortSignal,
   ): Promise<Map<string, KubernetesObject>> {
     for (const target of targets) this.#checkNamespace(target);
+    // The answer must not lack what has arrived already, such as the results of a sync.
+    this.#processEvents(EVENT_SLICE);
     const result = new Map<string, KubernetesObject>();
     for (const { key, owners, manifest } of this.#store.ofApplication(instanceName))
       if (manifest && owners.length === 0) result.set(key, manifest);

@@ -324,6 +324,20 @@ describe('watches', { concurrency: 8 }, () => {
     assert.deepEqual(batches, [20]);
   });
 
+  test('that wait count for the live objects of an application', async (t) => {
+    let received = 0;
+    const { api, cache } = await startSynced(t, [pod1], {
+      settings: { batchEvents: true, eventIntervalMs: 60_000 },
+      onEvent: () => received++,
+    });
+    await until(() => api.watchCount('pods') === 1);
+    const changed = { ...pod1, metadata: { ...pod1.metadata, labels: { changed: 'yes' } } };
+    api.put(changed);
+    await until(() => received === 1);
+    const live = await cache.getManagedLiveObjects([changed], 'app');
+    assert.deepEqual([...live.values()].map((object) => object.metadata?.labels), [{ changed: 'yes' }]); // biome-ignore format: short
+  });
+
   test('go on after lost connections without listing again', async (t) => {
     const { updates, onResourceUpdated } = recorder();
     const { api } = await startSynced(t, [pod1], { onResourceUpdated });

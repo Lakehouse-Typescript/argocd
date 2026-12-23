@@ -77,6 +77,11 @@ const rule = (verbs: string[], rest: JsonObject = {}): JsonObject => ({
   ...rest,
 });
 const RBAC = 'rbac.authorization.k8s.io';
+const clusterRole = (name: string, rules: unknown[]): KubernetesObject =>
+  object(`${RBAC}/v1`, 'ClusterRole', name, { rules });
+/** Harmless, and its value cannot be changed. */
+const priorityClass = (name: string, value: number, metadata?: JsonObject): KubernetesObject =>
+  object('scheduling.k8s.io/v1', 'PriorityClass', name, { value }, metadata);
 const role = (name: string, rules: unknown[], metadata?: JsonObject): KubernetesObject =>
   object(`${RBAC}/v1`, 'Role', name, { rules }, metadata);
 const binding = (
@@ -254,6 +259,23 @@ export const scenarios: Scenario[] = [
       apply(configMap('moved-from-two', { a: '1', b: '2', c: '3' }), { manager: 'second' }),
       apply(configMap('moved-from-two', { a: '1' }), { serverSide: true }),
       apply(configMap('moved', { a: '2' })),
+    ],
+  },
+  {
+    // A sync gives all objects a namespace.
+    name: 'takes the namespace out of objects of the cluster',
+    steps: [
+      apply(priorityClass('NAMESPACE-low', 1)),
+      apply(priorityClass('NAMESPACE-low', 1)),
+      apply(priorityClass('NAMESPACE-low', 1, { labels: { a: 'b' } })),
+      apply(priorityClass('NAMESPACE-low', 2)),
+      apply(priorityClass('NAMESPACE-low', 2), { force: true }),
+      create(priorityClass('NAMESPACE-new', 3)),
+      replace(priorityClass('NAMESPACE-new', 3, { labels: { a: 'b' } })),
+      apply(priorityClass('NAMESPACE-server', 4), { serverSide: true }),
+      apply(clusterRole('NAMESPACE-reader', [rule(['get'])])),
+      apply(clusterRole('NAMESPACE-reader', [rule(['get'])])),
+      apply(clusterRole('NAMESPACE-reader', [rule(['get', 'list'])])),
     ],
   },
   {

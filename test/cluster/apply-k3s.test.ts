@@ -27,6 +27,10 @@ import {
 
 const ORACLE = 'cluster-oracle';
 const OURS = 'cluster-ours';
+const CLUSTER_TYPES = [
+  { group: 'scheduling.k8s.io', version: 'v1', name: 'priorityclasses', namespaced: false },
+  { group: 'rbac.authorization.k8s.io', version: 'v1', name: 'clusterroles', namespaced: false },
+];
 
 /** What one step did: its message or error, and the object afterwards. */
 type Outcome = { message: string; stored: unknown };
@@ -37,15 +41,23 @@ describe('apply, create, replace and update on a real cluster', needsCluster, ()
   let client: KubeClient;
   let operations: ResourceOperations;
 
+  /** Everything that an earlier run may have left behind. */
+  const cleanUp = async (): Promise<void> => {
+    await Promise.all([ORACLE, OURS].map((name) => deleteNamespace(client, name)));
+    for (const type of CLUSTER_TYPES)
+      for (const { metadata: { name = '' } = {} } of (await client.list(type)).items)
+        if (name.startsWith(`${ORACLE}-`) || name.startsWith(`${OURS}-`)) await client.delete(type, name);
+  };
+
   before(async () => {
     // The name of the program becomes the field manager of creates and updates.
     client = clusterClient({ userAgent: 'oracle-cluster', qps: 1000 });
     operations = new ResourceOperations(client);
-    await Promise.all([ORACLE, OURS].map((name) => deleteNamespace(client, name)));
+    await cleanUp();
     await Promise.all([ORACLE, OURS].map((name) => createNamespace(client, name)));
   });
   after(async () => {
-    await Promise.all([ORACLE, OURS].map((name) => deleteNamespace(client, name)));
+    await cleanUp();
     client.close();
   });
 
