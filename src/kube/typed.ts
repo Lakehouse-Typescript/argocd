@@ -6,6 +6,8 @@
  * from those Go structs; this module does the same conversions on plain JSON.
  */
 import { readFileSync } from 'node:fs';
+import { canonicalDuration } from '../duration.ts';
+import { ArgoError } from '../errors.ts';
 import { cloneJson, isObject, type JsonObject, own, setOwn } from '../json/index.ts';
 import { DEFAULTERS } from './defaults.ts';
 import { canonicalQuantity, roundToMilli } from './quantity.ts';
@@ -32,6 +34,7 @@ type SchemaFile = {
   kinds: Record<string, string>;
   names: Record<string, string>;
   structs: Record<string, RawField[] | null>; // null for structs without fields
+  fields: Record<string, string>;
 };
 
 let schemaFile: SchemaFile | undefined;
@@ -188,6 +191,13 @@ function convert(value: unknown, type: string, mode: Mode): unknown {
       } catch {
         throw new TypeMismatch('quantity');
       }
+    case 'd':
+      if (typeof value !== 'string') throw new TypeMismatch('duration');
+      try {
+        return canonicalDuration(value);
+      } catch {
+        throw new TypeMismatch('duration');
+      }
     case 'x':
       if (typeof value !== 'string' && !isInteger(value)) throw new TypeMismatch('int-or-string');
       return value;
@@ -217,6 +227,8 @@ function zeroValue(type: string): unknown {
       return 0;
     case 'q':
       return '0';
+    case 'd':
+      return '0s';
     case '@':
       return convertStruct({}, structById(type.slice(1)), { strict: false, complete: true });
     default:
@@ -285,6 +297,26 @@ export function decodeStruct(object: JsonObject, struct: StructSchema): JsonObje
     return convertStruct(object, struct, { strict: false, complete: true });
   } catch (error) {
     if (error instanceof TypeMismatch) return undefined;
+    throw error;
+  }
+}
+
+/** True for types a setting may name for a field of a custom resource, such as `core/v1/PodSpec` or `core/Quantity`. */
+export const isFieldType = (name: string): boolean => Object.hasOwn(loadSchema().fields, name);
+
+/**
+ * Decodes a field of a custom resource into the named Go type and encodes it again, which writes quantities and
+ * durations in their canonical form. Throws INVALID_ARGUMENT when the value does not fit.
+ */
+export function decodeFieldType(value: unknown, name: string): unknown {
+  const type = own(loadSchema().fields, name);
+  if (typeof type !== 'string') throw new ArgoError('INVALID_ARGUMENT', `type '${name}' is not supported`);
+  try {
+    return convert(value, type, { strict: false, complete: true }) ?? zeroValue(type);
+  } catch (error) {
+    if (error instanceof TypeMismatch) {
+      throw new ArgoError('INVALID_ARGUMENT', `cannot read the value as ${name}: expected ${error.message}`);
+    }
     throw error;
   }
 }

@@ -315,10 +315,11 @@ const liveKey = (live: KubernetesObject): string => {
   });
 };
 
+type Result = Omit<ResourceSyncResult, 'key' | 'images'> & { key: string };
 type Step = {
   phase: string;
   message: string;
-  results: Record<string, unknown>[];
+  results: Result[];
   log: string[];
   waves: string[];
 };

@@ -8,10 +8,12 @@ export function parsePointer(pointer: string): string[] {
   if (!pointer.startsWith('/')) {
     throw new ArgoError('INVALID_ARGUMENT', `invalid JSON pointer "${pointer}": it must start with "/"`);
   }
-  return pointer
-    .slice(1)
-    .split('/')
-    .map((token) => token.replaceAll('~1', '/').replaceAll('~0', '~'));
+  return pointer.slice(1).split('/').map(unescapePointerToken);
+}
+
+/** Reads one reference token of a JSON pointer. */
+export function unescapePointerToken(token: string): string {
+  return token.replaceAll('~1', '/').replaceAll('~0', '~');
 }
 
 /** Escapes one reference token for use in a JSON pointer. */

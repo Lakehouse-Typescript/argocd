@@ -50,8 +50,8 @@ export interface DiffResult {
 
 /** Options of {@link diffResource}. */
 export interface DiffOptions {
-  /** Changes an object in place before the comparison, for example to remove ignored fields. */
-  normalize?: (object: JsonObject) => void;
+  /** Prepares an object for the comparison, for example by removing ignored fields. It may change its argument. */
+  normalize?: (object: JsonObject) => JsonObject;
   /** Ignore the rules of ClusterRoles that have an `aggregationRule`; the cluster fills them in. */
   ignoreAggregatedRoles?: boolean;
 }
@@ -194,7 +194,7 @@ export function keepFieldsOf(config: unknown, live: unknown): unknown {
 // ---------------------------------------------------------------------------------------------------------------
 // Normalization
 
-/** Prepares an object for comparison, in place, and returns it. */
+/** Prepares an object for comparison and returns it. Changes its argument. */
 export function normalizeResource(object: JsonObject, options: DiffOptions = {}): JsonObject {
   deletePath(object, 'metadata', 'creationTimestamp');
   const { group, kind } = gvkOf(object);
@@ -204,8 +204,7 @@ export function normalizeResource(object: JsonObject, options: DiffOptions = {})
     if (options.ignoreAggregatedRoles && isObject(own(object, 'aggregationRule'))) object.rules = null;
     else if (Array.isArray(object.rules) && object.rules.length === 0) object.rules = null;
   }
-  options.normalize?.(object);
-  return object;
+  return options.normalize?.(object) ?? object;
 }
 
 /** Moves `stringData` into `data`, in place, as the API server does. */
