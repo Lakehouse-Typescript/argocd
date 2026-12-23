@@ -77,6 +77,46 @@ const rule = (verbs: string[], rest: JsonObject = {}): JsonObject => ({
   ...rest,
 });
 const RBAC = 'rbac.authorization.k8s.io';
+const definition = (columns: unknown[], spec: JsonObject = {}, metadata: JsonObject = {}): KubernetesObject =>
+  object(
+    'apiextensions.k8s.io/v1',
+    'CustomResourceDefinition',
+    'things.NAMESPACE.example.com',
+    {
+      spec: {
+        group: 'NAMESPACE.example.com',
+        names: { plural: 'things', singular: 'thing', kind: 'Thing', listKind: 'ThingList' },
+        scope: 'Namespaced',
+        versions: [
+          {
+            name: 'v1',
+            served: true,
+            storage: true,
+            schema: { openAPIV3Schema: { type: 'object' } },
+            additionalPrinterColumns: columns,
+          },
+        ],
+        ...spec,
+      },
+    },
+    { namespace: undefined, ...metadata },
+  );
+const apiService = (spec: JsonObject, metadata: JsonObject = {}): KubernetesObject =>
+  object(
+    'apiregistration.k8s.io/v1',
+    'APIService',
+    'v1.NAMESPACE.example.com',
+    {
+      spec: {
+        group: 'NAMESPACE.example.com',
+        version: 'v1',
+        groupPriorityMinimum: 10,
+        versionPriority: 10,
+        ...spec,
+      },
+    },
+    { namespace: undefined, ...metadata },
+  );
 const clusterRole = (name: string, rules: unknown[]): KubernetesObject =>
   object(`${RBAC}/v1`, 'ClusterRole', name, { rules });
 /** Harmless, and its value cannot be changed. */
@@ -178,6 +218,27 @@ export const scenarios: Scenario[] = [
       apply(deployment('web', { container: { ports: [{ containerPort: '80' }] } })),
       apply(deployment('web', { container: { image: '' } })),
       apply(deployment('web', { spec: { selector: { matchLabels: { app: 'x' } } } })),
+    ],
+  },
+  {
+    // Kubectl knows these kinds only from what the server says about them.
+    name: 'merges the lists of definitions and API services',
+    steps: [
+      apply(apiService({ caBundle: null })),
+      apply(apiService({ caBundle: null })),
+      apply(apiService({ service: null }), { dryRun: 'client' }),
+      apply(apiService({ versionPriority: 20 }, { finalizers: ['example.com/a'] })),
+      apply(apiService({ versionPriority: 20 }, { finalizers: ['example.com/b'] })),
+      apply(apiService({}, { labels: { a: 'b' } })),
+      apply(apiService({ unknown: { a: 1 } })),
+      apply(definition([{ name: 'A', type: 'string', jsonPath: '.a' }])),
+      apply(definition([{ name: 'A', type: 'string', jsonPath: '.a' }], { conversion: null })),
+      apply(definition([{ name: 'B', type: 'string', jsonPath: '.b' }]), { dryRun: 'client' }),
+      apply(definition([{ name: 'B', type: 'string', jsonPath: '.b' }], { preserveUnknownFields: false })),
+      apply(definition([], {}, { finalizers: ['example.com/a'] })),
+      apply(definition([], {}, { finalizers: ['example.com/b'], annotations: { a: 'b' } })),
+      apply(definition([], {}, { annotations: { a: null } })),
+      apply(definition([], { unknown: { a: 1 } })),
     ],
   },
   {

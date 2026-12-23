@@ -30,7 +30,12 @@ const OURS = 'cluster-ours';
 const CLUSTER_TYPES = [
   { group: 'scheduling.k8s.io', version: 'v1', name: 'priorityclasses', namespaced: false },
   { group: 'rbac.authorization.k8s.io', version: 'v1', name: 'clusterroles', namespaced: false },
+  { group: 'apiregistration.k8s.io', version: 'v1', name: 'apiservices', namespaced: false },
+  { group: 'apiextensions.k8s.io', version: 'v1', name: 'customresourcedefinitions', namespaced: false },
 ];
+/** What the names of cluster-wide objects of this test look like. */
+const isOwnName = (name: string): boolean =>
+  [ORACLE, OURS].some((own) => new RegExp(`(^|\\.)${own}[-.]`).test(name));
 
 /** What one step did: its message or error, and the object afterwards. */
 type Outcome = { message: string; stored: unknown };
@@ -46,7 +51,10 @@ describe('apply, create, replace and update on a real cluster', needsCluster, ()
     await Promise.all([ORACLE, OURS].map((name) => deleteNamespace(client, name)));
     for (const type of CLUSTER_TYPES)
       for (const { metadata: { name = '' } = {} } of (await client.list(type)).items)
-        if (name.startsWith(`${ORACLE}-`) || name.startsWith(`${OURS}-`)) await client.delete(type, name);
+        if (isOwnName(name)) {
+          await client.patch(type, name, 'merge', { metadata: { finalizers: null } });
+          await client.delete(type, name);
+        }
   };
 
   before(async () => {

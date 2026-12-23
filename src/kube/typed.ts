@@ -22,12 +22,16 @@ export type FieldSchema = {
   readonly omitZero: boolean;
   readonly patchStrategies: readonly string[];
   readonly mergeKey: string;
+  /** The struct below this field, if `type` does not name it. */
+  readonly struct?: StructSchema;
 };
 
 export type StructSchema = {
   /** Go name, such as `apps/v1.Deployment`. */
   readonly name: string;
   readonly fields: ReadonlyMap<string, FieldSchema>;
+  /** Set when there can be other fields as well, of which nothing is known. */
+  readonly isOpen?: true;
 };
 
 type SchemaFile = {

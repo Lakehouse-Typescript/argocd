@@ -21,6 +21,14 @@ import {
 import { goSort } from './go-sort.ts';
 import { elementStruct, findField, type StructSchema, structForObject } from './typed.ts';
 
+/** A field that the schema does not have. It may come from a newer Kubernetes. */
+export class UnknownFieldError extends ArgoError {
+  constructor(struct: StructSchema | undefined, field: string) {
+    const name = struct?.name.replace(/^.*\./, '') ?? '';
+    super('INVALID_ARGUMENT', `unable to find api field in struct ${name} for the json field "${field}"`);
+  }
+}
+
 const DIRECTIVE = '$patch';
 const RETAIN_KEYS = '$retainKeys';
 const DELETE_PREFIX = '$deleteFromPrimitiveList/';
@@ -37,12 +45,11 @@ const UNKNOWN_FIELD: FieldMeta = { struct: undefined, strategy: '', retainKeys: 
 function lookup(struct: StructSchema | undefined, key: string, strict: boolean): FieldMeta {
   const field = struct && findField(struct, key);
   if (!field) {
-    if (strict)
-      throw bad(`unable to find api field in struct ${struct?.name ?? ''} for the json field "${key}"`);
+    if (strict && !struct?.isOpen) throw new UnknownFieldError(struct, key);
     return UNKNOWN_FIELD;
   }
   return {
-    struct: elementStruct(field.type),
+    struct: field.struct ?? elementStruct(field.type),
     strategy: field.patchStrategies.includes('merge')
       ? 'merge'
       : field.patchStrategies.includes('replace')

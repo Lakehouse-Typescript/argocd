@@ -4,25 +4,28 @@ import { ArgoError, errorMessage } from '../errors.ts';
 import { cloneJson, getObject, isObject, type JsonObject, parseJson, stringifyJson } from '../json/index.ts';
 import { createThreeWayMergePatch } from '../json/patch.ts';
 import { createThreeWayStrategicPatch } from '../kube/strategic-merge.ts';
-import { structForObject } from '../kube/typed.ts';
+import type { StructSchema } from '../kube/typed.ts';
 import { annotationOf, type KubernetesObject } from '../kube/types.ts';
 import type { PatchType } from './client.ts';
 
 const invalid = (message: string): ArgoError => new ArgoError('INVALID_ARGUMENT', message);
 
-/** The patch that brings `current` to `modified` and removes what only the last applied configuration has. */
+/**
+ * The patch that brings `current` to `modified` and removes what only the last applied configuration has. Without a
+ * struct it is a JSON merge patch.
+ */
 export function threeWayPatch(
   modified: KubernetesObject,
   current: KubernetesObject,
+  struct: StructSchema | undefined,
 ): { type: PatchType; patch: JsonObject } {
   const text = annotationOf(current, LAST_APPLIED_ANNOTATION) ?? '';
-  const isStrategic = structForObject(modified) !== undefined;
   try {
     const original = parseLastApplied(text);
-    if (isStrategic)
+    if (struct)
       return {
         type: 'strategic',
-        patch: createThreeWayStrategicPatch(original, modified, current, { strict: true }),
+        patch: createThreeWayStrategicPatch(original, modified, current, { struct, strict: true }),
       };
     const patch = createThreeWayMergePatch(original, modified, current);
     if ('apiVersion' in patch || 'kind' in patch || getObject(patch, 'metadata')?.name !== undefined)
@@ -31,8 +34,10 @@ export function threeWayPatch(
   } catch (error) {
     // Unlike kubectl this does not print the contents of secrets.
     const print = (value: string): string => (modified.kind === 'Secret' ? '(hidden)' : value);
-    throw invalid(
+    throw new ArgoError(
+      'INVALID_ARGUMENT',
       `creating patch with:\noriginal:\n${print(text)}\nmodified:\n${print(encode(modified))}\ncurrent:\n${print(encode(current))}\nfor: ${errorMessage(error)}`,
+      { cause: error },
     );
   }
 }

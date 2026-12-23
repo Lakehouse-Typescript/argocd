@@ -9,8 +9,8 @@ import { sleep } from '../async.ts';
 import { LAST_APPLIED_ANNOTATION } from '../diff/index.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
 import { applyMergePatch } from '../json/patch.ts';
-import { applyStrategicPatch } from '../kube/strategic-merge.ts';
-import { decodeStruct, structForObject } from '../kube/typed.ts';
+import { applyStrategicPatch, UnknownFieldError } from '../kube/strategic-merge.ts';
+import { decodeStruct, type StructSchema, structForObject } from '../kube/typed.ts';
 import {
   annotationOf,
   type GroupVersionKind,
@@ -525,17 +525,17 @@ export class ResourceOperations implements SyncCluster {
     { dryRun, force, manager, signal }: ApplyOptions,
   ): Promise<{ object: KubernetesObject; isChanged: boolean }> {
     if (dryRun === 'client') {
-      const { type, patch } = threeWayPatch(modified, live);
+      const { type, patch, struct } = await this.#patchFor(modified, live, signal);
       const object =
         type === 'strategic'
-          ? applyStrategicPatch(live, patch, { strict: true })
+          ? applyStrategicPatch(live, patch, { struct, strict: true })
           : applyMergePatch(live, patch);
       return { object: object as KubernetesObject, isChanged: Object.keys(patch).length > 0 };
     }
     let current = live;
     for (let attempt = 0; ; attempt++) {
       try {
-        const { type, patch } = threeWayPatch(modified, current);
+        const { type, patch } = await this.#patchFor(modified, current, signal);
         if (Object.keys(patch).length === 0) return { object: current, isChanged: false };
         const { resource, name, namespace } = target;
         const object = await this.#kubectl.patch(resource, name, type, patch, {
@@ -563,6 +563,36 @@ export class ResourceOperations implements SyncCluster {
       if (attempt > 0) await sleep(1000, signal);
       current = await this.#read(target, signal);
     }
+  }
+
+  /** Builds a patch. The server only has to be asked about kinds and fields that are not part of our Kubernetes. */
+  async #patchFor(
+    modified: KubernetesObject,
+    current: KubernetesObject,
+    signal: Signal,
+  ): Promise<ReturnType<typeof threeWayPatch> & { struct: StructSchema | undefined }> {
+    const known = structForObject(modified);
+    const build = (struct: StructSchema | undefined) => ({
+      ...threeWayPatch(modified, current, struct),
+      struct,
+    });
+    let problem: unknown;
+    if (known)
+      try {
+        return build(known);
+      } catch (error) {
+        if (!(error instanceof ArgoError && error.cause instanceof UnknownFieldError)) throw error;
+        problem = error;
+      }
+    const served = await this.#discovery.patchSchemas.structOf(gvkOf(modified), signal);
+    if (served)
+      try {
+        return build(served);
+      } catch (error) {
+        this.#logger.debug(`cannot use the schema of the server: ${errorMessage(error)}`);
+      }
+    if (known) throw problem;
+    return build(undefined);
   }
 
   async #deleteAndCreate(

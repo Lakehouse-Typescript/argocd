@@ -8,6 +8,7 @@ import { type Logger, silentLogger } from '../log.ts';
 import type { ApiResource } from '../sync/types.ts';
 import { KubernetesApiError } from './api-error.ts';
 import type { KubeClient } from './client.ts';
+import { PatchSchemas } from './patch-schema.ts';
 
 /** The resources of one group and version, or why the server cannot list them. */
 export interface GroupVersionResources {
@@ -50,9 +51,12 @@ export class Discovery {
   readonly #client: KubeClient;
   readonly #logger: Logger;
   readonly #lists = new Map<string, { resources: Promise<ApiResource[]>; until: number }>();
+  /** How the server merges lists. */
+  readonly patchSchemas: PatchSchemas;
 
   constructor(client: KubeClient, logger: Logger = silentLogger) {
     this.#client = client;
+    this.patchSchemas = new PatchSchemas(client);
     this.#logger = logger;
   }
 
