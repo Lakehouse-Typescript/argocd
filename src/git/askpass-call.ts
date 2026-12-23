@@ -25,6 +25,8 @@ function getCredentials(nonce: string, socketPath: string): Promise<Map<number, 
   return new Promise((resolve, reject) => {
     const session = connect('http://localhost', { createConnection: () => connectSocket(socketPath) });
     session.on('error', reject);
+    // The stream fails before the session, with the reason as its cause.
+    const fail = (error: Error): void => reject(error.cause instanceof Error ? error.cause : error);
     const stream = session.request({
       [constants.HTTP2_HEADER_METHOD]: 'POST',
       [constants.HTTP2_HEADER_PATH]: '/askpass.AskPassService/GetCredentials',
@@ -40,7 +42,7 @@ function getCredentials(nonce: string, socketPath: string): Promise<Map<number, 
       status = trailers;
     });
     stream.on('data', (chunk: Buffer) => chunks.push(chunk));
-    stream.on('error', reject);
+    stream.on('error', fail);
     stream.on('end', () => {
       session.close();
       if (status['grpc-status'] === '0') resolve(readStrings(Buffer.concat(chunks).subarray(5)));
