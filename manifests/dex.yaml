@@ -1,0 +1,15 @@
+# Our image has Dex, but the image of Dex does not have Node.js. So nothing is copied from one to the other.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-dex-server
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: copyutil
+          $patch: delete
+      containers:
+        - name: dex
+          image: quay.io/argoproj/argocd
+          command: [/usr/local/bin/argocd-dex, rundex]

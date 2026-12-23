@@ -38,6 +38,7 @@
     "build": "npm run clean && tsc -p tsconfig.build.json && npm run build:ui",
     "build:ui": "node scripts/build-ui.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.ui.json --noEmit",
+    "check:package": "node scripts/check-package.ts",
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "node --test --test-reporter=dot \"test/**/*.test.ts\"",

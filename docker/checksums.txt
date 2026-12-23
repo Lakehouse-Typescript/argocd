@@ -1,0 +1,6 @@
+6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656  helm-v4.3.3-linux-amd64.tar.gz
+4df87b2eb63600185b960efb3eb16524e4cc50a0165555943639fae4ca462637  helm-v4.3.3-linux-arm64.tar.gz
+cb9e31198d3f63b44848bd0afc4c8efc56e6cfef9c93a4a39a211940e6decd61  kustomize_v5.8.3_linux_amd64.tar.gz
+9867b76482cfc6d25b546abc1d2b5a32bd137505aba640649b4b378f64f6d68f  kustomize_v5.8.3_linux_arm64.tar.gz
+e72cf723a4a660438862282e8aecf3885fc8123e88bfcad534cf6b941a354b75  git-lfs-linux-amd64-v3.8.1.tar.gz
+67895dd77b63329796bc5efdd47b57f218e1f7b98717ebaf936a8238dbcaec0f  git-lfs-linux-arm64-v3.8.1.tar.gz

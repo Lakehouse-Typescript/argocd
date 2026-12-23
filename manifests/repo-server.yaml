@@ -1,0 +1,12 @@
+# The program for sidecars with plugins comes with Node.js.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-repo-server
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: copyutil
+          command: [/usr/local/bin/argocd-copyutil, /var/run/argocd]
+          args: null

@@ -1,0 +1,18 @@
+# Installs Argo CD into the namespace argocd with the image of this package:
+#
+#   kubectl create namespace argocd
+#   kubectl apply --namespace argocd --server-side --force-conflicts --kustomize manifests
+#
+# These are the manifests of the original. Use another file of https://github.com/argoproj/argo-cd/tree/v3.6.7/manifests,
+# such as ha/install.yaml or namespace-install.yaml, for another kind of installation.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/install.yaml
+images:
+  - name: quay.io/argoproj/argocd
+    newName: ghcr.io/lakehouse-typescript/argocd-typescript
+    newTag: 0.1.0
+patches:
+  - path: dex.yaml
+  - path: repo-server.yaml

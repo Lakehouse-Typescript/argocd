@@ -1,0 +1,15 @@
+#!/bin/sh
+# Copies the programs with Node.js into a volume, so that containers with other images can run them: sidecars with
+# config management plugins need argocd-cmp-server. Their images must have glibc and libstdc++, as Debian, Ubuntu,
+# Fedora and "cc" images of distroless have.
+# usage: argocd-copyutil <directory>
+set -eu
+target=$1
+mkdir -p "$target/lib"
+cp /usr/local/bin/node "$target/lib/node"
+rm -rf "$target/lib/package"
+cp -R /usr/local/lib/argocd "$target/lib/package"
+for name in argocd argocd-cmp-server argocd-git-ask-pass; do
+  ln -sf package/dist/cli/main.js "$target/lib/$name"
+  cp /usr/local/bin/argocd-sidecar.sh "$target/$name"
+done
