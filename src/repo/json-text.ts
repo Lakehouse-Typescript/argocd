@@ -9,7 +9,7 @@ export function parseUserJson(text: string): unknown {
     return parseJson(text);
   } catch (error) {
     if (!(error instanceof SyntaxError)) throw error;
-    const problem = jsonProblem(text).replace('unexpected EOF', 'unexpected end of JSON input');
+    const problem = jsonProblem(text).replace(/^(unexpected )?EOF$/, 'unexpected end of JSON input');
     throw new ArgoError('INVALID_ARGUMENT', problem, { cause: error });
   }
 }
