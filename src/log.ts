@@ -9,9 +9,13 @@ export type LogFields = Record<string, unknown>;
 
 /** Receives log lines. Any object with these methods will do. */
 export interface Logger {
+  /** Something failed. */
   error(message: string, fields?: LogFields): void;
+  /** Something works in another way than intended, or soon will not work. */
   warn(message: string, fields?: LogFields): void;
+  /** Something happened as intended. */
   info(message: string, fields?: LogFields): void;
+  /** Details for finding out why something happens. */
   debug(message: string, fields?: LogFields): void;
   /** A logger that adds `fields` to every line. */
   with(fields: LogFields): Logger;
@@ -21,6 +25,7 @@ export interface Logger {
 export interface LoggerOptions {
   /** Least severe level that is written; `info` by default. */
   level?: LogLevel;
+  /** `key=value` pairs, or one JSON object per line; `text` by default. */
   format?: 'text' | 'json';
   /** Receives each formatted line without the line break; standard error by default. */
   write?: (line: string) => void;

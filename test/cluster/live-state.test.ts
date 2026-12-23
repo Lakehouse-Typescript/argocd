@@ -17,6 +17,7 @@ import type {
   ResourcesFilter,
 } from '../../src/controller/ports.ts';
 import type { KubernetesObject } from '../../src/kube/types.ts';
+import { createLogger } from '../../src/log.ts';
 import { startApi, until } from './support/cache.ts';
 import type { FakeApiServer } from './support/fake-api-server.ts';
 import {
@@ -161,6 +162,26 @@ describe('LiveCluster', { concurrency: 8 }, () => {
     assert.deepEqual(await keysOf('helm-guestbook', 'argocd'), ['apps/Deployment/default/helm-guestbook']);
     assert.deepEqual(await keysOf('guestbook', 'team'), ['/ConfigMap/default/other']);
     assert.deepEqual(await keysOf('guestbook', 'argocd'), []);
+  });
+
+  test('only logs the warnings about what an application writes', async (t) => {
+    const api = await startApi(t, deployment);
+    const headers = { Warning: '299 - "this is deprecated"' };
+    api.intercept = ({ path, method }) => {
+      if (path === '/apis/apps/v1/replicasets' && method === 'GET')
+        return { status: 200, headers, body: { metadata: { resourceVersion: '1' }, items: [] } };
+      return method === 'POST'
+        ? { status: 201, headers, body: makeObject('apps/v1', 'Deployment', 'new') }
+        : undefined;
+    };
+    const lines: string[] = [];
+    const logger = createLogger({ write: (line) => lines.push(line) });
+    const live = await startState(t, { logger }).getCluster(clusterOf(api));
+    const isWarning = (line: string): boolean => line.includes('this is deprecated');
+    assert.equal(lines.some(isWarning), false);
+    const app = { metadata: { name: 'guestbook' }, spec: {} } as Application;
+    await live.operations(app).createObject(makeObject('apps/v1', 'Deployment', 'new'));
+    assert.match(lines.find(isWarning) ?? '', /level=warning .*application=guestbook/);
   });
 
   test('sums up what pods request on each node', async (t) => {

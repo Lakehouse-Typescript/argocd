@@ -4,7 +4,7 @@
  */
 import { isDeepStrictEqual } from 'node:util';
 import type { Application, Cluster, HostInfo, ResourceNode } from '../api/types.ts';
-import { instanceName } from '../application/index.ts';
+import { instanceName, qualifiedName } from '../application/index.ts';
 import type { ClusterOperations, ControllerSettings, LiveCluster, LiveState } from '../controller/ports.ts';
 import { createNormalizer, type Normalizer, type ResourceOverrides } from '../diff/ignore.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
@@ -164,6 +164,8 @@ export class ClusterLiveState implements LiveState, AsyncDisposable {
     const options = {
       userAgent: 'argocd-application-controller',
       logger: this.#logger,
+      // The cache reads all kinds, also those that are deprecated.
+      onWarning: (text: string) => this.#logger.debug(text),
       ...this.#options.client,
     };
     const { connect = connectionForCluster } = this.#options;
@@ -419,6 +421,7 @@ class CachedCluster implements LiveCluster {
       ...(impersonate === undefined ? {} : { impersonate: { userName: impersonate } }),
       onRequest:
         onApplicationRequest && ((request) => onApplicationRequest(application, this.server, request)),
+      onWarning: (text) => logger.warn(text, { application: qualifiedName(application) }),
     });
     return new ResourceOperations(client, { discovery: this.cache.discovery, gate, logger });
   }

@@ -84,6 +84,8 @@ test('the client is configured by environment variables', () => {
       serverTimeoutSeconds: 32,
     },
   );
+  const zero = clientOptionsFromEnv({ ARGOCD_K8S_CLIENT_QPS: '0' });
+  assert.deepEqual([zero.qps, zero.burst], [5, 10]);
 });
 
 test('a manifest survives compression, also with integers that a float cannot hold', () => {

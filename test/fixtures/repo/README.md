@@ -12,6 +12,7 @@ when `RECORD=1` is set, for example `RECORD=1 node --test test/repo/generate.tes
 | `generate-*` | Manifests for the sources in `testdata`, and errors | `generate.test.ts` |
 | `app-directories`, `directories`, `escaping-links`, `value-files` | Checks of paths, and errors | `files.test.ts` |
 | `inline-values`, `overrides`, `plugin-parameters`, `substitute` | Settings in sources, build variables | `source.test.ts` |
+| `errors` | Status and text of calls that fail | `errors.test.ts` |
 | `service-changes`, `-details`, `-files*`, `-manifests`, `-revisions`, `-several-sources` | Answers of a whole repo server for the Git repositories that the test creates | `server-git.test.ts` |
 | `service-dependencies`, `-helm`, `-helm-oci`, `-oci` | The same for charts and images from `package-server.ts` | `server-packages.test.ts` |
 

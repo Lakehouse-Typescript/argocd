@@ -46,6 +46,7 @@ export interface ArgoCdClientOptions {
 
 /** Which application, for {@link ArgoCdClient.waitForApplication}. */
 export interface ApplicationName {
+  /** The name of the application. */
   readonly name: string;
   /** Its project. With it, servers say when there is no such application. */
   readonly project?: string;

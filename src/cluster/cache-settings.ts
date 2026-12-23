@@ -77,8 +77,9 @@ export function clientOptionsFromEnv(
   const attempts = read.integer('ARGOCD_K8SCLIENT_RETRY_MAX', 0, 0);
   const serverTimeoutMs = read.duration('ARGOCD_K8S_SERVER_SIDE_TIMEOUT', 0);
   return {
-    qps,
-    burst: read.integer('ARGOCD_K8S_CLIENT_BURST', Math.trunc(2 * qps), 0),
+    // The library of the original takes 0 for its own defaults, not for "no limit".
+    qps: qps || 5,
+    burst: read.integer('ARGOCD_K8S_CLIENT_BURST', Math.trunc(2 * qps), 0) || 10,
     timeouts: {
       connectMs: read.duration('ARGOCD_K8S_TCP_TIMEOUT', 30_000),
       tlsHandshakeMs: read.duration('ARGOCD_K8S_TLS_HANDSHAKE_TIMEOUT', 10_000),

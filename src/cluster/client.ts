@@ -29,7 +29,10 @@ export interface KubeClientOptions {
    * `argocd-application-controller`.
    */
   userAgent?: string;
-  /** Requests per second on average, 50 by default. Watches do not count. */
+  /**
+   * Requests per second on average, 50 by default. Watches do not count. The kinds of Argo CD have a limit of their
+   * own: the original has one client for them and another one for the rest.
+   */
   qps?: number;
   /** Requests at once, twice the `qps` by default. */
   burst?: number;
@@ -49,7 +52,7 @@ export interface KubeClientOptions {
   /** Measures all requests, whoever sends them. */
   metrics?: ClientMetrics | undefined;
   /** Receives the warnings of the API server, for example about deprecated versions. */
-  onWarning?: (text: string) => void;
+  onWarning?: ((text: string) => void) | undefined;
   logger?: Logger;
 }
 
@@ -196,6 +199,8 @@ export interface ClientMetrics {
   received(host: string, request: SentRequest, bytes: number): void;
 }
 
+/** Where the kinds of Argo CD are. */
+const ARGO_PATH = '/apis/argoproj.io/';
 const MAX_RETRIES = 10;
 const MAX_RETRY_DELAY = 10_000;
 
@@ -208,6 +213,7 @@ export class KubeClient implements AsyncDisposable {
   readonly server: string;
   readonly #transport: Transport;
   readonly #limiter: RateLimiter;
+  readonly #argoLimiter: RateLimiter;
   readonly #options: KubeClientOptions;
   readonly #headers: Record<string, string | string[]>;
   readonly #logger: Logger;
@@ -228,7 +234,9 @@ export class KubeClient implements AsyncDisposable {
       ? parent.#transport
       : new Transport(connection, { ...DEFAULT_TIMEOUTS, ...options.timeouts });
     const qps = options.qps ?? 50;
-    this.#limiter = new RateLimiter(qps, options.burst ?? 2 * qps);
+    const burst = options.burst ?? 2 * qps;
+    this.#limiter = new RateLimiter(qps, burst);
+    this.#argoLimiter = new RateLimiter(qps, burst);
     const impersonate = options.impersonate ?? connection.impersonate;
     this.#headers = {
       'User-Agent': options.userAgent ?? 'argocd-typescript',
@@ -240,7 +248,9 @@ export class KubeClient implements AsyncDisposable {
    * A client that uses the same sockets, but has its own rate limit and can act on behalf of another user. Closing one
    * of the two closes both.
    */
-  derive(options: Pick<KubeClientOptions, 'impersonate' | 'namesResources' | 'onRequest'> = {}): KubeClient {
+  derive(
+    options: Pick<KubeClientOptions, 'impersonate' | 'namesResources' | 'onRequest' | 'onWarning'> = {},
+  ): KubeClient {
     return new KubeClient(this.#connection, { ...this.#options, ...options }, this);
   }
 
@@ -512,11 +522,12 @@ export class KubeClient implements AsyncDisposable {
   async #exchange(request: ApiRequest, limited = true): Promise<HttpResponse> {
     const { method = 'GET', signal } = request;
     const { metrics } = this.#options;
+    const limiter = request.path.startsWith(ARGO_PATH) ? this.#argoLimiter : this.#limiter;
     let previous: string | undefined;
     for (let attempt = 1; ; attempt++) {
       if (limited) {
         const started = performance.now();
-        await this.#limiter.wait(signal);
+        await limiter.wait(signal);
         metrics?.waited(this.#host, described(request), performance.now() - started);
       }
       let response: HttpResponse;

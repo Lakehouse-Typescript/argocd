@@ -550,6 +550,18 @@ test('the proxy of the environment follows the rules of Go', () => {
   for (const host of proxied.split(' ')) assert.equal(uses(host, '*'), false, host);
 });
 
+test('the kinds of Argo CD have a rate limit of their own', async (t) => {
+  const api = await startApi(t);
+  const client = clientFor(t, api.connection, { qps: 0.01, burst: 1 });
+  const applications = { group: 'argoproj.io', version: 'v1alpha1', name: 'applications', namespaced: true };
+  api.intercept = () => ({ status: 200, body: { items: [] } });
+  await client.list(applications);
+  await client.list(CONFIG_MAPS);
+  for (const type of [applications, CONFIG_MAPS])
+    await assert.rejects(client.list(type, { signal: AbortSignal.timeout(20) }), { code: 'ABORTED' });
+  assert.equal(api.requests.length, 2);
+});
+
 test('the rate limiter allows a burst and then a steady flow', async () => {
   const limiter = new RateLimiter(100, 5);
   const start = performance.now();
