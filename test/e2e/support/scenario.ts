@@ -361,7 +361,11 @@ export function comparable<T>(value: T): T {
           .filter(([key, child]) => !(MAYBE_EMPTY.has(key) && isEmpty(child)))
           // The kubelet writes the resources of a pod to its status a moment later.
           .filter(([key]) => !(key === 'resources' && 'qosClass' in item))
-          .map(([key, child]) => [key, VOLATILE.has(key) ? `<${key}>` : visit(child)]),
+          // The status of a container has the name that the runtime knows the image by, whatever the pod calls it.
+          .map(([key, child]) => [
+            key,
+            VOLATILE.has(key) || (key === 'image' && 'imageID' in item) ? `<${key}>` : visit(child),
+          ]),
       );
     if (typeof item !== 'string') return item;
     if (/^\s*[[{]/.test(item))
