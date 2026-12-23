@@ -626,7 +626,8 @@ async function createParts(options: RepoServerOptions, cleanUps: (() => Promise<
     submodules: options.submodules ?? true,
     builtInConfig: options.builtInGitConfig ?? true,
     listLimit: new Semaphore(options.gitListLimit ?? 0),
-    env,
+    // Every command gets all variables, and reading them from `process.env` is slow.
+    env: { ...env },
     metrics,
     logger,
   });

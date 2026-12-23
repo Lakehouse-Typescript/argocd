@@ -156,7 +156,9 @@ async function failuresOf(service: RepoService, calls: Record<string, Call>, pla
       .reduce((text, [place, path]) => text.replaceAll(path, place), message)
       // Both use directories of the system too, for downloads and for values.
       .replaceAll(/<temporary>\/[\w-]+|<system>\/helm\w+\/file-\d+/g, '<file>')
-      .replace('--destination <path to cached source>', '--destination <file>');
+      .replace('--destination <path to cached source>', '--destination <file>')
+      // Two processes write these lines, in any order.
+      .replace(/(fatal: remote error: .*)\n(fatal: git upload-pack: .*)/, '$2\n$1');
   }
   return failures;
 }

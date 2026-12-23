@@ -58,6 +58,12 @@ export interface CheckOutOptions {
 /** Results are only kept for this many revisions. */
 const MAX_LINK_CHECKS = 10_000;
 
+/** The search for a link that leaves a clone. */
+interface LinkCheck {
+  readonly result: Promise<string | undefined>;
+  isRunning: boolean;
+}
+
 /** All clones of a repo server. */
 export class GitRepositories {
   /** The directories of the clones by normalized URL. */
@@ -65,7 +71,7 @@ export class GitRepositories {
   readonly #options: GitRepositoriesOptions;
   readonly #locks = new RepositoryLock();
   readonly #fetches = new KeyedMutex();
-  readonly #escapingLinks = new Map<string, Promise<string | undefined>>();
+  readonly #linkChecks = new Map<string, LinkCheck>();
 
   constructor(options: GitRepositoriesOptions) {
     this.#options = options;
@@ -231,20 +237,28 @@ export class GitRepositories {
     await this.#counted('fetch', client, commit, work);
   }
 
-  /** Like {@link findEscapingLink} for a commit that is checked out. Remembers the result. */
+  /**
+   * Like {@link findEscapingLink} for a commit that is checked out. Remembers the result. Without the cache, it is only
+   * shared with those that ask at the same time, since the files stay as they are until all of them are done.
+   */
   async escapingLink(client: GitClient, commit: string, noCache: boolean): Promise<string | undefined> {
     const key = `${client.root}/${commit}`;
-    let result = noCache ? undefined : this.#escapingLinks.get(key);
-    if (!result) {
-      result = findEscapingLink(client.root, ['.git']);
-      this.#escapingLinks.set(key, result);
-      for (const oldest of this.#escapingLinks.keys()) {
-        if (this.#escapingLinks.size <= MAX_LINK_CHECKS) break;
-        this.#escapingLinks.delete(oldest);
-      }
-      result.catch(() => this.#escapingLinks.delete(key));
+    const known = this.#linkChecks.get(key);
+    if (known && (!noCache || known.isRunning)) return known.result;
+    const check: LinkCheck = { result: findEscapingLink(client.root, ['.git']), isRunning: true };
+    this.#linkChecks.set(key, check);
+    for (const oldest of this.#linkChecks.keys()) {
+      if (this.#linkChecks.size <= MAX_LINK_CHECKS) break;
+      this.#linkChecks.delete(oldest);
     }
-    return result;
+    try {
+      return await check.result;
+    } catch (error) {
+      if (this.#linkChecks.get(key) === check) this.#linkChecks.delete(key);
+      throw error;
+    } finally {
+      check.isRunning = false;
+    }
   }
 
   /** Gives this process access to a clone. The result takes it away again, so that other clones cannot be read. */
