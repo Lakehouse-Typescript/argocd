@@ -7,6 +7,8 @@ Files copied, generated or ported from works under the Apache License 2.0
 ------------------------------------------------------------------------------------------------------------------
 
 - assets/lua-scripts.json: the Lua health checks and resource actions of Argo CD v3.6.7, Copyright The Argo Authors
+- assets/swagger.json.gz (the description of the API) and the drawing and the logo of the status badges in src/badge:
+  from Argo CD v3.6.7, Copyright The Argo Authors
 - src/api/types.ts: generated from the API types of Argo CD v3.6.7, Copyright The Argo Authors
 - assets/kubernetes-types.json and assets/kubernetes-smd-schema.json.gz: generated from the API types of Kubernetes
   v1.37, Copyright The Kubernetes Authors
