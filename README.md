@@ -106,6 +106,18 @@ The original is the measure for the tests, not our own output. Recorded answers 
 - every command of the client, with its output and its exit status;
 - the languages inside: Lua, jq, Jsonnet, Go templates, expr and the YAML of Go.
 
+It is not slower either. This is 500 applications with 2,500 objects in one repository, on four cores that the cluster
+shares (`test/e2e/benchmark.ts`):
+
+| | Time, original | Time, this | CPU seconds, original | CPU seconds, this |
+| --- | --- | --- | --- | --- |
+| deploy everything | 115 s | 109 s | 237 | 40 |
+| deploy a commit that changes everything | 147 s | 96 s | 361 | 32 |
+| hard refresh | 21 s | 21 s | 21 | 14 |
+
+The controller and the repo server took up to 1,240 MiB of memory with the original, and up to 465 MiB with this. The
+repo server alone uses about half as much CPU again as that of the original.
+
 Where it behaves differently, it is on purpose or for a reason that is written down:
 [docs/differences.md](docs/differences.md) lists what is stricter, what is missing and what has not been tried. The most
 important ones:

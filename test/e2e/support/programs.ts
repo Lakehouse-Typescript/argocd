@@ -24,6 +24,12 @@ export interface Programs {
   close(): Promise<void>;
 }
 
+/** Programs that run as processes of their own. */
+export interface SeparatePrograms extends Programs {
+  /** The process ids. */
+  ids: { repoServer: number; controller: number };
+}
+
 export const ORIGINAL = '/opt/oracle/bin/argocd';
 
 const CACHE: CacheOptions = {
@@ -69,7 +75,10 @@ const COMMANDS: Record<Kind, readonly [string, ...string[]]> = {
 };
 
 /** Starts Redis, a repo server and an application controller as separate programs, which can also be mixed. */
-export async function startPrograms(kinds: { repoServer: Kind; controller: Kind }): Promise<Programs> {
+export async function startPrograms(
+  kinds: { repoServer: Kind; controller: Kind },
+  logLevel = 'debug',
+): Promise<SeparatePrograms> {
   const [redisPort = 0, repoPort = 0, repoMetrics = 0, metricsPort = 0] = await Promise.all(
     [1, 2, 3, 4].map(freePort),
   );
@@ -77,7 +86,11 @@ export async function startPrograms(kinds: { repoServer: Kind; controller: Kind 
   rmSync(home, { recursive: true, force: true });
   mkdirSync(home, { recursive: true });
   const children: ChildProcess[] = [];
-  const start = (name: string, [command, ...first]: readonly [string, ...string[]], args: string[]): void => {
+  const start = (
+    name: string,
+    [command, ...first]: readonly [string, ...string[]],
+    args: string[],
+  ): number => {
     const log = createWriteStream(join(DIRECTORY, `${name}.log`));
     const child = spawn(command, [...first, ...args], {
       cwd: home,
@@ -95,6 +108,7 @@ export async function startPrograms(kinds: { repoServer: Kind; controller: Kind 
     child.stdout.pipe(log, { end: false });
     child.stderr.pipe(log, { end: false });
     children.push(child);
+    return child.pid ?? 0;
   };
   const close = async (): Promise<void> => {
     for (const child of children.reverse()) {
@@ -107,7 +121,7 @@ export async function startPrograms(kinds: { repoServer: Kind; controller: Kind 
   };
   start('redis', ['redis-server'], ['--port', String(redisPort), '--save', '', '--appendonly', 'no']);
   const redis = ['--redis', `127.0.0.1:${redisPort}`];
-  start('argocd-repo-server', COMMANDS[kinds.repoServer], [
+  const repoServer = start('argocd-repo-server', COMMANDS[kinds.repoServer], [
     ...redis,
     ...['--port', String(repoPort), '--metrics-port', String(repoMetrics)],
     ...['--disable-tls', '--client-ca-path', ''],
@@ -116,11 +130,11 @@ export async function startPrograms(kinds: { repoServer: Kind; controller: Kind 
     await close();
     throw error;
   });
-  start('argocd-application-controller', COMMANDS[kinds.controller], [
+  const controller = start('argocd-application-controller', COMMANDS[kinds.controller], [
     ...redis,
     ...['--repo-server', `127.0.0.1:${repoPort}`, '--repo-server-plaintext'],
     ...['--metrics-port', String(metricsPort), '--namespace', NAMESPACE],
-    ...['--kubeconfig', process.env.KUBECONFIG ?? '', '--loglevel', 'debug', '--logformat', 'text'],
+    ...['--kubeconfig', process.env.KUBECONFIG ?? '', '--loglevel', logLevel, '--logformat', 'text'],
   ]);
   const cache = await openCache({
     ...CACHE,
@@ -136,6 +150,7 @@ export async function startPrograms(kinds: { repoServer: Kind; controller: Kind 
   return {
     metricsPort,
     appState: cache.appState,
+    ids: { repoServer, controller },
     close: async () => {
       await cache.close();
       await close();

@@ -40,5 +40,8 @@ were produced by the original or by the Go library it uses; the README there say
 | `test/e2e`, which compares 116 deployments and needs the cluster for itself | also `TESTDATA=<argo-cd>/test/e2e/testdata` | 11 minutes |
 | other random cases than the recorded ones | `SEED=<number>`, and the oracles | |
 
+`KUBECONFIG_TEST=<kubeconfig> node test/e2e/benchmark.ts ours 500` measures how long many applications take; with
+`original` it measures `/opt/oracle/bin/argocd` in the same way.
+
 `npm run check:package` installs the built package into an empty project and compiles the examples of the README and of
 `docs/sdk.md`.
