@@ -387,6 +387,8 @@ export class GitClient {
       return await this.runWithKeyring([isTag ? 'verify-tag' : 'verify-commit', revision], {
         signal,
         captureStderr: true,
+        // It also fails for every commit without a signature.
+        logger: silentLogger,
       });
     } catch (error) {
       if (!(error instanceof CommandError) || error.reason !== 'exit status 1') {
