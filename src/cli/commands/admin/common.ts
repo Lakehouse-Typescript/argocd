@@ -3,13 +3,13 @@ import { rename, writeFile } from 'node:fs/promises';
 import type { Application } from '../../../api/types.ts';
 import type { KubeClient, ListOptions, ResourceType } from '../../../cluster/client.ts';
 import { ArgoError, withContext, wrapError } from '../../../errors.ts';
+import { pathError } from '../../../files.ts';
 import { getString, isObject, parseJson, stringifyJson } from '../../../json/index.ts';
 import type { KubernetesObject } from '../../../kube/types.ts';
 import { APPLICATIONS } from '../../../server/resource-types.ts';
 import { Database, kubeObjectSource, SettingsManager } from '../../../settings/index.ts';
 import { parseYaml, splitYaml } from '../../../yaml/index.ts';
 import type { Cli } from '../../cli.ts';
-import { fileError } from '../../files.ts';
 import type { KubeAccess } from '../../kube.ts';
 import type { Command } from '../../parser/command.ts';
 
@@ -106,7 +106,7 @@ export async function writeUserFile(cli: Cli, file: string, text: string, mode =
   try {
     await writeFile(cli.path(file), text, { mode });
   } catch (error) {
-    throw fileError('open', file, error);
+    throw pathError('open', file, error);
   }
 }
 
@@ -118,7 +118,7 @@ export async function replaceManifest(cli: Cli, file: string, text: string): Pro
   try {
     await rename(path, `${path}.back`);
   } catch (error) {
-    const { message } = fileError('rename', file, error);
+    const { message } = pathError('rename', file, error);
     throw new ArgoError('NOT_FOUND', message.replace(file, `${file} ${file}.back`), { cause: error });
   }
   await writeUserFile(cli, file, text);

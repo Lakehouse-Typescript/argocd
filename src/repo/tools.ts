@@ -1,10 +1,11 @@
 /** Helpers for running `helm` and `kustomize`. */
+
 import { constants } from 'node:fs';
 import { access, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { delimiter, join } from 'node:path';
+import type { Environment } from '../env.ts';
 import { ArgoError } from '../errors.ts';
-import type { Environment } from '../git/env.ts';
 import { quote } from '../gotemplate/strconv.ts';
 
 /** The command line as users see it: arguments with spaces are in quotes. */

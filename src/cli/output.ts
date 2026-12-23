@@ -1,5 +1,5 @@
 /** Objects as JSON or YAML in the layout of the original. */
-import { parseJson, stringifyJson } from '../json/index.ts';
+import { indentJson, parseJson, stringifyJson } from '../json/index.ts';
 import type { KubernetesObject } from '../kube/types.ts';
 import { messageType, toJson } from '../rpc/index.ts';
 import { secretData } from '../settings/objects.ts';
@@ -35,24 +35,6 @@ const isJsonText = (value: unknown): value is JsonText =>
 
 /** The compact JSON of a value; objects have sorted keys, like maps in Go. */
 export const jsonOf = (value: unknown): string => (isJsonText(value) ? value.json : stringifyJson(value));
-
-/** Go's `json.Indent` with two spaces: only adds white space. */
-export function indentJson(json: string): string {
-  let depth = 0;
-  const line = (): string => `\n${'  '.repeat(depth)}`;
-  return json.replace(/"(?:[^"\\]|\\.)*"|\{\}|\[\]|[{}[\],:]/gs, (token) => {
-    if (token === '{' || token === '[') {
-      depth++;
-      return token + line();
-    }
-    if (token === '}' || token === ']') {
-      depth--;
-      return line() + token;
-    }
-    if (token === ',') return token + line();
-    return token === ':' ? ': ' : token;
-  });
-}
 
 /** The YAML of a value. */
 export const yamlOf = (value: unknown): string => stringifyYaml(parseJson(jsonOf(value)));

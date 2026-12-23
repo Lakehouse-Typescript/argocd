@@ -1,8 +1,9 @@
 /** Login through an OpenID Connect provider, either the bundled Dex or another one. */
+
 import { readFile } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import type { Environment } from '../env.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
-import type { Environment } from '../git/env.ts';
 import { stringifyJson } from '../json/index.ts';
 import { type Logger, silentLogger } from '../log.ts';
 import type { ServerSettings } from '../settings/server-settings.ts';

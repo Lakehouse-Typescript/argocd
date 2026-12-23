@@ -1,13 +1,14 @@
 /** Access tokens for repositories from GitHub Apps, Google Cloud and Azure, kept until shortly before they expire. */
+
 import { createHash, type KeyObject } from 'node:crypto';
 import { AZURE_PUBLIC_CLOUD, azureAppToken, azureWorkloadIdentityToken } from '../cloud/azure.ts';
 import { ExpiringCache } from '../cloud/cache.ts';
 import { googleKeyToken } from '../cloud/google-key.ts';
 import { type AccessToken, readPrivateKey, signJwt } from '../cloud/oauth.ts';
+import { type Environment, EnvironmentReader } from '../env.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
 import { getNumber, getString, type JsonObject, parseJsonObject } from '../json/index.ts';
 import { type Logger, silentLogger } from '../log.ts';
-import { durationFromEnv, type Environment, numberFromEnv } from './env.ts';
 import {
   type HttpRequest,
   type HttpResponse,
@@ -72,7 +73,7 @@ export class TokenSource {
   constructor(options: TokenSourceOptions = {}) {
     this.#env = options.env ?? process.env;
     this.#logger = options.logger ?? silentLogger;
-    this.#timeoutMs = durationFromEnv(this.#env, 'ARGOCD_GIT_REQUEST_TIMEOUT', 15_000);
+    this.#timeoutMs = new EnvironmentReader(this.#env).duration('ARGOCD_GIT_REQUEST_TIMEOUT', 15_000);
     this.#azureTokenProvider =
       options.azureTokenProvider ?? ((scope, signal) => azureWorkloadIdentityToken(this.#env, scope, signal));
   }
@@ -214,7 +215,10 @@ export class TokenSource {
   async azureServicePrincipal(principal: AzureServicePrincipal, signal?: AbortSignal): Promise<string> {
     const { tenantId, clientId, clientSecret } = principal;
     const endpoint = principal.endpoint || AZURE_PUBLIC_CLOUD;
-    const minutes = numberFromEnv(this.#env, 'ARGOCD_AZURE_SERVICE_PRINCIPAL_CREDS_EXPIRATION_DURATION', 59);
+    const minutes = new EnvironmentReader(this.#env).integer(
+      'ARGOCD_AZURE_SERVICE_PRINCIPAL_CREDS_EXPIRATION_DURATION',
+      59,
+    );
     return wrapped('failed to get Azure access token', async () => {
       const cacheKey = `azure|${sha256(`${tenantId} ${clientId} ${clientSecret} ${endpoint}`)}`;
       const fetched = await this.#cache.get(cacheKey, 0, signal, async () => {

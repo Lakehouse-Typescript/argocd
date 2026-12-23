@@ -11,16 +11,16 @@ import {
   type WebhookHandlerOptions,
   WebhookServer,
 } from '../../src/applicationset/webhook.ts';
-import { parseRevision } from '../../src/applicationset/webhook-events.ts';
 import { isBranchTouched } from '../../src/applicationset/webhook-generators.ts';
+import { ArgoError } from '../../src/errors.ts';
+import type { Logger } from '../../src/log.ts';
+import { parseRevision } from '../../src/webhook/events.ts';
 import {
   apiUrlTest,
   isRevisionWanted,
   normalizeOciUrl,
   repositoryUrlTest,
-} from '../../src/applicationset/webhook-targets.ts';
-import { ArgoError } from '../../src/errors.ts';
-import type { Logger } from '../../src/log.ts';
+} from '../../src/webhook/targets.ts';
 import { appSet } from './scenarios.ts';
 
 const REPO = 'https://example.com/org/repo';
@@ -53,7 +53,7 @@ test('repository URLs', () => {
   ];
   for (const [expected, page, url] of cases)
     assert.equal(repositoryUrlTest(page)(url), expected, `${page} and ${url}`);
-  assert.throws(() => repositoryUrlTest('%%'), { message: "failed to parse URL '%%'" });
+  assert.throws(() => repositoryUrlTest('%%'), { message: /^failed to parse URL '%%'/ });
 });
 
 test('API URLs', () => {
@@ -67,7 +67,7 @@ test('API URLs', () => {
     [true, 'https://example.com/', 'https://user@example.com/'],
   ];
   for (const [expected, api, url] of cases) assert.equal(apiUrlTest(api)(url), expected, `${api} and ${url}`);
-  assert.throws(() => apiUrlTest('%%'), { message: "failed to parse URL '%%'" });
+  assert.throws(() => apiUrlTest('%%'), { message: /^failed to parse URL '%%'/ });
 });
 
 test('revisions', () => {

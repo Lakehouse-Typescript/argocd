@@ -3,9 +3,9 @@ import { readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import type { Repository } from '../api/types.ts';
+import type { Environment } from '../env.ts';
 import { certificateBundleFor } from '../git/certs.ts';
 import { type CredentialContext, tlsSettingsFor } from '../git/creds.ts';
-import type { Environment } from '../git/env.ts';
 import type { TlsSettings } from '../git/http.ts';
 import { getObject, getString, parseJsonObject } from '../json/index.ts';
 

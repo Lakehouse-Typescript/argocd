@@ -1,4 +1,5 @@
 /** Makes the {@link ServerContext} of an API server. */
+
 import type { Application, ApplicationSet, AppProject } from '../api/types.ts';
 import { DEFAULT_PROJECT, IN_CLUSTER_SERVER } from '../application/index.ts';
 import { watchObjects } from '../application/kube-client.ts';
@@ -7,8 +8,8 @@ import { MemoryTokenStorage, SessionManager, SharedTokenStorage } from '../auth/
 import type { OpenCache } from '../cache/index.ts';
 import { hasReason } from '../cluster/api-error.ts';
 import type { KubeClient, ResourceType } from '../cluster/client.ts';
+import type { Environment } from '../env.ts';
 import { withContext } from '../errors.ts';
-import type { Environment } from '../git/env.ts';
 import { quote } from '../gotemplate/strconv.ts';
 import type { KubernetesObject } from '../kube/types.ts';
 import type { Logger } from '../log.ts';

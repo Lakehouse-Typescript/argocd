@@ -264,3 +264,21 @@ export function withoutEmpty<T extends object>(object: { [K in keyof T]?: T[K] |
   const isEmpty = (value: unknown): boolean => !value || (Array.isArray(value) && value.length === 0);
   return Object.fromEntries(Object.entries(object).filter(([, value]) => !isEmpty(value))) as Partial<T>;
 }
+
+/** Adds line breaks and two spaces for each level to JSON, like Go's `json.Indent`, and changes nothing else. */
+export function indentJson(json: string): string {
+  let depth = 0;
+  const line = (): string => `\n${'  '.repeat(depth)}`;
+  return json.replace(/"(?:[^"\\]|\\.)*"|\{\}|\[\]|[{}[\],:]/gs, (token) => {
+    if (token === '{' || token === '[') {
+      depth++;
+      return token + line();
+    }
+    if (token === '}' || token === ']') {
+      depth--;
+      return line() + token;
+    }
+    if (token === ',') return token + line();
+    return token === ':' ? ': ' : token;
+  });
+}

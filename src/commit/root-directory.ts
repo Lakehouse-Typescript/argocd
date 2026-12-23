@@ -3,7 +3,7 @@ import { constants, type Stats } from 'node:fs';
 import { type FileHandle, lstat, mkdir, open, readlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ArgoError, errorMessage } from '../errors.ts';
-import { fileErrorCode } from '../repo/files.ts';
+import { fileErrorCode } from '../files.ts';
 
 const MAX_LINKS = 8;
 /** Resolving ends when a path takes more steps and more restarts than this. */

@@ -5,13 +5,14 @@ import { lstat, readFile, realpath, stat } from 'node:fs/promises';
 import { basename, relative } from 'node:path';
 import type { ApplicationSourceDirectory, ApplicationSourceJsonnet, Env, JsonnetVar } from '../api/types.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
+import { isMissing } from '../files.ts';
 import { matchGlob } from '../glob/index.ts';
 import type { JsonObject } from '../json/index.ts';
 import { evaluateJsonnetFile, type Variables } from '../jsonnet/index.ts';
 import type { Logger } from '../log.ts';
 import { StatusError, wrapCause } from '../settings/status-error.ts';
 import { substitute } from './environment.ts';
-import { isInside, isMissing, resolveDirectory, walk } from './files.ts';
+import { isInside, resolveDirectory, walk } from './files.ts';
 import { parseJsonManifest, parseJsonnetManifests, parseManifests } from './manifests.ts';
 
 /** Files with this text are no manifests. */

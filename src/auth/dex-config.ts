@@ -1,6 +1,6 @@
 /** The configuration file for the bundled Dex, made from `dex.config` and the settings of the server. */
+import type { Environment } from '../env.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
-import type { Environment } from '../git/env.ts';
 import { getObject, isObject, type JsonObject, own } from '../json/index.ts';
 import { type Logger, silentLogger } from '../log.ts';
 import { escapeDollarSigns, replaceSecretReferences } from '../settings/secret-references.ts';

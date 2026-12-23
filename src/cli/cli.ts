@@ -2,10 +2,11 @@
 
 import { isAbsolute, join } from 'node:path';
 import type { Environment } from '../env.ts';
+import { readUserFile } from '../files.ts';
+import { alignColumns, type TableOptions } from '../table.ts';
 import type { ApiClient, ClientSettings } from './client.ts';
 import type { Defaults } from './defaults.ts';
 import { Exit, FatalError } from './exit.ts';
-import { readUserFile } from './files.ts';
 import { type GlobalOptions, globalFlags } from './global-flags.ts';
 import type { CliIo } from './io.ts';
 import type { CliLog } from './log.ts';
@@ -13,7 +14,6 @@ import type { Node } from './parser/command.ts';
 import type { FlagSet, Flags, FlagValues } from './parser/flags.ts';
 import { helpText } from './parser/help.ts';
 import { Prompter } from './prompt.ts';
-import { alignColumns, type TableOptions } from './table.ts';
 
 /** Everything that belongs to one call of a command. */
 export interface CliContext {

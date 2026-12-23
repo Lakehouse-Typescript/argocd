@@ -2,8 +2,8 @@
 import type { FileHandle } from 'node:fs/promises';
 import { join } from 'node:path/posix';
 import { withContext } from '../errors.ts';
+import { fileError } from '../files.ts';
 import { withoutEmpty } from '../json/index.ts';
-import { fileError } from '../repo/files.ts';
 import { manifestsToYaml } from './manifest-yaml.ts';
 import { type HydrationMetadata, metadataText, parseReadme } from './metadata.ts';
 import type { RootDirectory } from './root-directory.ts';

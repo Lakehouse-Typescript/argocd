@@ -3,12 +3,12 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Command } from '../api/types.ts';
 import { ArgoError } from '../errors.ts';
+import { fileErrorText } from '../files.ts';
 import { getPath, isObject, stringifyJson } from '../json/index.ts';
 import { fromJson } from '../rpc/json-reader.ts';
 import { messageType } from '../rpc/schema.ts';
 import { wrapCause } from '../settings/status-error.ts';
 import { parseYaml } from '../yaml/index.ts';
-import { fileErrorText } from './files.ts';
 import type { ParameterAnnouncement } from './types.ts';
 
 /** How a plugin finds out whether it supports a source. The first field that is set counts. */

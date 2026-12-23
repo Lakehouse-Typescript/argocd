@@ -1,10 +1,11 @@
 /** Talks to the servers of config management plugins, which run as sidecars and listen on Unix sockets. */
+
 import { readdir } from 'node:fs/promises';
 import { connect as connectSocket } from 'node:net';
 import { basename, relative } from 'node:path';
 import { throwIfAborted } from '../async.ts';
+import { EnvironmentReader } from '../env.ts';
 import { ArgoError } from '../errors.ts';
-import { numberFromEnv } from '../git/env.ts';
 import type { CallOptions } from '../rpc/call.ts';
 import { RpcClient } from '../rpc/client.ts';
 import type { AppStreamRequest } from '../rpc/messages.ts';
@@ -16,7 +17,8 @@ import { packDirectory } from './tar.ts';
 import type { ParameterAnnouncement } from './types.ts';
 
 /** Larger than in the original, which sends 1 KiB; servers accept any size. */
-const pieceSize = (): number => numberFromEnv(process.env, 'ARGOCD_CMP_CHUNK_SIZE', 64 * 1024, 1);
+const pieceSize = (): number =>
+  new EnvironmentReader(process.env).integer('ARGOCD_CMP_CHUNK_SIZE', 64 * 1024, 1);
 
 /** Files that are ready to be sent to a plugin. Close it to delete the archive. */
 export interface PluginFiles {

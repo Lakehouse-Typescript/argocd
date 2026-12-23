@@ -1,13 +1,14 @@
 /** Signs hydrated commits with a GnuPG key, which is imported into a keyring when the server starts. */
+
 import { access, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import type { Environment } from '../env.ts';
 import { ArgoError, withContext } from '../errors.ts';
-import type { Environment } from '../git/env.ts';
+import { fileErrorText } from '../files.ts';
 import { runCommand } from '../git/exec.ts';
 import { GpgKeyring } from '../git/gpg.ts';
 import { SecretDirectory } from '../git/temp.ts';
 import type { Logger } from '../log.ts';
-import { fileErrorText } from '../repo/files.ts';
 
 /**
  * Lets the agent keep a passphrase it was given, for a year. That is longer than a server runs, and after a restart

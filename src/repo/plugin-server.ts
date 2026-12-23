@@ -1,12 +1,14 @@
 /** Runs a config management plugin: receives source files, and calls the commands of the plugin in them. */
+
 import { constants } from 'node:fs';
 import { access, chmod, mkdir, mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { RE2JS } from 're2js';
 import type { Command } from '../api/types.ts';
+import type { Environment } from '../env.ts';
 import { ArgoError, errorMessage, wrapError } from '../errors.ts';
-import type { Environment } from '../git/env.ts';
+import { fileErrorText, lstatIfExists } from '../files.ts';
 import { runCommand } from '../git/exec.ts';
 import { matchPath } from '../glob/index.ts';
 import { quote } from '../gotemplate/strconv.ts';
@@ -22,7 +24,7 @@ import { RpcServer } from '../rpc/server.ts';
 import type { ConfigManagementPluginService } from '../rpc/services.ts';
 import { RpcError, Status } from '../rpc/status.ts';
 import { SERVER_VERSION } from '../version.ts';
-import { fileErrorText, isInside, lstatIfExists, resolveDirectory, walk } from './files.ts';
+import { isInside, resolveDirectory, walk } from './files.ts';
 import { parseUserJson } from './json-text.ts';
 import { readManifests } from './manifests.ts';
 import type { PluginMatch } from './plugin-client.ts';

@@ -118,7 +118,7 @@ suite('application controller', () => {
       info,
       `argocd_app_sync_total{${app},dest_server="${server}",phase="Succeeded",dry_run="false"} 1`,
       `argocd_cluster_connection_status{server="${server}",k8s_version="v1.37.4"} 1`,
-      'argocd_info{version="0.1.0"} 1',
+      'argocd_info{version="v3.6.7+argocd-typescript.0.1.0"} 1',
     ])
       assert.ok(lines.includes(sortLabels(line)), `${line} is missing in\n${lines.join('\n')}`);
     const health = await fetch(`http://127.0.0.1:${controller.metricsPort}/healthz?full=true`);

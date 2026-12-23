@@ -4,8 +4,8 @@ import { join } from 'node:path';
 import type { CommitMetrics } from '../../src/commit/metrics.ts';
 import { GitCommitService, type GitCommitServiceOptions } from '../../src/commit/service.ts';
 import type { CommitHydratedManifestsRequest } from '../../src/commit/types.ts';
+import type { Environment } from '../../src/env.ts';
 import { credentialContext } from '../../src/git/creds.ts';
-import type { Environment } from '../../src/git/env.ts';
 import { command, temporaryDirectory } from '../git/support.ts';
 
 /** The URL under which the tests know the repository. */

@@ -1,8 +1,9 @@
 /** Sessions of local users and the check of every token that comes with a request. */
+
 import { randomInt, randomUUID } from 'node:crypto';
 import { sleep } from '../async.ts';
+import { type Environment, EnvironmentReader } from '../env.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
-import { type Environment, numberFromEnv } from '../git/env.ts';
 import { type Logger, silentLogger } from '../log.ts';
 import { getJwtToken } from '../project/roles.ts';
 import { type ProjectLookup, projectRoleOf } from '../rbac/project-policy.ts';
@@ -248,8 +249,9 @@ export function createLoginLimiter(
   env: Environment = process.env,
   logger: Logger = silentLogger,
 ): () => () => void {
-  const total = numberFromEnv(env, 'ARGOCD_MAX_CONCURRENT_LOGIN_REQUESTS_COUNT', 50);
-  const limit = Math.floor(total / (numberFromEnv(env, 'ARGOCD_API_SERVER_REPLICAS', 1) || 1));
+  const read = new EnvironmentReader(env);
+  const total = read.integer('ARGOCD_MAX_CONCURRENT_LOGIN_REQUESTS_COUNT', 50);
+  const limit = Math.floor(total / (read.integer('ARGOCD_API_SERVER_REPLICAS', 1) || 1));
   let running = 0;
   return () => {
     if (limit === 0) return () => undefined;

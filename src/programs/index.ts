@@ -22,6 +22,31 @@ const PROGRAMS: Readonly<Record<string, () => Promise<ProgramRunner>>> = {
 /** The names of all programs except the client. */
 export const programNames: readonly string[] = Object.keys(PROGRAMS);
 
+/** Comes before the help of the client, which only knows its own commands. */
+const INTRODUCTION = `Argo CD in one package.
+
+  argocd-typescript serve       Run all of Argo CD in this process; see: argocd-typescript serve --help
+  argocd-typescript <program>   Run one part of it, as in the pods of an installation:
+                                ${wrapped(programNames, 80).join(`\n${' '.repeat(32)}`)}
+  argocd-typescript <command>   Use a server, with the commands of the client argocd:
+
+`;
+
+/** Names separated by commas, in lines of at most that many characters. */
+function wrapped(names: readonly string[], width: number): string[] {
+  const lines = [''];
+  for (const [index, name] of names.entries()) {
+    const word = index === names.length - 1 ? name : `${name},`;
+    const line = lines.at(-1) ?? '';
+    if (line !== '' && line.length + word.length >= width) lines.push(word);
+    else lines[lines.length - 1] = line === '' ? word : `${line} ${word}`;
+  }
+  return lines;
+}
+
+const isHelp = (args: readonly string[]): boolean =>
+  args.length === 0 || (args.length === 1 && ['help', '--help', '-h'].includes(args[0] ?? ''));
+
 /**
  * Loads the program with a name. Every other name stands for the client `argocd`. Unless it is that very name, the first
  * argument can be the name of another program, or `serve` for all of them in one process.
@@ -37,6 +62,7 @@ export async function loadProgram(name: string): Promise<ProgramRunner> {
     const [first = '', ...rest] = args;
     if (first === 'serve') return (await import('./serve.ts')).serveProgram(rest, io);
     if (Object.hasOwn(PROGRAMS, first)) return (await loadProgram(first))(rest, io);
+    if (isHelp(args)) io.stdout.write(INTRODUCTION);
     return runCli(args, io);
   };
 }

@@ -1,4 +1,5 @@
 /** Builds kustomizations with the `kustomize` command, after applying the overrides of the application. */
+
 import { readFile, stat, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import type {
@@ -9,10 +10,10 @@ import type {
   KustomizeReplica,
   Repository,
 } from '../api/types.ts';
+import type { Environment } from '../env.ts';
 import { ArgoError, errorMessage, wrapError } from '../errors.ts';
 import { certificateBundleFor } from '../git/certs.ts';
 import { type CredentialContext, gitCredentials, proxyOf } from '../git/creds.ts';
-import type { Environment } from '../git/env.ts';
 import { type CommandOptions, runCommand } from '../git/exec.ts';
 import { withProxyEnv } from '../git/proxy.ts';
 import { isHttpsUrl } from '../git/url.ts';

@@ -1,7 +1,7 @@
 /** Logs an Azure application in with its certificate instead of a secret. */
 import { createHash, type KeyObject, randomUUID, X509Certificate } from 'node:crypto';
-import { readUserFile } from '../cli/files.ts';
 import { ArgoError, withContext } from '../errors.ts';
+import { readUserFile } from '../files.ts';
 import { type AzureApp, azureTokenUrl } from './azure.ts';
 import { readPrivateKey, signJwt } from './oauth.ts';
 

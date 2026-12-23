@@ -1,10 +1,10 @@
 /** Defaults of flags that come from the environment. */
 import type { Environment } from '../env.ts';
 import { errorMessage } from '../errors.ts';
+import { splitWords } from '../shell-words.ts';
 import { FatalError } from './exit.ts';
 import { parseNumber } from './numbers.ts';
 import { readCsv } from './parser/csv.ts';
-import { splitWords } from './shell-words.ts';
 
 /** Values for flags that the command line does not set: from `ARGOCD_OPTS`, or from variables of their own. */
 export class Defaults {

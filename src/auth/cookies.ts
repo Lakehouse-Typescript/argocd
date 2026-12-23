@@ -1,7 +1,8 @@
 /** Cookies, among them the one with the token, which browsers only keep in pieces when it is long. */
+
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { type Environment, EnvironmentReader } from '../env.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
-import { type Environment, numberFromEnv } from '../git/env.ts';
 import { parseInteger } from '../settings/go-decode.ts';
 
 /** The cookie with the session token. */
@@ -45,7 +46,12 @@ export function splitCookie(
   const suffix = attributes.length === 0 ? '' : `; ${attributes.join('; ')}`;
   const size = MAX_LENGTH - (name.length + 3) - suffix.length;
   const count = Math.ceil(value.length / size);
-  const limit = numberFromEnv(env, 'ARGOCD_MAX_COOKIE_NUMBER', 20, 0, Number.MAX_SAFE_INTEGER);
+  const limit = new EnvironmentReader(env).integer(
+    'ARGOCD_MAX_COOKIE_NUMBER',
+    20,
+    0,
+    Number.MAX_SAFE_INTEGER,
+  );
   if (count > limit)
     throw new ArgoError(
       'INVALID_ARGUMENT',

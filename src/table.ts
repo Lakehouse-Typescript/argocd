@@ -1,5 +1,5 @@
 /** Tables of text in aligned columns. */
-import { runeCount } from '../gotemplate/text.ts';
+import { runeCount } from './gotemplate/text.ts';
 
 /** Widths of the columns of {@link alignColumns}. */
 export interface TableOptions {

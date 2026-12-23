@@ -3,8 +3,8 @@ import { constants } from 'node:fs';
 import { open, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { errorMessage } from '../../errors.ts';
+import { fileErrorCode } from '../../files.ts';
 import type { Logger } from '../../log.ts';
-import { fileErrorCode } from '../../repo/files.ts';
 import { compressedBody } from '../../rpc/compression.ts';
 import { type HttpHandler, respondText } from '../../rpc/index.ts';
 

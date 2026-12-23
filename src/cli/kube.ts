@@ -12,8 +12,8 @@ import {
   selectConnection,
 } from '../cluster/kubeconfig.ts';
 import { ArgoError } from '../errors.ts';
+import { pathError } from '../files.ts';
 import type { Cli } from './cli.ts';
-import { fileError } from './files.ts';
 import { kubeFlags } from './kube-flags.ts';
 import type { FlagValues } from './parser/flags.ts';
 
@@ -138,7 +138,7 @@ function readBase64(path: string): string {
   try {
     return readFileSync(path).toString('base64');
   } catch (error) {
-    throw fileError('open', path, error);
+    throw pathError('open', path, error);
   }
 }
 

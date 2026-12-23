@@ -4,6 +4,7 @@ import { homedir } from 'node:os';
 import { delimiter, dirname, isAbsolute, join, resolve } from 'node:path';
 import type { ClusterConfig, ExecProviderConfig } from '../api/types.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
+import { pathError } from '../files.ts';
 import { getArray, getObject, getPath, getString, isObject, type JsonObject, setOwn } from '../json/index.ts';
 import { parseYaml } from '../yaml/index.ts';
 import type { ClusterConnection, InteractiveMode } from './config.ts';
@@ -95,16 +96,8 @@ export function readConfigFile(path: string): Buffer {
   try {
     return readFileSync(path);
   } catch (error) {
-    throw new ArgoError('CONFIG_INVALID', fileErrorMessage(path, error), { cause: error });
+    throw new ArgoError('CONFIG_INVALID', pathError('open', path, error).message, { cause: error });
   }
-}
-
-function fileErrorMessage(path: string, error: unknown): string {
-  const code = error instanceof Error && 'code' in error ? error.code : undefined;
-  if (code === 'ENOENT') return `open ${path}: no such file or directory`;
-  if (code === 'EACCES') return `open ${path}: permission denied`;
-  if (code === 'EISDIR') return `read ${path}: is a directory`;
-  return errorMessage(error);
 }
 
 /** What to take from a kubeconfig in place of what its current context says. */

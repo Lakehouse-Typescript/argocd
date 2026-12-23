@@ -3,6 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { RepoCreds, Repository } from '../api/types.ts';
 import { ArgoError, errorMessage, withContext, wrapError } from '../errors.ts';
+import { fileErrorText, statIfExists } from '../files.ts';
 import { type CredentialContext, proxyOf } from '../git/creds.ts';
 import { tryParseUrl } from '../git/url.ts';
 import { getArray, getString, isObject, type JsonObject } from '../json/index.ts';
@@ -11,7 +12,6 @@ import { isSourcePermitted } from '../project/permissions.ts';
 import { StatusError } from '../settings/status-error.ts';
 import { parseYaml } from '../yaml/index.ts';
 import { substitute } from './environment.ts';
-import { fileErrorText, statIfExists } from './files.ts';
 import {
   HelmCommand,
   type TemplateOptions,

@@ -1,12 +1,12 @@
 /** `argocd app actions`: actions on resources, such as restarting a deployment. */
-import { parseJsonObject, stringifyJson } from '../../../json/index.ts';
+import { indentJson, parseJsonObject, stringifyJson } from '../../../json/index.ts';
 import { gvkOf } from '../../../kube/types.ts';
 import { Status, statusOf } from '../../../rpc/index.ts';
 import { stringifyYaml } from '../../../yaml/index.ts';
 import { onlyArgument } from '../../arguments.ts';
 import type { Cli } from '../../cli.ts';
 import type { ApiClient } from '../../client.ts';
-import { indentJson, orderedJson, typedJson } from '../../output.ts';
+import { orderedJson, typedJson } from '../../output.ts';
 import { command, group } from '../../parser/command.ts';
 import { bool, text } from '../../parser/flags.ts';
 import { type AppName, appNameOf, appService, getApp } from './common.ts';

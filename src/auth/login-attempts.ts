@@ -1,6 +1,7 @@
 /** Counting of failed logins, so that nobody can try many passwords. */
+
 import { randomInt } from 'node:crypto';
-import { type Environment, numberFromEnv } from '../git/env.ts';
+import { type Environment, EnvironmentReader } from '../env.ts';
 import { type Logger, silentLogger } from '../log.ts';
 import { ADMIN_USERNAME } from '../settings/accounts.ts';
 
@@ -21,9 +22,10 @@ export class LoginAttempts {
 
   /** @param env `ARGOCD_SESSION_FAILURE_MAX_FAIL_COUNT`, `..._FAILURE_WINDOW_SECONDS` and `..._MAX_CACHE_SIZE`. */
   constructor(env: Environment = process.env, logger: Logger = silentLogger) {
-    this.#maxFailures = numberFromEnv(env, 'ARGOCD_SESSION_FAILURE_MAX_FAIL_COUNT', 5, 1);
-    this.#maxEntries = numberFromEnv(env, 'ARGOCD_SESSION_MAX_CACHE_SIZE', 10_000, 1);
-    this.#windowMs = numberFromEnv(env, 'ARGOCD_SESSION_FAILURE_WINDOW_SECONDS', 300) * 1000;
+    const read = new EnvironmentReader(env);
+    this.#maxFailures = read.integer('ARGOCD_SESSION_FAILURE_MAX_FAIL_COUNT', 5, 1);
+    this.#maxEntries = read.integer('ARGOCD_SESSION_MAX_CACHE_SIZE', 10_000, 1);
+    this.#windowMs = read.integer('ARGOCD_SESSION_FAILURE_WINDOW_SECONDS', 300) * 1000;
     this.#logger = logger;
   }
 

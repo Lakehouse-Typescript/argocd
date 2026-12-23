@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import type { Repository } from '../api/types.ts';
 import { throwIfAborted } from '../async.ts';
 import { ArgoError } from '../errors.ts';
+import { fileError, statIfExists } from '../files.ts';
 import type { GitClient } from '../git/client.ts';
 import { globDoublestar } from '../git/doublestar.ts';
 import { type GpgKeyring, isGpgEnabled } from '../git/gpg.ts';
@@ -11,7 +12,7 @@ import { assertIntegrity, assertLegacySignature, verifyGitSource } from '../git/
 import type { Logger } from '../log.ts';
 import { causeText, StatusError } from '../settings/status-error.ts';
 import type { SourceCheckout } from './checkout.ts';
-import { fileError, resolveInside, statIfExists, walk } from './files.ts';
+import { resolveInside, walk } from './files.ts';
 import type { GitRepositories } from './git-repositories.ts';
 import type { RepoMetrics } from './metrics.ts';
 import type { OciClient } from './oci-client.ts';

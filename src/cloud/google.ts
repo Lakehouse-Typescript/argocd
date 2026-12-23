@@ -1,9 +1,9 @@
 /** Google Cloud identities: credentials files and the metadata server, as Application Default Credentials. */
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { readUserFile } from '../cli/files.ts';
 import type { Environment } from '../env.ts';
 import { ArgoError, isArgoError, withContext } from '../errors.ts';
+import { readUserFile } from '../files.ts';
 import type { HttpRequest } from '../git/http.ts';
 import { queryEscape } from '../gotemplate/url.ts';
 import { getString, type JsonObject, parseJsonObject, stringifyJson } from '../json/index.ts';

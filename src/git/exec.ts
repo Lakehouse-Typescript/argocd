@@ -1,9 +1,11 @@
 /** Runs the external tools (`git`, `helm`, `kustomize`, `gpg`, plugins): no shell, a time limit, and no secrets in errors. */
+
 import { type ChildProcess, spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
+import { formatDuration } from '../duration.ts';
+import { type Environment, EnvironmentReader } from '../env.ts';
 import { ArgoError, type ArgoErrorCode } from '../errors.ts';
 import { type Logger, silentLogger } from '../log.ts';
-import { durationFromEnv, type Environment, formatDuration } from './env.ts';
 
 /** Largest output of a command that is kept; a command that writes more is stopped. */
 const MAX_OUTPUT_BYTES = 256 * 1024 * 1024;
@@ -27,8 +29,8 @@ export interface ExecTimeouts {
 
 /** The limits from `ARGOCD_EXEC_TIMEOUT` (90s) and `ARGOCD_EXEC_FATAL_TIMEOUT` (10s). */
 export const execTimeouts = (env: Environment = process.env): ExecTimeouts => ({
-  timeoutMs: durationFromEnv(env, 'ARGOCD_EXEC_TIMEOUT', 90_000),
-  graceMs: durationFromEnv(env, 'ARGOCD_EXEC_FATAL_TIMEOUT', 10_000, 1),
+  timeoutMs: new EnvironmentReader(env).duration('ARGOCD_EXEC_TIMEOUT', 90_000),
+  graceMs: new EnvironmentReader(env).duration('ARGOCD_EXEC_FATAL_TIMEOUT', 10_000, 1),
 });
 
 /** Options of {@link runCommand}. */

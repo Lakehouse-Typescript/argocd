@@ -40,6 +40,18 @@ describe('argocd-typescript', () => {
     assert.match(stdout, /^argocd: v3\./);
   });
 
+  it('lists the programs before the commands of the client', async () => {
+    for (const args of [[], ['--help'], ['help']]) {
+      const { status, stdout } = await runProgram(NAME, args, HOME);
+      assert.equal(status, 0);
+      const [introduction = '', client = ''] = stdout.split('argocd controls an Argo CD server');
+      for (const name of ['serve', ...programNames]) assert.match(introduction, new RegExp(`\\b${name}\\b`));
+      assert.match(client, /^ {2}appset /m);
+    }
+    const { stdout } = await runProgram(NAME, ['app', '--help'], HOME);
+    assert.match(stdout, /^Manage applications/);
+  });
+
   it('knows no other commands than the original under its name', async () => {
     for (const command of ['serve', 'argocd-server']) {
       const { status, stderr, stdout } = await runProgram('argocd', [command], HOME);

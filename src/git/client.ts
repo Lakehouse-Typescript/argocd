@@ -1,8 +1,10 @@
 /** A local clone of a Git repository, worked on with the `git` command. */
+
 import { mkdir, readdir, realpath, rm, stat } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import type { RevisionMetadata, RevisionReference } from '../api/types.ts';
 import { retry } from '../async.ts';
+import { type Environment, EnvironmentReader } from '../env.ts';
 import { ArgoError, errorMessage, withContext } from '../errors.ts';
 import type { Semaphore } from '../locks.ts';
 import { type Logger, silentLogger } from '../log.ts';
@@ -15,7 +17,6 @@ import {
   tlsSettingsFor,
 } from './creds.ts';
 import { globDoublestar } from './doublestar.ts';
-import { durationFromEnv, type Environment, numberFromEnv } from './env.ts';
 import { CommandError, type CommandOptions, execTimeouts, runCommand } from './exec.ts';
 import { gpgHomeFromEnv } from './gpg.ts';
 import type { ProxySettings } from './proxy.ts';
@@ -222,10 +223,11 @@ export class GitClient {
    */
   async resolveRevision(revision: string, signal?: AbortSignal): Promise<string> {
     assertResolvable(revision);
+    const read = new EnvironmentReader(this.#env);
     const options = {
-      attempts: numberFromEnv(this.#env, 'ARGOCD_GIT_ATTEMPTS_COUNT', 1, 1),
-      delayMs: durationFromEnv(this.#env, 'ARGOCD_GIT_RETRY_DURATION', 250),
-      factor: numberFromEnv(this.#env, 'ARGOCD_GIT_RETRY_FACTOR', 2),
+      attempts: read.integer('ARGOCD_GIT_ATTEMPTS_COUNT', 1, 1),
+      delayMs: read.duration('ARGOCD_GIT_RETRY_DURATION', 250),
+      factor: read.integer('ARGOCD_GIT_RETRY_FACTOR', 2),
       isRetryable: isTemporary,
       signal,
     };
@@ -283,7 +285,7 @@ export class GitClient {
         headers: { 'user-agent': 'git/1.0', ...(authorization === undefined ? {} : { authorization }) },
         tls: await tlsSettingsFor(this.repoUrl, { insecure, clientCertificate }, this.#trust),
         ...(proxy ? { proxy } : {}),
-        timeoutMs: durationFromEnv(this.#env, 'ARGOCD_GIT_REQUEST_TIMEOUT', 15_000),
+        timeoutMs: new EnvironmentReader(this.#env).duration('ARGOCD_GIT_REQUEST_TIMEOUT', 15_000),
         signal,
       });
     }

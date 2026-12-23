@@ -2,8 +2,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ArgoError } from '../../errors.ts';
+import { pathError } from '../../files.ts';
 import type { Cli } from '../cli.ts';
-import { fileError } from '../files.ts';
 import {
   configDirectory,
   deleteLocalConfig,
@@ -78,12 +78,12 @@ async function switchContext(cli: Cli, config: LocalConfig, wanted: string): Pro
   config.currentContext = name;
   await writeLocalConfig(config, cli.options.config);
   await writeFile(previousPath, previous, { mode: 0o644 }).catch((error: unknown) => {
-    throw fileError('open', previousPath, error);
+    throw pathError('open', previousPath, error);
   });
   cli.printLine(`Switched to context '${name}'`);
 }
 
 const readPrevious = (path: string): Promise<string> =>
   readFile(path, 'utf8').catch((error: unknown) => {
-    throw fileError('open', path, error);
+    throw pathError('open', path, error);
   });

@@ -3,6 +3,7 @@ import { readFile, realpath, stat } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import type { ApplicationSourceHelm, Env, RefTarget } from '../api/types.ts';
 import { ArgoError, errorMessage, wrapError } from '../errors.ts';
+import { fileErrorCode, fileErrorText, isMissing, statIfExists } from '../files.ts';
 import { globDoublestar } from '../git/doublestar.ts';
 import { readBody, sendRequest } from '../git/http.ts';
 import { normalizeGitUrl } from '../git/url.ts';
@@ -11,17 +12,7 @@ import { isObject } from '../json/index.ts';
 import type { Logger } from '../log.ts';
 import { parseYaml } from '../yaml/index.ts';
 import { substitute } from './environment.ts';
-import {
-  fileErrorCode,
-  fileErrorText,
-  isInside,
-  isMissing,
-  type ResolvedValueFile,
-  resolveValueFile,
-  statIfExists,
-  type TempPaths,
-  walk,
-} from './files.ts';
+import { isInside, type ResolvedValueFile, resolveValueFile, type TempPaths, walk } from './files.ts';
 
 /** Where the value files of an application can be. */
 export interface ValueFileContext {

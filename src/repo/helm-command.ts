@@ -3,12 +3,12 @@ import { mkdtemp, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ArgoError, type ArgoErrorCode, errorMessage, withContext, wrapError } from '../errors.ts';
+import { isMissing } from '../files.ts';
 import { redactSecrets, runCommand } from '../git/exec.ts';
 import { type ProxySettings, withProxyEnv } from '../git/proxy.ts';
 import { tryParseUrl } from '../git/url.ts';
 import { quote } from '../gotemplate/strconv.ts';
 import { type Logger, silentLogger } from '../log.ts';
-import { isMissing } from './files.ts';
 import type { HelmCredentials } from './helm-creds.ts';
 import { commandLine, rejectOptions } from './tools.ts';
 

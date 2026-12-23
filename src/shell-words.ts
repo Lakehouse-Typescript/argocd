@@ -1,5 +1,5 @@
 /** Splitting of settings such as `ARGOCD_OPTS` into words. */
-import { ArgoError } from '../errors.ts';
+import { ArgoError } from './errors.ts';
 
 const invalid = (message: string): ArgoError => new ArgoError('INVALID_ARGUMENT', message);
 

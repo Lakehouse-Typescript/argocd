@@ -1,15 +1,14 @@
 /** Shows and tries out triggers and templates, for the commands of `argocd admin notifications`. */
 import { readFile, stat } from 'node:fs/promises';
 import type { Application } from '../api/types.ts';
-import { indentJson } from '../cli/output.ts';
-import { alignColumns } from '../cli/table.ts';
 import type { KubeClient } from '../cluster/client.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
-import { compareStrings, getString, isObject, parseJson, stringifyJson } from '../json/index.ts';
+import { compareStrings, getString, indentJson, isObject, parseJson, stringifyJson } from '../json/index.ts';
 import type { KubernetesObject } from '../kube/types.ts';
 import { type Logger, silentLogger } from '../log.ts';
 import { base64, decodeValue, mapOf, struct, text } from '../settings/go-decode.ts';
 import { configMapData, secretData } from '../settings/objects.ts';
+import { alignColumns } from '../table.ts';
 import { parseYaml, splitYaml, stringifyYaml } from '../yaml/index.ts';
 import { NotificationsApi } from './api.ts';
 import type { ArgocdService } from './argocd-service.ts';

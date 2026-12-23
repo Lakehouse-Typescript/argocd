@@ -1,7 +1,7 @@
 /** The settings of a repo server, and the environment variables of the original for them. */
+import { type Environment, EnvironmentReader } from '../env.ts';
 import type { TrustPaths } from '../git/certs.ts';
 import { trustPathsFromEnv } from '../git/certs.ts';
-import { booleanFromEnv, durationFromEnv, type Environment, numberFromEnv } from '../git/env.ts';
 import { gpgHomeFromEnv, isGpgEnabled } from '../git/gpg.ts';
 import type { TokenSource } from '../git/tokens.ts';
 import { isQuantity, quantityValue } from '../kube/quantity.ts';
@@ -100,24 +100,25 @@ export const DEFAULT_LIMITS: SizeLimits = {
 
 /** Reads the settings that the original takes from environment variables. */
 export function repoServerOptionsFromEnv(env: Environment = process.env): RepoServerOptions {
+  const read = new EnvironmentReader(env);
   const server = (name: string): string => `ARGOCD_REPO_SERVER_${name}`;
-  const isOn = (name: string, fallback = false): boolean => booleanFromEnv(env, server(name), fallback);
+  const isOn = (name: string, fallback = false): boolean => read.boolean(server(name), fallback);
   const size = (name: string, fallback: number): number => sizeFromEnv(env, server(name), fallback);
   const layerTypes = listFromEnv(env, server('OCI_LAYER_MEDIA_TYPES'), ',');
   const userAgent = env['ARGOCD_HELM_USER_AGENT'];
   const askPassSocket = env['ARGOCD_ASK_PASS_SOCK'];
   const defaults = DEFAULT_LIMITS;
   return {
-    repoCacheExpirationMs: durationFromEnv(env, 'ARGOCD_REPO_CACHE_EXPIRATION', 24 * 60 * 60_000),
-    revisionCacheExpirationMs: durationFromEnv(env, 'ARGOCD_RECONCILIATION_TIMEOUT', 3 * 60_000),
-    revisionCacheLockTimeoutMs: durationFromEnv(env, 'ARGOCD_REVISION_CACHE_LOCK_TIMEOUT', 10_000),
+    repoCacheExpirationMs: read.duration('ARGOCD_REPO_CACHE_EXPIRATION', 24 * 60 * 60_000),
+    revisionCacheExpirationMs: read.duration('ARGOCD_RECONCILIATION_TIMEOUT', 3 * 60_000),
+    revisionCacheLockTimeoutMs: read.duration('ARGOCD_REVISION_CACHE_LOCK_TIMEOUT', 10_000),
     pause: {
-      afterFailures: numberFromEnv(env, 'ARGOCD_PAUSE_GEN_AFTER_FAILED_ATTEMPTS', 3),
-      minutes: numberFromEnv(env, 'ARGOCD_PAUSE_GEN_MINUTES', 60),
-      requests: numberFromEnv(env, 'ARGOCD_PAUSE_GEN_REQUESTS', 0),
+      afterFailures: read.integer('ARGOCD_PAUSE_GEN_AFTER_FAILED_ATTEMPTS', 3),
+      minutes: read.integer('ARGOCD_PAUSE_GEN_MINUTES', 60),
+      requests: read.integer('ARGOCD_PAUSE_GEN_REQUESTS', 0),
     },
-    parallelismLimit: numberFromEnv(env, server('PARALLELISM_LIMIT'), 0),
-    gitListLimit: numberFromEnv(env, 'ARGOCD_GIT_LS_REMOTE_PARALLELISM_LIMIT', 0),
+    parallelismLimit: read.integer(server('PARALLELISM_LIMIT'), 0),
+    gitListLimit: read.integer('ARGOCD_GIT_LS_REMOTE_PARALLELISM_LIMIT', 0),
     limits: {
       directoryManifests: size('MAX_COMBINED_DIRECTORY_MANIFESTS_SIZE', defaults.directoryManifests),
       streamedArchive: size('STREAMED_MANIFEST_MAX_TAR_SIZE', defaults.streamedArchive),
@@ -132,7 +133,7 @@ export function repoServerOptionsFromEnv(env: Environment = process.env): RepoSe
     },
     includeHiddenDirectories: isOn('INCLUDE_HIDDEN_DIRECTORIES'),
     allowOutOfBoundsSymlinks: isOn('ALLOW_OUT_OF_BOUNDS_SYMLINKS'),
-    submodules: booleanFromEnv(env, 'ARGOCD_GIT_MODULES_ENABLED', true),
+    submodules: read.boolean('ARGOCD_GIT_MODULES_ENABLED', true),
     builtInGitConfig: isOn('ENABLE_BUILTIN_GIT_CONFIG', true),
     ...(layerTypes.length > 0 ? { ociLayerMediaTypes: layerTypes } : {}),
     ...(userAgent ? { userAgent } : {}),

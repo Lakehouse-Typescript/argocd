@@ -1,8 +1,9 @@
 /** How the controller may talk to SCM providers. */
+
 import { X509Certificate } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import type { Environment } from '../../env.ts';
 import { errorMessage } from '../../errors.ts';
-import type { Environment } from '../../git/env.ts';
 import type { ProxySettings } from '../../git/proxy.ts';
 import type { TokenSource } from '../../git/tokens.ts';
 import type { Logger } from '../../log.ts';

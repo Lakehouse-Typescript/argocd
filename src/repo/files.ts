@@ -1,10 +1,11 @@
 /** Paths of the repo server: temporary directories, and checks that user paths stay inside a repository. */
 import { randomUUID } from 'node:crypto';
-import type { Dirent, Stats } from 'node:fs';
-import { lstat, readdir, readlink, realpath, stat } from 'node:fs/promises';
+import type { Dirent } from 'node:fs';
+import { readdir, readlink, realpath } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { throwIfAborted } from '../async.ts';
-import { ArgoError, errorMessage } from '../errors.ts';
+import { ArgoError } from '../errors.ts';
+import { fileError, isMissing, statIfExists } from '../files.ts';
 import { tryParseUrl } from '../git/url.ts';
 import { compareStrings } from '../json/index.ts';
 import type { Logger } from '../log.ts';
@@ -48,54 +49,6 @@ export class TempPaths {
     let result = text;
     for (const path of this.#paths.values()) result = result.replaceAll(path, '.');
     return result;
-  }
-}
-
-/** The code of a file system error, such as `ENOENT`, also when {@link fileError} made it. */
-export function fileErrorCode(error: unknown): string | undefined {
-  const source = error instanceof ArgoError ? error.cause : error;
-  if (source instanceof ArgoError || !(source instanceof Error) || !('code' in source)) return undefined;
-  return typeof source.code === 'string' ? source.code : undefined;
-}
-
-/** The text of a file system error as Go writes it: `open /a: no such file or directory`. */
-export function fileErrorText(error: unknown): string {
-  const message = errorMessage(error);
-  if (error instanceof ArgoError || fileErrorCode(error) === undefined) return message;
-  const [, reason, call, path] = /^[A-Z0-9]+: (.*?), (\w+)(?: '(.*)')?$/s.exec(message) ?? [];
-  if (reason === undefined) return message;
-  return `${call === 'scandir' ? 'open' : call}${path === undefined ? '' : ` ${path}`}: ${reason}`;
-}
-
-/** The error to throw for a file system error; other errors stay as they are. */
-export const fileError = (error: unknown): unknown =>
-  error instanceof ArgoError || fileErrorCode(error) === undefined
-    ? error
-    : new ArgoError('INTERNAL', fileErrorText(error), { cause: error });
-
-/** True when nothing exists at the path. */
-export const isMissing = (error: unknown): boolean => {
-  const code = fileErrorCode(error);
-  return code === 'ENOENT' || code === 'ENOTDIR';
-};
-
-/** Like `stat`, but `undefined` when there is nothing. */
-export async function statIfExists(path: string): Promise<Stats | undefined> {
-  try {
-    return await stat(path);
-  } catch (error) {
-    if (isMissing(error)) return undefined;
-    throw fileError(error);
-  }
-}
-
-/** Like `lstat`, but `undefined` when there is nothing. */
-export async function lstatIfExists(path: string): Promise<Stats | undefined> {
-  try {
-    return await lstat(path);
-  } catch (error) {
-    if (isMissing(error)) return undefined;
-    throw fileError(error);
   }
 }
 

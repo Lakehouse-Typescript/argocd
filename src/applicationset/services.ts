@@ -1,5 +1,5 @@
 /** Puts together what generators work with. */
-import type { Environment } from '../git/env.ts';
+import type { Environment } from '../env.ts';
 import { TokenSource } from '../git/tokens.ts';
 import { type Logger, silentLogger } from '../log.ts';
 import type { MetricsRegistry } from '../metrics/registry.ts';

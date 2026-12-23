@@ -1,7 +1,8 @@
 /** Single sign-on as it is configured at the moment. */
+
 import { createDexProxy, type DexConnection, type SharedCache, SsoClient } from '../auth/index.ts';
+import type { Environment } from '../env.ts';
 import { errorMessage } from '../errors.ts';
-import type { Environment } from '../git/env.ts';
 import type { Logger } from '../log.ts';
 import { forbidCaching, type HttpHandler, respondText } from '../rpc/index.ts';
 import type { ServerSettings, SettingsManager } from '../settings/index.ts';

@@ -4,9 +4,9 @@ import { mkdir, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import type { Environment } from '../env.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
+import { pathError, writePrivateFile } from '../files.ts';
 import { isObject, type JsonObject, withoutEmpty } from '../json/index.ts';
 import { parseYaml, stringifyYaml } from '../yaml/index.ts';
-import { fileError, writePrivateFile } from './files.ts';
 
 /** How to reach a server. The names are those of the file. */
 export interface ServerEntry {
@@ -256,7 +256,7 @@ function parseFile(path: string): LocalConfig {
   try {
     text = readFileSync(path, 'utf8');
   } catch (error) {
-    throw invalid(`failed to parse config file: ${fileError('open', path, error).message}`);
+    throw invalid(`failed to parse config file: ${pathError('open', path, error).message}`);
   }
   try {
     return LocalConfig.parse(text);

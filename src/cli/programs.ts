@@ -2,8 +2,8 @@
 import { type ChildProcess, type StdioOptions, spawn } from 'node:child_process';
 import { constants } from 'node:os';
 import { ArgoError } from '../errors.ts';
+import { pathError } from '../files.ts';
 import { quote } from '../gotemplate/strconv.ts';
-import { fileError } from './files.ts';
 import type { CliIo } from './io.ts';
 
 /** How a program has ended. */
@@ -59,7 +59,7 @@ function startError(file: string, error: Error): ArgoError {
   const options = { cause: error };
   if (code === 'ENOENT' && !file.includes('/'))
     return new ArgoError('NOT_FOUND', `exec: ${quote(file)}: executable file not found in $PATH`, options);
-  return fileError('fork/exec', file, error);
+  return pathError('fork/exec', file, error);
 }
 
 /** The program gets the terminal itself, so that editors work. Only tests have other streams. */

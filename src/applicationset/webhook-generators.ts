@@ -10,16 +10,16 @@ import { throwIfAborted } from '../async.ts';
 import { errorMessage } from '../errors.ts';
 import { equalsFold } from '../jsonnet/text.ts';
 import type { Logger } from '../log.ts';
-import { type GeneratorContext, nestedGenerator, plainParams } from './generators/index.ts';
-import { Renderer, renderGenerator } from './render.ts';
-import { type PullRequestEvent, parseRevision, type WebhookEvent } from './webhook-events.ts';
+import { type PullRequestEvent, parseRevision, type WebhookEvent } from '../webhook/events.ts';
 import {
   apiUrlTest,
   hostOf,
   isRevisionWanted,
   normalizeOciUrl,
   repositoryUrlTest,
-} from './webhook-targets.ts';
+} from '../webhook/targets.ts';
+import { type GeneratorContext, nestedGenerator, plainParams } from './generators/index.ts';
+import { Renderer, renderGenerator } from './render.ts';
 
 /** Says whether something has changed for a Git, OCI or pull request generator. */
 export type ChangeTest = (generator: Pick<ApplicationSetGenerator, 'git' | 'oci' | 'pullRequest'>) => boolean;

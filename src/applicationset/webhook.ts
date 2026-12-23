@@ -7,20 +7,18 @@ import { errorMessage } from '../errors.ts';
 import { type Logger, silentLogger } from '../log.ts';
 import type { WebhookSecrets } from '../settings/index.ts';
 import type { SettingsManager } from '../settings/manager.ts';
-import type { GeneratorServices } from './generators/index.ts';
+import type { WebhookEvent } from '../webhook/events.ts';
 import {
   isAzureDevOpsEvent,
   isGitHubEvent,
-  isGitHubPackageEvent,
   isGitLabEvent,
   parseAzureDevOpsEvent,
   parseGitHubEvent,
-  parseGitHubPackageEvent,
   parseGitLabEvent,
-  readWebhookRequest,
-  type WebhookEvent,
-  type WebhookRequest,
-} from './webhook-events.ts';
+} from '../webhook/providers.ts';
+import { isGitHubPackageEvent, parseGitHubPackageEvent } from '../webhook/registries.ts';
+import { readWebhookRequest, type WebhookRequest } from '../webhook/request.ts';
+import type { GeneratorServices } from './generators/index.ts';
 import { type ChangeTest, changeTest, isConcerned } from './webhook-generators.ts';
 
 /** Events that may wait. */

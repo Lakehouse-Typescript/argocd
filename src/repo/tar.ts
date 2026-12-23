@@ -10,10 +10,11 @@ import { pipeline } from 'node:stream/promises';
 import { createGunzip, createGzip } from 'node:zlib';
 import { throwIfAborted } from '../async.ts';
 import { ArgoError, wrapError } from '../errors.ts';
+import { fileErrorText, lstatIfExists } from '../files.ts';
 import { matchDoublestar } from '../git/doublestar.ts';
 import { matchPath } from '../glob/index.ts';
 import { quote } from '../gotemplate/strconv.ts';
-import { fileErrorText, lstatIfExists, walk } from './files.ts';
+import { walk } from './files.ts';
 
 const BLOCK = 512;
 /** Limit for names and other extra headers, which are kept in memory. */

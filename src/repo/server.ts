@@ -19,6 +19,7 @@ import {
   sourcesOf,
 } from '../application/index.ts';
 import { ArgoError, isArgoError, withContext } from '../errors.ts';
+import { fileErrorText } from '../files.ts';
 import { AskPassServer } from '../git/askpass.ts';
 import { type CredentialContext, credentialContext } from '../git/creds.ts';
 import { GpgKeyring, gpgHomeFromEnv } from '../git/gpg.ts';
@@ -34,7 +35,7 @@ import { describeSource } from './app-details.ts';
 import { MemoryCache } from './cache.ts';
 import { type Checkout, type CheckoutRequest, SourceCheckout } from './checkout.ts';
 import { RepositoryContents, requireRepo } from './contents.ts';
-import { AppPathMissingError, fileErrorText } from './files.ts';
+import { AppPathMissingError } from './files.ts';
 import { discoverApplications, type GenerateContext, generateManifests } from './generate.ts';
 import { GitRepositories } from './git-repositories.ts';
 import { chartDetails, isHelmOciRepo } from './helm-repository.ts';

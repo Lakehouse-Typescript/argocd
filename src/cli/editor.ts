@@ -3,11 +3,11 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { errorMessage } from '../errors.ts';
+import { splitWords } from '../shell-words.ts';
 import { stringifyYaml } from '../yaml/index.ts';
 import type { Cli } from './cli.ts';
 import { GENERIC_ERROR } from './exit.ts';
 import { runProgram } from './programs.ts';
-import { splitWords } from './shell-words.ts';
 
 const INSTRUCTIONS = `# Please edit the object below. Lines beginning with a '#' will be ignored,
 # and an empty file will abort the edit. If an error occurs while saving this file will be

@@ -259,22 +259,3 @@ const unescapeHtml = (sequence: string, angle?: string, ampersand?: string): str
   if (ampersand) return '&';
   return angle ? (angle === 'c' ? '<' : '>') : sequence;
 };
-
-/** Adds line breaks to JSON like `json.MarshalIndent`, without changing the order of the keys. */
-export function indentJson(json: string): string {
-  let depth = 0;
-  const newLine = (): string => `\n${'  '.repeat(depth)}`;
-  // Strings are matched as a whole, so that the other characters are always syntax.
-  return json.replace(/"(?:[^"\\]|\\.)*"|\{\}|\[\]|[{}[\],:]/g, (token) => {
-    if (token === '{' || token === '[') {
-      depth++;
-      return token + newLine();
-    }
-    if (token === '}' || token === ']') {
-      depth--;
-      return newLine() + token;
-    }
-    if (token === ',') return token + newLine();
-    return token === ':' ? ': ' : token;
-  });
-}

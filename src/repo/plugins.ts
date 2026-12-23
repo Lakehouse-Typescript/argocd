@@ -2,12 +2,13 @@
 import { join, resolve } from 'node:path';
 import { throwIfAborted } from '../async.ts';
 import { ArgoError } from '../errors.ts';
+import { fileErrorText } from '../files.ts';
 import type { GitCredentials } from '../git/creds.ts';
 import { quote } from '../gotemplate/strconv.ts';
 import type { JsonObject } from '../json/index.ts';
 import type { Logger } from '../log.ts';
 import { causeText, wrapCause } from '../settings/status-error.ts';
-import { fileErrorText, isInside } from './files.ts';
+import { isInside } from './files.ts';
 import { parseManifests } from './manifests.ts';
 import { listSockets, PluginClient, packForPlugin } from './plugin-client.ts';
 

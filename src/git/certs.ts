@@ -3,14 +3,15 @@
  * (`argocd-ssh-known-hosts-cm`). The tools need files, so both are read from the directories where the config maps
  * are mounted, or written to a directory with {@link writeTrustData}.
  */
+
 import { createHash, X509Certificate } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { isIPv6 } from 'node:net';
 import { join, resolve } from 'node:path';
+import type { Environment } from '../env.ts';
 import { ArgoError } from '../errors.ts';
 import { matchPath } from '../glob/index.ts';
 import { hostname } from '../gotemplate/url.ts';
-import type { Environment } from './env.ts';
 import { isSshUrl, tryParseUrl } from './url.ts';
 
 const BEGIN_CERTIFICATE = '-----BEGIN CERTIFICATE-----';

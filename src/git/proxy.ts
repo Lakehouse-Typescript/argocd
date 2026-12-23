@@ -1,6 +1,7 @@
 /** Selects the proxy for a request like Go's `httpproxy` package: from a repository secret or the environment. */
+
 import { BlockList, isIP } from 'node:net';
-import type { Environment } from './env.ts';
+import type { Environment } from '../env.ts';
 
 /** Proxy settings of a repository. */
 export interface ProxySettings {

@@ -3,8 +3,9 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, mkdtemp, rename, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ArgoError } from '../errors.ts';
+import { fileError, statIfExists } from '../files.ts';
 import { KeyedMutex } from '../locks.ts';
-import { fileError, statIfExists, TempPaths } from './files.ts';
+import { TempPaths } from './files.ts';
 
 /** How the directories of package caches start. */
 export const PACKAGES_PREFIX = 'packages-';

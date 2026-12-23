@@ -1,11 +1,12 @@
 /** The GnuPG keyring that holds the public keys for checking the signatures of commits and tags. */
+
 import { mkdtemp, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import type { GnuPGPublicKey } from '../api/types.ts';
+import type { Environment } from '../env.ts';
 import { ArgoError } from '../errors.ts';
 import { type Logger, silentLogger } from '../log.ts';
-import type { Environment } from './env.ts';
 import { runCommand } from './exec.ts';
 
 /** Marks a keyring that was created by Argo CD, and that may be deleted by it. */

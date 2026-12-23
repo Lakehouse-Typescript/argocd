@@ -1,9 +1,9 @@
 /** The commit server: an own process or a part of another one that may push to the repositories with manifests. */
+import type { Environment } from '../env.ts';
 import { ArgoError } from '../errors.ts';
 import { AskPassServer } from '../git/askpass.ts';
 import { type TrustPaths, trustPathsFromEnv } from '../git/certs.ts';
 import { credentialContext } from '../git/creds.ts';
-import type { Environment } from '../git/env.ts';
 import { gpgHomeFromEnv } from '../git/gpg.ts';
 import type { TokenSource } from '../git/tokens.ts';
 import { type Logger, silentLogger } from '../log.ts';

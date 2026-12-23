@@ -1,8 +1,8 @@
 /** Tokens of Azure (Entra ID) for applications and for managed identities. */
 import { retry } from '../async.ts';
-import { readUserFile } from '../cli/files.ts';
 import type { Environment } from '../env.ts';
 import { ArgoError, isArgoError, withContext } from '../errors.ts';
+import { readUserFile } from '../files.ts';
 import { type CloudSend, DIRECT, sendCloudRequest } from './http.ts';
 import { type AccessToken, readToken, requestOAuthToken, type TokenRequestOptions } from './oauth.ts';
 

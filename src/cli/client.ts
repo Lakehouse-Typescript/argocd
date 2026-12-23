@@ -5,6 +5,7 @@ import { createSecureContext } from 'node:tls';
 import { sleep } from '../async.ts';
 import { EnvironmentReader } from '../env.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
+import { pathError } from '../files.ts';
 import {
   type ClientExtra,
   Metadata,
@@ -18,7 +19,6 @@ import { ARGO_CD_VERSION } from '../version.ts';
 import type { Cli } from './cli.ts';
 import { addressProblem, dial, type TlsSettings } from './dial.ts';
 import { FatalError } from './exit.ts';
-import { fileError } from './files.ts';
 import { type LocalConfig, readLocalConfig, type ServerEntry } from './local-config.ts';
 
 /** What decides how to connect. The defaults come from the flags. */
@@ -300,7 +300,7 @@ const readPem = async (cli: Cli, path: string): Promise<string> => {
   try {
     return await readFile(cli.path(path), 'utf8');
   } catch (error) {
-    throw fileError('open', path, error);
+    throw pathError('open', path, error);
   }
 };
 

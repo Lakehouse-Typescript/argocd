@@ -1,16 +1,18 @@
 /** The clones of the repo server: where they are, who may use them, and what is checked out. */
+
 import { chmod, mkdir, readdir, readFile, rm } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import type { Repository } from '../api/types.ts';
 import { mapConcurrent } from '../async.ts';
+import type { Environment } from '../env.ts';
+import { fileErrorText, isMissing } from '../files.ts';
 import { GitClient } from '../git/client.ts';
 import { type CredentialContext, gitCredentials, isInsecure, proxyOf } from '../git/creds.ts';
-import type { Environment } from '../git/env.ts';
 import { normalizeGitUrl } from '../git/url.ts';
 import { KeyedMutex, type Semaphore } from '../locks.ts';
 import type { Logger } from '../log.ts';
 import { causeText, StatusError } from '../settings/status-error.ts';
-import { fileErrorText, findEscapingLink, isMissing, TempPaths } from './files.ts';
+import { findEscapingLink, TempPaths } from './files.ts';
 import type { RepoMetrics } from './metrics.ts';
 import { PACKAGES_PREFIX } from './packages.ts';
 import type { RepoCache } from './repo-cache.ts';

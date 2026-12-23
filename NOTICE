@@ -9,6 +9,9 @@ Files copied, generated or ported from works under the Apache License 2.0
 - assets/lua-scripts.json: the Lua health checks and resource actions of Argo CD v3.6.7, Copyright The Argo Authors
 - assets/swagger.json.gz (the description of the API) and the drawing and the logo of the status badges in src/badge:
   from Argo CD v3.6.7, Copyright The Argo Authors
+- assets/installation.json.gz (custom resource definitions and default settings) and the help texts of the programs:
+  from Argo CD v3.6.7, Copyright The Argo Authors
+- the scripts for the completion of shells in src/cli/completion: from Cobra, Copyright 2013-2023 The Cobra Authors
 - src/api/types.ts: generated from the API types of Argo CD v3.6.7, Copyright The Argo Authors
 - assets/kubernetes-types.json and assets/kubernetes-smd-schema.json.gz: generated from the API types of Kubernetes
   v1.37, Copyright The Kubernetes Authors
@@ -58,6 +61,7 @@ Files ported from works under the MIT License
 - src/jq/timefmt.ts, from timefmt-go: Copyright (c) 2020-2025 itchyny
 - src/expr, from expr: Copyright (c) 2018 Anton Medvedev
 - the scanner, the parser and the emitter in src/yaml, from LibYAML: Copyright (c) 2006 Kirill Simonov
+- dist/ui of the published package contains Preact: Copyright (c) 2015-present Jason Miller
 - test/fixtures/jq/jq.jsonl, from the tests of jq: Copyright (C) 2012 Stephen Dolan
 
   The MIT License (MIT)

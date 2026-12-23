@@ -1,6 +1,7 @@
 /** Temporary keys for a role from the AWS Security Token Service (STS). */
-import { readUserFile } from '../cli/files.ts';
+
 import { ArgoError, withContext } from '../errors.ts';
+import { readUserFile } from '../files.ts';
 import { type AwsService, awsEndpoint, type EndpointSettings } from './aws-endpoint.ts';
 import { postToAws, xmlText } from './aws-request.ts';
 import type { AwsCredentials } from './aws-signature.ts';

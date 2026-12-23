@@ -1,12 +1,14 @@
 /** Commits hydrated manifests: what the commit server of the original does for a request. */
+
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Repository } from '../api/types.ts';
+import type { Environment } from '../env.ts';
 import { ArgoError, errorMessage, isArgoError, withContext, wrapError } from '../errors.ts';
+import { fileErrorText } from '../files.ts';
 import { GitClient, type GitClientOptions } from '../git/client.ts';
 import { type CredentialContext, gitCredentials, isInsecure, proxyOf } from '../git/creds.ts';
-import type { Environment } from '../git/env.ts';
 import { CommandError, type CommandOptions, type Redactor, redactSecrets } from '../git/exec.ts';
 import { passwordOf, withoutPassword } from '../git/public-url.ts';
 import { GitPublisher } from '../git/publisher.ts';
@@ -15,7 +17,6 @@ import { quote } from '../gotemplate/strconv.ts';
 import { isObject, own, stringifyJson } from '../json/index.ts';
 import { KeyedMutex } from '../locks.ts';
 import { type Logger, silentLogger } from '../log.ts';
-import { fileErrorText } from '../repo/files.ts';
 import { writeForPaths } from './files.ts';
 import { jsonError, jsonTypeError } from './json-error.ts';
 import { hydrationMetadata } from './metadata.ts';

@@ -4,6 +4,7 @@ import { stat } from 'node:fs/promises';
 import type { Application } from '../../../api/types.ts';
 import { instanceName, MANIFEST_GENERATE_PATHS_ANNOTATION, sourceOf } from '../../../application/index.ts';
 import { ArgoError, wrapError } from '../../../errors.ts';
+import { pathError } from '../../../files.ts';
 import type { CredentialStore } from '../../../git/askpass.ts';
 import { quote } from '../../../gotemplate/strconv.ts';
 import { withoutEmpty } from '../../../json/index.ts';
@@ -11,7 +12,6 @@ import { annotationOf, gvkOf, type KubernetesObject, nameOf, namespaceOf } from 
 import type { messages } from '../../../rpc/index.ts';
 import type { Cli } from '../../cli.ts';
 import type { ApiClient } from '../../client.ts';
-import { fileError } from '../../files.ts';
 import { type AppName, appService } from './common.ts';
 import { isSecret, objectsOf } from './objects.ts';
 
@@ -98,7 +98,7 @@ async function checkDirectory(cli: Cli, directory: string): Promise<void> {
   } catch (error) {
     throw wrapError(
       `failed to compress files: error creating app tgz file: error inspecting srcPath ${quote(directory)}`,
-      fileError('stat', directory, error),
+      pathError('stat', directory, error),
     );
   }
 }

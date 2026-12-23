@@ -1,4 +1,5 @@
 /** The API server of Argo CD: gRPC, REST and the web user interface on one port. */
+
 import { constants } from 'node:fs';
 import { access as accessFile } from 'node:fs/promises';
 import type { ServerResponse } from 'node:http';
@@ -9,8 +10,8 @@ import { Authenticator, type Claims, createLoginLimiter, type DexConnection } fr
 import { createBadgeHandler } from '../badge/index.ts';
 import type { OpenCache } from '../cache/index.ts';
 import type { KubeClient } from '../cluster/client.ts';
+import type { Environment } from '../env.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
-import type { Environment } from '../git/env.ts';
 import { type Logger, silentLogger } from '../log.ts';
 import { MetricsServer } from '../metrics/server.ts';
 import type { RepoService } from '../repo/types.ts';

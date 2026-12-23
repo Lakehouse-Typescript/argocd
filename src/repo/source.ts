@@ -3,10 +3,10 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { ApplicationSource, ApplicationSourceHelm } from '../api/types.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
+import { statIfExists } from '../files.ts';
 import { cloneJson, isObject } from '../json/index.ts';
 import { applyMergePatch } from '../json/patch.ts';
 import { parseYaml, stringifyYaml } from '../yaml/index.ts';
-import { statIfExists } from './files.ts';
 import { decodeSource } from './source-shape.ts';
 
 /** How the manifests of a source are generated. */
