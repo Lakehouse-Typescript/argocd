@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "ES2024.Collection", "ESNext.Disposable", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact"
+  },
+  "include": ["src/ui/**/*.ts", "src/ui/**/*.tsx", "test/ui/support/page-checks.tsx", "scripts/build-ui.ts"]
+}

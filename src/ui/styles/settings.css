@@ -1,0 +1,122 @@
+.sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.sections li {
+  display: grid;
+}
+.section-link {
+  display: flex;
+  gap: 14px;
+  color: var(--text);
+  text-decoration: none;
+}
+.section-link:hover {
+  border-color: var(--accent);
+}
+.section-link .icon {
+  flex: none;
+  margin-top: 1px;
+  color: var(--accent);
+}
+.section-link > span {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+.section-choice {
+  margin-bottom: 12px;
+}
+.section-part {
+  margin-top: 32px;
+}
+.section-hint {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.card > h2 {
+  margin-bottom: 10px;
+}
+.failures {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.failures li {
+  display: grid;
+  padding-left: 12px;
+  border-left: 3px solid var(--bad);
+}
+.tokens li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.token {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.row-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+.toolbar-wrapping {
+  flex-wrap: wrap;
+}
+.toolbar-wrapping .search-field {
+  flex: 1 1 240px;
+}
+.result-count {
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+@media (min-width: 761px) {
+  .table .column-count,
+  .table .column-short,
+  .table .column-now,
+  .table .column-manual {
+    width: 110px;
+  }
+  .table .column-health,
+  .table .column-sync,
+  .table .column-state,
+  .table .column-created,
+  .table .column-windows,
+  .table .column-step {
+    width: 140px;
+  }
+  .table .column-project {
+    width: 150px;
+  }
+  .table .column-kind,
+  .table .column-destinations,
+  .table .column-generators {
+    width: 180px;
+  }
+  .table-projects .column-count {
+    width: 220px;
+  }
+  .table-projects .column-destinations {
+    width: 260px;
+  }
+  .table-windows .column-role-actions {
+    width: 92px;
+  }
+}
+@media (max-width: 760px) {
+  /* The head of the table is hidden, and these values say little without it. */
+  :is(.column-count, .column-short, .column-windows, .column-now, .column-manual, .column-kind)[data-label],
+  :is(.column-project, .column-generators, .column-destinations, .column-created)[data-label] {
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  :is(.column-count, .column-short, .column-windows, .column-now, .column-manual, .column-kind)::before,
+  :is(.column-project, .column-generators, .column-destinations, .column-created)::before {
+    content: attr(data-label) ": ";
+  }
+}

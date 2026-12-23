@@ -35,8 +35,9 @@
   "sideEffects": false,
   "scripts": {
     "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
-    "build": "npm run clean && tsc -p tsconfig.build.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "npm run clean && tsc -p tsconfig.build.json && npm run build:ui",
+    "build:ui": "node scripts/build-ui.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.ui.json --noEmit",
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "node --test --test-reporter=dot \"test/**/*.test.ts\"",

@@ -1,0 +1,59 @@
+/* Colours are pairs for the light and the dark theme. Every text colour has a contrast of at least 4.5 to every
+   surface that it is used on; test/ui/browser.test.ts measures it. */
+:root {
+  color-scheme: light dark;
+  --canvas: light-dark(#f5f6f8, #0f1317);
+  --surface: light-dark(#ffffff, #171c22);
+  --surface-2: light-dark(#eef0f4, #212830);
+  --surface-3: light-dark(#e2e6ec, #2b343e);
+  --border: light-dark(#d5dae1, #2f3943);
+  --border-strong: light-dark(#7d8896, #75828f);
+  --text: light-dark(#1a2230, #e5eaf0);
+  --muted: light-dark(#525e6d, #a3b0bd);
+  --accent: light-dark(#22539f, #8ab8ff);
+  --accent-surface: light-dark(#e6eefb, #1d2c44);
+  --on-accent: light-dark(#ffffff, #0d1b30);
+
+  --good: light-dark(#1a6f3f, #63d093);
+  --moving: light-dark(#0a6577, #5fcbdf);
+  --attention: light-dark(#8a5000, #f1b655);
+  --bad: light-dark(#ad231b, #ff9288);
+  --paused: light-dark(#62469a, #bda7ed);
+  --neutral: light-dark(#525e6d, #a3b0bd);
+
+  --added: light-dark(#def3e4, #143625);
+  --added-strong: light-dark(#a9dfba, #22623f);
+  --removed: light-dark(#fce6e4, #44201f);
+  --removed-strong: light-dark(#f6bab5, #7a3431);
+
+  --shadow: 0 6px 24px light-dark(rgb(20 30 50 / 18%), rgb(0 0 0 / 55%));
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --radius: 6px;
+  --control: 32px;
+  --navigation: 212px;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+.tone-good {
+  --tone: var(--good);
+}
+.tone-moving {
+  --tone: var(--moving);
+}
+.tone-attention {
+  --tone: var(--attention);
+}
+.tone-bad {
+  --tone: var(--bad);
+}
+.tone-paused {
+  --tone: var(--paused);
+}
+.tone-neutral {
+  --tone: var(--neutral);
+}

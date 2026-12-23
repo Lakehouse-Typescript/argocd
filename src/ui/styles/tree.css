@@ -1,0 +1,175 @@
+.graph {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle, light-dark(#dde1e8, #232c35) 1px, transparent 1px) 0 0 / 22px 22px var(--canvas);
+  overflow: hidden;
+}
+.graph-scroller {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+}
+.graph-scroller.is-dragged {
+  cursor: grabbing;
+  user-select: none;
+}
+.graph-canvas {
+  position: absolute;
+  transform-origin: 0 0;
+}
+.graph-size {
+  position: relative;
+}
+.graph-tools {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.zoom-level {
+  min-width: 52px;
+  height: 32px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.graph-lines {
+  position: absolute;
+  overflow: visible;
+  fill: none;
+  stroke: light-dark(#a3adb9, #536170);
+  stroke-width: 1.4;
+}
+.box-place {
+  position: absolute;
+  width: 236px;
+  height: 52px;
+}
+.box {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 100%;
+  padding: 0 12px 0 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  overflow: hidden;
+  cursor: pointer;
+}
+.box:hover {
+  border-color: var(--border-strong);
+}
+.box.is-selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.box-kind {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: stretch;
+  width: 50px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font: 600 11.5px / 1 var(--mono);
+  border-right: 1px solid var(--border);
+}
+.box-text {
+  display: grid;
+  flex: 1;
+  gap: 1px;
+  min-width: 0;
+}
+.box-name,
+.box-extra {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.box-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+.box-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.box-word {
+  color: var(--text);
+}
+.box-info .status-mark:not(:first-child) {
+  margin-left: 4px;
+}
+.box-extra {
+  margin-left: 4px;
+}
+.edge-Degraded .box-kind {
+  background: var(--bad);
+  color: var(--on-accent);
+}
+.edge-Missing .box-kind {
+  background: color-mix(in srgb, var(--attention) 20%, var(--surface));
+  color: var(--attention);
+}
+.box-root {
+  border-color: var(--border-strong);
+}
+.box-root .box-kind {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.box-group {
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+.is-orphan {
+  border-style: dotted;
+  border-color: var(--border-strong);
+}
+.box-fold {
+  position: absolute;
+  top: 14px;
+  right: -12px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 600 11px / 1 var(--font);
+  cursor: pointer;
+}
+.box-fold:hover {
+  background: var(--accent-surface);
+  color: var(--accent);
+}
+@media (max-width: 760px) {
+  .graph {
+    flex: none;
+    height: 70dvh;
+  }
+}
