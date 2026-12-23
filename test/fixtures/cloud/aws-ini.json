@@ -1,0 +1,272 @@
+[
+ {
+  "name": "arn_profile",
+  "text": "[arn:aws:sts::1234:assumed-role/My-Role/session-name]\nregion = \"foo-region\"\narn = arn:aws:sts::1234:assumed-role/My-Role/session-name\n",
+  "expected": {
+   "arn:aws:sts::1234:assumed-role/My-Role/session-name": {
+    "region": "foo-region",
+    "arn": "arn:aws:sts::1234:assumed-role/My-Role/session-name"
+   }
+  }
+ },
+ {
+  "name": "array_profile",
+  "text": "[ foo ]\nbar = \"one\",\"two\", \"three\"\nbaz = 123\nqux =\n\tmoo = 123,456\n\tcow = 1\n\tmilk = 123,456\nzed = \"zee\"\n",
+  "expected": {
+   "foo": {
+    "baz": "123",
+    "zed": "zee"
+   }
+  }
+ },
+ {
+  "name": "base_numbers_profile",
+  "text": "[ default ]\nbinary=0b1001\noctal=0o107\nten=12\nhex=0xAFB1\nhex2=0xafb1\ncolor=970b00\n",
+  "expected": {
+   "default": {
+    "binary": "0b1001",
+    "octal": "0o107",
+    "ten": "12",
+    "hex": "0xAFB1",
+    "hex2": "0xafb1",
+    "color": "970b00"
+   }
+  }
+ },
+ {
+  "name": "commented_profile",
+  "text": "# comment here\n[ default ]\nregion = \"foo-region\" # another comment\noutput = json # comment again\nbar = 123 ; comment with semi-colon\n",
+  "expected": {
+   "default": {
+    "region": "foo-region",
+    "output": "json",
+    "bar": "123"
+   }
+  }
+ },
+ {
+  "name": "comments",
+  "text": "[profile comments];comment\na = foo#notcomment\nb = foo;notcomment\nc = foo#\nd = foo;\ne = foo bar \t # comment\nf = foo \t bar ; comment\ng = foo\t\t# comment\nh = foo\t\t; comment\ni = # comment\nj = ; comment\nk = foo # ; comment\nl = foo ; # comment\nm = foo\t\t\nn = foo #\no = foo ;\n",
+  "expected": {
+   "profile comments": {
+    "a": "foo#notcomment",
+    "b": "foo;notcomment",
+    "c": "foo#",
+    "d": "foo;",
+    "e": "foo bar",
+    "f": "foo \t bar",
+    "g": "foo",
+    "h": "foo",
+    "i": "",
+    "j": "",
+    "k": "foo",
+    "l": "foo",
+    "m": "foo",
+    "n": "foo",
+    "o": "foo"
+   }
+  }
+ },
+ {
+  "name": "empty_profile",
+  "text": "[ default ]\n",
+  "expected": {
+   "default": {}
+  }
+ },
+ {
+  "name": "empty_values",
+  "text": "[foo]\naws_access_key_id =\naws_secret_access_key =\naws_session_token =\n[bar]\naws_access_key_id = valid\naws_secret_access_key = valid\naws_session_token = valid\n[baz]\naws_access_key_id = valid\naws_secret_access_key = valid\naws_session_token = valid",
+  "expected": {
+   "foo": {},
+   "bar": {
+    "aws_access_key_id": "valid",
+    "aws_secret_access_key": "valid",
+    "aws_session_token": "valid"
+   },
+   "baz": {
+    "aws_access_key_id": "valid",
+    "aws_secret_access_key": "valid",
+    "aws_session_token": "valid"
+   }
+  }
+ },
+ {
+  "name": "exponent_profile",
+  "text": "[ default ]\nexponent = 1e4\nexponent_2 = 1E-4\nexponent_should_be_string = 0x1ob\n",
+  "expected": {
+   "default": {
+    "exponent": "1e4",
+    "exponent_2": "1E-4",
+    "exponent_should_be_string": "0x1ob"
+   }
+  }
+ },
+ {
+  "name": "global_values_profile",
+  "text": "foo=bar\n[default]\nfoo=bar\n",
+  "expected": {
+   "default": {
+    "foo": "bar"
+   }
+  }
+ },
+ {
+  "name": "issue_2253",
+  "text": "[default]\nlarge_number = 1234567890123456789012345678901234567890\n",
+  "expected": {
+   "default": {
+    "large_number": "1234567890123456789012345678901234567890"
+   }
+  }
+ },
+ {
+  "name": "issue_259",
+  "text": "[foo-profile]\naws_access_key_id        = accesskey\naws_secret_access_key    = secret\naws_session_token        = token\naws_security_token       = sectoken\nx_principal_arn          = arn:aws:sts::myarn\nx_security_token_expires = time\n",
+  "expected": {
+   "foo-profile": {
+    "aws_access_key_id": "accesskey",
+    "aws_secret_access_key": "secret",
+    "aws_session_token": "token",
+    "aws_security_token": "sectoken",
+    "x_principal_arn": "arn:aws:sts::myarn",
+    "x_security_token_expires": "time"
+   }
+  }
+ },
+ {
+  "name": "mixed_case_keys",
+  "text": "[with_mixed_case_keys]\nsTring_Value = secret\niNt_Value = 60\nflOAt_Value = 12.3\n",
+  "expected": {
+   "with_mixed_case_keys": {
+    "int_value": "60",
+    "string_value": "secret",
+    "float_value": "12.3"
+   }
+  }
+ },
+ {
+  "name": "nested_fields",
+  "text": "[foo]\naws_access_key_id =\n  aws_secret_access_key = valid;comment\n  aws_secret_access_key2 = valid2\naws_session_token = valid\n  [bar]\n  aws_access_key_id = valid ; comment\n  aws_secret_access_key = valid\n  aws_session_token = valid\nnot_nested = i\nmp =\n  a = b\n  b=c\n[baz]\n    aws_access_key_id =\n    aws_secret_access_key = valid\naws_session_token = valid\n",
+  "expected": {
+   "foo": {
+    "aws_access_key_id": "map[aws_secret_access_key:valid;comment aws_secret_access_key2:valid2]",
+    "aws_session_token": "valid"
+   },
+   "bar": {
+    "aws_access_key_id": "valid",
+    "aws_secret_access_key": "valid",
+    "aws_session_token": "valid",
+    "not_nested": "i",
+    "mp": "map[a:b b:c]"
+   },
+   "baz": {
+    "aws_access_key_id": "map[aws_secret_access_key:valid]",
+    "aws_session_token": "valid"
+   }
+  }
+ },
+ {
+  "name": "number_lhs_expr",
+  "text": "[default]\n123 = 456.456\n",
+  "expected": {
+   "default": {
+    "123": "456.456"
+   }
+  }
+ },
+ {
+  "name": "op_sep_in_values",
+  "text": "[case1]\nsepInValue = =:[foo]]bar[\nkey:= value1\n\n[case2]\nsepInValue==:[foo]]bar[\nkey = value2\n\n[case3]\nsepInValue = []\nkey== value3\n\n[case4]\nsepInValue = [value] x=a\nkey:=value4\n\n[case5]\nkey : value5\n\n[case6]\ns3 =\n    [nested6]\n    key = valuen6\nkey :=value6\n\n[case7]\ns3 =\nkey :value7\n[sub7]\nkey ==values7\n",
+  "expected": {
+   "case1": {
+    "sepinvalue": "=:[foo]]bar[",
+    "key": "= value1"
+   },
+   "case2": {
+    "sepinvalue": "=:[foo]]bar[",
+    "key": "value2"
+   },
+   "case3": {
+    "sepinvalue": "[]",
+    "key": "= value3"
+   },
+   "case4": {
+    "sepinvalue": "[value] x=a",
+    "key": "=value4"
+   },
+   "case5": {
+    "key": "value5"
+   },
+   "case6": {
+    "s3": ""
+   },
+   "nested6": {
+    "key": "=value6"
+   },
+   "case7": {
+    "s3": "",
+    "key": "value7"
+   },
+   "sub7": {
+    "key": "=values7"
+   }
+  }
+ },
+ {
+  "name": "profile_name",
+  "text": "[ profile foo ]\nbar = baz\n",
+  "expected": {
+   "profile foo": {
+    "bar": "baz"
+   }
+  }
+ },
+ {
+  "name": "sections_profile",
+  "text": "[ default ]\nregion = \"foo-region\"\noutput = json\n\n[ foo ]\nbar = baz\n[bar]\nbaz=qux\n",
+  "expected": {
+   "default": {
+    "region": "foo-region",
+    "output": "json"
+   },
+   "foo": {
+    "bar": "baz"
+   },
+   "bar": {
+    "baz": "qux"
+   }
+  }
+ },
+ {
+  "name": "simple_profile",
+  "text": "[ default ]\nregion = \"foo-region\"\noutput = json\nfoo = bar = baz\nbar = baz qux\n",
+  "expected": {
+   "default": {
+    "output": "json",
+    "region": "foo-region",
+    "foo": "bar = baz",
+    "bar": "baz qux"
+   }
+  }
+ },
+ {
+  "name": "space_lhs",
+  "text": "[ hyphen-profile-name ]\naws region = \"foo-region\"\n",
+  "expected": {
+   "hyphen-profile-name": {
+    "aws region": "foo-region"
+   }
+  }
+ },
+ {
+  "name": "utf_8_profile",
+  "text": "[ ʃʉʍΡιξ ]\nϰϪϧ = Ϯϴϖ\nϝϧ = \"ϟΞ΅\"\n",
+  "expected": {
+   "ʃʉʍΡιξ": {
+    "ϰϫϧ": "Ϯϴϖ",
+    "ϝϧ": "ϟΞ΅"
+   }
+  }
+ }
+]

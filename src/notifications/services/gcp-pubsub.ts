@@ -1,10 +1,8 @@
 /** Messages for a topic of Google Cloud Pub/Sub. The recipient is the topic, by default the one of the settings. */
-import { readFile } from 'node:fs/promises';
-import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { GoogleCredentials, type MetadataAnswer } from '../../cloud/google.ts';
 import { ArgoError } from '../../errors.ts';
-import { TokenSource } from '../../git/tokens.ts';
-import { decodeJson, integer, struct, text } from '../../settings/go-decode.ts';
+import type { HttpRequest } from '../../git/http.ts';
+import { decodeJson, struct, text } from '../../settings/go-decode.ts';
 import { goMap, goString, goStruct, optional, orderedJson } from '../go-types.ts';
 import { bearer, type Header, type HttpResponse, JSON_CONTENT } from '../http.ts';
 import type { Notification } from './notification.ts';
@@ -48,7 +46,8 @@ export const gcpPubsub = serviceFactory(options, (settings, context) => {
   const { topic: defaultTopic = '', project = '', keyFile } = settings;
   const emulator = env['PUBSUB_EMULATOR_HOST'];
   const serviceUrl = emulator ? `http://${emulator}` : `https://${DEFAULT_HOST}`;
-  const credentials = new GoogleCredentials(context, keyFile);
+  const sendToMetadata = (request: HttpRequest): Promise<MetadataAnswer> => askMetadata(request, context);
+  const credentials = new GoogleCredentials({ env, keyFile, sendToMetadata });
   return {
     async send({ message = '', gcppubsub }, { recipient }, signal) {
       if (project === '') throw new ArgoError('CONFIG_INVALID', 'pubsub: projectID string is empty');
@@ -57,7 +56,7 @@ export const gcpPubsub = serviceFactory(options, (settings, context) => {
         throw new ArgoError('INVALID_ARGUMENT', 'pubsub: the name of the topic is not valid');
       }
       const headers: Header[] = [JSON_CONTENT];
-      if (!emulator) headers.push(bearer(await credentials.token(signal)));
+      if (!emulator) headers.push(bearer((await credentials.token(signal)).token));
       const data = Buffer.from(message).toString('base64') || undefined;
       const attributes = gcppubsub?.attributes?.size ? Object.fromEntries(gcppubsub.attributes) : undefined;
       const { response, error } = await sendWithRetries(
@@ -94,43 +93,12 @@ function requestError({ status, body }: HttpResponse): ArgoError {
   return new ArgoError('UNAVAILABLE', `rpc error: code = ${code} desc = ${description}`);
 }
 
-const tokenAnswer = struct('Token', { access_token: text, expires_in: integer });
-
-/** Finds the identity of the service: a key file, the default credentials of gcloud or the ones of the pod. */
-class GoogleCredentials {
-  readonly #context: ServiceContext;
-  readonly #keyFile: string | undefined;
-  readonly #tokens: TokenSource;
-  #podToken: { value: string; expiresAt: number } | undefined;
-
-  constructor(context: ServiceContext, keyFile: string | undefined) {
-    this.#context = context;
-    this.#keyFile = keyFile;
-    this.#tokens = new TokenSource({ env: context.http.env, logger: context.logger });
-  }
-
-  async token(signal: AbortSignal): Promise<string> {
-    const file = this.#keyFile || this.#context.http.env['GOOGLE_APPLICATION_CREDENTIALS'];
-    if (file) return this.#tokens.googleCloud(await readFile(file, 'utf8'), signal);
-    const known = join(homedir(), '.config/gcloud/application_default_credentials.json');
-    const text = await readFile(known, 'utf8').catch(() => undefined);
-    return text === undefined ? this.#tokenOfPod(signal) : this.#tokens.googleCloud(text, signal);
-  }
-
-  async #tokenOfPod(signal: AbortSignal): Promise<string> {
-    const { http, now } = this.#context;
-    if (this.#podToken && this.#podToken.expiresAt > now()) return this.#podToken.value;
-    const serviceUrl = `http://${http.env['GCE_METADATA_HOST'] || 'metadata.google.internal'}`;
-    const url = `${serviceUrl}/computeMetadata/v1/instance/service-accounts/default/token`;
-    const response = await httpClient(this.#context, {}, serviceUrl, 5000).send(
-      { method: 'GET', url, headers: [['Metadata-Flavor', 'Google']] },
-      signal,
-    );
-    const { access_token, expires_in = 0 } = decodeJson(response.body, tokenAnswer) ?? {};
-    if (response.status !== 200 || !access_token) {
-      throw new ArgoError('UNAUTHENTICATED', 'google: could not find default credentials');
-    }
-    this.#podToken = { value: access_token, expiresAt: now() + (Number(expires_in) - 60) * 1000 };
-    return access_token;
-  }
+/** Sends a request to the metadata server like all others of this service. */
+async function askMetadata(request: HttpRequest, context: ServiceContext): Promise<MetadataAnswer> {
+  const { url, headers = {}, timeoutMs = 0, signal = new AbortController().signal } = request;
+  const answer = await httpClient(context, {}, url, timeoutMs).send(
+    { method: 'GET', url, headers: Object.entries(headers) },
+    signal,
+  );
+  return { status: answer.status, statusText: answer.statusText, text: answer.body };
 }

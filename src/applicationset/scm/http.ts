@@ -122,7 +122,7 @@ export const pathEscapeAll = (path: string): string => path.split('/').map(pathE
  *
  * @param isStream The client of the original decodes the answer as a stream, which has other errors at its end.
  */
-export function answerJson({ text }: ScmAnswer, { isStream = false } = {}): unknown {
+export function answerJson({ text }: Pick<ScmAnswer, 'text'>, { isStream = false } = {}): unknown {
   try {
     return parseGoJson(text, isStream);
   } catch (error) {
@@ -131,7 +131,7 @@ export function answerJson({ text }: ScmAnswer, { isStream = false } = {}): unkn
 }
 
 /** True for an answer without content. */
-export const isEmptyAnswer = ({ text }: ScmAnswer): boolean => text.trim() === '';
+export const isEmptyAnswer = ({ text }: Pick<ScmAnswer, 'text'>): boolean => text.trim() === '';
 
 /** One page of a list, and where the next one starts. */
 export interface Page<T, Position> {

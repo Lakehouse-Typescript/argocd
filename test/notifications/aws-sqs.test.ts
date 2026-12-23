@@ -1,7 +1,7 @@
 /** Messages for AWS SQS. The original uses the AWS SDK, whose requests have more headers about itself. */
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { signRequest } from '../../src/applicationset/scm/aws.ts';
+import { signRequest } from '../../src/cloud/aws-signature.ts';
 import { originalAnswers } from '../support/conformance.ts';
 import { oracleCall, SQS_CASES } from './service-cases.ts';
 import { ORACLE, type RecordedRequest, sendAll, serviceName, serviceWorld } from './support.ts';

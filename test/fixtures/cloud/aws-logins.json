@@ -1,0 +1,549 @@
+{
+ "session token": {
+  "url": "https://sts.eu-west-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082404Z&X-Amz-Expires=60&X-Amz-Security-Token=a%2Fb%2Bc%3D%3D&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=2bedc72bdc03658a30f2999f8950094a3d3cccf08f387982aef4201997bb9a96",
+  "calls": []
+ },
+ "other names": {
+  "url": "https://sts.eu-west-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082404Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=b8e40d5a0af063e7e4dced6b52e9de1a86a0d9abcd6d7c2c770500dfe5f0b67a",
+  "calls": []
+ },
+ "default region": {
+  "url": "https://sts.eu-north-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Feu-north-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082404Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=cc6ae127a2b93ed5251b00b5162954057599f5478f601e23ebd443feb9fd6792",
+  "calls": []
+ },
+ "no region but an endpoint": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2F%2Fsts%2Faws4_request&X-Amz-Date=20261223T082404Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=178586bab75ba2b9f2b6cd669b36c420f0fec50e59b0c30465c2a16e4c7cc111",
+  "calls": []
+ },
+ "no cluster": {
+  "url": "https://sts.eu-west-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082404Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=42e8ad3f979f5c1c4882c5ab06548b18943f8f1c94fd37f6aa828954c8243885",
+  "calls": []
+ },
+ "cluster \"guest book\"": {
+  "url": "https://sts.eu-west-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082404Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=5ef3bd120f7d8410d2b0c5614554d6a5f9a3231a8fb8ef645c939402e1303be2",
+  "calls": []
+ },
+ "cluster \"  two  spaces  \"": {
+  "url": "https://sts.eu-west-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082404Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=75720cfd1c637f89bfd85a8536774490890896b50bd7c232325f135bc7e1bc0c",
+  "calls": []
+ },
+ "cluster \"ä+%/?&=;,\\\"\\\\'\"": {
+  "url": "https://sts.eu-west-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082404Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=1e1d4e808796633176129cba25f5a864cfb1c8fffadafed94dd0cdedb4e8c6ab",
+  "calls": []
+ },
+ "cluster \"--\"": {
+  "url": "https://sts.eu-west-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082404Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=7903f8dd033053da1bd884d228a8e5bdb125d34c175ea20c5c12edce471bb038",
+  "calls": []
+ },
+ "cluster \"x\\ty\"": {
+  "url": "https://sts.eu-west-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082404Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=5a6478b6bc12aa301310659eb7761f19c955e3a8cdbd240f0413e3a8a05795d3",
+  "calls": []
+ },
+ "cluster \"😀\"": {
+  "url": "https://sts.eu-west-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082404Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=d7fefb619765fef6caeedc7378feed834d42dee1f5accb8b6b4fea26d715a2a3",
+  "calls": []
+ },
+ "region us-east-1": {
+  "url": "https://sts.us-east-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fus-east-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082404Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=287968fad9a1756182063ec227ff58260bd3137e213ee402c816fbc4ba312eaf",
+  "calls": []
+ },
+ "region us-west-2": {
+  "url": "https://sts.us-west-2.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fus-west-2%2Fsts%2Faws4_request&X-Amz-Date=20261223T082404Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=ec3f531d78a683ab72985966208c487abe4e9d06ecac43092c9539657b726257",
+  "calls": []
+ },
+ "region cn-north-1": {
+  "url": "https://sts.cn-north-1.amazonaws.com.cn/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fcn-north-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082405Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=f77320a754a8db503c35f537b00c8a4edc07c683b118baf015dd2c58e4ac9366",
+  "calls": []
+ },
+ "region cn-northwest-1": {
+  "url": "https://sts.cn-northwest-1.amazonaws.com.cn/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fcn-northwest-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082405Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=6407a83a78628415fa31c0d4c336cd9c7549203ac7e8297ec25f0906f95af2a8",
+  "calls": []
+ },
+ "region us-gov-west-1": {
+  "url": "https://sts.us-gov-west-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fus-gov-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082405Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=e79cacfbe056110877dc79217b08d56757077c1f2cad05c04d7f3fa9c072afc0",
+  "calls": []
+ },
+ "region us-iso-east-1": {
+  "url": "https://sts.us-iso-east-1.c2s.ic.gov/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fus-iso-east-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082405Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=b52a9205d54477df5308dcec13c5679bb04193070bf5c5f8f4e3c9739982b619",
+  "calls": []
+ },
+ "region us-isob-east-1": {
+  "url": "https://sts.us-isob-east-1.sc2s.sgov.gov/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fus-isob-east-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082405Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=532d733b4429c1207fb1b745fbc02ffc077b4c59001a4f29e1217f33d727aebc",
+  "calls": []
+ },
+ "region eu-isoe-west-1": {
+  "url": "https://sts.eu-isoe-west-1.cloud.adc-e.uk/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Feu-isoe-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082405Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=0c29daf632709a912d9cefe9b328d58fe77e4c30a1157a774d0537887dc8a04b",
+  "calls": []
+ },
+ "region us-isof-south-1": {
+  "url": "https://sts.us-isof-south-1.csp.hci.ic.gov/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fus-isof-south-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082405Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=8bd6e66557da247251021e1c48c52ed44425c0a5282ab0a4d3eb41e39e1e9fdf",
+  "calls": []
+ },
+ "region eusc-de-east-1": {
+  "url": "https://sts.eusc-de-east-1.amazonaws.eu/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Feusc-de-east-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082405Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=8e6030851b42c5bff82c78e155c77057ecefd64e2998593554052b50d2b54b15",
+  "calls": []
+ },
+ "region ap-southeast-7": {
+  "url": "https://sts.ap-southeast-7.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fap-southeast-7%2Fsts%2Faws4_request&X-Amz-Date=20261223T082405Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=f33809ebcb4a0597c7a179221b24f7b1861b15d82202a1089fe709e88b114224",
+  "calls": []
+ },
+ "region mars-north-1": {
+  "url": "https://sts.mars-north-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fmars-north-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082405Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=786d01989c3574af89104a65559696eda7ac66e1cb34791577c1c6565c384292",
+  "calls": []
+ },
+ "region nowhere": {
+  "url": "https://sts.nowhere.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fnowhere%2Fsts%2Faws4_request&X-Amz-Date=20261223T082405Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=e17df74d77b308879df5b24676c16c09ed0c22afa765b26245ac0866869d99fc",
+  "calls": []
+ },
+ "region us-east-1 AWS_USE_FIPS_ENDPOINT": {
+  "url": "https://sts-fips.us-east-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fus-east-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082405Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=f61fcabd25a71c0760d6aaa1c18fe6881e1fda0bad1a56cbd702630861a21111",
+  "calls": []
+ },
+ "region us-east-1 AWS_USE_DUALSTACK_ENDPOINT": {
+  "url": "https://sts.us-east-1.api.aws/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fus-east-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082405Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=5ff9b217617a43992bf238d1805b3900579e897b70df5929c2df51c8e97d959e",
+  "calls": []
+ },
+ "region eu-west-1 AWS_USE_FIPS_ENDPOINT": {
+  "url": "https://sts-fips.eu-west-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082405Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=b5d5a4c8fe9ed05bc1189f19e28c0581721250740b24ca2b9bd395a3fd6397d8",
+  "calls": []
+ },
+ "region eu-west-1 AWS_USE_DUALSTACK_ENDPOINT": {
+  "url": "https://sts.eu-west-1.api.aws/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082405Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=05f05eacfe3040ed980efabdfeccd60e40f44ecfbd051dbdb3479274981d112f",
+  "calls": []
+ },
+ "region us-gov-west-1 AWS_USE_FIPS_ENDPOINT": {
+  "url": "https://sts.us-gov-west-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fus-gov-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082405Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=e79cacfbe056110877dc79217b08d56757077c1f2cad05c04d7f3fa9c072afc0",
+  "calls": []
+ },
+ "region us-gov-west-1 AWS_USE_DUALSTACK_ENDPOINT": {
+  "url": "https://sts.us-gov-west-1.api.aws/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fus-gov-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082406Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=8c227c4e2f3c36c379177e0ab7bb5ffd833b84a7d6e860c81d482333615fa53d",
+  "calls": []
+ },
+ "region cn-north-1 AWS_USE_FIPS_ENDPOINT": {
+  "url": "https://sts-fips.cn-north-1.amazonaws.com.cn/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fcn-north-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082406Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=bcbfcfd2267c06363c9334a976e24a8105d202c8cd2bdf932ce0d7ee4db77276",
+  "calls": []
+ },
+ "region cn-north-1 AWS_USE_DUALSTACK_ENDPOINT": {
+  "url": "https://sts.cn-north-1.api.amazonwebservices.com.cn/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fcn-north-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082406Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=c4e8addfc03e635d7990abab2c71879ae4a5aa074339da5e8ad11e8621f868be",
+  "calls": []
+ },
+ "region us-east-1 AWS_USE_FIPS_ENDPOINT AWS_USE_DUALSTACK_ENDPOINT": {
+  "url": "https://sts-fips.us-east-1.api.aws/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fus-east-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082406Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=bc6282dcf417389f8100fe73f9855850c7cf181ac24b35b6454c3c52fb879d47",
+  "calls": []
+ },
+ "region us-east-1 AWS_STS_REGIONAL_ENDPOINTS": {
+  "url": "https://sts.us-east-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Fus-east-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082406Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=55ccd882cb3cb0b5b982798ce4524691ba06de547bf48aa348317bd54386a76d",
+  "calls": []
+ },
+ "endpoint": {
+  "url": "http://aws.example.com:8080/a/b/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082406Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=41bad601a74742fd5b7ce9fb52512e255d85e73bf3b243f98edc4c35dd87dec6",
+  "calls": []
+ },
+ "endpoint of the service": {
+  "url": "https://sts.example.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082406Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=27f15d5a57e47e550d766b433d7dfeb1ac8e014c85085840abe07ce68ed6cf58",
+  "calls": []
+ },
+ "endpoint that is ignored": {
+  "url": "https://sts.eu-west-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082406Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=28cec586b2ebf35b456225802012d120569914fb95fa4dbc19e65cb98fb82139",
+  "calls": []
+ },
+ "role": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAEXAMPLEreader%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082406Z&X-Amz-Expires=60&X-Amz-Security-Token=throwaway%2Ftoken%2Bof%3D%3Dreader&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=b93f49028e140de74384d7a616ecb04538b9ef36e27764783e0468c2e5013a4f",
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/",
+    "body": "Action=AssumeRole&DurationSeconds=900&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Freader&RoleSessionName=aws-go-sdk-TIME&Version=2011-06-15",
+    "login": "AKIDEXAMPLE eu-west-1/sts/aws4_request"
+   }
+  ]
+ },
+ "role with a path and a session": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAEXAMPLEreader%2F20261223%2Fcn-north-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082406Z&X-Amz-Expires=60&X-Amz-Security-Token=throwaway%2Ftoken%2Bof%3D%3Dreader&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=19e4258485da73115b9072562309e96cbada6c5d7507a2e20de75e79a5d57ffa",
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/",
+    "body": "Action=AssumeRole&DurationSeconds=900&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Fteam%2Freader&RoleSessionName=aws-go-sdk-TIME&Version=2011-06-15",
+    "login": "AKIDEXAMPLE cn-north-1/sts/aws4_request"
+   }
+  ]
+ },
+ "web identity": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAEXAMPLEpod%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082406Z&X-Amz-Expires=60&X-Amz-Security-Token=throwaway%2Ftoken%2Bof%3D%3Dpod&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=6ba0e019787c56197ff18cfc9cfc1ef9e7de5f036fb93fb9244decf65de101c4",
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/",
+    "body": "Action=AssumeRoleWithWebIdentity&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Fpod&RoleSessionName=guestbook-session&Version=2011-06-15&WebIdentityToken=throwaway.token.example%0A",
+    "login": ""
+   }
+  ]
+ },
+ "web identity without a session name, then a role": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAEXAMPLEreader%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082406Z&X-Amz-Expires=60&X-Amz-Security-Token=throwaway%2Ftoken%2Bof%3D%3Dreader&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=b93f49028e140de74384d7a616ecb04538b9ef36e27764783e0468c2e5013a4f",
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/",
+    "body": "Action=AssumeRoleWithWebIdentity&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Fpod&RoleSessionName=TIME&Version=2011-06-15&WebIdentityToken=throwaway.token.example%0A",
+    "login": ""
+   },
+   {
+    "method": "POST",
+    "path": "/",
+    "body": "Action=AssumeRole&DurationSeconds=900&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Freader&RoleSessionName=aws-go-sdk-TIME&Version=2011-06-15",
+    "login": "ASIAEXAMPLEpod eu-west-1/sts/aws4_request"
+   }
+  ]
+ },
+ "container": {
+  "url": "https://sts.eu-west-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAEXAMPLECONTAINER%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082406Z&X-Amz-Expires=60&X-Amz-Security-Token=throwaway%2Ftoken%2Bof%3D%3DCONTAINER&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=8b2bd1e5b8011130c82f1493ee1ca827c54e0d97d77ba86314fa02d8f5dc095d",
+  "calls": [
+   {
+    "method": "GET",
+    "path": "/container",
+    "body": "",
+    "login": "container-token"
+   }
+  ]
+ },
+ "container with a token file": {
+  "url": "https://sts.eu-west-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAEXAMPLECONTAINER%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082406Z&X-Amz-Expires=60&X-Amz-Security-Token=throwaway%2Ftoken%2Bof%3D%3DCONTAINER&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=8b2bd1e5b8011130c82f1493ee1ca827c54e0d97d77ba86314fa02d8f5dc095d",
+  "calls": [
+   {
+    "method": "GET",
+    "path": "/container",
+    "body": "",
+    "login": "container-token-of-the-file"
+   }
+  ]
+ },
+ "instance": {
+  "url": "https://sts.eu-west-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAEXAMPLENODE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082406Z&X-Amz-Expires=60&X-Amz-Security-Token=throwaway%2Ftoken%2Bof%3D%3DNODE&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=3fb0a90aa34d912bd54ccb628011e0b2e696900281003e3d8ecb02981fece4a9",
+  "calls": [
+   {
+    "method": "PUT",
+    "path": "/latest/api/token",
+    "body": "",
+    "login": ""
+   },
+   {
+    "method": "GET",
+    "path": "/latest/meta-data/iam/security-credentials/",
+    "body": "",
+    "login": ""
+   },
+   {
+    "method": "GET",
+    "path": "/latest/meta-data/iam/security-credentials/node-role",
+    "body": "",
+    "login": ""
+   }
+  ]
+ },
+ "default profile": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLEDEFAULT%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082406Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=576c51e300737315d8d63a989700917d66236a8a64b36ee244fa22c5e9cba0fb",
+  "calls": []
+ },
+ "keys in the config file": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLEDEFAULT%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082406Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=576c51e300737315d8d63a989700917d66236a8a64b36ee244fa22c5e9cba0fb",
+  "calls": []
+ },
+ "two default sections": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLEPREFIXED%2F20261223%2Feu-west-2%2Fsts%2Faws4_request&X-Amz-Date=20261223T082407Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=6476c0989116ccb3d5b510ac76155611cde415704bd5e76972775a959a0695b7",
+  "calls": []
+ },
+ "both files have the profile": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLECREDENTIALS%2F20261223%2Feu-west-3%2Fsts%2Faws4_request&X-Amz-Date=20261223T082407Z&X-Amz-Expires=60&X-Amz-Security-Token=a%3Db&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=e5069a00e46da1b90ba50ee2fc9e716e279d2989a8fea7f66b69492236f9762e",
+  "calls": []
+ },
+ "keys of the environment before the profile of the environment": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082407Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=7e279e46d60ad241571245b2182c831ea12c022d7f25b1e0984cec8a01888855",
+  "calls": []
+ },
+ "profile of the environment": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLEOTHER%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082407Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=b2b94b5d25ed47cc69fa57fc74d8521830125da133b279a27feae04a22065101",
+  "calls": []
+ },
+ "default profile of the environment": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLEOTHER%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082407Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=b2b94b5d25ed47cc69fa57fc74d8521830125da133b279a27feae04a22065101",
+  "calls": []
+ },
+ "profile of the flag before everything else": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLEFLAG%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082407Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=18a1bb6ee266553aeedcb1640938731b6e2e9bd1f4e73a8398195ed8a4609e6e",
+  "calls": []
+ },
+ "region of the environment before that of the profile": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLEFLAG%2F20261223%2Feu-south-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082407Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=ef193b7f923982eef52b07d53083d673a60b658bb37a918e44c9e40a87fb4e85",
+  "calls": []
+ },
+ "files at other places": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLESPACE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082407Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=9407f12a4f17ec97d9a9a1c741c147330318fb5f346c94e1b3c12766c8776aff",
+  "calls": []
+ },
+ "comments, spaces and case": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLEODD%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082407Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=f563bd01036f4501af88f514dcf76a6ec336e003768f40fc2047fd0d35884f74",
+  "calls": []
+ },
+ "role with a source profile": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAEXAMPLEreader%2F20261223%2Feu-west-2%2Fsts%2Faws4_request&X-Amz-Date=20261223T082407Z&X-Amz-Expires=60&X-Amz-Security-Token=throwaway%2Ftoken%2Bof%3D%3Dreader&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=df92ac68e067e40b3b5508f36c10105cddaac953adabac34c9d834f7d299b7bc",
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/",
+    "body": "Action=AssumeRole&DurationSeconds=3600&ExternalId=guest%2Fbook&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Freader&RoleSessionName=session-1&Version=2011-06-15",
+    "login": "AKIDEXAMPLEDEFAULT eu-west-2/sts/aws4_request"
+   }
+  ]
+ },
+ "role with a short duration": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAEXAMPLEreader%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082407Z&X-Amz-Expires=60&X-Amz-Security-Token=throwaway%2Ftoken%2Bof%3D%3Dreader&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=4a4100810c68c8287b53652cd81f5235dad05e0491e8ef53a19419a780879a3a",
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/",
+    "body": "Action=AssumeRole&DurationSeconds=900&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Freader&RoleSessionName=aws-go-sdk-TIME&Version=2011-06-15",
+    "login": "AKIDEXAMPLESOURCE eu-west-1/sts/aws4_request"
+   }
+  ]
+ },
+ "chain of roles": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAEXAMPLElast%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082407Z&X-Amz-Expires=60&X-Amz-Security-Token=throwaway%2Ftoken%2Bof%3D%3Dlast&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=23f31268a1c30497e2f548d34247972e0f9c3ed42c95d21e402d1f80316718a5",
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/",
+    "body": "Action=AssumeRole&DurationSeconds=900&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Fb&RoleSessionName=aws-go-sdk-TIME&Version=2011-06-15",
+    "login": "AKIDEXAMPLECHAIN eu-west-1/sts/aws4_request"
+   },
+   {
+    "method": "POST",
+    "path": "/",
+    "body": "Action=AssumeRole&DurationSeconds=900&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Fa&RoleSessionName=aws-go-sdk-TIME&Version=2011-06-15",
+    "login": "ASIAEXAMPLEb eu-west-1/sts/aws4_request"
+   },
+   {
+    "method": "POST",
+    "path": "/",
+    "body": "Action=AssumeRole&DurationSeconds=900&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Flast&RoleSessionName=aws-go-sdk-TIME&Version=2011-06-15",
+    "login": "ASIAEXAMPLEa eu-west-1/sts/aws4_request"
+   }
+  ]
+ },
+ "profile that is its own source": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAEXAMPLEself%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082407Z&X-Amz-Expires=60&X-Amz-Security-Token=throwaway%2Ftoken%2Bof%3D%3Dself&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=972e5eb473ce2ad3e639c080f7970b1836939b5a477fefc8902b7746f7ce7b05",
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/",
+    "body": "Action=AssumeRole&DurationSeconds=900&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Fself&RoleSessionName=aws-go-sdk-TIME&Version=2011-06-15",
+    "login": "AKIDEXAMPLESELF eu-west-1/sts/aws4_request"
+   }
+  ]
+ },
+ "role with the keys of the environment": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAEXAMPLEreader%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082407Z&X-Amz-Expires=60&X-Amz-Security-Token=throwaway%2Ftoken%2Bof%3D%3Dreader&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=4a4100810c68c8287b53652cd81f5235dad05e0491e8ef53a19419a780879a3a",
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/",
+    "body": "Action=AssumeRole&DurationSeconds=900&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Freader&RoleSessionName=aws-go-sdk-TIME&Version=2011-06-15",
+    "login": "AKIDEXAMPLE eu-west-1/sts/aws4_request"
+   }
+  ]
+ },
+ "role with the keys of the container": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAEXAMPLEreader%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082407Z&X-Amz-Expires=60&X-Amz-Security-Token=throwaway%2Ftoken%2Bof%3D%3Dreader&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=4a4100810c68c8287b53652cd81f5235dad05e0491e8ef53a19419a780879a3a",
+  "calls": [
+   {
+    "method": "GET",
+    "path": "/container",
+    "body": "",
+    "login": ""
+   },
+   {
+    "method": "POST",
+    "path": "/",
+    "body": "Action=AssumeRole&DurationSeconds=900&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Freader&RoleSessionName=aws-go-sdk-TIME&Version=2011-06-15",
+    "login": "ASIAEXAMPLECONTAINER eu-west-1/sts/aws4_request"
+   }
+  ]
+ },
+ "role with the keys of the instance": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAEXAMPLEreader%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082407Z&X-Amz-Expires=60&X-Amz-Security-Token=throwaway%2Ftoken%2Bof%3D%3Dreader&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=4a4100810c68c8287b53652cd81f5235dad05e0491e8ef53a19419a780879a3a",
+  "calls": [
+   {
+    "method": "PUT",
+    "path": "/latest/api/token",
+    "body": "",
+    "login": ""
+   },
+   {
+    "method": "GET",
+    "path": "/latest/meta-data/iam/security-credentials/",
+    "body": "",
+    "login": ""
+   },
+   {
+    "method": "GET",
+    "path": "/latest/meta-data/iam/security-credentials/node-role",
+    "body": "",
+    "login": ""
+   },
+   {
+    "method": "POST",
+    "path": "/",
+    "body": "Action=AssumeRole&DurationSeconds=900&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Freader&RoleSessionName=aws-go-sdk-TIME&Version=2011-06-15",
+    "login": "ASIAEXAMPLENODE eu-west-1/sts/aws4_request"
+   }
+  ]
+ },
+ "web identity of a profile": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAEXAMPLEweb%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082408Z&X-Amz-Expires=60&X-Amz-Security-Token=throwaway%2Ftoken%2Bof%3D%3Dweb&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=e2a60b07bea7dd58bc4d5618dd7e3ad4585508eea9327ce77ee49425111ce561",
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/",
+    "body": "Action=AssumeRoleWithWebIdentity&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Fweb&RoleSessionName=s&Version=2011-06-15&WebIdentityToken=throwaway.token.example%0A",
+    "login": ""
+   }
+  ]
+ },
+ "role with the web identity of its source": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAEXAMPLEa%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082408Z&X-Amz-Expires=60&X-Amz-Security-Token=throwaway%2Ftoken%2Bof%3D%3Da&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=9a82ba2b623178f8035e973ab0e02f95a12d385e14c4a95baee33e6329f4326b",
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/",
+    "body": "Action=AssumeRoleWithWebIdentity&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Fweb&RoleSessionName=TIME&Version=2011-06-15&WebIdentityToken=throwaway.token.example%0A",
+    "login": ""
+   },
+   {
+    "method": "POST",
+    "path": "/",
+    "body": "Action=AssumeRole&DurationSeconds=900&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Fa&RoleSessionName=aws-go-sdk-TIME&Version=2011-06-15",
+    "login": "ASIAEXAMPLEweb eu-west-1/sts/aws4_request"
+   }
+  ]
+ },
+ "process": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLEONE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082408Z&X-Amz-Expires=60&X-Amz-Security-Token=t&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=3afcff82f7701d18e589e1223328b271276c7a5219342012b484ca0070b19b29",
+  "calls": []
+ },
+ "role with the process of its source": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAEXAMPLEa%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082408Z&X-Amz-Expires=60&X-Amz-Security-Token=throwaway%2Ftoken%2Bof%3D%3Da&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=9a82ba2b623178f8035e973ab0e02f95a12d385e14c4a95baee33e6329f4326b",
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/",
+    "body": "Action=AssumeRole&DurationSeconds=900&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Fa&RoleSessionName=aws-go-sdk-TIME&Version=2011-06-15",
+    "login": "AKIDEXAMPLEO N E eu-west-1/sts/aws4_request"
+   }
+  ]
+ },
+ "process that is not needed": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLEFIXED%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082408Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=fc134b1487bded41b20894107450cf6d253aa6b132613ce08bf8b486605d4c2b",
+  "calls": []
+ },
+ "endpoint of the profile": {
+  "url": "http://profile.example.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLEE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082408Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=8f8a6bfdc4369c1e5b980e41b82445cfe80b8a756244d3cf07f73ca54bd14a02",
+  "calls": []
+ },
+ "endpoint of a services section": {
+  "url": "http://sts.example.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLEE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082408Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=bd55bacb053d9e0541837fc7f6388c8d3949f4c40344609d0f4cf641017d9987",
+  "calls": []
+ },
+ "endpoint of the profile that is ignored": {
+  "url": "https://sts.eu-west-1.amazonaws.com/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLEE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082408Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=86366bb3e7aa088ef4fe240a6e952307b9d3a87387f797030751d551bd5aee55",
+  "calls": []
+ },
+ "FIPS and dual stack of the profile": {
+  "url": "https://sts-fips.us-east-2.api.aws/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLEE%2F20261223%2Fus-east-2%2Fsts%2Faws4_request&X-Amz-Date=20261223T082408Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=65b23f50a5bb3200322312b36db38416ab767af0bfe84339546c7aca143dfffb",
+  "calls": []
+ },
+ "settings for a browser are not used when there are keys": {
+  "url": "http://127.0.0.1:18765/?Action=GetCallerIdentity&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261223%2Feu-west-1%2Fsts%2Faws4_request&X-Amz-Date=20261223T082408Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host%3Bx-k8s-aws-id&X-Amz-Signature=88b442006e34851a79f516f6bac6c1f497a2cab5ffea88a9f1c49d6a8a1833db",
+  "calls": []
+ },
+ "no region": {
+  "error": "timeout while trying to get signed aws request: last error: error presigning AWS request: operation error STS: GetCallerIdentity, failed to resolve service endpoint, endpoint rule error, Invalid Configuration: Missing Region",
+  "calls": []
+ },
+ "wrong region": {
+  "error": "timeout while trying to get signed aws request: last error: error presigning AWS request: operation error STS: GetCallerIdentity, failed to bind endpoint params, invalid input region eu west/1",
+  "calls": []
+ },
+ "nothing": {
+  "error": "timeout while trying to get signed aws request: last error: error presigning AWS request: operation error STS: GetCallerIdentity, get identity: get credentials: failed to refresh cached credentials, no EC2 IMDS role found, operation error ec2imds: GetMetadata, access disabled to EC2 IMDS via client option, or \"AWS_EC2_METADATA_DISABLED\" environment variable",
+  "calls": []
+ },
+ "unknown profile": {
+  "error": "timeout while trying to get signed aws request: last error: error loading AWS configuration: failed to get shared config profile, nope",
+  "calls": []
+ },
+ "unknown profile of the environment": {
+  "error": "timeout while trying to get signed aws request: last error: error loading AWS configuration: failed to get shared config profile, nope",
+  "calls": []
+ },
+ "half of a key": {
+  "error": "timeout while trying to get signed aws request: last error: error loading AWS configuration: error fetching config from profile, default, Error using profile: \n 1, partial credentials found for profile default\n",
+  "calls": []
+ },
+ "source that does not exist": {
+  "error": "timeout while trying to get signed aws request: last error: error loading AWS configuration: failed to load assume role arn:aws:iam::123456789012:role/a, of profile nope, failed to get shared config profile, nope",
+  "calls": []
+ },
+ "source without credentials": {
+  "error": "timeout while trying to get signed aws request: last error: error loading AWS configuration: failed to load assume role arn:aws:iam::123456789012:role/a, of profile empty, <nil>",
+  "calls": []
+ },
+ "two kinds of credentials": {
+  "error": "timeout while trying to get signed aws request: last error: error loading AWS configuration: only one credential type may be specified per profile: source profile, credential source, credential process, web identity token",
+  "calls": []
+ },
+ "source without a role": {
+  "error": "timeout while trying to get signed aws request: last error: error loading AWS configuration: credential type source_profile requires role_arn, profile default",
+  "calls": []
+ },
+ "unknown credential source": {
+  "error": "timeout while trying to get signed aws request: last error: error loading AWS configuration: credential_source values must be EcsContainer, Ec2InstanceMetadata, or Environment",
+  "calls": []
+ },
+ "role with MFA": {
+  "error": "timeout while trying to get signed aws request: last error: error loading AWS configuration: assume role with MFA enabled, but AssumeRoleTokenProvider session option not set.",
+  "calls": []
+ },
+ "process with another version": {
+  "error": "timeout while trying to get signed aws request: last error: error presigning AWS request: operation error STS: GetCallerIdentity, get identity: get credentials: failed to refresh cached credentials, process provider error: wrong version in process output (not 1)",
+  "calls": []
+ },
+ "process without a key": {
+  "error": "timeout while trying to get signed aws request: last error: error presigning AWS request: operation error STS: GetCallerIdentity, get identity: get credentials: failed to refresh cached credentials, process provider error: missing AccessKeyId in process output",
+  "calls": []
+ },
+ "role that is forbidden": {
+  "error": "timeout while trying to get signed aws request: last error: error presigning AWS request: operation error STS: GetCallerIdentity, get identity: get credentials: failed to refresh cached credentials, operation error STS: AssumeRole, https response error StatusCode: 403, RequestID: request-1, api error AccessDenied: Not authorized",
+  "calls": []
+ },
+ "web identity that is forbidden": {
+  "error": "timeout while trying to get signed aws request: last error: error presigning AWS request: operation error STS: GetCallerIdentity, get identity: get credentials: failed to refresh cached credentials, failed to retrieve credentials, operation error STS: AssumeRoleWithWebIdentity, https response error StatusCode: 403, RequestID: request-1, api error AccessDenied: Not authorized",
+  "calls": []
+ },
+ "web identity without a role": {
+  "error": "timeout while trying to get signed aws request: last error: error loading AWS configuration: role ARN is not set",
+  "calls": []
+ },
+ "web identity without a file": {
+  "error": "timeout while trying to get signed aws request: last error: error presigning AWS request: operation error STS: GetCallerIdentity, get identity: get credentials: failed to refresh cached credentials, failed to retrieve jwt from provide source, unable to read file at $HOME/nope: open $HOME/nope: no such file or directory",
+  "calls": []
+ },
+ "container at a strange address": {
+  "error": "timeout while trying to get signed aws request: last error: error loading AWS configuration: invalid endpoint host, \"192.0.2.1\", only loopback/ecs/eks hosts are allowed",
+  "calls": []
+ },
+ "container that is broken": {
+  "error": "timeout while trying to get signed aws request: last error: error presigning AWS request: operation error STS: GetCallerIdentity, get identity: get credentials: failed to refresh cached credentials, failed to load credentials, exceeded maximum number of attempts, 3, : {\"code\":\"Broken\",\"message\":\"try later\"}",
+  "calls": []
+ }
+}

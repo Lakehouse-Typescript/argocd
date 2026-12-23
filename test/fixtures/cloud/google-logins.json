@@ -1,0 +1,449 @@
+{
+ "service account": {
+  "status": 0,
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/token",
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded"
+    },
+    "body": {
+     "assertion": {
+      "head": {
+       "alg": "RS256",
+       "typ": "JWT",
+       "kid": "key-1"
+      },
+      "claims": {
+       "iss": "guestbook@project.example.com",
+       "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email",
+       "aud": "http://$FAKE/token"
+      },
+      "isRight": true,
+      "seconds": 3600,
+      "isFresh": true
+     },
+     "grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer"
+    }
+   }
+  ],
+  "token": "throwaway-access-token",
+  "expires": 60
+ },
+ "user": {
+  "status": 0,
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/token",
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded"
+    },
+    "body": {
+     "client_id": "example-client",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "refresh_token",
+     "refresh_token": "throwaway-refresh-token"
+    }
+   }
+  ],
+  "token": "throwaway-access-token",
+  "expires": 60
+ },
+ "file of gcloud": {
+  "status": 0,
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/token",
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded"
+    },
+    "body": {
+     "client_id": "example-client",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "refresh_token",
+     "refresh_token": "throwaway-refresh-token"
+    }
+   }
+  ],
+  "token": "throwaway-access-token",
+  "expires": 60
+ },
+ "metadata server": {
+  "status": 0,
+  "calls": [
+   {
+    "method": "GET",
+    "path": "/computeMetadata/v1/instance/service-accounts/default/token?scopes=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform%2Chttps%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email",
+    "headers": {
+     "metadata-flavor": "Google"
+    },
+    "body": ""
+   }
+  ],
+  "token": "throwaway-access-token",
+  "expires": 60
+ },
+ "file before the metadata server": {
+  "status": 0,
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/token",
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded"
+    },
+    "body": {
+     "client_id": "example-client",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "refresh_token",
+     "refresh_token": "throwaway-refresh-token"
+    }
+   }
+  ],
+  "token": "throwaway-access-token",
+  "expires": 60
+ },
+ "external account with a file": {
+  "status": 0,
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/sts",
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded"
+    },
+    "body": {
+     "audience": "//iam.googleapis.com/projects/1/locations/global/workloadIdentityPools/pool/providers/guestbook",
+     "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange",
+     "requested_token_type": "urn:ietf:params:oauth:token-type:access_token",
+     "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email",
+     "subject_token": "throwaway.subject.token",
+     "subject_token_type": "urn:ietf:params:oauth:token-type:jwt"
+    }
+   }
+  ],
+  "token": "throwaway-access-token",
+  "expires": 60
+ },
+ "external account with a JSON file": {
+  "status": 0,
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/sts",
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded"
+    },
+    "body": {
+     "audience": "//iam.googleapis.com/projects/1/locations/global/workloadIdentityPools/pool/providers/guestbook",
+     "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange",
+     "requested_token_type": "urn:ietf:params:oauth:token-type:access_token",
+     "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email",
+     "subject_token": "urn:ietf:params:oauth:token-type:jwt",
+     "subject_token_type": "urn:ietf:params:oauth:token-type:jwt"
+    }
+   }
+  ],
+  "token": "throwaway-access-token",
+  "expires": 60
+ },
+ "external account with a URL": {
+  "status": 0,
+  "calls": [
+   {
+    "method": "GET",
+    "path": "/subject?audience=a",
+    "headers": {
+     "x-guestbook": "yes"
+    },
+    "body": ""
+   },
+   {
+    "method": "POST",
+    "path": "/sts",
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded"
+    },
+    "body": {
+     "audience": "//iam.googleapis.com/projects/1/locations/global/workloadIdentityPools/pool/providers/guestbook",
+     "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange",
+     "requested_token_type": "urn:ietf:params:oauth:token-type:access_token",
+     "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email",
+     "subject_token": "throwaway.subject.url",
+     "subject_token_type": "urn:ietf:params:oauth:token-type:jwt"
+    }
+   }
+  ],
+  "token": "throwaway-access-token",
+  "expires": 60
+ },
+ "external account that becomes a service account": {
+  "status": 0,
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/sts",
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded"
+    },
+    "body": {
+     "audience": "//iam.googleapis.com/projects/1/locations/global/workloadIdentityPools/pool/providers/guestbook",
+     "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange",
+     "requested_token_type": "urn:ietf:params:oauth:token-type:access_token",
+     "scope": "https://www.googleapis.com/auth/cloud-platform",
+     "subject_token": "throwaway.subject.token",
+     "subject_token_type": "urn:ietf:params:oauth:token-type:jwt"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/v1/projects/-/serviceAccounts/guestbook@project.example.com:generateAccessToken",
+    "headers": {
+     "authorization": "Bearer throwaway-access-token",
+     "content-type": "application/json"
+    },
+    "body": {
+     "lifetime": "3600s",
+     "scope": [
+      "https://www.googleapis.com/auth/cloud-platform",
+      "https://www.googleapis.com/auth/userinfo.email"
+     ]
+    }
+   }
+  ],
+  "token": "throwaway-service-token",
+  "expires": "2099-01-01T00:00:00Z"
+ },
+ "external account with a shorter impersonation": {
+  "status": 0,
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/sts",
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded"
+    },
+    "body": {
+     "audience": "//iam.googleapis.com/projects/1/locations/global/workloadIdentityPools/pool/providers/guestbook",
+     "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange",
+     "requested_token_type": "urn:ietf:params:oauth:token-type:access_token",
+     "scope": "https://www.googleapis.com/auth/cloud-platform",
+     "subject_token": "throwaway.subject.token",
+     "subject_token_type": "urn:ietf:params:oauth:token-type:jwt"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/v1/projects/-/serviceAccounts/guestbook@project.example.com:generateAccessToken",
+    "headers": {
+     "authorization": "Bearer throwaway-access-token",
+     "content-type": "application/json"
+    },
+    "body": {
+     "lifetime": "900s",
+     "scope": [
+      "https://www.googleapis.com/auth/cloud-platform",
+      "https://www.googleapis.com/auth/userinfo.email"
+     ]
+    }
+   }
+  ],
+  "token": "throwaway-service-token",
+  "expires": "2099-01-01T00:00:00Z"
+ },
+ "external account with a client": {
+  "status": 0,
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/sts",
+    "headers": {
+     "authorization": "Basic Y2xpZW50OnRocm93YXdheQ==",
+     "content-type": "application/x-www-form-urlencoded"
+    },
+    "body": {
+     "audience": "//iam.googleapis.com/projects/1/locations/global/workloadIdentityPools/pool/providers/guestbook",
+     "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange",
+     "requested_token_type": "urn:ietf:params:oauth:token-type:access_token",
+     "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email",
+     "subject_token": "throwaway.subject.token",
+     "subject_token_type": "urn:ietf:params:oauth:token-type:jwt"
+    }
+   }
+  ],
+  "token": "throwaway-access-token",
+  "expires": 60
+ },
+ "workforce": {
+  "status": 0,
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/sts",
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded"
+    },
+    "body": {
+     "audience": "//iam.googleapis.com/locations/global/workforcePools/pool/providers/guestbook",
+     "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange",
+     "options": "{\"userProject\":\"guestbook-project\"}",
+     "requested_token_type": "urn:ietf:params:oauth:token-type:access_token",
+     "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email",
+     "subject_token": "throwaway.subject.token",
+     "subject_token_type": "urn:ietf:params:oauth:token-type:jwt"
+    }
+   }
+  ],
+  "token": "throwaway-access-token",
+  "expires": 60
+ },
+ "impersonated service account": {
+  "status": 0,
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/token",
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded"
+    },
+    "body": {
+     "client_id": "example-client",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "refresh_token",
+     "refresh_token": "throwaway-refresh-token"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/v1/projects/-/serviceAccounts/guestbook@project.example.com:generateAccessToken",
+    "headers": {
+     "authorization": "Bearer throwaway-access-token",
+     "content-type": "application/json"
+    },
+    "body": {
+     "delegates": [
+      "projects/-/serviceAccounts/a@project.example.com"
+     ],
+     "lifetime": "3600s",
+     "scope": [
+      "https://www.googleapis.com/auth/cloud-platform",
+      "https://www.googleapis.com/auth/userinfo.email"
+     ]
+    }
+   }
+  ],
+  "token": "throwaway-service-token",
+  "expires": "2099-01-01T00:00:00Z"
+ },
+ "missing file": {
+  "status": 20,
+  "calls": [],
+  "error": "google: error getting credentials using GOOGLE_APPLICATION_CREDENTIALS environment variable: open $HOME/nope.json: no such file or directory"
+ },
+ "file that is not JSON": {
+  "status": 20,
+  "calls": [],
+  "error": "google: error getting credentials using GOOGLE_APPLICATION_CREDENTIALS environment variable: invalid character 'h' in literal true (expecting 'r')"
+ },
+ "file without a type": {
+  "status": 20,
+  "calls": [],
+  "error": "google: error getting credentials using GOOGLE_APPLICATION_CREDENTIALS environment variable: missing 'type' field in credentials"
+ },
+ "unknown type": {
+  "status": 20,
+  "calls": [],
+  "error": "google: error getting credentials using GOOGLE_APPLICATION_CREDENTIALS environment variable: unknown credential type: \"moon\""
+ },
+ "refusal": {
+  "status": 20,
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/refusal",
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded"
+    },
+    "body": {
+     "client_id": "example-client",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "refresh_token",
+     "refresh_token": "throwaway-refresh-token"
+    }
+   }
+  ],
+  "error": "oauth2: \"invalid_grant\" \"expired\""
+ },
+ "broken server": {
+  "status": 20,
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/broken",
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded"
+    },
+    "body": {
+     "client_id": "example-client",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "refresh_token",
+     "refresh_token": "throwaway-refresh-token"
+    }
+   }
+  ],
+  "error": "oauth2: cannot fetch token: 503 Service Unavailable\nResponse: try later"
+ },
+ "answer without a token": {
+  "status": 20,
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/nothing",
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded"
+    },
+    "body": {
+     "client_id": "example-client",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "refresh_token",
+     "refresh_token": "throwaway-refresh-token"
+    }
+   }
+  ],
+  "error": "oauth2: server response missing access_token"
+ },
+ "external account that is refused": {
+  "status": 20,
+  "calls": [
+   {
+    "method": "POST",
+    "path": "/refusal",
+    "headers": {
+     "content-type": "application/x-www-form-urlencoded"
+    },
+    "body": {
+     "audience": "//iam.googleapis.com/projects/1/locations/global/workloadIdentityPools/pool/providers/guestbook",
+     "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange",
+     "requested_token_type": "urn:ietf:params:oauth:token-type:access_token",
+     "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email",
+     "subject_token": "throwaway.subject.token",
+     "subject_token_type": "urn:ietf:params:oauth:token-type:jwt"
+    }
+   }
+  ],
+  "error": "oauth2/google: status code 400: {\"error\":\"invalid_grant\",\"error_description\":\"expired\"}"
+ },
+ "external account without a file": {
+  "status": 20,
+  "calls": [],
+  "error": "oauth2/google/externalaccount: failed to open credential file \"$HOME/subject\""
+ },
+ "external account of AWS": {
+  "status": 20,
+  "calls": [],
+  "error": "oauth2/google/externalaccount: unable to determine the AWS metadata server security credentials endpoint"
+ }
+}

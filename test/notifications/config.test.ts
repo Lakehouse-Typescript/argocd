@@ -107,10 +107,6 @@ const OTHER_ERRORS: Record<string, string> = {
     'error unmarshaling legacy services config: error unmarshaling JSON: while decoding JSON: json: cannot unmarshal string into Go struct field .webhook of type []interface {}',
   'legacy with an invalid service':
     'error unmarshaling JSON: while decoding JSON: json: cannot unmarshal number into Go struct field .channels of type []string',
-  // The messages of src/kube/selector.ts are a little different.
-  'invalid selector': "error unmarshaling JSON: while decoding JSON: found 'b', expected: '('",
-  'legacy with an invalid subscription':
-    "error in unmarshaling legacy config: error unmarshaling JSON: while decoding JSON: found 'b', expected: '('",
 };
 
 /** What the oracle shows of the settings. */

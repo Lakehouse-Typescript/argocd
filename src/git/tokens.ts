@@ -1,9 +1,11 @@
 /** Access tokens for repositories from GitHub Apps, Google Cloud and Azure, kept until shortly before they expire. */
-import { createHash, createPrivateKey, createSign, type KeyObject } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
-import { orAborted } from '../async.ts';
+import { createHash, type KeyObject } from 'node:crypto';
+import { AZURE_PUBLIC_CLOUD, azureAppToken, azureWorkloadIdentityToken } from '../cloud/azure.ts';
+import { ExpiringCache } from '../cloud/cache.ts';
+import { googleKeyToken } from '../cloud/google-key.ts';
+import { type AccessToken, readPrivateKey, signJwt } from '../cloud/oauth.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
-import { getNumber, getString, type JsonObject, parseJsonObject, stringifyJson } from '../json/index.ts';
+import { getNumber, getString, type JsonObject, parseJsonObject } from '../json/index.ts';
 import { type Logger, silentLogger } from '../log.ts';
 import { durationFromEnv, type Environment, numberFromEnv } from './env.ts';
 import {
@@ -19,14 +21,7 @@ import { domainFromBaseUrl, extractOrgFromRepoUrl, sanitizeRepoUrl } from './url
 
 /** The application id of Azure DevOps, for which tokens are requested. */
 const AZURE_DEVOPS_SCOPE = '499b84ac-1321-427f-aa17-267ca6975798/.default';
-const AZURE_PUBLIC_CLOUD = 'https://login.microsoftonline.com';
 const MINUTE = 60_000;
-
-/** A token with the time at which it expires, in milliseconds since 1970. */
-export interface AccessToken {
-  token: string;
-  expiresAt: number;
-}
 
 /** How the requests of a token source are sent. */
 export interface TokenTransport {
@@ -66,15 +61,9 @@ export interface TokenSourceOptions {
   azureTokenProvider?: AzureTokenProvider;
 }
 
-interface CacheEntry {
-  value: Promise<AccessToken>;
-  /** Set once the value has arrived. */
-  expiresAt: number;
-}
-
 /** Fetches and caches tokens. Requests for the same token share one call. */
 export class TokenSource {
-  readonly #cache = new Map<string, CacheEntry>();
+  readonly #cache = new ExpiringCache<AccessToken>();
   readonly #env: Environment;
   readonly #logger: Logger;
   readonly #azureTokenProvider: AzureTokenProvider;
@@ -85,7 +74,7 @@ export class TokenSource {
     this.#logger = options.logger ?? silentLogger;
     this.#timeoutMs = durationFromEnv(this.#env, 'ARGOCD_GIT_REQUEST_TIMEOUT', 15_000);
     this.#azureTokenProvider =
-      options.azureTokenProvider ?? ((scope, signal) => this.#azureWorkloadIdentity(scope, signal));
+      options.azureTokenProvider ?? ((scope, signal) => azureWorkloadIdentityToken(this.#env, scope, signal));
   }
 
   /** A token of the app's installation for the owner of the repository. */
@@ -96,7 +85,7 @@ export class TokenSource {
       const { privateKey, appId, baseUrl } = app;
       const cacheKey = `github|${sha256(`${privateKey} ${appId} ${installationId} ${baseUrl}`)}`;
       const fetchToken = (): Promise<AccessToken> => this.#gitHubToken(app, key, installationId, signal);
-      return (await this.#cached(cacheKey, MINUTE, signal, fetchToken)).token;
+      return (await this.#cache.get(cacheKey, MINUTE, signal, fetchToken)).token;
     });
   }
 
@@ -162,7 +151,7 @@ export class TokenSource {
       async () => {
         const cacheKey = `github-installation|${org}:${domainFromBaseUrl(app.baseUrl)}:${app.appId}`;
         // The installation does not depend on the key, but an error may: keep them apart.
-        const { token } = await this.#cached(
+        const { token } = await this.#cache.get(
           `${cacheKey}|${sha256(app.privateKey)}`,
           0,
           signal,
@@ -208,50 +197,17 @@ export class TokenSource {
   /** A token for the service account (or user) of a Google credentials file. */
   async googleCloud(credentials: string, signal?: AbortSignal): Promise<string> {
     const file = readGoogleCredentials(credentials);
-    const fetchToken = (): Promise<AccessToken> => this.#googleToken(file, signal);
-    return (await this.#cached(`google|${sha256(credentials)}`, 10_000, signal, fetchToken)).token;
-  }
-
-  async #googleToken(file: JsonObject, signal: AbortSignal | undefined): Promise<AccessToken> {
-    const type = getString(file, 'type') ?? 'service_account';
-    const url = getString(file, 'token_uri') || 'https://oauth2.googleapis.com/token';
-    const field = (name: string): string => getString(file, name) ?? '';
-    if (type === 'authorized_user') {
-      return this.#oauthToken(url, {}, signal, {
-        grant_type: 'refresh_token',
-        client_id: field('client_id'),
-        client_secret: field('client_secret'),
-        refresh_token: field('refresh_token'),
-      });
-    }
-    if (type !== 'service_account') {
-      throw new ArgoError('UNIMPLEMENTED', `Google credentials of type "${type}" are not supported`);
-    }
-    const now = Math.floor(Date.now() / 1000);
-    const claims = {
-      iss: field('client_email'),
-      scope: 'https://www.googleapis.com/auth/cloud-platform',
-      aud: url,
-      iat: now,
-      exp: now + 3600,
-    };
-    const key = readPrivateKey(field('private_key'), 'private key should be a PEM or plain PKCS1 or PKCS8');
-    return this.#oauthToken(url, {}, signal, {
-      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
-      assertion: signJwt({ alg: 'RS256', typ: 'JWT', kid: field('private_key_id') }, claims, key),
-    });
+    const fetchToken = (): Promise<AccessToken> =>
+      googleKeyToken(file, { timeoutMs: this.#timeoutMs, signal });
+    return (await this.#cache.get(`google|${sha256(credentials)}`, 10_000, signal, fetchToken)).token;
   }
 
   /** A token for Azure DevOps from the workload identity of the pod. */
   async azureWorkloadIdentity(signal?: AbortSignal): Promise<string> {
     return wrapped('failed to get Azure access token', async () => {
       const fetchToken = (): Promise<AccessToken> => this.#azureTokenProvider(AZURE_DEVOPS_SCOPE, signal);
-      return (await this.#cached('azure-workload-identity', 5 * MINUTE, signal, fetchToken)).token;
+      return (await this.#cache.get('azure-workload-identity', 5 * MINUTE, signal, fetchToken)).token;
     });
-  }
-
-  async #azureWorkloadIdentity(scope: string, signal: AbortSignal | undefined): Promise<AccessToken> {
-    return azureWorkloadIdentityToken(this.#env, scope, signal);
   }
 
   /** A token for Azure DevOps for a service principal. */
@@ -261,17 +217,15 @@ export class TokenSource {
     const minutes = numberFromEnv(this.#env, 'ARGOCD_AZURE_SERVICE_PRINCIPAL_CREDS_EXPIRATION_DURATION', 59);
     return wrapped('failed to get Azure access token', async () => {
       const cacheKey = `azure|${sha256(`${tenantId} ${clientId} ${clientSecret} ${endpoint}`)}`;
-      const fetched = await this.#cached(cacheKey, 0, signal, async () => {
-        const token = await this.#oauthToken(azureTokenUrl(endpoint, tenantId), principal, signal, {
-          grant_type: 'client_credentials',
-          client_id: clientId,
-          client_secret: clientSecret,
-          scope: AZURE_DEVOPS_SCOPE,
-        });
-        return {
-          token: token.token,
-          expiresAt: Math.min(token.expiresAt, Date.now() + Math.min(minutes, 59) * MINUTE),
-        };
+      const fetched = await this.#cache.get(cacheKey, 0, signal, async () => {
+        const { tls, proxy } = principal;
+        const { token, expiresAt } = await azureAppToken(
+          { endpoint, tenantId, clientId },
+          { secret: clientSecret },
+          AZURE_DEVOPS_SCOPE,
+          { timeoutMs: this.#timeoutMs, signal, ...(tls && { tls }), ...(proxy && { proxy }) },
+        );
+        return { token, expiresAt: Math.min(expiresAt, Date.now() + Math.min(minutes, 59) * MINUTE) };
       });
       return fetched.token;
     });
@@ -291,7 +245,7 @@ export class TokenSource {
         return exchangeRegistryToken(realm, service, token, tls, signal);
       });
     };
-    return (await this.#cached(`azure-registry|${host}`, 5 * MINUTE, signal, fetchToken)).token;
+    return (await this.#cache.get(`azure-registry|${host}`, 5 * MINUTE, signal, fetchToken)).token;
   }
 
   #send(transport: TokenTransport, request: HttpRequest): Promise<HttpResponse> {
@@ -303,46 +257,6 @@ export class TokenSource {
       ...(tls ? { tls } : {}),
       ...(proxy ? { proxy } : {}),
     });
-  }
-
-  #oauthToken(
-    url: string,
-    transport: TokenTransport,
-    signal: AbortSignal | undefined,
-    form: Record<string, string>,
-  ): Promise<AccessToken> {
-    return requestOAuthToken(url, form, { ...transport, timeoutMs: this.#timeoutMs, signal });
-  }
-
-  /** Returns the cached token, or fetches it when it is missing or about to expire. */
-  async #cached(
-    key: string,
-    marginMs: number,
-    signal: AbortSignal | undefined,
-    fetchToken: () => Promise<AccessToken>,
-  ): Promise<AccessToken> {
-    for (;;) {
-      const existing = this.#cache.get(key);
-      const isOwn = !existing || existing.expiresAt - marginMs <= Date.now();
-      const entry = isOwn ? { value: fetchToken(), expiresAt: Number.POSITIVE_INFINITY } : existing;
-      if (isOwn) this.#cache.set(key, entry);
-      try {
-        const token = await orAborted(entry.value, signal);
-        entry.expiresAt = token.expiresAt;
-        this.#evict();
-        return token;
-      } catch (error) {
-        if (this.#cache.get(key) === entry) this.#cache.delete(key);
-        // The shared call was aborted by the caller that started it, not by this one.
-        if (isOwn || signal?.aborted || !(error instanceof ArgoError) || error.code !== 'ABORTED')
-          throw error;
-      }
-    }
-  }
-
-  #evict(): void {
-    const now = Date.now();
-    for (const [key, entry] of this.#cache) if (entry.expiresAt <= now) this.#cache.delete(key);
   }
 }
 
@@ -390,25 +304,10 @@ const readGitHubKey = (pem: string): KeyObject =>
     'could not parse private key: invalid key: Key must be a PEM encoded PKCS1 or PKCS8 key',
   );
 
-function readPrivateKey(pem: string, message: string): KeyObject {
-  try {
-    return createPrivateKey(pem);
-  } catch {
-    // The error of the crypto library may quote the input.
-    throw new ArgoError('INVALID_ARGUMENT', message);
-  }
-}
-
 function gitHubJwt(appId: number, key: KeyObject): string {
   // The clock of GitHub may be a little behind.
   const issued = Math.floor(Date.now() / 1000) - 30;
   return signJwt({ alg: 'RS256', typ: 'JWT' }, { iss: String(appId), exp: issued + 120, iat: issued }, key);
-}
-
-function signJwt(header: object, claims: object, key: KeyObject): string {
-  const encode = (value: object): string => Buffer.from(stringifyJson(value)).toString('base64url');
-  const content = `${encode(header)}.${encode(claims)}`;
-  return `${content}.${createSign('RSA-SHA256').update(content).sign(key, 'base64url')}`;
 }
 
 /** Reads a Google credentials file; its content never becomes part of an error. */
@@ -488,71 +387,4 @@ function jwtExpiry(token: string): number {
   } catch {
     return Date.now();
   }
-}
-
-const azureTokenUrl = (endpoint: string, tenantId: string): string =>
-  `${endpoint.replace(/\/+$/, '')}/${encodeURIComponent(tenantId)}/oauth2/v2.0/token`;
-
-/** Exchanges the service account token of the pod for an Azure token, as set up by the Azure workload identity webhook. */
-export async function azureWorkloadIdentityToken(
-  env: Environment,
-  scope: string,
-  signal?: AbortSignal,
-): Promise<AccessToken> {
-  const {
-    AZURE_TENANT_ID: tenantId,
-    AZURE_CLIENT_ID: clientId,
-    AZURE_FEDERATED_TOKEN_FILE: tokenFile,
-    AZURE_AUTHORITY_HOST: endpoint,
-  } = env;
-  if (!tenantId || !clientId || !tokenFile) {
-    throw new ArgoError(
-      'CONFIG_INVALID',
-      'workload identity is not configured: AZURE_TENANT_ID, AZURE_CLIENT_ID and AZURE_FEDERATED_TOKEN_FILE must be set',
-    );
-  }
-  const form = {
-    grant_type: 'client_credentials',
-    client_id: clientId,
-    client_assertion_type: 'urn:ietf:params:oauth:client-assertion-type:jwt-bearer',
-    client_assertion: (await readFile(tokenFile, 'utf8')).trim(),
-    scope,
-  };
-  const url = azureTokenUrl(endpoint || AZURE_PUBLIC_CLOUD, tenantId);
-  return requestOAuthToken(url, form, { timeoutMs: 15_000, signal });
-}
-
-/** Sends an OAuth 2 token request. */
-export async function requestOAuthToken(
-  url: string,
-  form: Record<string, string>,
-  options: Omit<HttpRequest, 'url' | 'method' | 'body' | 'headers'>,
-): Promise<AccessToken> {
-  const response = await sendRequest({
-    ...options,
-    url,
-    method: 'POST',
-    maxRedirects: 0,
-    headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' },
-    body: new URLSearchParams(form).toString(),
-  });
-  if (response.status < 200 || response.status > 299) throw await oauthError(response);
-  const body = await readJsonObject(response);
-  const token = getString(body, 'access_token') ?? '';
-  if (token === '') throw new ArgoError('UNAUTHENTICATED', 'oauth2: server response missing access_token');
-  return { token, expiresAt: Date.now() + Number(body['expires_in'] ?? 3600) * 1000 };
-}
-
-async function oauthError(response: HttpResponse): Promise<ArgoError> {
-  const code = response.status < 500 ? 'UNAUTHENTICATED' : 'UNAVAILABLE';
-  const text = await readErrorText(response);
-  try {
-    const body = parseJsonObject(text);
-    const error = getString(body, 'error');
-    const description = getString(body, 'error_description');
-    if (error) return new ArgoError(code, `oauth2: "${error}"${description ? ` "${description}"` : ''}`);
-  } catch {
-    // Not JSON: show the text.
-  }
-  return new ArgoError(code, `oauth2: cannot fetch token: ${response.statusText}\nResponse: ${text}`);
 }

@@ -1,0 +1,897 @@
+{
+ "workload identity is the default": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_assertion": "throwaway.workload.token",
+     "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+     "client_id": "client-1",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "workload identity by name": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_assertion": "throwaway.workload.token",
+     "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+     "client_id": "client-1",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "other server": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_assertion": "throwaway.workload.token",
+     "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+     "client_id": "client-1",
+     "grant_type": "client_credentials",
+     "scope": "custom-server-id/.default"
+    }
+   }
+  ]
+ },
+ "server with a slash": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_assertion": "throwaway.workload.token",
+     "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+     "client_id": "client-1",
+     "grant_type": "client_credentials",
+     "scope": "https://aks.example.com/.default"
+    }
+   }
+  ]
+ },
+ "server with a scope": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_assertion": "throwaway.workload.token",
+     "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+     "client_id": "client-1",
+     "grant_type": "client_credentials",
+     "scope": "api://a/.default"
+    }
+   }
+  ]
+ },
+ "cloud AzureUSGovernmentCloud": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.us/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_assertion": "throwaway.workload.token",
+     "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+     "client_id": "client-1",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "cloud AzureUSGovernment": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.us/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_assertion": "throwaway.workload.token",
+     "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+     "client_id": "client-1",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "cloud azurechinacloud": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.chinacloudapi.cn/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_assertion": "throwaway.workload.token",
+     "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+     "client_id": "client-1",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "cloud AzurePublicCloud": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_assertion": "throwaway.workload.token",
+     "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+     "client_id": "client-1",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "cloud Moon": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_assertion": "throwaway.workload.token",
+     "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+     "client_id": "client-1",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "other authority": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.example.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_assertion": "throwaway.workload.token",
+     "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+     "client_id": "client-1",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "proof of possession is not for workloads": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_assertion": "throwaway.workload.token",
+     "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+     "client_id": "client-1",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "GitHub workflow": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://token.actions.example.com/id",
+    "query": {
+     "audience": "api://AzureADTokenExchange",
+     "version": "2"
+    },
+    "authorization": "bearer throwaway-github-token",
+    "form": {
+     "scope": ""
+    }
+   },
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_assertion": "throwaway.github.token",
+     "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+     "client_id": "client-1",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "secret": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_id": "client-1",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "secret in the variables of kubelogin": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_id": "client-2",
+     "client_secret": "throwaway-2",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "variables of Azure win": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_id": "client-1",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "certificate": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_assertion": {
+      "head": {
+       "alg": "PS256",
+       "typ": "JWT"
+      },
+      "claims": {
+       "aud": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+       "iss": "client-1",
+       "sub": "client-1"
+      },
+      "isRight": true,
+      "hasChain": true,
+      "hasThumbprint": true,
+      "seconds": 600,
+      "isFresh": true,
+      "hasId": true
+     },
+     "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+     "client_id": "client-1",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "certificate before the secret": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_assertion": {
+      "head": {
+       "alg": "PS256",
+       "typ": "JWT"
+      },
+      "claims": {
+       "aud": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+       "iss": "client-1",
+       "sub": "client-1"
+      },
+      "isRight": true,
+      "hasChain": true,
+      "hasThumbprint": true,
+      "seconds": 600,
+      "isFresh": true,
+      "hasId": true
+     },
+     "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+     "client_id": "client-1",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "proof of possession with a secret": {
+  "token": {
+   "head": {
+    "typ": "pop",
+    "alg": "RS256"
+   },
+   "claims": {
+    "at": "throwaway-access-token",
+    "u": "/subscriptions/1/clusters/guestbook"
+   },
+   "key": {
+    "kty": "RSA",
+    "alg": "RS256"
+   },
+   "isRight": true,
+   "isFresh": true,
+   "hasId": true,
+   "hasNonce": true
+  },
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_id": "client-1",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "client_credentials",
+     "req_cnf": {
+      "kid": "",
+      "xms_ksl": "sw"
+     },
+     "token_type": "pop",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "proof of possession with a certificate": {
+  "token": {
+   "head": {
+    "typ": "pop",
+    "alg": "RS256"
+   },
+   "claims": {
+    "at": "throwaway-access-token",
+    "u": "/subscriptions/1/clusters/guestbook"
+   },
+   "key": {
+    "kty": "RSA",
+    "alg": "RS256"
+   },
+   "isRight": true,
+   "isFresh": true,
+   "hasId": true,
+   "hasNonce": true
+  },
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_assertion": {
+      "head": {
+       "alg": "PS256",
+       "typ": "JWT"
+      },
+      "claims": {
+       "aud": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+       "iss": "client-1",
+       "sub": "client-1"
+      },
+      "isRight": true,
+      "hasChain": true,
+      "hasThumbprint": true,
+      "seconds": 600,
+      "isFresh": true,
+      "hasId": true
+     },
+     "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+     "client_id": "client-1",
+     "grant_type": "client_credentials",
+     "req_cnf": {
+      "kid": "",
+      "xms_ksl": "sw"
+     },
+     "token_type": "pop",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "proof of possession \"1\"": {
+  "token": {
+   "head": {
+    "typ": "pop",
+    "alg": "RS256"
+   },
+   "claims": {
+    "at": "throwaway-access-token",
+    "u": "/subscriptions/1/clusters/guestbook"
+   },
+   "key": {
+    "kty": "RSA",
+    "alg": "RS256"
+   },
+   "isRight": true,
+   "isFresh": true,
+   "hasId": true,
+   "hasNonce": true
+  },
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_id": "client-1",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "client_credentials",
+     "req_cnf": {
+      "kid": "",
+      "xms_ksl": "sw"
+     },
+     "token_type": "pop",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "proof of possession \"True\"": {
+  "token": {
+   "head": {
+    "typ": "pop",
+    "alg": "RS256"
+   },
+   "claims": {
+    "at": "throwaway-access-token",
+    "u": "/subscriptions/1/clusters/guestbook"
+   },
+   "key": {
+    "kty": "RSA",
+    "alg": "RS256"
+   },
+   "isRight": true,
+   "isFresh": true,
+   "hasId": true,
+   "hasNonce": true
+  },
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_id": "client-1",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "client_credentials",
+     "req_cnf": {
+      "kid": "",
+      "xms_ksl": "sw"
+     },
+     "token_type": "pop",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "proof of possession \"TRUE\"": {
+  "token": {
+   "head": {
+    "typ": "pop",
+    "alg": "RS256"
+   },
+   "claims": {
+    "at": "throwaway-access-token",
+    "u": "/subscriptions/1/clusters/guestbook"
+   },
+   "key": {
+    "kty": "RSA",
+    "alg": "RS256"
+   },
+   "isRight": true,
+   "isFresh": true,
+   "hasId": true,
+   "hasNonce": true
+  },
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_id": "client-1",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "client_credentials",
+     "req_cnf": {
+      "kid": "",
+      "xms_ksl": "sw"
+     },
+     "token_type": "pop",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "proof of possession \"false\"": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_id": "client-1",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "proof of possession \"garbage\"": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_id": "client-1",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "proof of possession \"\"": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_id": "client-1",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "claims without proof of possession": {
+  "token": "throwaway-access-token",
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_id": "client-1",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "proof of possession without claims": {
+  "error": "env AAD_IS_POP_TOKEN_ENABLED is enabled but AAD_POP_TOKEN_CLAIMS is not set",
+  "calls": []
+ },
+ "claims \"\"": {
+  "error": "env AAD_IS_POP_TOKEN_ENABLED is enabled but AAD_POP_TOKEN_CLAIMS is not set",
+  "calls": []
+ },
+ "claims \"u=1,x=2\"": {
+  "token": {
+   "head": {
+    "typ": "pop",
+    "alg": "RS256"
+   },
+   "claims": {
+    "at": "throwaway-access-token",
+    "u": "1"
+   },
+   "key": {
+    "kty": "RSA",
+    "alg": "RS256"
+   },
+   "isRight": true,
+   "isFresh": true,
+   "hasId": true,
+   "hasNonce": true
+  },
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_id": "client-1",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "client_credentials",
+     "req_cnf": {
+      "kid": "",
+      "xms_ksl": "sw"
+     },
+     "token_type": "pop",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "claims \" u = 1 \"": {
+  "token": {
+   "head": {
+    "typ": "pop",
+    "alg": "RS256"
+   },
+   "claims": {
+    "at": "throwaway-access-token",
+    "u": "1"
+   },
+   "key": {
+    "kty": "RSA",
+    "alg": "RS256"
+   },
+   "isRight": true,
+   "isFresh": true,
+   "hasId": true,
+   "hasNonce": true
+  },
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_id": "client-1",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "client_credentials",
+     "req_cnf": {
+      "kid": "",
+      "xms_ksl": "sw"
+     },
+     "token_type": "pop",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "claims \"x=2\"": {
+  "error": "unable to parse PoP claims: required u-claim not provided for PoP token flow. Please provide the ARM ID of the cluster in the format `u=<ARM_ID>`",
+  "calls": []
+ },
+ "claims \"u\"": {
+  "error": "unable to parse PoP claims: failed to parse PoP token claims. Ensure the claims are formatted as `key=value` with no extra whitespace",
+  "calls": []
+ },
+ "claims \"u=\"": {
+  "error": "unable to parse PoP claims: failed to parse PoP token claims. Ensure the claims are formatted as `key=value` with no extra whitespace",
+  "calls": []
+ },
+ "claims \"u=1,\"": {
+  "error": "unable to parse PoP claims: failed to parse PoP token claims. Ensure the claims are formatted as `key=value` with no extra whitespace",
+  "calls": []
+ },
+ "claims \"=1\"": {
+  "error": "unable to parse PoP claims: failed to parse PoP token claims. Ensure the claims are formatted as `key=value` with no extra whitespace",
+  "calls": []
+ },
+ "claims \"u=a=b\"": {
+  "token": {
+   "head": {
+    "typ": "pop",
+    "alg": "RS256"
+   },
+   "claims": {
+    "at": "throwaway-access-token",
+    "u": "a"
+   },
+   "key": {
+    "kty": "RSA",
+    "alg": "RS256"
+   },
+   "isRight": true,
+   "isFresh": true,
+   "hasId": true,
+   "hasNonce": true
+  },
+  "expires": 60,
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/tenant-1/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_id": "client-1",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "client_credentials",
+     "req_cnf": {
+      "kid": "",
+      "xms_ksl": "sw"
+     },
+     "token_type": "pop",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ },
+ "managed identity": {
+  "token": "throwaway-access-token",
+  "expires": 1440,
+  "calls": [
+   {
+    "method": "GET",
+    "url": "http://169.254.169.254/metadata/identity/oauth2/token",
+    "query": {
+     "api-version": "2018-02-01",
+     "resource": "6dae42f8-4368-4678-94ff-3960e28e3630"
+    },
+    "metadata": "true",
+    "form": {
+     "scope": ""
+    }
+   }
+  ]
+ },
+ "managed identity with an id": {
+  "token": "throwaway-access-token",
+  "expires": 1440,
+  "calls": [
+   {
+    "method": "GET",
+    "url": "http://169.254.169.254/metadata/identity/oauth2/token",
+    "query": {
+     "api-version": "2018-02-01",
+     "client_id": "client-1",
+     "resource": "6dae42f8-4368-4678-94ff-3960e28e3630"
+    },
+    "metadata": "true",
+    "form": {
+     "scope": ""
+    }
+   }
+  ]
+ },
+ "no client": {
+  "error": "client ID cannot be empty",
+  "calls": []
+ },
+ "no tenant": {
+  "error": "tenant ID cannot be empty",
+  "calls": []
+ },
+ "no token file": {
+  "error": "federated token file cannot be empty",
+  "calls": []
+ },
+ "missing token file": {
+  "error": "WorkloadIdentityCredential: open $HOME/nope: no such file or directory. To troubleshoot, visit https://aka.ms/azsdk/go/identity/troubleshoot#workload",
+  "calls": []
+ },
+ "no secret": {
+  "error": "client secret cannot be empty",
+  "calls": []
+ },
+ "missing certificate": {
+  "error": "failed to read certificate: failed to read the certificate file ($HOME/nope.pem): open $HOME/nope.pem: no such file or directory",
+  "calls": []
+ },
+ "wrong certificate": {
+  "error": "failed to read certificate: unable to find a matching public certificate",
+  "calls": []
+ },
+ "no key": {
+  "error": "failed to read certificate: failed to decode a pem block from private key",
+  "calls": []
+ },
+ "EC key": {
+  "error": "failed to read certificate: pkcs8 contained non-RSA key. Expected RSA key",
+  "calls": []
+ },
+ "unknown method": {
+  "error": "unsupported token provider",
+  "calls": []
+ },
+ "method azurecli": {
+  "error": "AzureCLICredential: executable not found on path",
+  "calls": []
+ },
+ "method azd": {
+  "error": "AzureDeveloperCLICredential: executable not found on path",
+  "calls": []
+ },
+ "authority without https": {
+  "error": "failed to create workload identity credential: cannot use an authority host without https",
+  "calls": []
+ },
+ "refusal": {
+  "error": "ClientSecretCredential authentication failed. \nPOST https://login.microsoftonline.com/refused/oauth2/v2.0/token\n--------------------------------------------------------------------------------\nRESPONSE 401: 401 Unauthorized\n--------------------------------------------------------------------------------\n{\n  \"error\": \"invalid_client\",\n  \"error_description\": \"AADSTS7000215: wrong secret\"\n}\n--------------------------------------------------------------------------------\nTo troubleshoot, visit https://aka.ms/azsdk/go/identity/troubleshoot#client-secret",
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://login.microsoftonline.com/refused/oauth2/v2.0/token",
+    "query": {},
+    "form": {
+     "client_id": "client-1",
+     "client_secret": "throwaway/secret+example",
+     "grant_type": "client_credentials",
+     "scope": "6dae42f8-4368-4678-94ff-3960e28e3630/.default"
+    }
+   }
+  ]
+ }
+}

@@ -11,9 +11,10 @@ import { scmProviderGenerator } from '../../src/applicationset/generators/scm-pr
 import type { GeneratorContext } from '../../src/applicationset/generators/types.ts';
 import { gitHubMetrics } from '../../src/applicationset/metrics/github.ts';
 import { decode } from '../../src/applicationset/schema.ts';
-import { AwsClient, signRequest } from '../../src/applicationset/scm/aws.ts';
+import { AwsClient } from '../../src/applicationset/scm/aws.ts';
 import { ApiClient, allPages, answerJson } from '../../src/applicationset/scm/http.ts';
 import type { ScmSettings } from '../../src/applicationset/scm/settings.ts';
+import { signRequest } from '../../src/cloud/aws-signature.ts';
 import type { KubernetesObject } from '../../src/kube/types.ts';
 import { MetricsRegistry } from '../../src/metrics/registry.ts';
 import { createCertificate, serve, temporaryDirectory } from '../git/support.ts';

@@ -1,11 +1,11 @@
 /** Messages in a queue of Amazon SQS. The recipient is the name of the queue, by default the one of the settings. */
 import { randomUUID } from 'node:crypto';
-import { signRequest } from '../../applicationset/scm/aws.ts';
-import { ArgoError, isArgoError, withContext } from '../../errors.ts';
+import { loadAwsConfig } from '../../cloud/aws.ts';
+import { signRequest } from '../../cloud/aws-signature.ts';
+import { ArgoError, isArgoError } from '../../errors.ts';
 import { decodeJson, struct, text } from '../../settings/go-decode.ts';
 import { goMap, goString, goStruct, optional, orderedJson } from '../go-types.ts';
 import type { HttpClient, HttpResponse } from '../http.ts';
-import { awsCredentials } from './aws-credentials.ts';
 import type { Notification } from './notification.ts';
 import { sendWithRetries } from './retry.ts';
 import { httpClient, type ParseTemplate, serviceFactory, type Templater } from './service.ts';
@@ -62,28 +62,30 @@ const options = struct('services.AwsSqsOptions', {
   secret: text,
 });
 
+const SQS = { name: 'sqs', label: 'SQS' };
 const RETRIES = { max: 2, minWaitMs: 500, maxWaitMs: 20_000 };
 
 /** Puts the message into the queue. */
 export const awsSqs = serviceFactory(options, (settings, context) => {
   const { env } = context.http;
   const { queue = '', account, endpointUrl, key, secret } = settings;
-  const region = settings.region || env['AWS_DEFAULT_REGION'] || env['AWS_REGION'] || '';
   return {
     async send({ message = '', awssqs }, { recipient }, signal) {
+      const config = await loadAwsConfig({
+        env,
+        region: settings.region || env['AWS_DEFAULT_REGION'],
+        credentials: key && secret ? { accessKeyId: key, secretAccessKey: secret } : undefined,
+        signal,
+      });
+      const { region } = config;
       if (!/^[a-z0-9-]+$/.test(region)) {
         throw new ArgoError(
           'CONFIG_INVALID',
           'operation error SQS: GetQueueUrl, Invalid Configuration: Missing Region',
         );
       }
-      const url = new URL(
-        endpointUrl || env['AWS_ENDPOINT_URL_SQS'] || env['AWS_ENDPOINT_URL'] || defaultUrl(region),
-      );
-      const credentials =
-        key && secret
-          ? { accessKeyId: key, secretAccessKey: secret }
-          : await withContext('failed to retrieve credentials', awsCredentials(env, region, signal));
+      const url = endpointUrl ? new URL(endpointUrl) : config.endpoint(SQS);
+      const credentials = await config.credentials();
       const client = httpClient(context, {}, url.href);
       const call = (operation: string, input: object): Promise<string> => {
         const body = orderedJson(input, false);
@@ -94,7 +96,7 @@ export const awsSqs = serviceFactory(options, (settings, context) => {
           'x-amz-target': `AmazonSQS.${operation}`,
           'x-amzn-query-mode': 'true',
         };
-        const scope = { region, service: 'sqs', date: new Date(context.now()) };
+        const scope = { region, service: SQS.name, date: new Date(context.now()) };
         const signed = signRequest(url, headers, body, credentials, scope);
         return callOperation(client, operation, url.href, Object.entries(signed), body, signal);
       };
@@ -112,9 +114,6 @@ export const awsSqs = serviceFactory(options, (settings, context) => {
 
 const queueAnswer = struct('services.GetQueueUrlOutput', { QueueUrl: text });
 const errorAnswer = struct('Error', { __type: text, message: text });
-
-const defaultUrl = (region: string): string =>
-  `https://sqs.${region}.amazonaws.com${region.startsWith('cn-') ? '.cn' : ''}/`;
 
 async function callOperation(
   client: HttpClient,
