@@ -22,10 +22,31 @@ export class EnvironmentReader {
     return this.#env[name] || fallback;
   }
 
-  /** The parts of a text with commas between them. */
-  list(name: string, fallback: readonly string[] = []): readonly string[] {
+  /** The parts of a text with commas, or another separator, between them. */
+  list(name: string, fallback: readonly string[] = [], separator = ','): readonly string[] {
     const text = this.text(name);
-    return text === '' ? fallback : text.split(',').map((part) => part.trim());
+    return text === '' ? fallback : text.split(separator).map((part) => part.trim());
+  }
+
+  /** Pairs `key=value` with commas between them. One that is not valid makes all of them count as not set. */
+  pairs(name: string): ReadonlyMap<string, string> {
+    const text = this.text(name).trim();
+    const pairs = new Map<string, string>();
+    for (const pair of text === '' ? [] : text.split(',')) {
+      const at = pair.indexOf('=');
+      const key = pair.slice(0, at).trim();
+      // The log must not show the text: values can be credentials.
+      if (at < 0) return this.#withoutPairs(`Invalid key-value pair when parsing environment '${name}'`);
+      if (pairs.has(key))
+        return this.#withoutPairs(`Duplicate key '${key}' when parsing environment '${name}'`);
+      pairs.set(key, pair.slice(at + 1).trim());
+    }
+    return pairs;
+  }
+
+  #withoutPairs(problem: string): ReadonlyMap<string, string> {
+    this.#logger.warn(`${problem} as a string map`);
+    return new Map();
   }
 
   /** `true` or `false` in any case. */
