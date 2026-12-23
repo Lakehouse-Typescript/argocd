@@ -317,9 +317,9 @@ class SyncRun {
     const { revision = '', revisions, comparedTo } = syncStatus;
     const history = application.status?.history ?? [];
     const entry: RevisionHistory = {
-      ...(comparedTo?.sources
-        ? { sources: comparedTo.sources, revisions: revisions ?? [] }
-        : { source: comparedTo?.source ?? { repoURL: '' }, revision }),
+      // The original always writes one source, which is empty next to several.
+      source: comparedTo?.source ?? { repoURL: '' },
+      ...(comparedTo?.sources ? { sources: comparedTo.sources, revisions: revisions ?? [] } : { revision }),
       id: (history.at(-1)?.id ?? -1) + 1,
       deployedAt: new Date().toISOString().replace(/\.\d+Z$/, 'Z'),
       deployStartedAt: startedAt,
