@@ -9,8 +9,8 @@ import {
   packDirectory,
   type RepoService,
   repoServerHandlers,
-  withRpcErrors,
 } from '../../src/repo/index.ts';
+import { withRpcErrors } from '../../src/rpc/index.ts';
 import { TestRepository } from '../git/support.ts';
 import { startServer } from '../rpc/support.ts';
 import { startRepoServer } from './service-support.ts';

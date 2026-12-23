@@ -15,16 +15,18 @@ import { type Logger, silentLogger } from '../log.ts';
 import type { ServerCall } from '../rpc/call.ts';
 import { Dispatcher, type ServiceImplementations } from '../rpc/dispatch.ts';
 import { HealthService } from '../rpc/health.ts';
+import { logCalls } from '../rpc/interceptors.ts';
 import type { AppStreamRequest, ManifestRequestMetadata } from '../rpc/messages.ts';
 import { reflectionMethods } from '../rpc/reflection.ts';
 import { RpcServer } from '../rpc/server.ts';
 import type { ConfigManagementPluginService } from '../rpc/services.ts';
 import { RpcError, Status } from '../rpc/status.ts';
+import { SERVER_VERSION } from '../version.ts';
 import { fileErrorText, isInside, lstatIfExists, resolveDirectory, walk } from './files.ts';
 import { parseUserJson } from './json-text.ts';
 import { readManifests } from './manifests.ts';
 import type { PluginMatch } from './plugin-client.ts';
-import { type PluginConfig, type PluginDiscovery, readAnnouncements } from './plugin-config.ts';
+import { isDiscoveryConfigured, type PluginConfig, readAnnouncements } from './plugin-config.ts';
 import { maxMessageSize, PLUGIN_SERVICE, pluginSocketsFromEnv } from './plugin-protocol.ts';
 import { receiveArchive } from './stream.ts';
 import { commandLine } from './tools.ts';
@@ -81,6 +83,7 @@ export class PluginServer {
     const dispatcher: Dispatcher = new Dispatcher({
       services: { ...options.services, [PLUGIN_SERVICE]: this.#service() },
       methods: [...new HealthService().methods, ...reflectionMethods(() => dispatcher.serviceNames)],
+      interceptors: [logCalls(logger)],
       logger,
     });
     this.#server = new RpcServer({ dispatcher, maxMessageSize: maxMessageSize(env), logger });
@@ -102,7 +105,7 @@ export class PluginServer {
     });
     // The repo server can run as another user of the same group.
     await chmod(this.socketPath, 0o775);
-    this.#logger.info(`argocd-cmp-server serving on ${this.socketPath}`);
+    this.#logger.info(`argocd-cmp-server ${SERVER_VERSION} serving on ${this.socketPath}`);
   }
 
   #service(): ConfigManagementPluginService<[call: ServerCall]> {
@@ -237,9 +240,6 @@ export class PluginServer {
     return this.close();
   }
 }
-
-const isDiscoveryConfigured = (discover: PluginDiscovery | undefined): boolean =>
-  !!discover?.fileName || !!discover?.find?.glob || !!discover?.find?.command?.length;
 
 async function wrapped<T>(context: string, work: Promise<T>): Promise<T> {
   try {

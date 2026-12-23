@@ -2,6 +2,7 @@
 import type { CommitMetadata, RevisionMetadata, RevisionReference } from '../api/types.ts';
 import { timestamp } from '../duration.ts';
 import { wrapError } from '../errors.ts';
+import { withoutPassword } from '../git/public-url.ts';
 import { parseCommitReferences } from '../git/references.ts';
 import {
   GoMap,
@@ -15,7 +16,6 @@ import {
 } from '../gotemplate/index.ts';
 import { withoutEmpty } from '../json/index.ts';
 import type { Logger } from '../log.ts';
-import { withoutPassword } from './public-url.ts';
 
 /** The content of `hydrator.metadata`. */
 export interface HydrationMetadata {

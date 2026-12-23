@@ -130,3 +130,7 @@ export function readAnnouncements(value: unknown): ParameterAnnouncement[] {
   const type = messageType('reposerver.ParameterAnnouncement');
   return value.filter(isObject).map((item) => fromJson(type, stringifyJson(item)));
 }
+
+/** Whether a plugin can find out itself for which sources it is meant. */
+export const isDiscoveryConfigured = (discover: PluginDiscovery | undefined): boolean =>
+  !!discover?.fileName || !!discover?.find?.glob || !!discover?.find?.command?.length;

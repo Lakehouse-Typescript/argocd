@@ -609,6 +609,7 @@ async function createParts(options: RepoServerOptions, cleanUps: (() => Promise<
     gpgHome: keyring.home,
     submodules: options.submodules ?? true,
     builtInConfig: options.builtInGitConfig ?? true,
+    listLimit: new Semaphore(options.gitListLimit ?? 0),
     env,
     metrics,
     logger,
@@ -620,7 +621,7 @@ async function createParts(options: RepoServerOptions, cleanUps: (() => Promise<
   const images = await PackageCache.create(root);
   cleanUps.push(() => images.close());
   const userAgent = options.userAgent ?? DEFAULT_USER_AGENT;
-  const shared = { credentials, cache, locks: new KeyedMutex(), userAgent, logger };
+  const shared = { credentials, cache, locks: new KeyedMutex(), userAgent, metrics, logger };
   const oci: OciClientContext = {
     ...shared,
     images,

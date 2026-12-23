@@ -13,6 +13,7 @@ import { isVersionConstraint, maxVersion } from '../git/revision.ts';
 import type { KeyedMutex } from '../locks.ts';
 import { type Logger, silentLogger } from '../log.ts';
 import { helmTls } from './helm-creds.ts';
+import { noMetrics, type OciOperation, type RepoMetrics } from './metrics.ts';
 import {
   algorithmOf,
   type Descriptor,
@@ -42,6 +43,7 @@ export interface OciClientContext {
   /** Limit for the unpacked files of an image; `Infinity` for none. */
   maxExtractedSize: number;
   userAgent: string;
+  metrics?: RepoMetrics;
   logger?: Logger;
 }
 
@@ -72,7 +74,31 @@ export class OciClient {
   }
 
   /** Finds the digest of a tag, a digest or a version range. */
-  async resolveRevision(revision: string, noCache = false, signal?: AbortSignal): Promise<string> {
+  resolveRevision(revision: string, noCache = false, signal?: AbortSignal): Promise<string> {
+    return this.#measured('resolve-revision', revision, () =>
+      this.#resolveRevision(revision, noCache, signal),
+    );
+  }
+
+  /** Measures a request for the metrics. */
+  async #measured<T>(operation: OciOperation, revision: string, request: () => Promise<T>): Promise<T> {
+    const { metrics = noMetrics } = this.#context;
+    const done = metrics.ociRequest(operation, this.#url);
+    try {
+      return await request();
+    } catch (error) {
+      metrics.ociFailure(operation, this.#url, revision);
+      throw error;
+    } finally {
+      done();
+    }
+  }
+
+  async #resolveRevision(
+    revision: string,
+    noCache: boolean,
+    signal: AbortSignal | undefined,
+  ): Promise<string> {
     try {
       return await this.#resolveDigest(revision, signal);
     } catch (error) {
@@ -95,7 +121,11 @@ export class OciClient {
   }
 
   /** The tags of the repository. A plus, which tags cannot have, is an underscore in the registry. */
-  async tags(noCache = false, signal?: AbortSignal): Promise<string[]> {
+  tags(noCache = false, signal?: AbortSignal): Promise<string[]> {
+    return this.#measured('get-tags', '', () => this.#tags(noCache, signal));
+  }
+
+  async #tags(noCache: boolean, signal: AbortSignal | undefined): Promise<string[]> {
     const { cache, locks, logger = silentLogger } = this.#context;
     const list = async (): Promise<string[]> => {
       const key = cacheKeys.ociTags(this.#url);
@@ -112,7 +142,11 @@ export class OciClient {
   }
 
   /** Reads the manifest of a digest. */
-  async manifest(digest: string, signal?: AbortSignal): Promise<ImageManifest> {
+  manifest(digest: string, signal?: AbortSignal): Promise<ImageManifest> {
+    return this.#measured('digest-metadata', digest, () => this.#manifest(digest, signal));
+  }
+
+  async #manifest(digest: string, signal: AbortSignal | undefined): Promise<ImageManifest> {
     const forDigest = (step: string) => `error ${step} oci manifest for digest ${digest}`;
     const descriptor = await withContext(forDigest('resolving'), this.#registry.resolve(digest, signal));
     return withContext(forDigest('fetching'), this.#registry.manifest(descriptor, signal));
@@ -124,16 +158,15 @@ export class OciClient {
   }
 
   /** Unpacks the files of an image, after downloading it when it is not cached. */
-  async extract(digest: string, signal?: AbortSignal): Promise<TemporaryFiles> {
-    return this.#context.images.use(
-      this.#packageKey(digest),
-      (directory) => this.#download(digest, directory, signal),
-      (directory) =>
-        withContext(
-          `cannot extract contents of oci image with revision ${digest}`,
-          this.#unpack(directory, signal),
-        ),
-      signal,
+  extract(digest: string, signal?: AbortSignal): Promise<TemporaryFiles> {
+    const step = `cannot extract contents of oci image with revision ${digest}`;
+    return this.#measured('extract', digest, () =>
+      this.#context.images.use(
+        this.#packageKey(digest),
+        (directory) => this.#download(digest, directory, signal),
+        (directory) => withContext(step, this.#unpack(directory, signal)),
+        signal,
+      ),
     );
   }
 
@@ -142,7 +175,7 @@ export class OciClient {
   }
 
   async #download(digest: string, directory: string, signal: AbortSignal | undefined): Promise<void> {
-    const layer = this.#contentLayer(await this.manifest(digest, signal));
+    const layer = this.#contentLayer(await this.#manifest(digest, signal));
     try {
       await writeFile(join(directory, 'type'), layer.mediaType);
       const content = await this.#registry.openBlob(layer, signal);
@@ -203,7 +236,11 @@ export class OciClient {
   }
 
   /** Throws when the registry cannot be reached, or does not accept the credentials. */
-  async test(signal?: AbortSignal): Promise<void> {
+  test(signal?: AbortSignal): Promise<void> {
+    return this.#measured('test-repo', '', () => this.#test(signal));
+  }
+
+  async #test(signal: AbortSignal | undefined): Promise<void> {
     try {
       await this.#registry.ping(signal);
     } catch (error) {

@@ -8,6 +8,7 @@ import { GitClient, type GitClientOptions } from '../git/client.ts';
 import { type CredentialContext, gitCredentials, isInsecure, proxyOf } from '../git/creds.ts';
 import type { Environment } from '../git/env.ts';
 import { CommandError, type CommandOptions, type Redactor, redactSecrets } from '../git/exec.ts';
+import { passwordOf, withoutPassword } from '../git/public-url.ts';
 import { GitPublisher } from '../git/publisher.ts';
 import { normalizeGitUrlAllowInvalid } from '../git/url.ts';
 import { quote } from '../gotemplate/strconv.ts';
@@ -19,7 +20,6 @@ import { writeForPaths } from './files.ts';
 import { jsonError, jsonTypeError } from './json-error.ts';
 import { hydrationMetadata } from './metadata.ts';
 import { type CommitMetrics, noMetrics } from './metrics.ts';
-import { passwordOf, withoutPassword } from './public-url.ts';
 import { RootDirectory } from './root-directory.ts';
 import { isSignedWith, type SigningKey } from './signing.ts';
 import type {

@@ -43,9 +43,9 @@ export class MetricsRegistry {
     return this.#add(new Histogram(info, buckets));
   }
 
-  /** Adds a gauge whose values are looked up when the metrics are read. */
-  collector(info: MetricInfo, collect: () => Iterable<Sample>): void {
-    this.#add({ name: info.name, render: () => renderSamples(info, 'gauge', collect()) });
+  /** Adds a metric whose values are looked up when the metrics are read. */
+  collector(info: MetricInfo, collect: () => Iterable<Sample>, type: 'counter' | 'gauge' = 'gauge'): void {
+    this.#add({ name: info.name, render: () => renderSamples(info, type, collect()) });
   }
 
   /** The metrics as text, sorted by name. Metrics without a value are left out. */
@@ -151,18 +151,25 @@ export class Gauge implements Metric {
   }
 }
 
+/** The values of a histogram for the same labels. */
+interface Series {
+  readonly labels: readonly string[];
+  readonly counts: number[];
+  sum: number;
+  count: number;
+}
+
 /** A metric that counts values by their size. */
 export class Histogram implements Metric {
   readonly #info: MetricInfo;
   readonly #buckets: readonly number[];
-  readonly #series = new Map<
-    string,
-    { labels: readonly string[]; counts: number[]; sum: number; count: number }
-  >();
+  readonly #series = new Map<string, Series>();
 
   constructor(info: MetricInfo, buckets: readonly number[]) {
     this.#info = info;
     this.#buckets = buckets;
+    // Without labels there is only one series, which is there from the start.
+    if (info.labels.length === 0) this.#seriesOf([]);
   }
 
   get name(): string {
@@ -171,16 +178,21 @@ export class Histogram implements Metric {
 
   /** Counts a value. */
   observe(labels: readonly string[], value: number): void {
+    const series = this.#seriesOf(labels);
+    for (const [index, limit] of this.#buckets.entries())
+      if (value <= limit) series.counts[index] = (series.counts[index] ?? 0) + 1;
+    series.sum += value;
+    series.count += 1;
+  }
+
+  #seriesOf(labels: readonly string[]): Series {
     const key = JSON.stringify(labels);
     let series = this.#series.get(key);
     if (!series) {
       series = { labels: [...labels], counts: this.#buckets.map(() => 0), sum: 0, count: 0 };
       this.#series.set(key, series);
     }
-    for (const [index, limit] of this.#buckets.entries())
-      if (value <= limit) series.counts[index] = (series.counts[index] ?? 0) + 1;
-    series.sum += value;
-    series.count += 1;
+    return series;
   }
 
   /** Forgets all values. */

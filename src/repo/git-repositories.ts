@@ -7,7 +7,7 @@ import { GitClient } from '../git/client.ts';
 import { type CredentialContext, gitCredentials, isInsecure, proxyOf } from '../git/creds.ts';
 import type { Environment } from '../git/env.ts';
 import { normalizeGitUrl } from '../git/url.ts';
-import { KeyedMutex } from '../locks.ts';
+import { KeyedMutex, type Semaphore } from '../locks.ts';
 import type { Logger } from '../log.ts';
 import { causeText, StatusError } from '../settings/status-error.ts';
 import { fileErrorText, findEscapingLink, isMissing, TempPaths } from './files.ts';
@@ -28,6 +28,8 @@ export interface GitRepositoriesOptions {
   submodules: boolean;
   /** Overrides Git settings that would disturb Argo CD. */
   builtInConfig: boolean;
+  /** Limits how many servers are asked for their references at the same time. */
+  listLimit: Semaphore;
   env: Environment;
   logger: Logger;
   metrics: RepoMetrics;
@@ -110,7 +112,7 @@ export class GitRepositories {
 
   /** A client for the clone of a repository, which may not exist yet. */
   client(repo: Repository, options: Omit<ResolveOptions, 'signal'> = {}): GitClient {
-    const { cache, credentials, gpgHome, builtInConfig, env, logger, metrics } = this.#options;
+    const { cache, credentials, gpgHome, builtInConfig, listLimit, env, logger, metrics } = this.#options;
     const repoUrl = repo.repo ?? '';
     return new GitClient({
       repoUrl,
@@ -125,6 +127,7 @@ export class GitRepositories {
       useCachedReferences: options.useCache === true,
       ...(options.tagPrefix ? { tagPrefix: options.tagPrefix } : {}),
       builtInConfig,
+      listLimit,
       observe: (operation, url) => metrics.gitRequest(operation, url),
       env,
       logger,
@@ -138,7 +141,26 @@ export class GitRepositories {
     options: ResolveOptions = {},
   ): Promise<{ client: GitClient; commit: string }> {
     const client = this.client(repo, options);
-    return { client, commit: await client.resolveRevision(revision, options.signal) };
+    return { client, commit: await this.resolveWith(client, revision, options.signal) };
+  }
+
+  /** Like {@link resolve} with a client that is there already. */
+  resolveWith(client: GitClient, revision: string, signal?: AbortSignal): Promise<string> {
+    return this.#counted('ls-remote', client, revision, client.resolveRevision(revision, signal));
+  }
+
+  async #counted<T>(
+    operation: 'fetch' | 'ls-remote',
+    client: GitClient,
+    revision: string,
+    work: Promise<T>,
+  ): Promise<T> {
+    try {
+      return await work;
+    } catch (error) {
+      this.#options.metrics.gitFailure(operation, client.repoUrl, revision);
+      throw error;
+    }
   }
 
   /** Checks out a commit, after waiting for operations that use another one. Call the result to give it back. */
@@ -147,7 +169,8 @@ export class GitRepositories {
     const prepare = async (clean: boolean): Promise<Release> => {
       const hide = await this.#show(client.root);
       try {
-        await this.#checkOut(client, commit, depth, { submodules, clean });
+        const work = this.#checkOut(client, commit, depth, { submodules, clean });
+        await this.#counted('fetch', client, commit, work);
       } catch (error) {
         await hide();
         throw error;
@@ -202,7 +225,8 @@ export class GitRepositories {
       }
       await failing(`Failed to fetch revision ${commit}`, client.fetch(commit, depth));
     };
-    await this.#fetches.run(client.root, fetchMissing, signal);
+    const work = this.#fetches.run(client.root, fetchMissing, signal);
+    await this.#counted('fetch', client, commit, work);
   }
 
   /** Like {@link findEscapingLink} for a commit that is checked out. Remembers the result. */

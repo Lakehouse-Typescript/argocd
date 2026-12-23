@@ -30,8 +30,8 @@ export interface Channel {
 export interface ConnectOptions {
   /** Where the server is; also the name that its certificate must have. */
   target: Endpoint | { path: string };
-  /** Options of TLS, such as `ca`, `cert`, `key` and `rejectUnauthorized`. Undefined for plain connections. */
-  tls: ConnectionOptions | undefined;
+  /** Options of TLS for the next connection. Undefined for plain connections. */
+  tls: (() => Promise<ConnectionOptions>) | undefined;
   /** Opens the connection in another way, e.g. through a port forward. TLS is added to it. */
   connect: ((signal: AbortSignal) => Promise<Socket>) | undefined;
 }
@@ -48,7 +48,7 @@ export async function connectTo(
     const host = 'host' in target ? target.host : '';
     // Addresses are checked too, but must not be sent as a name.
     const names = { host, servername: isIP(host) === 0 ? host : '' };
-    return await startTls(socket, { ...names, ...tls, ALPNProtocols: [protocol] }, signal);
+    return await startTls(socket, { ...names, ...(await tls()), ALPNProtocols: [protocol] }, signal);
   } catch (error) {
     if (signal.aborted && signal.reason instanceof RpcError) throw signal.reason;
     const reason = `connection error: desc = "transport: Error while dialing: ${errorMessage(error)}"`;

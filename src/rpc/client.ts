@@ -23,9 +23,10 @@ export interface ClientOptions {
   address: string;
   /**
    * How to check the server and log in: `ca`, `cert`, `key`, `rejectUnauthorized`, `servername`. By default, the server
-   * must have a certificate that Node trusts. `false` connects without encryption.
+   * must have a certificate that Node trusts. `false` connects without encryption. A function is asked before every
+   * connection, so that certificates can be renewed.
    */
-  tls?: ConnectionOptions | false;
+  tls?: ConnectionOptions | (() => ConnectionOptions | Promise<ConnectionOptions>) | false;
   /** Uses gRPC-Web, for servers behind proxies that do not know HTTP/2. */
   grpcWeb?: boolean;
   /** Path below which the server is; only for gRPC-Web. */
@@ -41,6 +42,8 @@ export interface ClientOptions {
    * Calls that stream requests are never repeated.
    */
   attempts?: number;
+  /** Time limit for each attempt of a call without streams; none by default. */
+  timeoutMs?: number;
   /** Interval of pings while there are calls; none by default. The server must allow them. */
   keepAliveMs?: number;
   /** Opens the connection in another way, e.g. through a port forward. */
@@ -55,13 +58,14 @@ export class RpcClient implements AsyncDisposable {
   readonly #metadata: () => Promise<MetadataInit>;
   readonly #userAgent: string;
   readonly #attempts: number;
+  readonly #timeoutMs: number | undefined;
 
   constructor(options: ClientOptions) {
     const { address, tls = {}, rootPath = '', maxMessageSize = MAX_MESSAGE_SIZE } = options;
     const target = parseAddress(address);
     const common = {
       target,
-      tls: tls === false ? undefined : tls,
+      tls: tls === false ? undefined : async () => (typeof tls === 'function' ? tls() : tls),
       connect: options.connect,
       authority: 'path' in target ? 'localhost' : address,
       maxMessageSize,
@@ -74,6 +78,7 @@ export class RpcClient implements AsyncDisposable {
     this.#metadata = async () => (typeof metadata === 'function' ? metadata() : metadata);
     this.#userAgent = [options.userAgent ?? '', 'argocd-typescript'].join(' ').trim();
     this.#attempts = options.attempts ?? 1;
+    this.#timeoutMs = options.timeoutMs;
   }
 
   /** The methods of a service. They throw {@link RpcError}; calls that stream responses start with the first read. */
@@ -104,7 +109,8 @@ export class RpcClient implements AsyncDisposable {
       const [message = {}, options = {}] = hasRequest ? args : [{}, args[0]];
       if (typeof message !== 'object' || message === null)
         throw new ArgoError('INVALID_ARGUMENT', `${path} needs a message`);
-      const callOptions: CallOptions = Object(options);
+      const timeoutMs = isClientStream || isServerStream ? undefined : this.#timeoutMs;
+      const callOptions: CallOptions = { ...(timeoutMs && { timeoutMs }), ...Object(options) };
       const open = (): AsyncIterable<JsonObject> => {
         const messages = isStream(message)
           ? mapStream(message, (item) => write(Object(item)))

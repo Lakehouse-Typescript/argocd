@@ -16,7 +16,8 @@ import { getArray, getObject, isObject, parseJson, stringifyJson } from '../../s
 import { type KubernetesObject, nameOf } from '../../src/kube/types.ts';
 import { createLogger } from '../../src/log.ts';
 import { MetricsServer } from '../../src/metrics/server.ts';
-import { RepoServer, withRpcErrors } from '../../src/repo/index.ts';
+import { RepoServer } from '../../src/repo/index.ts';
+import { withRpcErrors } from '../../src/rpc/index.ts';
 import { kubeObjectSource } from '../../src/settings/kube-source.ts';
 import { SettingsManager } from '../../src/settings/manager.ts';
 import { formatTimestamp } from '../../src/settings/time.ts';

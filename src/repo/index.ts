@@ -7,7 +7,6 @@ export {
   connectRepoServer,
   type RepoServerConnection,
   repoServerHandlers,
-  withRpcErrors,
 } from './remote.ts';
 export { RepoServer } from './server.ts';
 export { type RepoServerOptions, repoServerOptionsFromEnv, type SizeLimits } from './server-options.ts';

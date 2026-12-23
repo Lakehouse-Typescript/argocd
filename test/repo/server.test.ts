@@ -38,6 +38,7 @@ class Counter implements RepoMetrics {
   /** Operations that had to work with files, which means that no result was cached. */
   uncached = 0;
   requests: string[] = [];
+  failures: string[] = [];
   waits = 0;
   running = 0;
   gitRequest(operation: string): () => void {
@@ -51,6 +52,16 @@ class Counter implements RepoMetrics {
   }
   parallelismWait(): void {
     this.waits++;
+  }
+  gitFailure(operation: string): void {
+    this.failures.push(operation);
+  }
+  ociRequest(operation: string): () => void {
+    this.requests.push(`oci ${operation}`);
+    return () => {};
+  }
+  ociFailure(operation: string): void {
+    this.failures.push(`oci ${operation}`);
   }
 }
 
@@ -431,6 +442,7 @@ test('settings from the environment', () => {
     revisionCacheLockTimeoutMs: 10_000,
     pause: { afterFailures: 3, minutes: 60, requests: 0 },
     parallelismLimit: 0,
+    gitListLimit: 0,
     limits: {
       directoryManifests: 10e6,
       streamedArchive: 100e6,
@@ -449,6 +461,7 @@ test('settings from the environment', () => {
   });
   const changed = repoServerOptionsFromEnv({
     ARGOCD_REPO_SERVER_PARALLELISM_LIMIT: '7',
+    ARGOCD_GIT_LS_REMOTE_PARALLELISM_LIMIT: '4',
     ARGOCD_REPO_SERVER_DISABLE_HELM_MANIFEST_MAX_EXTRACTED_SIZE: 'true',
     ARGOCD_REPO_SERVER_STREAMED_MANIFEST_MAX_TAR_SIZE: '1Mi',
     ARGOCD_REPO_SERVER_PLUGIN_TAR_EXCLUSIONS: '.git;*.png',
@@ -458,6 +471,7 @@ test('settings from the environment', () => {
     ARGOCD_GNUPGHOME: '/keys',
   });
   equal(changed.parallelismLimit, 7);
+  equal(changed.gitListLimit, 4);
   equal(changed.limits?.helmChart, Number.POSITIVE_INFINITY);
   equal(changed.limits?.streamedArchive, 1_048_576);
   deepEqual(changed.pluginTarExclusions, ['.git', '*.png']);

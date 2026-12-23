@@ -110,7 +110,7 @@ async function compareCommits(
   // Like the original, which leaves the revision out of the first error by mistake.
   const step = 'unable to resolve git revision ';
   const { client, commit: current } = await internal(step, git.resolve(repo, revision, options));
-  const resolving = client.resolveRevision(syncedRevision, signal);
+  const resolving = git.resolveWith(client, syncedRevision, signal);
   const synced = await internal(step + current, resolving);
   if (current === synced) return { current, synced, hasChanges: false };
   const key = cacheKeys.gitChanges(repo.repo ?? '', current, synced);

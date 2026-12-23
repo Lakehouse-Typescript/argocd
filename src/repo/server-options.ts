@@ -46,6 +46,8 @@ export interface RepoServerOptions {
   pause?: Partial<PauseSettings>;
   /** How many manifest requests may run at the same time; 0, the default, for no limit. */
   parallelismLimit?: number;
+  /** How many Git servers may be asked for their references at the same time; 0, the default, for no limit. */
+  gitListLimit?: number;
   limits?: Partial<SizeLimits>;
   /** Lists directories such as `.github` for ApplicationSets. */
   includeHiddenDirectories?: boolean;
@@ -115,6 +117,7 @@ export function repoServerOptionsFromEnv(env: Environment = process.env): RepoSe
       requests: numberFromEnv(env, 'ARGOCD_PAUSE_GEN_REQUESTS', 0),
     },
     parallelismLimit: numberFromEnv(env, server('PARALLELISM_LIMIT'), 0),
+    gitListLimit: numberFromEnv(env, 'ARGOCD_GIT_LS_REMOTE_PARALLELISM_LIMIT', 0),
     limits: {
       directoryManifests: size('MAX_COMBINED_DIRECTORY_MANIFESTS_SIZE', defaults.directoryManifests),
       streamedArchive: size('STREAMED_MANIFEST_MAX_TAR_SIZE', defaults.streamedArchive),

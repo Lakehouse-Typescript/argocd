@@ -124,6 +124,59 @@ test('a server that is only for gRPC', async (t) => {
   assert.deepEqual(await version({ ...login, ca: other.cert }), { Version: 'v1' });
 });
 
+test('a client that renews its certificate', async (t) => {
+  const [own, login] = [createCertificate('localhost'), createCertificate('jane')];
+  const tls = { ...own, ca: login.cert, requestCert: true, rejectUnauthorized: true };
+  const { port } = await startServer(t, services, { tls });
+  let key: object = {};
+  let reads = 0;
+  const client = startClient(t, `localhost:${port}`, {
+    tls: async () => {
+      reads += 1;
+      return { ca: own.cert, ...key };
+    },
+  });
+  await assert.rejects(client.service(VERSION).version(), { status: Status.Unavailable });
+  key = login;
+  const failed = reads;
+  assert.deepEqual(await client.service(VERSION).version(), { Version: 'v1' });
+  assert.deepEqual(await client.service(VERSION).version(), { Version: 'v1' });
+  assert.equal(reads, failed + 1, 'both calls share a connection');
+
+  const broken = startClient(t, `localhost:${port}`, {
+    tls: () => {
+      throw new Error('cannot read the key');
+    },
+  });
+  await assert.rejects(broken.service(VERSION).version(), {
+    status: Status.Unavailable,
+    message: /cannot read the key/,
+  });
+});
+
+test('a time limit for each attempt', async (t) => {
+  let calls = 0;
+  const slow = {
+    [VERSION]: {
+      version: async () => {
+        calls += 1;
+        if (calls < 3) await sleep(1000);
+        return { Version: 'v1' };
+      },
+    },
+  };
+  const { address } = await startServer(t, slow);
+  const version = (options: object) => startClient(t, address, options).service(VERSION).version();
+  await assert.rejects(version({ timeoutMs: 50 }), { status: Status.DeadlineExceeded });
+  assert.equal(calls, 1);
+  await assert.rejects(
+    startClient(t, address, { timeoutMs: 60_000 }).service(VERSION).version({ timeoutMs: 50 }),
+    { status: Status.DeadlineExceeded },
+    'the limit of a call comes first',
+  );
+  assert.deepEqual(await version({ timeoutMs: 1000 }), { Version: 'v1' });
+});
+
 test('switching the protocol', async (t) => {
   const http: HttpHandler = (request, response) => {
     if (request.url === '/no') return respondText(response, 403, 'no');

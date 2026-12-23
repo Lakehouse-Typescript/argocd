@@ -27,6 +27,7 @@ export { HealthService, type HealthStatus } from './health.ts';
 export { type Hijacked, type HttpHandler, hijack, isUpgrade, respondText } from './http.ts';
 export { logCalls, logRequests, mapErrors, requireClient, unescapeUrls } from './interceptors.ts';
 export { fromJson } from './json-reader.ts';
+export { withRpcErrors } from './local.ts';
 export type * as messages from './messages.ts';
 export { Metadata, type MetadataInit } from './metadata.ts';
 export { reflectionMethods } from './reflection.ts';

@@ -4,6 +4,7 @@ import { join, relative } from 'node:path';
 import type { RevisionMetadata, RevisionReference } from '../api/types.ts';
 import { retry } from '../async.ts';
 import { ArgoError, errorMessage, withContext } from '../errors.ts';
+import type { Semaphore } from '../locks.ts';
 import { type Logger, silentLogger } from '../log.ts';
 import { certificateBundleFor, type TrustPaths, trustPathsFromEnv } from './certs.ts';
 import {
@@ -82,6 +83,8 @@ export interface GitClientOptions {
   builtInConfig?: boolean;
   /** Called when a remote operation starts; the returned function is called when it ends. */
   observe?: (operation: GitOperation, repoUrl: string) => () => void;
+  /** Limits how many clients ask for references at the same time. */
+  listLimit?: Semaphore;
   env?: Environment;
   logger?: Logger;
 }
@@ -255,7 +258,12 @@ export class GitClient {
     const load = async (): Promise<GitReference[]> => {
       const done = this.#options.observe?.('ls-remote', this.repoUrl);
       try {
-        return await this.#listRemote(signal);
+        const release = await this.#options.listLimit?.acquire(signal);
+        try {
+          return await this.#listRemote(signal);
+        } finally {
+          release?.();
+        }
       } finally {
         done?.();
       }
