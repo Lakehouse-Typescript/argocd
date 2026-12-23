@@ -1,0 +1,150 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"reflect"
+	"sort"
+	"strings"
+
+	"github.com/argoproj/argo-cd/gitops-engine/v3/pkg/utils/kube/scheme"
+	"k8s.io/apimachinery/pkg/api/resource"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/apimachinery/pkg/util/intstr"
+)
+
+type out struct {
+	Kinds   map[string]string         `json:"kinds"`
+	Names   map[string]string         `json:"names"`
+	Structs map[string][][]any        `json:"structs"`
+}
+
+var o = out{Kinds: map[string]string{}, Structs: map[string][][]any{}, Names: map[string]string{}}
+var ids = map[reflect.Type]string{}
+
+func typeExpr(t reflect.Type) string {
+	switch t {
+	case reflect.TypeOf(metav1.Time{}):
+		return "t"
+	case reflect.TypeOf(metav1.MicroTime{}):
+		return "T"
+	case reflect.TypeOf(metav1.Duration{}):
+		return "d"
+	case reflect.TypeOf(resource.Quantity{}):
+		return "q"
+	case reflect.TypeOf(intstr.IntOrString{}):
+		return "x"
+	case reflect.TypeOf(runtime.RawExtension{}), reflect.TypeOf(metav1.FieldsV1{}):
+		return "r"
+	}
+	switch t.Kind() {
+	case reflect.Ptr:
+		return "*" + typeExpr(t.Elem())
+	case reflect.String:
+		return "s"
+	case reflect.Bool:
+		return "b"
+	case reflect.Int32, reflect.Int64, reflect.Int, reflect.Int16, reflect.Int8, reflect.Uint32, reflect.Uint64, reflect.Uint8, reflect.Uint16:
+		return "i"
+	case reflect.Float32, reflect.Float64:
+		return "f"
+	case reflect.Slice:
+		if t.Elem().Kind() == reflect.Uint8 {
+			return "y"
+		}
+		return "[" + typeExpr(t.Elem())
+	case reflect.Map:
+		return "{" + typeExpr(t.Elem())
+	case reflect.Struct:
+		return "@" + structID(t)
+	case reflect.Interface:
+		return "r"
+	}
+	panic(fmt.Sprint("type ", t))
+}
+
+func structID(t reflect.Type) string {
+	if id, ok := ids[t]; ok {
+		return id
+	}
+	// The JSON marshaler check: a struct with a custom marshaler that we do not know is an error.
+	if t.Implements(reflect.TypeOf((*json.Marshaler)(nil)).Elem()) || reflect.PointerTo(t).Implements(reflect.TypeOf((*json.Marshaler)(nil)).Elem()) {
+		fmt.Fprintln(os.Stderr, "custom marshaler:", t.String())
+	}
+	id := fmt.Sprint(len(ids))
+	ids[t] = id
+	o.Names[id] = strings.TrimPrefix(strings.TrimPrefix(t.PkgPath(), "k8s.io/api/"), "k8s.io/apimachinery/pkg/apis/") + "." + t.Name()
+	o.Structs[id] = fields(t)
+	return id
+}
+
+func fields(t reflect.Type) [][]any {
+	var res [][]any
+	for i := 0; i < t.NumField(); i++ {
+		f := t.Field(i)
+		tag := f.Tag.Get("json")
+		parts := strings.Split(tag, ",")
+		if parts[0] == "-" {
+			continue
+		}
+		if parts[0] == "" && f.Anonymous {
+			ft := f.Type
+			if ft.Kind() == reflect.Ptr {
+				ft = ft.Elem()
+			}
+			res = append(res, fields(ft)...)
+			continue
+		}
+		if parts[0] == "" {
+			fmt.Fprintln(os.Stderr, "no json name", t, f.Name)
+			continue
+		}
+		flags := ""
+		for _, p := range parts[1:] {
+			if p == "omitempty" {
+				flags += "o"
+			}
+			if p == "omitzero" {
+				flags += "z"
+			}
+		}
+		entry := []any{parts[0], typeExpr(f.Type), flags}
+		ps := f.Tag.Get("patchStrategy")
+		mk := f.Tag.Get("patchMergeKey")
+		if ps != "" || mk != "" {
+			entry = append(entry, ps)
+			if mk != "" {
+				entry = append(entry, mk)
+			}
+		} else if flags == "" {
+			entry = entry[:2]
+		}
+		res = append(res, entry)
+	}
+	return res
+}
+
+func main() {
+	var keys []string
+	types := map[string]reflect.Type{}
+	for gvk, t := range scheme.Scheme.AllKnownTypes() {
+		if gvk.Version == runtime.APIVersionInternal {
+			continue
+		}
+		if _, ok := t.FieldByName("ObjectMeta"); !ok {
+			continue
+		}
+		k := gvk.GroupVersion().String() + "/" + gvk.Kind
+		keys = append(keys, k)
+		types[k] = t
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		o.Kinds[k] = structID(types[k])
+	}
+	enc := json.NewEncoder(os.Stdout)
+	enc.SetEscapeHTML(false)
+	_ = enc.Encode(o)
+}
