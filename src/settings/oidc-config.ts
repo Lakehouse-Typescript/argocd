@@ -52,9 +52,6 @@ const OIDC_CONFIG = struct('settings.oidcConfig', {
 /** The settings of the provider, named as in the ConfigMap. Only those that are set are there. */
 export type OidcConfig = Read<typeof OIDC_CONFIG>;
 
-/** One claim that a provider is asked for. */
-export type RequestedClaim = Read<typeof CLAIM>;
-
 /** Reads `oidc.config` with its secrets filled in; `undefined` when it is empty or broken. */
 export function parseOidcConfig(yaml: string, secrets: Data, logger: Logger): OidcConfig | undefined {
   if (yaml === '') return undefined;

@@ -209,10 +209,6 @@ export const hasFinalizer = (application: Named, finalizer: string): boolean =>
 // ---------------------------------------------------------------------------------------------------------------
 // Conditions
 
-/** True for conditions that keep an application from being compared or synced. */
-export const isErrorCondition = (condition: ApplicationCondition): boolean =>
-  condition.type.endsWith('Error');
-
 /** `Type: message` of each condition, joined with semicolons. */
 export const formatConditions = (conditions: readonly ApplicationCondition[]): string =>
   conditions.map(({ type, message }) => `${type}: ${message}`).join(';');

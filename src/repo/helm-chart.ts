@@ -10,7 +10,7 @@ import { getArray, getString, isObject, type JsonObject } from '../json/index.ts
 import { KeyedMutex } from '../locks.ts';
 import { isSourcePermitted } from '../project/permissions.ts';
 import { StatusError } from '../settings/status-error.ts';
-import { parseYaml } from '../yaml/index.ts';
+import { parseKubernetesYaml } from '../yaml/index.ts';
 import { substitute } from './environment.ts';
 import {
   HelmCommand,
@@ -264,7 +264,7 @@ async function readDependencies(appPath: string): Promise<Dependency[]> {
   }
   const chart = await withContext(
     'error unmarshalling the helm chart while getting helm dependency repos',
-    (async () => parseYaml(text))(),
+    (async () => parseKubernetesYaml(text))(),
   );
   const found: Dependency[] = [];
   for (const dependency of (isObject(chart) && getArray(chart, 'dependencies')) || []) {

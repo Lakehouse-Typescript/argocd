@@ -1,7 +1,7 @@
 /** HTTP requests with the bytes that Go's `net/http` sends: order and spelling of the headers, redirects, proxies. */
 import { request as httpRequest, type IncomingMessage } from 'node:http';
 import { isIP, type Socket } from 'node:net';
-import { type ConnectionOptions, getCACertificates } from 'node:tls';
+import type { ConnectionOptions } from 'node:tls';
 import { domainToASCII } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import {
@@ -16,6 +16,7 @@ import { certificatesFor, trustPathsFromEnv } from '../git/certs.ts';
 import { quote } from '../gotemplate/strconv.ts';
 import { formatUrl, parseUrl, queryEscape, type Url } from '../gotemplate/url.ts';
 import type { Logger } from '../log.ts';
+import { systemCertificates } from '../system-certificates.ts';
 
 /** Go follows at most this many redirects. */
 const MAX_REDIRECTS = 10;
@@ -179,14 +180,6 @@ export class HttpClient {
     const custom = await this.#settings.certificatesFor?.(host).catch(() => undefined);
     return { ca: custom ?? systemCertificates(), ALPNProtocols: ['http/1.1'] };
   }
-}
-
-let systemRoots: string[] | undefined;
-
-/** The certificate authorities that the system and Node.js trust. */
-export function systemCertificates(): string[] {
-  systemRoots ??= [...new Set([...getCACertificates('system'), ...getCACertificates('default')])];
-  return systemRoots;
 }
 
 const isCertificateError = (error: unknown): boolean =>

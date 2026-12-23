@@ -12,8 +12,6 @@ import {
   matchHostname,
   parseSshKnownHosts,
   parseTlsCertificates,
-  splitKnownHostsEntry,
-  sshFingerprint,
   writeTrustData,
 } from '../../src/git/certs.ts';
 import { originalAnswers } from '../support/conformance.ts';
@@ -115,23 +113,6 @@ compare(
     'example.com ssh-rsa AAAA\n'.repeat(257),
   ],
   parseSshKnownHosts,
-);
-
-const keys = parseSshKnownHosts(knownHosts).map((entry) => {
-  const { subType, data } = splitKnownHostsEntry(entry);
-  return `${subType} ${data}`;
-});
-compare(
-  'fingerprints',
-  'cert.fingerprint',
-  [
-    ...keys,
-    ...keys.map((key) => `${key} comment`),
-    '',
-    'ssh-rsa AAAA',
-    keys[0]?.replace('ssh-rsa', 'ssh-dss') ?? '',
-  ],
-  sshFingerprint,
 );
 
 const patterns = [

@@ -3,7 +3,7 @@ import { createHmac } from 'node:crypto';
 import type { ConnectionOptions } from 'node:tls';
 import { ArgoError, wrapError } from '../../errors.ts';
 import { quote } from '../../gotemplate/strconv.ts';
-import { systemCertificates } from '../http.ts';
+import { systemCertificates } from '../../system-certificates.ts';
 import { ConnectionClosedError, LineConnection } from './connection.ts';
 
 /** An SMTP server and how to log in. */

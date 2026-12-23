@@ -7,10 +7,11 @@ import { createLogger } from '../../src/log.ts';
 import { ServerCall } from '../../src/rpc/call.ts';
 import { decode, encode } from '../../src/rpc/codec.ts';
 import type { Interceptor } from '../../src/rpc/dispatch.ts';
-import { logCalls, logRequests, mapErrors, requireClient, unescapeUrls } from '../../src/rpc/interceptors.ts';
+import { logCalls, logRequests, requireClient, unescapeUrls } from '../../src/rpc/interceptors.ts';
 import { Metadata } from '../../src/rpc/metadata.ts';
 import { serviceTypes } from '../../src/rpc/schema.ts';
 import { RpcError, Status, statusOf } from '../../src/rpc/status.ts';
+import { goStatusCodes } from '../../src/server/errors.ts';
 import { originalAnswers } from '../support/conformance.ts';
 
 const ORACLE = '/opt/oracle/bin/oracle-rpc';
@@ -103,7 +104,7 @@ test('versions of clients', async () => {
 test('errors of Kubernetes and Git', async () => {
   const kubernetes = (reason: string) => new KubernetesApiError(`it is ${reason}`, 400, reason);
   const cases: [error: Error, code: number, message: string][] = [
-    [new ArgoError('INTERNAL', 'default error'), Status.Internal, 'default error'],
+    [new ArgoError('INTERNAL', 'default error'), Status.Unknown, 'default error'],
     [new RpcError(Status.Unknown, 'grpc error'), Status.Unknown, 'grpc error'],
     [new ArgoError('INTERNAL', 'repository not found'), Status.NotFound, 'repository not found'],
     [
@@ -123,7 +124,7 @@ test('errors of Kubernetes and Git', async () => {
     ).map(([reason, code]): [Error, number, string] => [kubernetes(reason), code, `it is ${reason}`]),
   ];
   for (const [error, code, message] of cases) {
-    const thrown = await mapErrors(callOf('/a/b'), async () => {
+    const thrown = await goStatusCodes(callOf('/a/b'), async () => {
       throw error;
     }).catch((mapped: unknown) => mapped);
     assert.deepEqual(statusOf(thrown), { code, message, details: [] });

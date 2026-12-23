@@ -1,7 +1,6 @@
 /** Selects applications from a list, for the API and the CLI. An empty filter selects all. */
 import type { Application, ApplicationSet } from '../api/types.ts';
 import { DEFAULT_PROJECT, projectOf, sourceOf } from '../application/index.ts';
-import { StatusError } from '../settings/status-error.ts';
 
 /** Applications of one of the projects. */
 export function filterByProjects<A extends Pick<Application, 'spec'>>(
@@ -48,14 +47,3 @@ export const filterByCluster = <A extends Pick<Application, 'spec'>>(apps: reado
   cluster === ''
     ? apps
     : apps.filter(({ spec: { destination } }) => [destination.server, destination.name].includes(cluster));
-
-/** The first application with a name. Throws NOT_FOUND. */
-export function filterByName<A extends Pick<Application, 'metadata'>>(
-  apps: readonly A[],
-  name: string,
-): readonly A[] {
-  if (name === '') return apps;
-  const app = apps.find(({ metadata }) => metadata.name === name);
-  if (app === undefined) throw new StatusError('NotFound', `application '${name}' not found`);
-  return [app];
-}

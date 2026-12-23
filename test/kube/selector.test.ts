@@ -56,7 +56,7 @@ test('selectors parse, print and match like in Kubernetes', () => {
   const answers = originalAnswers(
     'kube/selector',
     cases.map((p) => ({ op: 'selector', p })),
-    '/opt/oracle/bin/oracle-ctrl',
+    '/opt/oracle/bin/oracle-comparison',
   );
   let failures = 0;
   for (const [i, { Text, Object: object, Sets }] of cases.entries()) {

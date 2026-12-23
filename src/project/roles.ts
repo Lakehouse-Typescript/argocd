@@ -49,18 +49,6 @@ export function getJwtToken(project: AppProject, roleName: string, selector: Tok
   return token;
 }
 
-/** The token of a role as recorded in the spec. Throws NOT_FOUND. */
-export function getJwtTokenFromSpec(
-  project: AppProject,
-  roleName: string,
-  selector: TokenSelector,
-): JWTToken {
-  const tokens = getRoleByName(project, roleName).jwtTokens ?? [];
-  const token = tokens[findToken(tokens, selector)];
-  if (token === undefined) throw missingToken(project, roleName, selector.issuedAt);
-  return token;
-}
-
 /** Throws INVALID_ARGUMENT when a role already has a token with this id, and NOT_FOUND for an unknown role. */
 export function validateJwtTokenId(project: AppProject, roleName: string, id: string): void {
   const role = getRoleByName(project, roleName);

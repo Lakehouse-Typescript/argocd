@@ -6,29 +6,16 @@ export interface NamespacedName {
   namespace: string;
 }
 
-function splitName(text: string, defaultNamespace: string, separator: string): NamespacedName {
-  const index = text.indexOf(separator);
+/** Splits `namespace/name`, the way users write the name of an application in another namespace. */
+export function parseQualifiedName(text: string, defaultNamespace: string): NamespacedName {
+  const index = text.indexOf('/');
   if (index === -1) return { name: text, namespace: defaultNamespace };
   return { name: text.slice(index + 1), namespace: text.slice(0, index) };
 }
 
-/** Splits `namespace/name`, the way users write the name of an application in another namespace. */
-export const parseQualifiedName = (text: string, defaultNamespace: string): NamespacedName =>
-  splitName(text, defaultNamespace, '/');
-
-/** Splits `namespace_name`, the form of application names in tracking labels and annotations. */
-export const parseInstanceName = (text: string, defaultNamespace: string): NamespacedName =>
-  splitName(text, defaultNamespace, '_');
-
 /** The name of an application in tracking labels: with its namespace unless that is the default one. */
 export const appInstanceName = (name: string, namespace: string, defaultNamespace: string): string =>
   namespace === '' || namespace === defaultNamespace ? name : `${namespace}_${name}`;
-
-/** Turns `namespace/name` into the name used in tracking labels. */
-export function instanceNameFromQualified(text: string, defaultNamespace: string): string {
-  const { name, namespace } = parseQualifiedName(text, defaultNamespace);
-  return appInstanceName(name, namespace, defaultNamespace);
-}
 
 /** The object of RBAC rules about an application: `project/name` or `project/namespace/name`. */
 export const rbacName = (

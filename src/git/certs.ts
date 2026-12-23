@@ -4,7 +4,7 @@
  * are mounted, or written to a directory with {@link writeTrustData}.
  */
 
-import { createHash, X509Certificate } from 'node:crypto';
+import { X509Certificate } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { isIPv6 } from 'node:net';
 import { join, resolve } from 'node:path';
@@ -127,15 +127,6 @@ export function splitKnownHostsEntry(entry: string): { host: string; subType: st
     throw new ArgoError('INVALID_ARGUMENT', 'error while tokenizing input data');
   }
   return { host, subType, data };
-}
-
-/** The SHA-256 fingerprint of a public key such as `ssh-ed25519 AAAA...`, or `''` when it is not valid. */
-export function sshFingerprint(key: string): string {
-  const [type = '', data = ''] = key.trim().split(/[ \t]+/);
-  const blob = Buffer.from(data, 'base64');
-  const typeLength = blob.length >= 4 ? blob.readUInt32BE(0) : -1;
-  if (typeLength < 0 || blob.toString('latin1', 4, 4 + typeLength) !== type) return '';
-  return createHash('sha256').update(blob).digest('base64').replace(/=+$/, '');
 }
 
 /** The PEM certificates that are configured for a server name, or `undefined` when there are none. */

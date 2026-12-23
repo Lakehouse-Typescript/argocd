@@ -11,6 +11,7 @@ import {
 } from '../../src/controller/sharding.ts';
 import { ArgoError } from '../../src/errors.ts';
 import type { KubernetesObject } from '../../src/kube/types.ts';
+import { createLogger } from '../../src/log.ts';
 import type { ObjectSource } from '../../src/settings/object-source.ts';
 import { originalAnswers, Random, SEED } from '../support/conformance.ts';
 
@@ -77,7 +78,7 @@ describe('sharding', () => {
     const expected = await originalAnswers(
       'controller/shards',
       cases.map((p) => ({ op: 'shards', p })),
-      '/opt/oracle/bin/oracle-app',
+      '/opt/oracle/bin/oracle-controller',
     );
     for (const [index, { clusters, apps, replicas, algorithm }] of cases.entries()) {
       const entries = clusters.map(({ id, server, ...rest }) => ({ id, cluster: cluster(server, rest) }));
@@ -91,7 +92,7 @@ describe('sharding', () => {
     const expected = await originalAnswers(
       'controller/mapping',
       cases.map((p) => ({ op: 'mapping', p })),
-      '/opt/oracle/bin/oracle-app',
+      '/opt/oracle/bin/oracle-controller',
     );
     const timeAgo = (seconds: number): string =>
       new Date(Date.now() - seconds * 1000).toISOString().replace(/\.\d+/, '');
@@ -140,6 +141,17 @@ describe('sharding', () => {
     assert.equal(sharding.isManaged(b), true);
     const annotations = { 'argocd.argoproj.io/skip-reconcile': 'true' };
     assert.equal(sharding.isManaged({ ...b, annotations }), false);
+  });
+
+  it('warns about a cluster for a controller that does not exist', () => {
+    const lines: string[] = [];
+    const logger = createLogger({ level: 'warn', write: (line) => lines.push(line) });
+    const sharding = new ClusterSharding({ replicas: 2, logger });
+    sharding.setCluster({ id: '1', cluster: { ...cluster('https://a'), shard: 2 } });
+    assert.equal(sharding.isManagedServer('https://a'), true, 'the first controller takes it');
+    assert.equal(sharding.isManagedServer('https://a'), true);
+    assert.equal(lines.length, 1);
+    assert.match(lines[0] ?? '', /Specified cluster shard \(2\) for cluster: \S* is greater than/);
   });
 
   it('counts applications for consistent hashing only', () => {

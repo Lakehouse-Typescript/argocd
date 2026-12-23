@@ -1,9 +1,9 @@
 /** The cache of an installation: in Redis, where all its processes share it, or in memory. */
 import { readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
-import { getCACertificates } from 'node:tls';
 import { ArgoError, errorMessage } from '../errors.ts';
 import { type Logger, silentLogger } from '../log.ts';
+import { systemCertificates } from '../system-certificates.ts';
 import { StoredAppState } from './app-state.ts';
 import { type Cache, MemoryCache, versionedCache } from './cache.ts';
 import type { CacheOptions, RedisSettings, RedisTlsFiles } from './options.ts';
@@ -141,8 +141,7 @@ async function readTls(files: RedisTlsFiles): Promise<RedisTls> {
     });
   return {
     isInsecure,
-    // Go trusts the certificates of the operating system, Node only its own list.
-    ca: caFile ? await read(caFile) : [...getCACertificates('system'), ...getCACertificates('default')],
+    ca: caFile ? await read(caFile) : systemCertificates(),
     ...(certificateFile && { certificate: await read(certificateFile), key: await read(keyFile ?? '') }),
   };
 }

@@ -159,7 +159,7 @@ function probe(socketPath: string): Promise<void> {
         EACCES: 'permission denied',
       };
       const reason = reasons[error.code ?? ''] ?? error.message;
-      reject(new ArgoError('UNAVAILABLE', `dial unix ${socketPath}: connect: ${reason}`));
+      reject(new ArgoError('UNAVAILABLE', `error dial proxy: dial unix ${socketPath}: connect: ${reason}`));
     });
   });
 }

@@ -44,6 +44,3 @@ export function labelValueErrors(value: string): string[] {
 
 /** True for a valid label or annotation key: `name` or `prefix.example.com/name`. */
 export const isLabelKey = (key: string): boolean => labelKeyErrors(key).length === 0;
-
-/** True for a valid label value; the empty one is valid too. */
-export const isLabelValue = (value: string): boolean => labelValueErrors(value).length === 0;

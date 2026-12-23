@@ -2,9 +2,10 @@
 import { Agent, type AgentOptions, request as httpRequest, type IncomingMessage } from 'node:http';
 import { isIP, type Socket } from 'node:net';
 import type { Duplex, Readable } from 'node:stream';
-import { createSecureContext, getCACertificates, rootCertificates, type SecureContext } from 'node:tls';
+import { createSecureContext, type SecureContext } from 'node:tls';
 import { createGunzip } from 'node:zlib';
 import { ArgoError, errorMessage } from '../errors.ts';
+import { systemCertificates } from '../system-certificates.ts';
 import type { ClusterConnection } from './config.ts';
 import { type CredentialSource, type Credentials, credentialSource } from './credentials.ts';
 import { endpointOf, openConnection, proxyAuthorization, proxyFromEnvironment, startTls } from './proxy.ts';
@@ -263,14 +264,6 @@ function serverUrl({ server, config }: ClusterConnection): URL {
   return new URL(guessed);
 }
 
-let systemRoots: string[] | undefined;
-
-/** Go programs trust the certificates of the operating system, Node only its own list. */
-function trustedRoots(): string[] {
-  systemRoots ??= [...new Set([...getCACertificates('system'), ...rootCertificates])];
-  return systemRoots;
-}
-
 function secureContext(
   { config }: ClusterConnection,
   certificate: Credentials['certificate'],
@@ -289,7 +282,7 @@ function secureContext(
     );
   try {
     return createSecureContext({
-      ca: ca ?? (insecure ? undefined : trustedRoots()),
+      ca: ca ?? (insecure ? undefined : systemCertificates()),
       ...(certificate ?? {}),
       minVersion: 'TLSv1.2',
     });

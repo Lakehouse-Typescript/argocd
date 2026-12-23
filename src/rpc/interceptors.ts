@@ -7,17 +7,8 @@ import { parseConstraint, tryParseVersion } from '../semver/index.ts';
 import type { ServerCall } from './call.ts';
 import type { Interceptor } from './dispatch.ts';
 import { methodType } from './schema.ts';
-import { apiServerError, RpcError, Status, statusName, statusOf } from './status.ts';
+import { RpcError, Status, statusName, statusOf } from './status.ts';
 import { unescapeQuery } from './url.ts';
-
-/** Gives errors of Kubernetes and Git the status that clients expect, see {@link apiServerError}. */
-export const mapErrors: Interceptor = async (_call, next) => {
-  try {
-    return await next();
-  } catch (error) {
-    throw apiServerError(error);
-  }
-};
 
 /** Fields with URLs and names of clusters, which can be escaped a second time, by the type of the request. */
 const ESCAPED_FIELDS: Readonly<Record<string, readonly string[]>> = {

@@ -9,7 +9,6 @@ import {
   type AuditEvent,
   AuditLogger,
   getJwtToken,
-  getJwtTokenFromSpec,
   normalizePolicies,
   removeJwtToken,
   validateJwtTokenId,
@@ -73,7 +72,6 @@ test('tokens of roles are found, checked and removed like in the original', () =
       }
     };
     const ours = {
-      inSpec: result(() => getJwtTokenFromSpec(Project, Role, selector)),
       valid: result(() => getJwtToken(Project, Role, selector)),
       isNew: result(() => {
         validateJwtTokenId(Project, Role, ID);

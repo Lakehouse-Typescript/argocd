@@ -15,7 +15,6 @@ import {
   appInstanceName,
   filterAppSetsByProjects,
   filterByCluster,
-  filterByName,
   filterByNames,
   filterByPath,
   filterByProjects,
@@ -24,17 +23,14 @@ import {
   getPermittedReposCredentials,
   getRefSources,
   getSyncedRefSources,
-  instanceNameFromQualified,
   isNamespaceEnabled,
   mergeGlobalProject,
   normalizeApplicationSpec,
   normalizeSource,
-  parseInstanceName,
   parseQualifiedName,
   rbacName,
   validateManagedByUrl,
 } from '../../src/project/index.ts';
-import { causeText } from '../../src/settings/status-error.ts';
 import {
   type RecordedCall,
   type Replay,
@@ -66,29 +62,14 @@ test('does what the Go tests expect', () => {
         filterAppSetsByProjects(list<ApplicationSet>(call.args[0]), list(call.args[1])),
         list(result(call)),
       ],
-      FilterByName: (call) => {
-        try {
-          return [filterByName(list<Application>(call.args[0]), call.args[1] as string), list(result(call))];
-        } catch (error) {
-          return [causeText(error), recordedError(call)];
-        }
-      },
       ParseFromQualifiedName: (call) => {
         const { name, namespace } = parseQualifiedName(call.args[0] as string, call.args[1] as string);
-        return [[name, namespace], call.results];
-      },
-      ParseInstanceName: (call) => {
-        const { name, namespace } = parseInstanceName(call.args[0] as string, call.args[1] as string);
         return [[name, namespace], call.results];
       },
       AppInstanceName: (call) => {
         const [name, namespace, defaultNamespace] = call.args as [string, string, string];
         return [appInstanceName(name, namespace, defaultNamespace), result(call)];
       },
-      InstanceNameFromQualified: (call) => [
-        instanceNameFromQualified(call.args[0] as string, call.args[1] as string),
-        result(call),
-      ],
       RBACName: (call) => {
         const [defaultNamespace, project, namespace, name] = call.args as [string, string, string, string];
         return [rbacName(defaultNamespace, project, namespace, name), result(call)];
@@ -127,11 +108,14 @@ test('does what the Go tests expect', () => {
     },
     [
       'ContainsSyncResource', // part of src/sync
+      'FilterByName',
       'FilterByNameP',
       'GetAppVirtualProject',
       'GetRefSources', // below
       'IncludeResource', // part of src/sync
+      'InstanceNameFromQualified',
       'MatchesNameFilter',
+      'ParseInstanceName',
       'parseName',
       'validateSourceHydrator', // see fuzz.test.ts
       'validateSourcePermissions',

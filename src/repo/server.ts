@@ -30,7 +30,9 @@ import { quote } from '../gotemplate/strconv.ts';
 import { getString } from '../json/index.ts';
 import { KeyedMutex, Semaphore } from '../locks.ts';
 import { type Logger, silentLogger } from '../log.ts';
+import { hasStatusCause, RpcError } from '../rpc/status.ts';
 import { causeText, StatusError } from '../settings/status-error.ts';
+import { userAgent } from '../version.ts';
 import { describeSource } from './app-details.ts';
 import { MemoryCache } from './cache.ts';
 import { type Checkout, type CheckoutRequest, SourceCheckout } from './checkout.ts';
@@ -91,8 +93,6 @@ import type {
   UpdateRevisionForPathsResponse,
 } from './types.ts';
 
-const DEFAULT_USER_AGENT = `argocd-repo-server/v3.6.7 (${process.platform}/${process.arch === 'x64' ? 'amd64' : process.arch})`;
-
 /** Everything a running server consists of. */
 interface Parts {
   root: string;
@@ -143,6 +143,7 @@ export class RepoServer implements RepoService {
       requireRepo(request.repo);
       const { git, checkout, manifests } = this.#parts;
       const { applicationSource: source, repo, revision = '', noCache = false } = request;
+      requireSource(source);
       const noRevisionCache = noCache || request.noRevisionCache === true;
       const hasOthers = request.hasMultipleSources === true;
       const isRemote = isOciSource(source) || isChartSource(source);
@@ -223,6 +224,8 @@ export class RepoServer implements RepoService {
       try {
         const { request, checksum } = received;
         if (!request) throw new ArgoError('INTERNAL', 'the request is missing');
+        requireRepo(request.repo);
+        requireSource(request.applicationSource);
         const wanted = checkoutRequest(request, signal);
         return await checkout.runWithFiles(wanted, files.path, checksum, (found) =>
           this.#generate(request, found, signal),
@@ -271,6 +274,7 @@ export class RepoServer implements RepoService {
     return this.#run(options, async (signal) => {
       requireRepo(request.repo);
       const { repo, app, ambiguousRevision = '', sourceIndex = 0 } = request;
+      if (!app?.spec) throw new StatusError('InvalidArgument', 'must pass a valid application');
       const { checkout, git } = this.#parts;
       const source = sourceAt(app.spec, sourceIndex);
       const revision = await (async (): Promise<string> => {
@@ -358,6 +362,7 @@ export class RepoServer implements RepoService {
       requireRepo(request.repo);
       const { cache, checkout } = this.#parts;
       const { repo, source, refSources, noCache = false } = request;
+      requireSource(source);
       const { appName, trackingMethod, enabledSourceTypes, kustomizeOptions, helmOptions } = request;
       const context = [appName, trackingMethod, enabledSourceTypes, kustomizeOptions, helmOptions];
       const wanted: CheckoutRequest = {
@@ -541,21 +546,31 @@ export class RepoServer implements RepoService {
     try {
       return await operation;
     } catch (error) {
-      throw this.#withoutPaths(error);
+      throw this.#toCaller(error);
     } finally {
       this.#running.delete(operation);
     }
   }
 
-  /** Hides the random names of our directories: they are of no use to users, but may help an attacker. */
-  #withoutPaths(error: unknown): unknown {
+  /**
+   * The error for the caller. It hides the random names of our directories: they are of no use to users, but may help
+   * an attacker. A status in the chain of causes does not count, only that of the error itself.
+   */
+  #toCaller(error: unknown): unknown {
     if (!(error instanceof ArgoError)) return error;
     const { root, charts, images } = this.#parts;
-    const message = [charts.root, images.root, root].reduce(hidePathsBelow, error.message);
-    if (message === error.message) return error;
-    return error instanceof StatusError
-      ? new StatusError(error.status, message, { cause: error })
-      : new ArgoError(error.code, message, { cause: error });
+    const withoutPaths = (text: string): string =>
+      [charts.root, images.root, root].reduce(hidePathsBelow, text);
+    if (error instanceof RpcError) {
+      const { status, description, details } = error;
+      const hidden = withoutPaths(description);
+      return hidden === description ? error : new RpcError(status, hidden, { cause: error, details });
+    }
+    const message = withoutPaths(error.message);
+    if (error instanceof StatusError)
+      return message === error.message ? error : new StatusError(error.status, message, { cause: error });
+    if (hasStatusCause(error)) return new StatusError('Unknown', message, { cause: error });
+    return message === error.message ? error : new ArgoError(error.code, message, { cause: error });
   }
 
   /** Aborts all operations and deletes downloaded files. Clones stay when they have their own directory. */
@@ -621,8 +636,8 @@ async function createParts(options: RepoServerOptions, cleanUps: (() => Promise<
   cleanUps.push(() => charts.close());
   const images = await PackageCache.create(root);
   cleanUps.push(() => images.close());
-  const userAgent = options.userAgent ?? DEFAULT_USER_AGENT;
-  const shared = { credentials, cache, locks: new KeyedMutex(), userAgent, metrics, logger };
+  const agent = options.userAgent ?? userAgent('argocd-repo-server');
+  const shared = { credentials, cache, locks: new KeyedMutex(), userAgent: agent, metrics, logger };
   const oci: OciClientContext = {
     ...shared,
     images,
@@ -694,6 +709,11 @@ function sourceAt(spec: ApplicationSpec, index: number): ApplicationSource {
   return source;
 }
 
+/** Requests from the network may lack the source. */
+function requireSource(source: ApplicationSource | undefined): void {
+  if (!source) throw new StatusError('InvalidArgument', 'must pass a valid source');
+}
+
 /** Looks for a reason in the errors that led to this one. */
 function hasCause(error: unknown, isReason: (error: unknown) => boolean): boolean {
   for (let next = error; next instanceof Error; next = next.cause) if (isReason(next)) return true;
@@ -711,5 +731,5 @@ const isRevisionMissing = (error: unknown): boolean =>
 /** Replaces the entries of a directory in a text. */
 function hidePathsBelow(text: string, directory: string): string {
   const [start = '', ...parts] = text.split(`${directory}/`);
-  return start + parts.map((part) => part.replace(/^[^ /]*/, '<path to cached source>')).join('');
+  return start + parts.map((part) => part.replace(/^[^ /`]*/, '<path to cached source>')).join('');
 }

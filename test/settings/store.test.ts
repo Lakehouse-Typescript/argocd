@@ -12,7 +12,7 @@ import type {
   ResourcesFilter,
 } from '../../src/controller/ports.ts';
 import { ArgoError } from '../../src/errors.ts';
-import { ProjectResolver } from '../../src/project/index.ts';
+import { getAppProject } from '../../src/project/index.ts';
 import { Enforcer, ProjectAwareEnforcer } from '../../src/rbac/index.ts';
 import { Database, projectContext } from '../../src/settings/database.ts';
 import { initializeSettings } from '../../src/settings/initialize.ts';
@@ -56,7 +56,8 @@ test('the classes fit the interfaces of the controller', () =>
     const forCaches: LiveStateSettings = settings;
     const filter: ResourcesFilter = settings.getResourcesFilter();
     const clusters: ControllerDatabase = database;
-    const projects: ProjectSource = new ProjectResolver(projectContext(settings, database, () => undefined));
+    const context = projectContext(settings, database, () => undefined);
+    const projects: ProjectSource = { getProject: (app) => getAppProject(app, context) };
     assert.ok(forController && forCaches && filter && clusters);
     const app = { metadata: { name: 'a' }, spec: { project: 'x', destination: {} } };
     assert.throws(() => projects.getProject(app), { code: 'NOT_FOUND' });

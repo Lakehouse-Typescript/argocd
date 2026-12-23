@@ -12,12 +12,21 @@ const PEEKED_BYTES = 4096;
 /**
  * Parses the first YAML document of a text. JSON input is accepted too. An empty text gives `null`.
  *
- * The messages of its errors are those of go-yaml. Most callers in the original put `error converting YAML to JSON: `
- * in front of them.
+ * The messages of its errors are those of go-yaml.
  */
 export function parseYaml(text: string): unknown {
   const root = parseTree(text);
   return root === undefined ? null : decodeTree(root);
+}
+
+/** Like {@link parseYaml}, with the words that Kubernetes puts in front of the errors of go-yaml. */
+export function parseKubernetesYaml(text: string): unknown {
+  try {
+    return parseYaml(text);
+  } catch (error) {
+    if (error instanceof ArgoError) throw wrapError('error converting YAML to JSON', error);
+    throw error;
+  }
 }
 
 /**
@@ -34,7 +43,7 @@ export function parseYamlDocuments(text: string): unknown[] {
     // The original converts each document to JSON, and then parses that as YAML once more.
     if (document.json === undefined && isStable(document.value)) return document.value;
     try {
-      return parseWithContext(document.json ?? stringifyJson(document.value));
+      return parseKubernetesYaml(document.json ?? stringifyJson(document.value));
     } catch (error) {
       throw wrapError('failed to unmarshal manifest', error);
     }
@@ -79,7 +88,7 @@ function* readDocuments(text: string): Generator<Document> {
   }
   try {
     for (const part of splitLines(rest)) {
-      yield { value: parseWithContext(part) };
+      yield { value: parseKubernetesYaml(part) };
       failure = undefined;
     }
   } catch (error) {
@@ -130,15 +139,6 @@ function checkSeparator(text: string, start: number): void {
   const rest = trimSpace(text.slice(start + 3, text.indexOf('\n', start)));
   if (rest === '' || rest.startsWith('#')) return;
   throw new ArgoError('YAML_INVALID', `invalid Yaml document separator: ${rest}`);
-}
-
-function parseWithContext(text: string): unknown {
-  try {
-    return parseYaml(text);
-  } catch (error) {
-    if (error instanceof ArgoError) throw wrapError('error converting YAML to JSON', error);
-    throw error;
-  }
 }
 
 /** YAML forbids these characters, or takes them as line breaks, but JSON writes them as they are. */

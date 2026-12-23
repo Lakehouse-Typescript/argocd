@@ -32,9 +32,6 @@ export class Selector {
   }
 }
 
-/** Selects everything. */
-export const EVERYTHING = new Selector([]);
-
 function fulfils({ key, operator, values }: Requirement, labels: Readonly<Record<string, string>>): boolean {
   const value = Object.hasOwn(labels, key) ? labels[key] : undefined;
   switch (operator) {

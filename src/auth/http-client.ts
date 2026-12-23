@@ -1,7 +1,7 @@
 /** Requests to identity providers: over the proxy of the environment, with the certificates of the settings. */
 import { request as httpRequest, type IncomingMessage } from 'node:http';
 import { isIP, type Socket } from 'node:net';
-import { type ConnectionOptions, checkServerIdentity, getCACertificates } from 'node:tls';
+import { type ConnectionOptions, checkServerIdentity } from 'node:tls';
 import {
   endpointOf,
   openConnection,
@@ -12,6 +12,7 @@ import {
 import { ArgoError, errorMessage } from '../errors.ts';
 import { quote } from '../gotemplate/strconv.ts';
 import type { ProviderTls } from '../settings/server-settings.ts';
+import { systemCertificates } from '../system-certificates.ts';
 
 /** One request to a provider. */
 export interface ProviderRequest {
@@ -52,18 +53,10 @@ const MAX_BODY = 16 * 1024 * 1024;
 /** Requests until the last redirect is not followed anymore; Go counts them like this too. */
 const MAX_REDIRECTS = 10;
 
-let systemCertificates: string[] | undefined;
-
-/** Go programs trust the certificates of the operating system, Node only its own list. */
-function trustedCertificates(): string[] {
-  systemCertificates ??= [...new Set([...getCACertificates('system'), ...getCACertificates('default')])];
-  return systemCertificates;
-}
-
 /** The options of TLS connections to a provider. */
 export function tlsOptions({ tls, pinnedCertificate }: HttpClientOptions): ConnectionOptions {
   return {
-    ca: tls?.ca ?? trustedCertificates(),
+    ca: tls?.ca ?? systemCertificates(),
     rejectUnauthorized: tls?.rejectUnauthorized ?? true,
     minVersion: 'TLSv1.2',
     ...(pinnedCertificate && {

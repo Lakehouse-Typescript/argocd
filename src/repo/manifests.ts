@@ -1,7 +1,7 @@
 /** Reads Kubernetes objects from generated and committed text the way the original does. */
-import { ArgoError, errorMessage, wrapError } from '../errors.ts';
+import { ArgoError, errorMessage } from '../errors.ts';
 import { isObject, type JsonObject, own, parseJson, setOwn, stringifyJson } from '../json/index.ts';
-import { parseYaml } from '../yaml/index.ts';
+import { parseKubernetesYaml } from '../yaml/index.ts';
 import { jsonProblem } from './json-text.ts';
 
 /** The objects of a text up to its first error. */
@@ -25,12 +25,7 @@ const readJson = (text: string): unknown => {
   return HUGE_INTEGER.test(text) ? limitIntegers(value) : value;
 };
 const readYaml = (text: string): unknown => {
-  let value: unknown;
-  try {
-    value = parseYaml(text);
-  } catch (error) {
-    throw wrapError('error converting YAML to JSON', error);
-  }
+  const value = parseKubernetesYaml(text);
   return HUGE_INTEGER.test(text) ? limitIntegers(value) : value;
 };
 const HUGE_INTEGER = /[0-9_]{19}|0[bxBX]/;

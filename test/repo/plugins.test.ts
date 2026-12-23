@@ -221,7 +221,7 @@ test('finds the plugin for a source', async () => {
   const named = 'could not find cmp-server plugin with name';
   await rejects(find('other'), { message: `${named} "other" supporting the given repository` });
   await rejects(find('gone'), {
-    message: `${named} "gone" supporting the given repository: error dialing to cmp-server for plugin gone.sock: dial unix ${socketDirectory}/gone.sock: connect: no such file or directory`,
+    message: `${named} "gone" supporting the given repository: error dialing to cmp-server for plugin gone.sock: error dial proxy: dial unix ${socketDirectory}/gone.sock: connect: no such file or directory`,
   });
   await rejects(find('../x'), {
     message: `${named} "../x" supporting the given repository: invalid socket file path, "../x.sock" is outside plugin socket dir "${socketDirectory}"`,

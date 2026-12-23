@@ -118,9 +118,6 @@ function builtInHealth(object: JsonObject): HealthStatus | undefined {
   return entry.check(object);
 }
 
-/** True when the kind has a built-in health check. */
-export const hasBuiltInHealth = (group: string, kind: string): boolean => CHECKS.has(`${group}/${kind}`);
-
 const statusNumber = (object: JsonObject, field: string): number => getNumber(object, 'status', field) ?? 0;
 const generationOf = (object: JsonObject): number => getNumber(object, 'metadata', 'generation') ?? 0;
 const quote = (text: string): string => JSON.stringify(text);

@@ -8,7 +8,7 @@ import { getString, isObject, parseJson, stringifyJson } from '../../../json/ind
 import type { KubernetesObject } from '../../../kube/types.ts';
 import { APPLICATIONS } from '../../../server/resource-types.ts';
 import { Database, kubeObjectSource, SettingsManager } from '../../../settings/index.ts';
-import { parseYaml, splitYaml } from '../../../yaml/index.ts';
+import { parseKubernetesYaml, splitYaml } from '../../../yaml/index.ts';
 import type { Cli } from '../../cli.ts';
 import type { KubeAccess } from '../../kube.ts';
 import type { Command } from '../../parser/command.ts';
@@ -72,15 +72,8 @@ export function readObject(json: string): KubernetesObject {
 }
 
 /** Reads one object from YAML. */
-export function readYamlObject(content: string): KubernetesObject {
-  let value: unknown;
-  try {
-    value = parseYaml(content);
-  } catch (error) {
-    throw wrapError('error converting YAML to JSON', error);
-  }
-  return readObject(stringifyJson(value));
-}
+export const readYamlObject = (content: string): KubernetesObject =>
+  readObject(stringifyJson(parseKubernetesYaml(content)));
 
 /** Reads the objects of a text with YAML documents. */
 export function readObjects(text: string): KubernetesObject[] {

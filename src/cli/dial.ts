@@ -3,11 +3,12 @@ import { X509Certificate } from 'node:crypto';
 import { getServers } from 'node:dns';
 import { connect as connectHttp2 } from 'node:http2';
 import { isIP, type Socket } from 'node:net';
-import { getCACertificates, type PeerCertificate, TLSSocket } from 'node:tls';
+import { type PeerCertificate, TLSSocket } from 'node:tls';
 import { type Endpoint, openConnection, proxyFromEnvironment, startTls } from '../cluster/proxy.ts';
 import type { Environment } from '../env.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
 import { goTime, RFC3339 } from '../gotemplate/time.ts';
+import { systemCertificates } from '../system-certificates.ts';
 
 /** How to check the server, and the certificate of the client. */
 export interface TlsSettings {
@@ -171,14 +172,6 @@ function dialText({ host, port }: Endpoint, error: unknown): string {
   return `dial tcp ${isIP(address) === 6 ? `[${address}]` : address}:${port}: ${text}`;
 }
 
-let systemCertificates: string[] | undefined;
-
-/** Go programs trust the certificates of the operating system, Node only its own list. */
-function trusted(more: string | undefined): string[] {
-  systemCertificates ??= [...new Set([...getCACertificates('system'), ...getCACertificates('default')])];
-  return more === undefined ? systemCertificates : [...systemCertificates, more];
-}
-
 async function secure(
   plain: Socket,
   host: string,
@@ -194,7 +187,7 @@ async function secure(
       servername,
       minVersion: 'TLSv1.2',
       ALPNProtocols: [protocol],
-      ...(isInsecure ? {} : { ca: trusted(ca) }),
+      ...(isInsecure ? {} : { ca: [...systemCertificates(), ...(ca === undefined ? [] : [ca])] }),
       ...certificate,
       // The result is checked below, before anything is sent. This way the error can say what is wrong.
       rejectUnauthorized: false,

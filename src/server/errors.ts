@@ -3,7 +3,7 @@ import { apiServerError, goStatusOf, type Interceptor, RpcError, statusOf } from
 
 /**
  * Gives the errors of all services the status that clients expect: `Unknown` when they have none of their own, as Go
- * does. The REST API and the retries of clients depend on it. Replaces `mapErrors`.
+ * does. The REST API and the retries of clients depend on it.
  */
 export const goStatusCodes: Interceptor = async (_call, next) => {
   try {

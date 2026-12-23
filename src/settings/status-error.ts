@@ -12,6 +12,7 @@ const CODES = {
   OutOfRange: 'INVALID_ARGUMENT',
   PermissionDenied: 'PERMISSION_DENIED',
   Unauthenticated: 'UNAUTHENTICATED',
+  Unknown: 'INTERNAL',
 } as const satisfies Record<string, ArgoErrorCode>;
 
 /** The gRPC codes in use, named as in Go. */

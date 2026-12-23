@@ -32,7 +32,6 @@ export {
 export type { ObjectEvent, ObjectSource, Selection, SettingsKind } from './object-source.ts';
 export {
   type OidcConfig,
-  type RequestedClaim,
   validateOidcConfig,
   validateOidcConfigWithSecrets,
 } from './oidc-config.ts';

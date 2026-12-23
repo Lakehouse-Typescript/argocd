@@ -167,17 +167,3 @@ export function getAppProjectWithScopedResources(
   const repositories = wrapped('error getting project repos', () => context.getProjectRepositories(name));
   return { project, repositories, clusters };
 }
-
-/** Finds the projects of applications, for programs that only need to know that. */
-export class ProjectResolver {
-  readonly #context: ProjectContext;
-
-  constructor(context: ProjectContext) {
-    this.#context = context;
-  }
-
-  /** See {@link getAppProject}. */
-  getProject(app: Application): AppProject {
-    return getAppProject(app, this.#context);
-  }
-}

@@ -1,14 +1,10 @@
 /** Encryption of what leaves the server but must stay unreadable: the login state in cookies and cached tokens. */
-import { createCipheriv, createDecipheriv, createHash, hkdfSync, randomBytes, scryptSync } from 'node:crypto';
+import { createCipheriv, createDecipheriv, createHash, randomBytes, scryptSync } from 'node:crypto';
 import { ArgoError } from '../errors.ts';
 
 const NONCE_SIZE = 12;
 const TAG_SIZE = 16;
 const KEY_SIZE = 32;
-
-/** Derives a key from a random secret; `info` keeps keys for different purposes apart. */
-export const keyFromSecret = (secret: Uint8Array, info: string): Buffer =>
-  Buffer.from(hkdfSync('sha256', secret, '', info, KEY_SIZE));
 
 /** The last derived key: the server only has one passphrase, and settings are read again whenever they change. */
 let lastKey: { readonly digest: Buffer; readonly key: Buffer } | undefined;

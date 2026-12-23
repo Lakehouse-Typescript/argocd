@@ -5,7 +5,6 @@ import type { messages } from '../../../rpc/index.ts';
 import type { Cli } from '../../cli.ts';
 import type { ApiClient } from '../../client.ts';
 import { GENERIC_ERROR } from '../../exit.ts';
-import { int, text } from '../../parser/flags.ts';
 import { splitAppName } from './spec-options.ts';
 
 /** The methods for applications. */
@@ -38,15 +37,6 @@ export async function appNamesBySelector(cli: Cli, client: ApiClient, selector: 
   if (!items?.length) cli.fatal(`no apps match selector ${selector}`, GENERIC_ERROR);
   return items.map(qualifiedName);
 }
-
-/** The flags that choose one of several sources. */
-export const sourceFlags = {
-  'source-position': int({
-    usage: 'Position of the source from the list of sources of the app. Counting starts at 1.',
-    default: -1,
-  }),
-  'source-name': text({ usage: 'Name of the source from the list of sources of the app.' }),
-};
 
 /** Which source the user means. */
 export interface SourceChoice {

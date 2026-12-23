@@ -105,6 +105,11 @@ export class ClusterSharding {
     for (const server of this.#destinations.values())
       applications.set(server, (applications.get(server) ?? 0) + 1);
     this.#shards = distributeClusters(clusters, applications, this.#replicas, this.#algorithm);
+    for (const { cluster } of clusters)
+      if (cluster.shard !== undefined && cluster.shard >= this.#replicas)
+        this.#logger.warn(
+          `Specified cluster shard (${cluster.shard}) for cluster: ${cluster.name} is greater than the number of available shard. Assigning automatically.`,
+        );
     this.#logger.debug('Assigned clusters to shards', Object.fromEntries(this.#shards));
     return this.#shards;
   }

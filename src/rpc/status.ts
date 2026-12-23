@@ -131,10 +131,8 @@ export function statusOf(error: unknown): CallStatus {
  */
 export function goStatusOf(error: unknown): CallStatus {
   const status = statusOf(error);
-  const hasOwn =
-    error instanceof RpcError || error instanceof StatusError || statusCause(error) !== undefined;
   // An error that is no `ArgoError` is a bug.
-  if (hasOwn || !(error instanceof ArgoError) || hasEnded(error)) return status;
+  if (hasStatusCause(error) || !(error instanceof ArgoError) || hasEnded(error)) return status;
   return { ...status, code: Status.Unknown };
 }
 
@@ -151,6 +149,9 @@ const ofRpcError = ({ status, details }: RpcError, message: string): CallStatus 
 
 /** Longest chain of causes that is followed. */
 const MAX_CAUSES = 50;
+
+/** Whether an error or one that led to it has a status of its own. */
+export const hasStatusCause = (error: unknown): boolean => statusCause(error) !== undefined;
 
 /** The first status in the chain of causes. */
 function statusCause(error: unknown): CallStatus | undefined {

@@ -14,7 +14,7 @@ import {
   userIdentifier,
 } from '../../src/auth/claims.ts';
 import { cookiesOf, joinCookies, setTokenCookie, splitCookie, TOKEN_COOKIE } from '../../src/auth/cookies.ts';
-import { decrypt, encrypt, keyFromPassphrase, keyFromSecret } from '../../src/auth/crypto.ts';
+import { decrypt, encrypt, keyFromPassphrase } from '../../src/auth/crypto.ts';
 import { LoginAttempts } from '../../src/auth/login-attempts.ts';
 import { hashPassword, verifyPassword } from '../../src/auth/password.ts';
 import { createLoginLimiter, SessionManager } from '../../src/auth/session-manager.ts';
@@ -138,7 +138,7 @@ test('encrypted data can be exchanged with the original', async () => {
   const cases = await recorded('encryption', 'crypt', () =>
     Array.from({ length: 200 }, () => {
       const secret = randomBytes(Math.floor(random.next() * 40));
-      const derived = random.chance(0.5) ? keyFromSecret(secret, 'info') : keyFromPassphrase(secret);
+      const derived = random.chance(0.5) ? randomBytes(32) : keyFromPassphrase(secret);
       const plain = randomBytes(Math.floor(random.next() * 100)).toString('base64');
       const encrypted = encrypt(plain, derived);
       const at = Math.floor(random.next() * encrypted.length);

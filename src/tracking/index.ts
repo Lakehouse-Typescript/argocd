@@ -25,9 +25,6 @@ export const ANNOTATION_KEY_APP_INSTANCE = 'argocd.argoproj.io/tracking-id';
 /** The annotation that tells apart several Argo CD installations which manage the same cluster. */
 export const ANNOTATION_INSTALLATION_ID = 'argocd.argoproj.io/installation-id';
 
-/** The values of `application.resourceTrackingMethod`; anything else behaves like `annotation`. */
-export type TrackingMethod = 'annotation' | 'label' | 'annotation+label';
-
 /** The parts of a tracking id. */
 export interface AppInstanceValue {
   applicationName: string;

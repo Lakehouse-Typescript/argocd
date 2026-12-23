@@ -9,7 +9,7 @@ import type {
 import { wrapError } from '../errors.ts';
 import { stringifyJson } from '../json/index.ts';
 import { fromJson, messageType } from '../rpc/index.ts';
-import { parseYaml } from '../yaml/index.ts';
+import { parseKubernetesYaml, parseYaml } from '../yaml/index.ts';
 
 interface Manifests {
   'v1alpha1.Application': Application;
@@ -41,12 +41,7 @@ export function parseEdited<N extends 'v1alpha1.ApplicationSpec' | 'v1alpha1.App
   type: N,
   text: string,
 ): Manifests[N] {
-  let json: string;
-  try {
-    json = stringifyJson(parseYaml(text));
-  } catch (error) {
-    throw wrapError('error converting YAML to JSON', error);
-  }
+  const json = stringifyJson(parseKubernetesYaml(text));
   try {
     return parseManifest(type, json);
   } catch (error) {

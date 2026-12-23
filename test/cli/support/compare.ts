@@ -288,7 +288,7 @@ class World {
     await this.#cluster?.close();
     await this.#server.close();
     // A browser may still write to it.
-    rmSync(this.home, { recursive: true, force: true, maxRetries: 5 });
+    rmSync(this.home, { recursive: true, force: true, maxRetries: 20 });
   }
 }
 

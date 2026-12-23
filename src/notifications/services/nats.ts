@@ -3,8 +3,8 @@ import { createPrivateKey, createPublicKey, type KeyObject, sign } from 'node:cr
 import { ArgoError, errorMessage, wrapError } from '../../errors.ts';
 import { hostname, parseUrl, type Url } from '../../gotemplate/url.ts';
 import { decodeJson, flag, integer, mapOf, struct, text } from '../../settings/go-decode.ts';
+import { systemCertificates } from '../../system-certificates.ts';
 import { orderedJson } from '../go-types.ts';
-import { systemCertificates } from '../http.ts';
 import { LineConnection } from './connection.ts';
 import { serviceFactory } from './service.ts';
 

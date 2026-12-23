@@ -73,7 +73,6 @@ export const argBx = (inst: number): number => inst & MAX_BX;
 export const argSbx = (inst: number): number => (inst & MAX_BX) - MAX_SBX;
 
 export const withA = (inst: number, a: number): number => (inst & 0xfc03ffff) | ((a & 0xff) << 18);
-export const withB = (inst: number, b: number): number => (inst & 0xfffffe00) | (b & 0x1ff);
 export const withC = (inst: number, c: number): number => (inst & 0xfffc01ff) | ((c & 0x1ff) << 9);
 export const withSbx = (inst: number, sbx: number): number =>
   (inst & 0xfffc0000) | ((sbx + MAX_SBX) & MAX_BX);

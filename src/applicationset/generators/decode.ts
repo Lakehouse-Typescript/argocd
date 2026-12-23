@@ -1,7 +1,7 @@
 /** Reads JSON and YAML into the type `[]map[string]interface{}` of Go. */
 import { ArgoError, wrapError } from '../../errors.ts';
 import { isObject } from '../../json/index.ts';
-import { parseYaml } from '../../yaml/index.ts';
+import { parseKubernetesYaml } from '../../yaml/index.ts';
 import { type Params, paramsOf } from '../params.ts';
 
 /** The error of Go for a value of the wrong type. */
@@ -40,12 +40,7 @@ export const decodeYamlObjectOrObjects = (text: string): Params[] =>
   decode(text, (value) => decodeObjects(isObject(value) || value === null ? [value] : value));
 
 function decode(text: string, read: (value: unknown) => Params[]): Params[] {
-  let value: unknown;
-  try {
-    value = parseYaml(text);
-  } catch (error) {
-    throw wrapError('error converting YAML to JSON', error);
-  }
+  const value = parseKubernetesYaml(text);
   try {
     return read(value);
   } catch (error) {
