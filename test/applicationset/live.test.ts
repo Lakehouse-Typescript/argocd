@@ -130,7 +130,7 @@ async function startOurs(kube: KubeClient, namespace: string, directory: string)
   const logger = createLogger({ level: 'debug', write: (line) => log.write(`${line}\n`) });
   const settings = await SettingsManager.open(kubeObjectSource(kube, namespace));
   const repositories = await RepoServer.start({ logger });
-  const controller = new ApplicationSetController({
+  const controller = await ApplicationSetController.start({
     kube,
     settings,
     // The original talks to its repo server over gRPC, which shows in its errors.
@@ -143,16 +143,13 @@ async function startOurs(kube: KubeClient, namespace: string, directory: string)
   const handler = new WebhookHandler({ controller, settings, logger });
   const webhooks = await WebhookServer.start({ handler, port: 0, host: '127.0.0.1', logger });
   const metrics = await MetricsServer.start({ registry: controller.metrics, port: 0, host: '127.0.0.1' });
-  const stop = new AbortController();
-  const running = controller.run(stop.signal);
   return {
     webhookPort: webhooks.port,
     metricsPort: metrics.port,
     close: async () => {
       await webhooks.close();
       await handler.close();
-      stop.abort();
-      await running;
+      await controller.close();
       await metrics.close();
       await repositories.close();
       await settings.close();

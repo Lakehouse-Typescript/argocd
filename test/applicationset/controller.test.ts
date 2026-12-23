@@ -53,11 +53,10 @@ async function withController(
 ): Promise<void> {
   const kube = new FakeKubernetes([...SETTINGS, ...DEFAULTS, ...objects]);
   const settings = await SettingsManager.open(settingsSource(kube));
-  const stop = new AbortController();
   const refuse = async (): Promise<never> => {
     throw new Error('not used');
   };
-  const controller = new ApplicationSetController({
+  const controller = await ApplicationSetController.start({
     kube,
     settings,
     repositories: {
@@ -69,7 +68,6 @@ async function withController(
     env: {},
     ...options,
   });
-  const running = controller.run(stop.signal);
   const until = async (what: string, isTrue: () => boolean): Promise<void> => {
     for (let i = 0; i < 5000; i++) {
       if (isTrue()) return;
@@ -86,10 +84,8 @@ async function withController(
       status: () => getObject(kube.all('applicationsets')[0], 'status') ?? {},
     });
   } finally {
-    stop.abort();
-    const [result] = await Promise.allSettled([running]);
+    await controller.close();
     await settings.close();
-    if (result.status === 'rejected') assert.ok(stop.signal.aborted);
   }
 }
 

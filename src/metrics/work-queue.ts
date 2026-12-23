@@ -59,6 +59,8 @@ export class WorkQueueMetrics {
     );
     this.observer = (name) => {
       const labels = [name, name];
+      for (const counter of [adds, retries]) counter.add(labels, 0);
+      for (const histogram of [waited, worked]) histogram.open(labels);
       return {
         onAdded: () => adds.add(labels),
         onDelayed: () => retries.add(labels),

@@ -10,17 +10,20 @@ const HEALTH_TIMEOUT_MS = 10_000;
 
 /** What a {@link MetricsServer} serves. */
 export interface MetricsServerOptions {
-  registry: MetricsRegistry;
+  /** What `/metrics` shows; without it, there is only the health check. */
+  registry?: MetricsRegistry;
   /** Port to listen on; 0 picks a free one. */
   port: number;
   /** Address to listen on; all by default. */
   host?: string;
   /** Throws when the component is not healthy. With `full`, it should also check what the component depends on. */
   checkHealth?: (full: boolean, signal: AbortSignal) => Promise<void> | void;
+  /** Throws while the component cannot do its work yet. With it, there is `/readyz` as well. */
+  checkReady?: (full: boolean, signal: AbortSignal) => Promise<void> | void;
   logger?: Logger;
 }
 
-/** An HTTP server with `/metrics` and `/healthz`. */
+/** An HTTP server with `/metrics`, `/healthz` and `/readyz`. */
 export class MetricsServer {
   readonly #server: Server;
 
@@ -29,24 +32,26 @@ export class MetricsServer {
   }
 
   static async start(options: MetricsServerOptions): Promise<MetricsServer> {
-    const { registry, port, host, checkHealth, logger = silentLogger } = options;
+    const { registry, port, host, checkReady, logger = silentLogger } = options;
+    const { checkHealth = () => undefined } = options;
     const server = createServer((request, response) => {
       const [pathname, query] = (request.url ?? '').split('?', 2);
       const answer = (status: number, text: string): void => {
         response.writeHead(status, { 'Content-Type': 'text/plain; version=0.0.4; charset=utf-8' });
         response.end(text);
       };
-      if (pathname === '/metrics') {
+      if (pathname === '/metrics' && registry !== undefined) {
         answer(200, registry.render());
         return;
       }
-      if (pathname !== '/healthz') {
+      const checks = pathname === '/readyz' ? checkReady : pathname === '/healthz' ? checkHealth : undefined;
+      if (checks === undefined) {
         answer(404, '404 page not found\n');
         return;
       }
       const check = async (): Promise<void> => {
         const isFull = new URLSearchParams(query).get('full') === 'true';
-        await checkHealth?.(isFull, AbortSignal.timeout(HEALTH_TIMEOUT_MS));
+        await checks(isFull, AbortSignal.timeout(HEALTH_TIMEOUT_MS));
       };
       check().then(
         () => answer(200, 'ok\n'),

@@ -176,6 +176,11 @@ export class Histogram implements Metric {
     return this.#info.name;
   }
 
+  /** Shows the series for these labels, even while it has no values. */
+  open(labels: readonly string[]): void {
+    this.#seriesOf(labels);
+  }
+
   /** Counts a value. */
   observe(labels: readonly string[], value: number): void {
     const series = this.#seriesOf(labels);

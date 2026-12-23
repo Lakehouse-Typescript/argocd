@@ -1,10 +1,12 @@
 /** The ApplicationSet controller. */
 import type { Application, ApplicationSet, ApplicationsSyncPolicy } from '../../api/types.ts';
 import { type StoreChange, storeKey } from '../../application/store.ts';
+import { orAborted } from '../../async.ts';
 import { type QueueLimits, WorkQueue } from '../../controller/work-queue.ts';
 import { ArgoError, errorMessage } from '../../errors.ts';
 import { matchInList } from '../../glob/index.ts';
 import { type Logger, silentLogger } from '../../log.ts';
+import { ReconcileMetrics, type ReconcileResult } from '../../metrics/controller-runtime.ts';
 import { MetricsRegistry } from '../../metrics/registry.ts';
 import { WorkQueueMetrics } from '../../metrics/work-queue.ts';
 import type { PolicySettings } from '../application-set.ts';
@@ -19,6 +21,9 @@ import { appSetsToWake, dependsOnClusters, isAppSetChangeRelevant } from './trig
 
 /** Longest delay that a timer of Node.js can have. */
 const MAX_TIMER_MS = 2 ** 31 - 1;
+
+/** ApplicationSets that are worked on at the same time. */
+const DEFAULT_WORKERS = 10;
 
 /** Name of the queue in the metrics. */
 const QUEUE_NAME = 'applicationset';
@@ -56,12 +61,14 @@ export interface ApplicationSetControllerOptions extends GeneratorServicesOption
   leaderElection?: boolean;
   /** How soon failed work is tried again. */
   queueLimits?: Partial<QueueLimits>;
+  /** Everything that the controller measures goes here. */
+  metrics?: MetricsRegistry;
 }
 
-/** Keeps the Applications of all ApplicationSets up to date while {@link run} is running. */
-export class ApplicationSetController {
+/** Keeps the Applications of all ApplicationSets up to date until it is closed. */
+export class ApplicationSetController implements AsyncDisposable {
   /** Everything that the controller measures. */
-  readonly metrics = new MetricsRegistry();
+  readonly metrics: MetricsRegistry;
   /** ApplicationSets, Applications and projects as the controller knows them. */
   readonly objects: ControllerObjects;
   /** What generators work with. */
@@ -71,11 +78,14 @@ export class ApplicationSetController {
   readonly #events: ClusterEvents;
   readonly #reconciler: Reconciler;
   readonly #queue: WorkQueue;
+  readonly #reconciles: ReconcileMetrics;
   readonly #timers = new Map<string, NodeJS.Timeout>();
+  /** Aborted when the controller is closed. */
+  readonly #stop = new AbortController();
   #isReady = false;
+  #done: Promise<void> = Promise.resolve();
 
-  /** Throws CONFIG_INVALID when the options do not fit together. */
-  constructor(options: ApplicationSetControllerOptions) {
+  private constructor(options: ApplicationSetControllerOptions) {
     const { kube, settings, namespaces = [], dryRun = false, logger = silentLogger } = options;
     const { scm = {}, progressiveSyncs = false } = options;
     const policy = readPolicy(options);
@@ -86,6 +96,7 @@ export class ApplicationSetController {
       );
     this.#options = options;
     this.#logger = logger;
+    this.metrics = options.metrics ?? new MetricsRegistry();
     const namespace = settings.getNamespace();
     const watchedNamespace = namespaces.length === 0 ? namespace : '';
     this.objects = new ControllerObjects({ kube, namespace, watchedNamespace, dryRun, logger });
@@ -115,8 +126,54 @@ export class ApplicationSetController {
       logger,
     });
     queues.watch(QUEUE_NAME, this.#queue);
+    this.#reconciles = new ReconcileMetrics(this.metrics, {
+      controller: QUEUE_NAME,
+      queue: this.#queue,
+      workers: options.concurrentReconciliations ?? DEFAULT_WORKERS,
+    });
     this.objects.applicationSets.onChange((change) => this.#onAppSetChange(change));
     this.objects.onApplicationChange((change) => this.#onApplicationChange(change));
+  }
+
+  /**
+   * Starts a controller. It knows all objects when this returns. Throws CONFIG_INVALID when the options do not fit
+   * together. The signal only counts until then.
+   */
+  static async start(
+    options: ApplicationSetControllerOptions,
+    signal?: AbortSignal,
+  ): Promise<ApplicationSetController> {
+    const controller = new ApplicationSetController(options);
+    const ready = new Promise<void>((resolve) => {
+      controller.#done = controller.#run(resolve);
+    });
+    // Whoever is interested in the end asks for it with `done`.
+    controller.#done.catch(() => undefined);
+    try {
+      await orAborted(Promise.race([ready, controller.#done]), signal);
+      return controller;
+    } catch (error) {
+      await controller.close();
+      throw error;
+    }
+  }
+
+  /**
+   * Settled when the controller has stopped. It rejects with UNAVAILABLE when another replica may have become the leader;
+   * the process should end then.
+   */
+  get done(): Promise<void> {
+    return this.#done;
+  }
+
+  /** Ends what the controller has begun, and stops. */
+  async close(): Promise<void> {
+    this.#stop.abort();
+    await this.#done.catch(() => undefined);
+  }
+
+  [Symbol.asyncDispose](): Promise<void> {
+    return this.close();
   }
 
   /** True while the controller knows all objects. */
@@ -143,11 +200,8 @@ export class ApplicationSetController {
     return this.objects.requestRefresh(appSet, signal);
   }
 
-  /**
-   * Works until the signal is aborted, and then ends what it has begun. Throws UNAVAILABLE when another replica may have
-   * become the leader.
-   */
-  async run(signal: AbortSignal): Promise<void> {
+  async #run(onReady: () => void): Promise<void> {
+    const { signal } = this.#stop;
     const { settings } = this.#options;
     const stopWatching = settings.store.clusterSecrets.onChange(() => this.#onClusterChange());
     const failed = new AbortController();
@@ -156,6 +210,7 @@ export class ApplicationSetController {
       await this.objects.follow(AbortSignal.any([signal, failed.signal]), () => {
         this.#isReady = true;
         working = this.#work(signal).catch((error: unknown) => failed.abort(error));
+        onReady();
       });
     } finally {
       stopWatching();
@@ -169,7 +224,12 @@ export class ApplicationSetController {
   }
 
   #work(signal: AbortSignal): Promise<void> {
-    const { kube, settings, concurrentReconciliations = 10, leaderElection = false } = this.#options;
+    const {
+      kube,
+      settings,
+      concurrentReconciliations = DEFAULT_WORKERS,
+      leaderElection = false,
+    } = this.#options;
     const work = (stop: AbortSignal): Promise<void> =>
       this.#queue.run(concurrentReconciliations, (key, stopKey) => this.#process(key, stopKey), stop);
     if (!leaderElection) return work(signal);
@@ -181,8 +241,12 @@ export class ApplicationSetController {
     // The next look counts from this one.
     clearTimeout(this.#timers.get(key));
     this.#timers.delete(key);
+    const started = performance.now();
+    const count = (result: ReconcileResult): void =>
+      this.#reconciles.count(result, performance.now() - started);
     try {
       const wait = await this.#reconciler.reconcile(key, signal);
+      count(wait > 0 ? 'requeue_after' : 'success');
       this.#queue.forget(key);
       if (wait <= 0 || signal.aborted) return;
       const wake = (): void => {
@@ -191,6 +255,7 @@ export class ApplicationSetController {
       };
       this.#timers.set(key, setTimeout(wake, Math.min(wait, MAX_TIMER_MS)));
     } catch (error) {
+      count('error');
       if (signal.aborted) return;
       this.#logger.error(`Reconciler error: ${errorMessage(error)}`, { applicationset: key });
       this.#queue.addRateLimited(key);

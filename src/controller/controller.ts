@@ -22,7 +22,7 @@ import { getDestinationServer } from '../project/destinations.ts';
 import type { RepoService } from '../repo/types.ts';
 import { type Database, projectContext } from '../settings/database.ts';
 import type { SettingsManager } from '../settings/manager.ts';
-import { VERSION } from '../version.ts';
+import { SERVER_VERSION } from '../version.ts';
 import { ApplicationWriter } from './application-writer.ts';
 import type { SelfHealBackoff } from './auto-sync.ts';
 import { ClusterInfoUpdater } from './cluster-info.ts';
@@ -205,7 +205,7 @@ export class ApplicationController implements AsyncDisposable {
     this.#logger = logger;
     this.#sharding = sharding;
     this.#keeper = keeper;
-    this.#metrics = options.metrics ?? new ControllerMetricsRecorder({ version: VERSION, logger });
+    this.#metrics = options.metrics ?? new ControllerMetricsRecorder({ version: SERVER_VERSION, logger });
     // Each worker and each request listens to this signal.
     setMaxListeners(0, this.#abort.signal);
 

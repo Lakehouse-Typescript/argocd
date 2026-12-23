@@ -77,6 +77,26 @@ test('the server answers with metrics and health, and survives odd requests', as
   assert.deepEqual(await get('/metrics'), [200, '# HELP up Up.\n# TYPE up gauge\nup 1\n']);
   assert.deepEqual(await get('/healthz'), [200, 'ok\n']);
   assert.deepEqual(await get('/healthz?full=true'), [503, '']);
+  assert.equal((await get('/readyz'))[0], 404);
   assert.equal((await get('/other'))[0], 404);
   assert.deepEqual(checks, [false, true]);
+});
+
+test('a server only for health checks tells when the component is ready', async (t) => {
+  let isReady = false;
+  const server = await MetricsServer.start({
+    port: 0,
+    host: '127.0.0.1',
+    checkReady() {
+      if (!isReady) throw new Error('not ready');
+    },
+  });
+  t.after(() => server.close());
+  const status = async (path: string): Promise<number> =>
+    (await fetch(`http://127.0.0.1:${server.port}${path}`)).status;
+  assert.equal(await status('/healthz'), 200);
+  assert.equal(await status('/readyz'), 503);
+  isReady = true;
+  assert.equal(await status('/readyz'), 200);
+  assert.equal(await status('/metrics'), 404);
 });
