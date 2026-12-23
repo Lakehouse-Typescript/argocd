@@ -435,6 +435,30 @@ describe('custom resources', { concurrency: 8 }, () => {
     assert.deepEqual(versionsOf(cache, 'CronTab'), []);
   });
 
+  test('may be deleted while the cluster is read for the first time', async (t) => {
+    const api = await startApi(t, crd, pod1);
+    api.intercept = (request) => {
+      if (isList(request, 'crontabs'))
+        api.remove('apiextensions.k8s.io/v1', 'CustomResourceDefinition', '', 'crontabs.stable.example.com');
+      return undefined;
+    };
+    const cache = startCache(t, api);
+    await cache.ensureSynced();
+    assert.ok(cache.get(POD_KEY));
+    assert.equal(cache.isNamespaced('stable.example.com', 'CronTab'), undefined);
+    api.intercept = undefined;
+    api.put(crd);
+    api.put(cronTab);
+    await until(() => cache.get('stable.example.com/CronTab/default/test-crontab') !== undefined);
+  });
+
+  test('that the server has but cannot list yet fail the sync', async (t) => {
+    const api = await startApi(t, crd);
+    api.intercept = (request) =>
+      isList(request, 'crontabs') ? failure(404, 'NotFound', 'not yet') : undefined;
+    await assert.rejects(startCache(t, api).ensureSynced(), { code: 'NOT_FOUND', message: /not yet$/ });
+  });
+
   test('come with one refresh when an operator brings many definitions', async (t) => {
     const { api } = await startSynced(t, []);
     await until(() => api.watchCount('customresourcedefinitions.apiextensions.k8s.io') === 1);

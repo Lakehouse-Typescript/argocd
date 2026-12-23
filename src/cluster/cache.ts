@@ -357,7 +357,7 @@ export class ClusterCache implements AsyncDisposable {
   async #startKind(run: Run, kind: WatchedKind): Promise<void> {
     const { signal } = kind.abort;
     const namespaces = this.#namespacesFor(kind.resource);
-    let restricted = 0;
+    let left = namespaces.length;
     await mapConcurrent(namespaces, PARALLEL_READS, async (namespace) => {
       try {
         const version = await this.#list(kind.resource, namespace, signal, (object) => {
@@ -369,12 +369,25 @@ export class ClusterCache implements AsyncDisposable {
       } catch (error) {
         throwIfAborted(signal);
         const problem = wrap(`failed to load initial state of resource ${kindText(kind.resource)}`, error);
-        if (!this.#isRestricted(error)) throw problem;
-        if (await this.#isAllowed(kind.resource, error, signal)) throw problem;
-        restricted++;
+        const isGone = isArgoError(error, 'NOT_FOUND') && !(await this.#isServed(kind.resource, signal));
+        if (!isGone && !this.#isRestricted(error)) throw problem;
+        if (!isGone && (await this.#isAllowed(kind.resource, error, signal))) throw problem;
+        left--;
       }
     });
-    if (restricted > 0 && restricted === namespaces.length) this.#removeKind(run, kind);
+    if (left === 0 && namespaces.length > 0) this.#removeKind(run, kind);
+  }
+
+  /** Whether the server still has a kind. Its definition can be deleted between the discovery and the first list. */
+  async #isServed({ group, version, name }: WatchableResource, signal: AbortSignal): Promise<boolean> {
+    const path = group === '' ? `/api/${version}` : `/apis/${group}/${version}`;
+    try {
+      const answer = await this.#scope.client.requestJson({ path, signal });
+      return getArray(answer, 'resources').some((resource) => getString(resource, 'name') === name);
+    } catch (error) {
+      if (isArgoError(error, 'NOT_FOUND')) return false;
+      throw error;
+    }
   }
 
   #removeKind(run: Run, { resource, abort }: WatchedKind): void {
