@@ -124,6 +124,24 @@ export function statusOf(error: unknown): CallStatus {
   return { code: Status.Internal, message: errorMessage(error), details: [] };
 }
 
+/**
+ * Like {@link statusOf}, but an error without a status of its own becomes `Unknown`, whatever its code is. The original
+ * does that; clients retry some of the other codes. A service that wants a code throws an {@link RpcError} or a
+ * `StatusError`.
+ */
+export function goStatusOf(error: unknown): CallStatus {
+  const status = statusOf(error);
+  const hasOwn =
+    error instanceof RpcError || error instanceof StatusError || statusCause(error) !== undefined;
+  // An error that is no `ArgoError` is a bug.
+  if (hasOwn || !(error instanceof ArgoError) || hasEnded(error)) return status;
+  return { ...status, code: Status.Unknown };
+}
+
+/** Go recognizes a context that has ended, but not a child process that took too long. */
+const hasEnded = ({ code, message }: ArgoError): boolean =>
+  code === 'ABORTED' || (code === 'TIMEOUT' && message.includes('context deadline exceeded'));
+
 const ofRpcError = ({ status, details }: RpcError, message: string): CallStatus => ({
   // A handler cannot fail with OK.
   code: status === Status.OK ? Status.Unknown : status,

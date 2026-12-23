@@ -1,5 +1,5 @@
 /** The repo server as a service of its own that other programs call over the network. */
-import { type ClientOptions, RpcClient, RpcError, statusOf } from '../rpc/index.ts';
+import { type ClientOptions, goStatusOf, RpcClient, RpcError } from '../rpc/index.ts';
 import type { RepoServerService, ServerExtra } from '../rpc/services.ts';
 import type { RepoService } from './types.ts';
 
@@ -20,7 +20,7 @@ export function connectRepoServer(options: ClientOptions): RepoServerConnection 
 
 /** The implementation of the gRPC service, for a `Dispatcher`. */
 export function repoServerHandlers(service: RepoService): { [NAME]: RepoServerService<ServerExtra> } {
-  return { [NAME]: service };
+  return { [NAME]: withRpcErrors(service) };
 }
 
 /**
@@ -41,6 +41,6 @@ export function withRpcErrors(service: RepoService): RepoService {
 }
 
 function rethrow(error: unknown): never {
-  const { code, message, details } = statusOf(error);
+  const { code, message, details } = goStatusOf(error);
   throw new RpcError(code, message, { cause: error, details });
 }

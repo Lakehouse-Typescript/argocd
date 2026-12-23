@@ -38,6 +38,7 @@ export type * from './services.ts';
 export {
   apiServerError,
   type CallStatus,
+  goStatusOf,
   RpcError,
   type RpcErrorOptions,
   Status,

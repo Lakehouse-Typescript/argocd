@@ -72,5 +72,15 @@ test('a remote repo server answers and fails like one in this process', async (t
     );
   }
 
+  // Clients would retry some codes, and users see them.
+  const failures: [call: string, message: string][] = [
+    ['a missing path', 'rpc error: code = Unknown desc = missing: app path does not exist'],
+    ['a broken source', 'rpc error: code = FailedPrecondition desc = Failed to unmarshal "a.yaml": '],
+  ];
+  for (const [name, message] of failures) {
+    const failure = await calls[name]?.(remote).catch(errorMessage);
+    assert.equal(String(failure).slice(0, message.length), message);
+  }
+
   await assert.rejects(remote.listRefs({ repo }, { signal: AbortSignal.abort() }), { code: 'ABORTED' });
 });
