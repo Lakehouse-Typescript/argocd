@@ -3,13 +3,14 @@ argocd-typescript
 This product is an independent TypeScript implementation of Argo CD (https://github.com/argoproj/argo-cd),
 which is licensed under the Apache License 2.0.
 
-Files copied or generated from works under the Apache License 2.0
+Files copied, generated or ported from works under the Apache License 2.0
 ------------------------------------------------------------------------------------------------------------------
 
 - assets/lua-scripts.json: the Lua health checks and resource actions of Argo CD v3.6.7, Copyright The Argo Authors
 - src/api/types.ts: generated from the API types of Argo CD v3.6.7, Copyright The Argo Authors
 - assets/kubernetes-types.json and assets/kubernetes-smd-schema.json.gz: generated from the API types of Kubernetes
   v1.37, Copyright The Kubernetes Authors
+- src/smd: ported from sigs.k8s.io/structured-merge-diff, Copyright The Kubernetes Authors
 - src/jsonnet/std-source.ts: the standard library of Jsonnet, Copyright 2015 Google Inc.
 
 Files ported from the Go standard library
