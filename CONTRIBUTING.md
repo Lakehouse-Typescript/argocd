@@ -8,6 +8,7 @@ npm run lint        # Biome: lint and formatting
 npm run typecheck
 npm test            # unit and conformance tests, no cluster needed
 npm run build
+npm run check:package
 ```
 
 Node runs the TypeScript sources directly (type stripping), so no build is needed to run a test:
@@ -27,6 +28,17 @@ Node runs the TypeScript sources directly (type stripping), so no build is neede
 
 ## Tests
 
-Behaviour is checked against the original Argo CD v3.6.7, not against our own output. Fixtures under
-`test/fixtures` were produced by the original (or by the Go library it uses) and each fixture directory has a
-README that says how to regenerate it.
+Behaviour is checked against the original Argo CD v3.6.7, not against our own output. The answers under `test/fixtures`
+were produced by the original or by the Go library it uses; the README there says how to record them again, and
+[`oracles/`](oracles/README.md) has the programs for it.
+
+`npm test` needs Git, and uses GnuPG, Helm, Kustomize and curl. What needs more is skipped when it is not there:
+
+| For | Set | Takes |
+| --- | --- | --- |
+| tests on a real cluster, which create and delete namespaces of their own | `KUBECONFIG_TEST=<kubeconfig>` | 5 minutes |
+| `test/e2e`, which compares 116 deployments and needs the cluster for itself | also `TESTDATA=<argo-cd>/test/e2e/testdata` | 11 minutes |
+| other random cases than the recorded ones | `SEED=<number>`, and the oracles | |
+
+`npm run check:package` installs the built package into an empty project and compiles the examples of the README and of
+`docs/sdk.md`.

@@ -3,7 +3,7 @@
 The `*.json.gz` files hold the answers of the original (Argo CD v3.6.7) to the calls in the tests. The tests write them
 when `RECORD=1` is set, for example `RECORD=1 node --test test/repo/generate.test.ts`. This needs, in `/opt/oracle/bin`:
 
-- `oracle-repo`, a small Go program that links the code of the original; its source is `/opt/oracle/core/repo/main.go`,
+- `oracle-repo`, see [oracles](../../../oracles/README.md),
 - `helm` v4.3 and `kustomize` v5.8.3,
 - `git-verify-wrapper.sh` from `hack/` of the original.
 

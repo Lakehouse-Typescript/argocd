@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { apiUrlTest, isRevisionWanted, isTargetMoved, repositoryUrlTest } from '../../src/webhook/index.ts';
 import { originalAnswers } from '../support/conformance.ts';
 
-const ORACLE = '/opt/oracle/bin/oracle-appserver';
+const ORACLE = '/opt/oracle/bin/oracle-application-server';
 
 const PAGES = [
   'https://example.com/org/repo',

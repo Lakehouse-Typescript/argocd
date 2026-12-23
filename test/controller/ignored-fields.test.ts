@@ -53,7 +53,7 @@ describe('ignored fields in a sync', () => {
     const answers = originalAnswers(
       'controller/ignored-fields',
       cases.map((p) => ({ op: 'keepIgnored', p })),
-      '/opt/oracle/bin/oracle-app',
+      '/opt/oracle/bin/oracle-controller',
     );
     const failures: string[] = [];
     let errors = 0;

@@ -78,7 +78,7 @@ const cases: Case[] = Array.from({ length: 4000 }, randomCase);
 describe('ignored differences', () => {
   it('removes the same fields as the original', () => {
     const calls = cases.map((p) => ({ op: 'normalize', p }));
-    const answers = originalAnswers('diff/ignore', calls, '/opt/oracle/bin/oracle-ctrl');
+    const answers = originalAnswers('diff/ignore', calls, '/opt/oracle/bin/oracle-comparison');
     let failures = 0;
     for (const [i, { object, ignores, overrides }] of cases.entries()) {
       const answer = answers[i]!;

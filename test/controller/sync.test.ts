@@ -259,7 +259,7 @@ describe('sync of an application', () => {
     const answers = originalAnswers(
       'controller/sync',
       cases.map(({ settings, ...world }) => ({ op: 'sync', p: { ...world, config: configOf(settings) } })),
-      '/opt/oracle/bin/oracle-app',
+      '/opt/oracle/bin/oracle-controller',
     );
     const failures: string[] = [];
     const seen = new Map<string, number>();

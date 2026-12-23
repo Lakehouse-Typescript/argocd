@@ -3,7 +3,7 @@
  * after the name marks a field that Go always writes, a `?` one that it leaves out only when it is the zero value.
  * In types, `*` is a pointer, `[]` a list, `{}` a map and `@` a struct; the name of a list or map type is in `<>`.
  *
- * Generated from Argo CD v3.6.7 by scripts/applicationset-schema-generator.go.txt; do not edit.
+ * Generated from Argo CD v3.6.7 by oracles/generate-applicationset-schema; do not edit.
  */
 export const STRUCTS: Readonly<Record<string, readonly string[]>> = {
   'v1.LabelSelector': ['matchLabels {}string', 'matchExpressions []@v1.LabelSelectorRequirement'],

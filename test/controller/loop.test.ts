@@ -1059,7 +1059,7 @@ describe('controller loop', () => {
         const { settings: _, eventLabels: _labels, ...world } = entry;
         return { op: 'loop', p: { ...world, config: configOfCase(entry) } };
       }),
-      '/opt/oracle/bin/oracle-app',
+      '/opt/oracle/bin/oracle-controller',
     );
     const only = process.env.CASE ? Number(process.env.CASE) : undefined;
     const failures: string[] = [];

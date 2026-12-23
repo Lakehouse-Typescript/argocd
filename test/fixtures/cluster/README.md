@@ -1,9 +1,8 @@
 # Fixtures of the cluster tests
 
 What the original (Argo CD v3.6.7 with its versions of gitops-engine and kubectl) answers to the calls in the tests.
-The `*.json.gz` files are written by the tests themselves when `RECORD=1` is set. They need the oracle
-`/opt/oracle/bin/oracle-cluster`, a small Go program that links the code of the original; its source and build script
-are in `/opt/oracle/core/cluster`.
+The `*.json.gz` files are written by the tests themselves when `RECORD=1` is set. They need
+`oracle-cluster`, see [oracles](../../../oracles/README.md).
 
 | File | Contents | Recorded by |
 | --- | --- | --- |

@@ -44,7 +44,7 @@ describe('state diffs', () => {
     const answers = originalAnswers(
       'controller/state-diff',
       cases.map((p) => ({ op: 'stateDiffs', p })),
-      '/opt/oracle/bin/oracle-ctrl',
+      '/opt/oracle/bin/oracle-comparison',
     );
     let failures = 0;
     let skipped = 0;

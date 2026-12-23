@@ -146,7 +146,7 @@ test('extensions are the same as in the original', () => {
   const answers = originalAnswers(
     'server-application/extension-configs',
     calls,
-    '/opt/oracle/bin/oracle-appserver',
+    '/opt/oracle/bin/oracle-application-server',
   );
   for (const [index, [name, config]] of Object.entries(cases).entries()) {
     const { result, error } = answers[index] ?? {};

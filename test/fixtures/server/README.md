@@ -24,13 +24,10 @@ objects that are in the cluster afterwards. Each file has the name of its scene.
 | `badge` | Badges for many queries | `RECORD=1 node --test test/server/badge.test.ts` |
 | `spec-difference` | Messages about different objects | `RECORD=1 node --test test/server/spec-difference.test.ts` |
 
-`badge` and `spec-difference` come from the oracle `/opt/oracle/bin/oracle-apiserver`, a small Go program that links the
-code of the original. Its source is `/opt/oracle/core/apiserver`; build it with
-`cd /opt/oracle/core && go build -mod=mod -o /opt/oracle/bin/oracle-apiserver ./apiserver`.
+`badge` and `spec-difference` come from `oracle-api-server`, see [oracles](../../../oracles/README.md).
 
-`ui` is a small user interface. The scenes in `http.test.ts` need a program of the original that contains it. Build it in
-the repository of the original with
-`GOFLAGS=-mod=mod go build -overlay /opt/oracle/core/apiserver/ui/overlay.json -o /opt/oracle/bin/argocd-ui ./cmd`.
+`ui` is a small user interface. The scenes in `http.test.ts` need a program of the original that contains it: `argocd-ui`,
+which `oracles/build.ts` makes.
 
 `certificate.pem` is a certificate for `example.com` that was made with `openssl req -x509` for these tests.
 

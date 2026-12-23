@@ -12,7 +12,7 @@ import { cases, type WebhookCase } from './cases.ts';
 import { signed, type TestRequest, withBody } from './payloads.ts';
 import { start } from './world.ts';
 
-const ORACLE = '/opt/oracle/bin/oracle-appserver';
+const ORACLE = '/opt/oracle/bin/oracle-application-server';
 const REQUESTS = 'argocd_webhook_requests_total';
 
 interface Outcome {

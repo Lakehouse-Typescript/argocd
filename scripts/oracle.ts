@@ -8,10 +8,10 @@ import { parseJson, stringifyJson } from '../src/json/index.ts';
 export type OracleCall = { op: string; p: unknown };
 export type OracleAnswer = { result?: unknown; error?: string };
 
-/** Sends every call to an oracle binary (default `ORACLE` or `/opt/oracle/bin/oracle`) and returns its answers. */
+/** Sends every call to an oracle binary (default `ORACLE` or `/opt/oracle/bin/oracle-values`) and returns its answers. */
 export function askOracle(
   calls: readonly OracleCall[],
-  binary = process.env.ORACLE ?? '/opt/oracle/bin/oracle',
+  binary = process.env.ORACLE ?? '/opt/oracle/bin/oracle-values',
 ): OracleAnswer[] {
   const input = calls.map((call) => `${stringifyJson(call)}\n`).join('');
   const run = spawnSync(binary, { input, maxBuffer: 1 << 30 });

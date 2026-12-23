@@ -9,6 +9,7 @@
       "test/**/*.ts",
       "test/**/*.tsx",
       "scripts/**/*.ts",
+      "oracles/*.ts",
       "*.json",
       "!test/fixtures",
       "!assets"

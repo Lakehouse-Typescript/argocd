@@ -20,20 +20,14 @@ SEED=7 node --test test/applicationset/fuzz.test.ts
 
 ## The oracle
 
-Recording needs `/opt/oracle/bin/oracle-applicationset`, a Go program that runs the generators, the reconciler with a
-fake cluster, and the webhook handler of the original. Its source is in `scripts/applicationset-oracle-*.go.txt`; the
-names end in `.txt` so that Go tools leave the files alone here.
-
-1. Create a Go module whose `go.mod` has the requirements of the original's and replaces
-   `github.com/argoproj/argo-cd/v3` and `github.com/argoproj/argo-cd/gitops-engine/v3` with a checkout of v3.6.7.
-2. Run `ARGO_CD=<checkout> scripts/applicationset-build-oracle.sh <module> /opt/oracle/bin/oracle-applicationset`. The
-   checkout stays as it is: an overlay adds access to a few functions that are not exported.
+Recording needs `oracle-applicationset`, a Go program that runs the generators, the reconciler with a fake cluster, and
+the webhook handler of the original; see [oracles](../../../oracles/README.md).
 
 ## Generated sources
 
-`src/applicationset/schema-data.ts` is written by `scripts/applicationset-schema-generator.go.txt`, and
-`src/applicationset/transliteration-data.ts` by `scripts/applicationset-transliteration.ts` from the output of
-`scripts/applicationset-transliteration.go.txt`.
+`src/applicationset/schema-data.ts` is the output of `generate-applicationset-schema`, and
+`src/applicationset/transliteration-data.ts` that of
+`generate-transliteration | node scripts/applicationset-transliteration.ts`. Both programs are in `oracles/`.
 
 ## In a real cluster
 

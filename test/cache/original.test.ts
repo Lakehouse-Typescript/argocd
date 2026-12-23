@@ -25,7 +25,7 @@ import { cacheKeys, RepoCache } from '../../src/repo/repo-cache.ts';
 import { originalAnswers, Random, SEED } from '../support/conformance.ts';
 import { needsRedis, startRedis, until } from './support.ts';
 
-const ORACLE = '/opt/oracle/bin/oracle-cachesrv';
+const ORACLE = '/opt/oracle/bin/oracle-cache';
 const ask = (name: string, calls: OracleCall[]) => originalAnswers(`cache/${name}`, calls, ORACLE);
 
 interface Step {

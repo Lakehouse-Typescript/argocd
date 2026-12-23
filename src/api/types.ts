@@ -1,7 +1,7 @@
 /**
  * Types of the Argo CD API objects: Application, AppProject, ApplicationSet and what the API returns.
  *
- * Generated from `pkg/apis/application/v1alpha1` in Argo CD v3.6.7 by scripts/api-types-generator.go.txt; do not edit.
+ * Generated from `pkg/apis/application/v1alpha1` in Argo CD v3.6.7 by oracles/generate-api-types; do not edit.
  */
 import type { JsonObject } from '../json/index.ts';
 import type { ObjectMeta } from '../kube/types.ts';

@@ -6,7 +6,7 @@ import { type JsonObject, setOwn, stringifyJson } from '../../src/json/index.ts'
 import { FieldSet } from '../../src/smd/index.ts';
 import type { Random } from '../support/conformance.ts';
 
-/** The oracle that runs the original functions for these tests; its source is test/fixtures/smd/oracle.go.txt. */
+/** The oracle that runs the original functions for these tests; its source is oracles/smd. */
 export const ORACLE = '/opt/oracle/bin/oracle-smd';
 
 /** Text of the OpenAPI document of a cluster, reduced to a few kinds. */

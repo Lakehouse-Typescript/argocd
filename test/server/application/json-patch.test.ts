@@ -179,7 +179,7 @@ function compare(name: string, cases: readonly Case[]): void {
   const answers = originalAnswers(
     `server-application/${name}`,
     cases.map((p) => ({ op: 'patch', p })),
-    '/opt/oracle/bin/oracle-appserver',
+    '/opt/oracle/bin/oracle-application-server',
   );
   const different = cases.flatMap((one, index) => {
     const theirs = answers[index];

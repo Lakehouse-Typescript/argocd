@@ -12,8 +12,8 @@ RECORD=1 node --test test/server/application/changes.test.ts
 ```
 
 `extension-configs`, `patches` and `random-patches` have the answers of the Go code of the original, asked through
-`/opt/oracle/core/appserver` (built as `/opt/oracle/bin/oracle-appserver`). `SEED=7` makes other random patches and asks
-the oracle without a recording.
+`oracle-application-server`, see [oracles](../../../oracles/README.md). `SEED=7` makes other random patches and asks the
+oracle without a recording.
 
 `test/server/application/cluster.test.ts` has no recording. It compares both servers on a real cluster, with
 `KUBECONFIG_TEST` set.

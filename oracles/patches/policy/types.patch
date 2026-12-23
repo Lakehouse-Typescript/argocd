@@ -1,0 +1,50 @@
+--- a/pkg/apis/application/v1alpha1/types.go
++++ b/pkg/apis/application/v1alpha1/types.go
+@@ -2985,7 +2985,7 @@
+ 
+ // Active returns a list of sync windows that are currently active
+ func (w *SyncWindows) Active() (*SyncWindows, error) {
+-	return w.active(time.Now())
++	return w.active(OracleNow())
+ }
+ 
+ func (w *SyncWindows) active(currentTime time.Time) (*SyncWindows, error) {
+@@ -3024,7 +3024,7 @@
+ // for the current time. If the current time is in an inactive allow window, syncs will
+ // be denied.
+ func (w *SyncWindows) InactiveAllows() (*SyncWindows, error) {
+-	return w.inactiveAllows(time.Now())
++	return w.inactiveAllows(OracleNow())
+ }
+ 
+ func (w *SyncWindows) inactiveAllows(currentTime time.Time) (*SyncWindows, error) {
+@@ -3066,9 +3066,9 @@
+ 	loc, err := time.LoadLocation(w.TimeZone)
+ 	if err != nil {
+ 		log.Warnf("Invalid time zone %s specified. Using UTC as default time zone", w.TimeZone)
+-		loc = time.Now().UTC().Location()
++		loc = OracleNow().UTC().Location()
+ 	}
+-	_, tzOffset := time.Now().In(loc).Zone()
++	_, tzOffset := OracleNow().In(loc).Zone()
+ 	return time.Duration(tzOffset) * time.Second
+ }
+ 
+@@ -3396,7 +3396,7 @@
+ 
+ // Active returns true if the sync window is currently active
+ func (w InlineSyncWindow) Active() (bool, error) {
+-	return w.active(time.Now())
++	return w.active(OracleNow())
+ }
+ 
+ func (w InlineSyncWindow) active(currentTime time.Time) (bool, error) {
+@@ -3686,7 +3686,7 @@
+ 
+ // Expired returns true if the application needs to be reconciled
+ func (status *ApplicationStatus) Expired(statusRefreshTimeout time.Duration) bool {
+-	return status.ReconciledAt == nil || status.ReconciledAt.Add(statusRefreshTimeout).Before(time.Now().UTC())
++	return status.ReconciledAt == nil || status.ReconciledAt.Add(statusRefreshTimeout).Before(OracleNow().UTC())
+ }
+ 
+ // UnSetCascadedDeletion will remove the propagation policy finalizers

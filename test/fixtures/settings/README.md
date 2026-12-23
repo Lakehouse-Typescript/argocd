@@ -19,16 +19,9 @@ SEED=7 node --test test/settings/database.test.ts
 
 ## The oracle
 
-Recording needs `/opt/oracle/bin/oracle-policy`, a Go program that links the code of the original. Its source is in
-`oracle/policy`; the names end in `.txt` so that Go tools leave the files alone here.
+Recording needs `oracle-policy`, see [oracles](../../../oracles/README.md). An overlay lets it set the clock.
 
-1. Create a Go module whose `go.mod` has the requirements of the original's and replaces
-   `github.com/argoproj/argo-cd/v3` and `github.com/argoproj/argo-cd/gitops-engine/v3` with a checkout of v3.6.7.
-2. Copy `oracle/policy` into it, without the `.txt` endings.
-3. Run `ARGO_CD=<checkout> policy/overlay/build.sh /opt/oracle/bin/oracle-policy`. The checkout stays as it is: an
-   overlay adds access to unexported functions and a clock that the tests can set.
-
-`oracle/policy-record` is another program: it changes Go functions so that they write down their calls while the unit
+`policy-record` is another program there: it changes Go functions so that they write down their calls while the unit
 tests of the original run. `test/fixtures/project/README.md` shows how it is used.
 
 Tests that need a real cluster are skipped unless `KUBECONFIG_TEST` names a kubeconfig. They create and delete the

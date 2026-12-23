@@ -4,7 +4,7 @@
  * The same interface describes a client and an implementation; they differ in the last argument (`Extra`): clients take
  * optional {@link CallOptions}, implementations get a {@link ServerCall}.
  *
- * Generated from the .proto files of Argo CD v3.6.7 by scripts/rpc-schema-generator.go.txt; do not edit.
+ * Generated from the .proto files of Argo CD v3.6.7 by oracles/rpc; do not edit.
  */
 import type {
   Application,

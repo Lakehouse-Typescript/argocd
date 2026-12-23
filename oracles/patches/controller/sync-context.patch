@@ -1,0 +1,12 @@
+--- a/gitops-engine/pkg/sync/sync_context.go
++++ b/gitops-engine/pkg/sync/sync_context.go
+@@ -252,6 +252,9 @@
+ 	namespace string,
+ 	opts ...SyncOpt,
+ ) (SyncContext, func(), error) {
++	if o, ok := kubectl.(OracleKubectl); ok {
++		return o.OracleContext(revision, reconciliationResult, rawConfig, namespace, opts), func() {}, nil
++	}
+ 	dynamicIf, err := dynamic.NewForConfig(restConfig)
+ 	if err != nil {
+ 		return nil, nil, fmt.Errorf("failed to create dynamic client: %w", err)

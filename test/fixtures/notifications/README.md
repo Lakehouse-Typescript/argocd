@@ -1,9 +1,8 @@
 # Fixtures for `src/notifications`
 
 The `*.json.gz` files hold the answers of the original (Argo CD v3.6.7 with its notifications engine) to the calls in
-the tests. The tests write them when `RECORD=1` is set. This needs the oracle `/opt/oracle/bin/oracle-notifications`, a
-Go program that links the code of the original; its source is `/opt/oracle/core/notifications`, and `build.sh` there
-builds it. It sends all notifications through a proxy of its own, which records the requests.
+the tests. The tests write them when `RECORD=1` is set. This needs `oracle-notifications`, see
+[oracles](../../../oracles/README.md). It sends all notifications through a proxy of its own, which records the requests.
 
 | Files | Contents | Recorded by |
 | --- | --- | --- |

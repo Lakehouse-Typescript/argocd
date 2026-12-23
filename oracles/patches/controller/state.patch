@@ -1,0 +1,28 @@
+--- a/controller/state.go
++++ b/controller/state.go
+@@ -573,6 +573,7 @@
+ 
+ func NormalizeTargetObjects(namespace string, objs []*unstructured.Unstructured, infoProvider kubeutil.ResourceInfoProvider, setAppInstance func(*unstructured.Unstructured) error) ([]*unstructured.Unstructured, []v1alpha1.ApplicationCondition, error) {
+ 	targetByKey := make(map[kubeutil.ResourceKey][]*unstructured.Unstructured)
++	var keysInOrder []kubeutil.ResourceKey
+ 	for i := range objs {
+ 		obj := objs[i]
+ 		if obj == nil {
+@@ -602,12 +603,16 @@
+ 		if key.Name == "" && obj.GetGenerateName() != "" {
+ 			key.Name = fmt.Sprintf("%s%d", obj.GetGenerateName(), i)
+ 		}
++		if _, known := targetByKey[key]; !known {
++			keysInOrder = append(keysInOrder, key)
++		}
+ 		targetByKey[key] = append(targetByKey[key], obj)
+ 	}
+ 
+ 	conditions := make([]v1alpha1.ApplicationCondition, 0)
+ 	result := make([]*unstructured.Unstructured, 0)
+-	for key, targets := range targetByKey {
++	for _, key := range keysInOrder {
++		targets := targetByKey[key]
+ 		if len(targets) > 1 {
+ 			// If an object is duplicated in the target, we add a condition to the application.
+ 			now := metav1.Now()

@@ -1,7 +1,7 @@
 /**
  * Messages of the gRPC services that are not API objects or part of the repo server's contract.
  *
- * Generated from the .proto files of Argo CD v3.6.7 by scripts/rpc-schema-generator.go.txt; do not edit.
+ * Generated from the .proto files of Argo CD v3.6.7 by oracles/rpc; do not edit.
  */
 import type {
   Application,

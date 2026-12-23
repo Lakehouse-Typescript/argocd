@@ -20,16 +20,8 @@ SEED=7 node --test test/rpc/codec.test.ts test/rpc/gateway.test.ts
 
 ## The oracle
 
-Both need `/opt/oracle/bin/oracle-rpc`, a Go program that links the generated code and the gateway of the original. The
-same program writes the schema, so build it in a Go module that depends on `github.com/argoproj/argo-cd/v3`:
-
-```sh
-mkdir rpcgen && touch rpcgen/empty.s
-cp <argocd-typescript>/scripts/rpc-schema-generator.go.txt rpcgen/main.go
-cp <argocd-typescript>/scripts/rpc-oracle.go.txt rpcgen/oracle.go
-cp <argocd-typescript>/scripts/rpc-gateway-oracle.go.txt rpcgen/gateway.go
-go build -mod=mod -o /opt/oracle/bin/oracle-rpc ./rpcgen
-```
+Both need `oracle-rpc`, a Go program that links the generated code and the gateway of the original, see
+[oracles](../../../oracles/README.md). The same program writes the schema.
 
 With a new version of Argo CD, `oracle-rpc <argo-cd> <argocd-typescript>` writes `assets/rpc-schema.json`,
 `assets/rpc-descriptors.json`, `src/rpc/messages.ts` and `src/rpc/services.ts`; run `npx biome check --write src/rpc`

@@ -1,0 +1,26 @@
+--- a/gitops-engine/pkg/sync/reconcile.go
++++ b/gitops-engine/pkg/sync/reconcile.go
+@@ -1,6 +1,8 @@
+ package sync
+ 
+ import (
++	"sort"
++
+ 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+ 	"k8s.io/apimachinery/pkg/types"
+ 
+@@ -105,7 +107,13 @@
+ 		}
+ 	}
+ 
+-	for _, obj := range liveObjByKey {
++	keys := make([]kubeutil.ResourceKey, 0, len(liveObjByKey))
++	for key := range liveObjByKey {
++		keys = append(keys, key)
++	}
++	sort.Slice(keys, func(i, j int) bool { return keys[i].String() < keys[j].String() })
++	for _, key := range keys {
++		obj := liveObjByKey[key]
+ 		targetObjs = append(targetObjs, nil)
+ 		managedLiveObj = append(managedLiveObj, obj)
+ 	}

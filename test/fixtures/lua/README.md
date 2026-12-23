@@ -9,7 +9,6 @@ What gopher-lua v1.1.2 and `util/lua` of Argo CD v3.6.7 do. The tests in `test/l
 | `random.json.gz` | Generated programs with their outcomes: `[[script, outcome], …]` |
 | `calls.json.gz` | Results of the calls in `test/lua/argo-calls.ts`: `{name: outcome}` |
 | `conformance.json.gz` | The `health_test.yaml` and `action_test.yaml` files of `resource_customizations` and the resources they refer to, as JSON |
-| `oracle/main.go` | The program that produces the outcomes |
 
 An outcome is `{"result": …}` or `{"error": message}`. The result of a program is the list of returned values. A table is
 `{"len": #t, "table": [[key, value], …]}` in the order of `pairs`, a string has one character per byte, and
@@ -24,21 +23,11 @@ node scripts/lua-builtin-scripts.ts ARGO_CD       # assets/lua-scripts.json
 node scripts/lua-conformance-fixtures.ts ARGO_CD
 ```
 
-The oracle needs the dependencies of Argo CD. Build it in a new directory outside of both repositories, with a copy of
-Argo CD's `go.mod` and `go.sum` in which the module has another name and Argo CD is replaced by the checkout:
+The outcomes come from `oracle-lua`, see [oracles](../../../oracles/README.md). Record the answers, or compare a number of new random programs without writing anything:
 
 ```sh
-sed 's|^module .*|module oracle-lua|' ARGO_CD/go.mod > go.mod && cp ARGO_CD/go.sum .
-go mod edit -require github.com/argoproj/argo-cd/v3@v3.6.7 -replace github.com/argoproj/argo-cd/v3=ARGO_CD \
-  -replace github.com/argoproj/argo-cd/gitops-engine/v3=ARGO_CD/gitops-engine
-go build -mod=mod -o oracle ARGOCD_TYPESCRIPT/test/fixtures/lua/oracle/main.go
-```
-
-Then record the answers, or compare a number of new random programs without writing anything:
-
-```sh
-node scripts/lua-differential.ts record ./oracle
-node scripts/lua-differential.ts fuzz ./oracle SEED COUNT
+node scripts/lua-differential.ts record /opt/oracle/bin/oracle-lua
+node scripts/lua-differential.ts fuzz /opt/oracle/bin/oracle-lua SEED COUNT
 ```
 
 gopher-lua has no limit for memory. The script therefore runs the oracle with 6 GB of address space; do not start it

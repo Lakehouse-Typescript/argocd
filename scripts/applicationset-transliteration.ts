@@ -1,6 +1,6 @@
 /**
- * Writes src/applicationset/transliteration-data.ts from the output of applicationset-transliteration.go.txt:
- * `go run ./appsettrans | node scripts/applicationset-transliteration.ts`.
+ * Writes src/applicationset/transliteration-data.ts from the output of a program in oracles/:
+ * `generate-transliteration | node scripts/applicationset-transliteration.ts`.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { brotliCompressSync, constants } from 'node:zlib';

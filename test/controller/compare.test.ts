@@ -350,7 +350,7 @@ describe('comparison of an application with its live state', () => {
     const answers = originalAnswers(
       'controller/compare',
       cases.map(({ settings, ...world }) => ({ op: 'compare', p: { ...world, config: configOf(settings) } })),
-      '/opt/oracle/bin/oracle-app',
+      '/opt/oracle/bin/oracle-controller',
     );
     const failures: string[] = [];
     const seen = new Map<string, number>();

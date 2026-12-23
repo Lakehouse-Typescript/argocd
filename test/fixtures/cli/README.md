@@ -18,10 +18,8 @@ RECORD=1 node --test test/cli/app-read.test.ts # after a change of its cases
 SEED=7 node --test test/cli/app-read.test.ts   # other random cases; the fixture stays as it is
 ```
 
-`commands.json.gz` comes from `commands-oracle.go.txt`, a Go program that walks through the commands of the original. Put
-it as `main.go` into a Go module that has the requirements of the original's `go.mod` and replaces
-`github.com/argoproj/argo-cd/v3` and `github.com/argoproj/argo-cd/gitops-engine/v3` with a checkout of v3.6.7. Then:
+`commands.json.gz` comes from a program that walks through the commands of the original, see [oracles](../../../oracles/README.md):
 
 ```sh
-go run . | gzip -9 > test/fixtures/cli/commands.json.gz
+oracle-commands | gzip -9 > test/fixtures/cli/commands.json.gz
 ```

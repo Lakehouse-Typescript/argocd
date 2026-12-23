@@ -214,7 +214,7 @@ describe('application helpers', () => {
     const answers = originalAnswers(
       'application/application',
       cases.map((p) => ({ op: 'application', p })),
-      '/opt/oracle/bin/oracle-ctrl',
+      '/opt/oracle/bin/oracle-comparison',
     );
     const failures: string[] = [];
     for (const [index, entry] of cases.entries()) {

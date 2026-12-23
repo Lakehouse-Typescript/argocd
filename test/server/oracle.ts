@@ -4,4 +4,4 @@ import { originalAnswers } from '../support/conformance.ts';
 
 /** The original's answers to the calls, recorded in `test/fixtures/server`. */
 export const serverAnswers = (name: string, calls: readonly OracleCall[]): OracleAnswer[] =>
-  originalAnswers(`server/${name}`, calls, '/opt/oracle/bin/oracle-apiserver');
+  originalAnswers(`server/${name}`, calls, '/opt/oracle/bin/oracle-api-server');

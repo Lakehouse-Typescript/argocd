@@ -1,9 +1,8 @@
 # Fixtures for `src/cache`
 
 The `*.json.gz` files hold the answers of the original (Argo CD v3.6.7) to the calls in `test/cache/original.test.ts`.
-The test writes them when `RECORD=1` is set. This needs the oracle `/opt/oracle/bin/oracle-cachesrv`, a small Go program
-that links the code of the original and runs it against an in-memory Redis; its source is
-`/opt/oracle/core/cachesrv/main.go`.
+The test writes them when `RECORD=1` is set. This needs `oracle-cache`, see
+[oracles](../../../oracles/README.md).
 
 | Files | Contents |
 | --- | --- |

@@ -128,7 +128,7 @@ test('links are the same as those of the original', () => {
     {},
   ];
   const calls = worlds.map((world) => ({ op: 'deepLinks', p: { ...world, name: 'test', links } }));
-  const answers = originalAnswers('deeplinks/links', calls, '/opt/oracle/bin/oracle-appserver');
+  const answers = originalAnswers('deeplinks/links', calls, '/opt/oracle/bin/oracle-application-server');
   for (const [index, world] of worlds.entries()) {
     const { response, errors } = evaluateDeepLinks(links, 'test', world);
     const { result, error } = answers[index] ?? {};

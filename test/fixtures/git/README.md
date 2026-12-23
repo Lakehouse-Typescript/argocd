@@ -1,8 +1,7 @@
 # Fixtures for `src/git`
 
 The `*.json.gz` files hold the answers of the original (Argo CD v3.6.7) to the calls in the tests. The tests write them
-when `RECORD=1` is set. This needs the oracle `/opt/oracle/bin/oracle-repo`, a small Go program that links the code of
-the original; its source is `/opt/oracle/core/repo/main.go`.
+when `RECORD=1` is set. This needs `oracle-repo`, see [oracles](../../../oracles/README.md).
 
 | Files | Contents | Recorded by |
 | --- | --- | --- |
