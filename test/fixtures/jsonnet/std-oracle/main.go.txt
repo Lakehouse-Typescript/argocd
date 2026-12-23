@@ -1,0 +1,62 @@
+// Evaluates Jsonnet programs with google/go-jsonnet. Reads a JSON array of programs from standard input and
+// writes a JSON array with one result per program: {"output": ...} or {"error": ...}.
+//
+// Run it under a limit for the address space, for example `ulimit -v 6000000`.
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"runtime/debug"
+	"time"
+
+	"github.com/google/go-jsonnet"
+)
+
+type result struct {
+	Output *string `json:"output,omitempty"`
+	Error  *string `json:"error,omitempty"`
+}
+
+func evaluate(program string) (r result) {
+	defer func() {
+		if p := recover(); p != nil {
+			message := fmt.Sprintf("PANIC: %v", p)
+			r = result{Error: &message}
+		}
+	}()
+	vm := jsonnet.MakeVM()
+	vm.Importer(&jsonnet.MemoryImporter{Data: map[string]jsonnet.Contents{}})
+	vm.ErrorFormatter.SetMaxStackTraceSize(0)
+	output, err := vm.EvaluateSnippet("case", program)
+	if err != nil {
+		message := err.Error()
+		return result{Error: &message}
+	}
+	return result{Output: &output}
+}
+
+func main() {
+	debug.SetMemoryLimit(2 << 30)
+	debug.SetMaxStack(256 << 20)
+	var programs []string
+	if err := json.NewDecoder(os.Stdin).Decode(&programs); err != nil {
+		panic(err)
+	}
+	results := make([]result, len(programs))
+	for i, program := range programs {
+		// A program that hangs must not go unnoticed.
+		timer := time.AfterFunc(20*time.Second, func() {
+			fmt.Fprintln(os.Stderr, "program takes too long:", program)
+			os.Exit(3)
+		})
+		results[i] = evaluate(program)
+		timer.Stop()
+	}
+	encoder := json.NewEncoder(os.Stdout)
+	encoder.SetEscapeHTML(false)
+	if err := encoder.Encode(results); err != nil {
+		panic(err)
+	}
+}
