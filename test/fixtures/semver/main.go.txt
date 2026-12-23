@@ -1,0 +1,111 @@
+// Command semver writes the expected results of Masterminds/semver for the versions and constraints in inputs.json.
+//
+//	semver <inputs.json> <results.jsonl>
+//
+// The inputs are {"versions": [...], "constraints": [...], "against": [...]}. Every version is parsed and compared
+// with the ones before it; every constraint is parsed and checked against the versions in "against".
+package main
+
+import (
+	"encoding/json"
+	"os"
+
+	"github.com/Masterminds/semver/v3"
+)
+
+type inputs struct {
+	Versions    []string `json:"versions"`
+	Constraints []string `json:"constraints"`
+	Against     []string `json:"against"`
+}
+
+type version struct {
+	V string `json:"v"`
+	E string `json:"e,omitempty"`
+	// The normal form.
+	S string `json:"s,omitempty"`
+	// One character for each earlier valid version: "<", "=" or ">".
+	C string `json:"c,omitempty"`
+}
+
+type constraint struct {
+	Q string `json:"q"`
+	E string `json:"e,omitempty"`
+	S string `json:"s,omitempty"`
+	// One character for each version in "against": "1" when it satisfies the constraint, with pre-releases in I.
+	M string `json:"m,omitempty"`
+	I string `json:"i,omitempty"`
+	// The reasons for the first version in "against" that is refused, and for the last one.
+	R [][]string `json:"r,omitempty"`
+}
+
+func reasons(c *semver.Constraints, v *semver.Version) []string {
+	_, errs := c.Validate(v)
+	out := []string{}
+	for _, e := range errs {
+		out = append(out, e.Error())
+	}
+	return out
+}
+
+func main() {
+	data, err := os.ReadFile(os.Args[1])
+	if err != nil {
+		panic(err)
+	}
+	var in inputs
+	if err := json.Unmarshal(data, &in); err != nil {
+		panic(err)
+	}
+	file, err := os.Create(os.Args[2])
+	if err != nil {
+		panic(err)
+	}
+	defer file.Close()
+	out := json.NewEncoder(file)
+	out.SetEscapeHTML(false)
+
+	var valid []*semver.Version
+	for _, text := range in.Versions {
+		row := version{V: text}
+		v, err := semver.NewVersion(text)
+		if err != nil {
+			row.E = err.Error()
+		} else {
+			row.S = v.String()
+			for _, other := range valid {
+				row.C += string("<=>"[v.Compare(other)+1])
+			}
+			valid = append(valid, v)
+		}
+		out.Encode(row)
+	}
+	var against []*semver.Version
+	for _, text := range in.Against {
+		against = append(against, semver.MustParse(text))
+	}
+	for _, text := range in.Constraints {
+		row := constraint{Q: text}
+		c, err := semver.NewConstraint(text)
+		if err != nil {
+			row.E = err.Error()
+		} else {
+			row.S = c.String()
+			var refused []*semver.Version
+			for _, v := range against {
+				ok := c.Check(v)
+				row.M += map[bool]string{true: "1", false: "0"}[ok]
+				if !ok {
+					refused = append(refused, v)
+				}
+				c.IncludePrerelease = true
+				row.I += map[bool]string{true: "1", false: "0"}[c.Check(v)]
+				c.IncludePrerelease = false
+			}
+			if len(refused) > 0 {
+				row.R = append(row.R, reasons(c, refused[0]), reasons(c, refused[len(refused)-1]))
+			}
+		}
+		out.Encode(row)
+	}
+}

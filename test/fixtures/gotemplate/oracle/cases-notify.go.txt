@@ -1,0 +1,109 @@
+package main
+
+import (
+	"net/url"
+	"regexp"
+	"strings"
+	"time"
+
+	giturls "github.com/chainguard-dev/git-urls"
+)
+
+// The helpers below are copied from util/notification/expression of Argo CD v3.6.7; GetCommitMetadata and
+// GetAppDetails, which need a repository, are left out.
+
+func timeExprs() map[string]any {
+	return map[string]any{
+		"Parse":       parse,
+		"Now":         time.Now,
+		"Nanosecond":  time.Nanosecond,
+		"Microsecond": time.Microsecond,
+		"Millisecond": time.Millisecond,
+		"Second":      time.Second,
+		"Minute":      time.Minute,
+		"Hour":        time.Hour,
+		"Layout":      time.Layout,
+		"ANSIC":       time.ANSIC,
+		"UnixDate":    time.UnixDate,
+		"RubyDate":    time.RubyDate,
+		"RFC822":      time.RFC822,
+		"RFC822Z":     time.RFC822Z,
+		"RFC850":      time.RFC850,
+		"RFC1123":     time.RFC1123,
+		"RFC1123Z":    time.RFC1123Z,
+		"RFC3339":     time.RFC3339,
+		"RFC3339Nano": time.RFC3339Nano,
+		"Kitchen":     time.Kitchen,
+		"Stamp":       time.Stamp,
+		"StampMilli":  time.StampMilli,
+		"StampMicro":  time.StampMicro,
+		"StampNano":   time.StampNano,
+	}
+}
+
+func parse(timestamp string) time.Time {
+	res, err := time.Parse(time.RFC3339, timestamp)
+	if err != nil {
+		panic(err)
+	}
+	return res
+}
+
+func stringsExprs() map[string]any {
+	return map[string]any{"ReplaceAll": replaceAll, "ToUpper": toUpper, "ToLower": toLower}
+}
+
+func replaceAll(s, old, newV string) string { return strings.ReplaceAll(s, old, newV) }
+
+func toUpper(s string) string { return strings.ToUpper(s) }
+
+func toLower(s string) string { return strings.ToLower(s) }
+
+var gitSuffix = regexp.MustCompile(`\.git$`)
+
+func FullNameByRepoURL(rawURL string) string {
+	parsed, err := giturls.Parse(rawURL)
+	if err != nil {
+		panic(err)
+	}
+	path := gitSuffix.ReplaceAllString(parsed.Path, "")
+	if pathParts := splitRemoveEmpty(path, "/"); len(pathParts) >= 2 {
+		return strings.Join(pathParts[:2], "/")
+	}
+	return path
+}
+
+func splitRemoveEmpty(in string, separator string) []string {
+	var res []string
+	for _, item := range strings.Split(in, separator) {
+		if item != "" {
+			res = append(res, item)
+		}
+	}
+	return res
+}
+
+func repoURLToHTTPS(rawURL string) string {
+	parsed, err := giturls.Parse(rawURL)
+	if err != nil {
+		panic(err)
+	}
+	parsed.Scheme = "https"
+	parsed.User = nil
+	return parsed.String()
+}
+
+func addHelpers(data any) any {
+	vars, _ := data.(map[string]any)
+	if vars == nil {
+		vars = map[string]any{}
+	}
+	vars["time"] = timeExprs()
+	vars["strings"] = stringsExprs()
+	vars["repo"] = map[string]any{
+		"RepoURLToHTTPS":    repoURLToHTTPS,
+		"FullNameByRepoURL": FullNameByRepoURL,
+		"QueryEscape":       url.QueryEscape,
+	}
+	return vars
+}

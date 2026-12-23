@@ -1,0 +1,1030 @@
+{"data":{"True":true,"False":false,"I":{"$int":17},"U16":{"$int":16},"X":"x","S":"xyz","U":{"V":"v"},"V0":"<6666>","V1":"<7777>","V2":null,"W0":"[888]","W1":"[999]","W2":null,"SI":[3,4,5],"AI":[3,4,5],"SB":[true,false],"MSI":{"one":1,"two":2,"three":3},"MSIone":{"one":1},"MSIEmpty":{},"MXI":{"one":1},"MII":{"1":1},"SMSI":[{"one":1,"two":2},{"eleven":11,"twelve":12}],"Empty0":null,"Empty1":3,"Empty2":"empty2","Empty3":[7,8],"Empty4":{"V":"UinEmpty"},"NonEmptyInterface":{"X":"x"},"Str":"foozle","Err":"erroozle","PI":23,"PS":"a string","PSI":[21,22,23],"NIL":null,"x":"ex"}}
+{"t":"\nDear {{.Name}},\n{{if .Attended}}\nIt was a pleasure to see you at the wedding.\n{{- else}}\nIt is a shame you couldn't make it to the wedding.\n{{- end}}\n{{with .Gift -}}\nThank you for the lovely {{.}}.\n{{end}}\nBest wishes,\nJosie\n","f":"none","r":"\nDear <no value>,\n\nIt is a shame you couldn't make it to the wedding.\n\nBest wishes,\nJosie\n"}
+{"t":"Names:{{block \"list\" .}}{{\"\\n\"}}{{range .}}{{println \"-\" .}}{{end}}{{end}}","f":"none","r":"Names:\n- [3 4 5]\n- <nil>\n- 3\n- empty2\n- [7 8]\n- map[V:UinEmpty]\n- erroozle\n- false\n- 17\n- map[1:1]\n- map[one:1 three:3 two:2]\n- map[]\n- map[one:1]\n- map[one:1]\n- <nil>\n- map[X:x]\n- 23\n- a string\n- [21 22 23]\n- xyz\n- [true false]\n- [3 4 5]\n- [map[one:1 two:2] map[eleven:11 twelve:12]]\n- foozle\n- true\n- map[V:v]\n- 16\n- <6666>\n- <7777>\n- <nil>\n- [888]\n- [999]\n- <nil>\n- x\n- ex\n"}
+{"t":"{{define \"list\"}} {{join . \", \"}}{{end}} ","f":"none","e":"template: t:1: function \"join\" not defined"}
+{"t":"T0 invokes T1: ({{template \"T1\"}})","f":"none","e":"template: t:1:27: executing \"t\" at <{{template \"T1\"}}>: template \"T1\" not defined"}
+{"t":"{{define \"T1\"}}T1 invokes T2: ({{template \"T2\"}}){{end}}","f":"none","r":""}
+{"t":"{{define \"T2\"}}This is T2{{end}}","f":"none","r":""}
+{"t":"{{define `driver1`}}Driver 1 calls T1: ({{template `T1`}})\n{{end}}","f":"none","r":""}
+{"t":"{{define `driver2`}}Driver 2 calls T2: ({{template `T2`}})\n{{end}}","f":"none","r":""}
+{"t":"T0 ({{.}} version) invokes T1: ({{template `T1`}})\n","f":"none","e":"template: t:1:43: executing \"t\" at <{{template \"T1\"}}>: template \"T1\" not defined"}
+{"t":"{{define `T2`}}T2, version A{{end}}","f":"none","r":""}
+{"t":"{{define `T2`}}T2, version B{{end}}","f":"none","r":""}
+{"t":"\nInput: {{printf \"%q\" .}}\nOutput 0: {{title .}}\nOutput 1: {{title . | printf \"%q\"}}\nOutput 2: {{printf \"%q\" . | title}}\n","f":"none","e":"template: t:3: function \"title\" not defined"}
+{"t":"{{ . | lower | repeat }}","f":"none","e":"template: t:1: function \"lower\" not defined"}
+{"t":"{{ if (gt .Stars 4.0) }}\"{{.Name }}\" is a great book.{{ else }}\"{{.Name}}\" is not a great book.{{ end }}","f":"none","e":"template: t:1:7: executing \"t\" at <gt .Stars 4.0>: error calling gt: invalid type for comparison"}
+{"t":"{{nil}}","f":"none","e":"template: t:1:2: executing \"t\" at <nil>: nil is not a command"}
+{"t":"{{typeOf 3}}","f":"none","e":"template: t:1: function \"typeOf\" not defined"}
+{"t":"{{typeOf 1.0}}","f":"none","e":"template: t:1: function \"typeOf\" not defined"}
+{"t":"{{typeOf 1e1}}","f":"none","e":"template: t:1: function \"typeOf\" not defined"}
+{"t":"{{typeOf 1i}}","f":"none","e":"template: t:1: function \"typeOf\" not defined"}
+{"t":"{{typeOf ","f":"none","e":"template: t:1: function \"typeOf\" not defined"}
+{"t":"-{{.X}}-","f":"none","r":"-x-"}
+{"t":"-{{.U.V}}-","f":"none","r":"-v-"}
+{"t":"{{.unexported}}","f":"none","r":"<no value>"}
+{"t":"{{.MSI.one}}","f":"none","r":"1"}
+{"t":"{{.MSI.two}}","f":"none","r":"2"}
+{"t":"{{.MSI.NO}}","f":"none","r":"<no value>"}
+{"t":"{{.MXI.one}}","f":"none","r":"1"}
+{"t":"{{.MSI.one 1}}","f":"none","e":"template: t:1:6: executing \"t\" at <.MSI.one>: one is not a method but has arguments"}
+{"t":"{{.MII.one}}","f":"none","r":"<no value>"}
+{"t":"<{{.}}>","f":"none","r":"<map[AI:[3 4 5] Empty0:<nil> Empty1:3 Empty2:empty2 Empty3:[7 8] Empty4:map[V:UinEmpty] Err:erroozle False:false I:17 MII:map[1:1] MSI:map[one:1 three:3 two:2] MSIEmpty:map[] MSIone:map[one:1] MXI:map[one:1] NIL:<nil> NonEmptyInterface:map[X:x] PI:23 PS:a string PSI:[21 22 23] S:xyz SB:[true false] SI:[3 4 5] SMSI:[map[one:1 two:2] map[eleven:11 twelve:12]] Str:foozle True:true U:map[V:v] U16:16 V0:<6666> V1:<7777> V2:<nil> W0:[888] W1:[999] W2:<nil> X:x x:ex]>"}
+{"t":"{{$}}","f":"none","r":"map[AI:[3 4 5] Empty0:<nil> Empty1:3 Empty2:empty2 Empty3:[7 8] Empty4:map[V:UinEmpty] Err:erroozle False:false I:17 MII:map[1:1] MSI:map[one:1 three:3 two:2] MSIEmpty:map[] MSIone:map[one:1] MXI:map[one:1] NIL:<nil> NonEmptyInterface:map[X:x] PI:23 PS:a string PSI:[21 22 23] S:xyz SB:[true false] SI:[3 4 5] SMSI:[map[one:1 two:2] map[eleven:11 twelve:12]] Str:foozle True:true U:map[V:v] U16:16 V0:<6666> V1:<7777> V2:<nil> W0:[888] W1:[999] W2:<nil> X:x x:ex]"}
+{"t":"{{$.I}}","f":"none","r":"17"}
+{"t":"{{$.U.V}}","f":"none","r":"v"}
+{"t":"{{$x := $.U.V}}{{$x}}","f":"none","r":"v"}
+{"t":"{{$x := 2}}{{$x = 3}}{{$x}}","f":"none","r":"3"}
+{"t":"{{$x := 2}}{{if true}}{{$x = 3}}{{end}}{{$x}}","f":"none","r":"3"}
+{"t":"{{$x := 1}}{{if true}}{{$x := 2}}{{if true}}{{$x = 3}}{{end}}{{end}}{{$x}}","f":"none","r":"1"}
+{"t":"-{{.V0}}-","f":"none","r":"-<6666>-"}
+{"t":"-{{.V1}}-","f":"none","r":"-<7777>-"}
+{"t":"-{{.V2}}-","f":"none","r":"-<no value>-"}
+{"t":"-{{.W0}}-","f":"none","r":"-[888]-"}
+{"t":"-{{.W1}}-","f":"none","r":"-[999]-"}
+{"t":"-{{.W2}}-","f":"none","r":"-<no value>-"}
+{"t":"{{.PI}}","f":"none","r":"23"}
+{"t":"{{.PS}}","f":"none","r":"a string"}
+{"t":"{{.PSI}}","f":"none","r":"[21 22 23]"}
+{"t":"{{index .PSI 1}}","f":"none","r":"22"}
+{"t":"{{.NIL}}","f":"none","r":"<no value>"}
+{"t":"{{.Empty0}}","f":"none","r":"<no value>"}
+{"t":"{{.Empty1}}","f":"none","r":"3"}
+{"t":"{{.Empty2}}","f":"none","r":"empty2"}
+{"t":"{{.Empty3}}","f":"none","r":"[7 8]"}
+{"t":"{{.Empty4}}","f":"none","r":"map[V:UinEmpty]"}
+{"t":"{{.Empty4.V}}","f":"none","r":"UinEmpty"}
+{"t":"{{.foo}}","f":"none","r":"<no value>"}
+{"t":"{{(.).foo}}","f":"none","r":"<no value>"}
+{"t":"{{1 2}}","f":"none","e":"template: t:1:2: executing \"t\" at <1>: can't give argument to non-function 1"}
+{"t":"{{(1) 2}}","f":"none","e":"template: t:1:2: executing \"t\" at <(1) 2>: can't give argument to non-function 1"}
+{"t":"{{(1)}}","f":"none","r":"1"}
+{"t":"-{{.Method0}}-","f":"none","r":"-<no value>-"}
+{"t":"-{{.Method1 1234}}-","f":"none","e":"template: t:1:3: executing \"t\" at <.Method1>: Method1 is not a method but has arguments"}
+{"t":"-{{.Method1 .I}}-","f":"none","e":"template: t:1:3: executing \"t\" at <.Method1>: Method1 is not a method but has arguments"}
+{"t":"-{{.Method2 3 .X}}-","f":"none","e":"template: t:1:3: executing \"t\" at <.Method2>: Method2 is not a method but has arguments"}
+{"t":"-{{.Method2 .U16 `str`}}-","f":"none","e":"template: t:1:3: executing \"t\" at <.Method2>: Method2 is not a method but has arguments"}
+{"t":"{{if $x := .X}}-{{.Method2 .U16 $x}}{{end}}-","f":"none","e":"template: t:1:18: executing \"t\" at <.Method2>: Method2 is not a method but has arguments"}
+{"t":"-{{.Method3 nil}}-","f":"none","e":"template: t:1:3: executing \"t\" at <.Method3>: Method3 is not a method but has arguments"}
+{"t":"-{{.Method3 .MXI.unset}}-","f":"none","e":"template: t:1:3: executing \"t\" at <.Method3>: Method3 is not a method but has arguments"}
+{"t":"{{if $x := .}}-{{$x.Method2 .U16 $x.X}}{{end}}-","f":"none","e":"template: t:1:19: executing \"t\" at <$x.Method2>: Method2 is not a method but has arguments"}
+{"t":"{{range .MSIone}}{{if $.U.TrueFalse $.True}}{{$.U.TrueFalse $.True}}{{else}}WRONG{{end}}{{end}}","f":"none","e":"template: t:1:23: executing \"t\" at <$.U.TrueFalse>: TrueFalse is not a method but has arguments"}
+{"t":"{{range .MSIone}}{{if $.GetU.TrueFalse $.True}}{{$.U.TrueFalse $.True}}{{else}}WRONG{{end}}{{end}}","f":"none","r":"WRONG"}
+{"t":"{{with $x := .}}{{with .SI}}{{$.GetU.TrueFalse $.True}}{{end}}{{end}}","f":"none","r":"<no value>"}
+{"t":"{{call .NilOKFunc .PI}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .NilOKFunc .PI>: error calling call: call of nil"}
+{"t":"{{call .NilOKFunc nil}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .NilOKFunc nil>: error calling call: call of nil"}
+{"t":"-{{range .}}{{.Method1 1234}}{{end}}-","f":"none","e":"template: t:1:14: executing \"t\" at <.Method1>: can't evaluate field Method1 in type interface {}"}
+{"t":"{{.NonEmptyInterfaceTypedNil.Method0}}","f":"none","r":"<no value>"}
+{"t":"{{call .BinaryFunc `1` `2`}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .BinaryFunc `1` `2`>: error calling call: call of nil"}
+{"t":"{{call .VariadicFunc}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .VariadicFunc>: error calling call: call of nil"}
+{"t":"{{call .VariadicFunc `he` `llo`}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .VariadicFunc `he` `llo`>: error calling call: call of nil"}
+{"t":"{{call .VariadicFuncInt 33 `he` `llo`}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .VariadicFuncInt 33 `he` `llo`>: error calling call: call of nil"}
+{"t":"{{ if .BinaryFunc}}{{call .BinaryFunc `1` `2`}}{{end}}","f":"none","r":""}
+{"t":"{{ if not .BinaryFunc}}{{call .BinaryFunc `1` `2`}}{{else}}No{{end}}","f":"none","e":"template: t:1:25: executing \"t\" at <call .BinaryFunc `1` `2`>: error calling call: call of nil"}
+{"t":"{{stringer .S}}","f":"none","e":"template: t:1: function \"stringer\" not defined"}
+{"t":"{{call .ErrFunc}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .ErrFunc>: error calling call: call of nil"}
+{"t":"{{call nil}}","f":"none","e":"template: t:1:2: executing \"t\" at <call nil>: error calling call: call of nil"}
+{"t":"{{call}}","f":"none","e":"template: t:1:2: executing \"t\" at <call>: wrong number of args for call: want at least 1 got 0"}
+{"t":"{{.ErrFunc | call}}","f":"none","e":"template: t:1:13: executing \"t\" at <call>: error calling call: call of nil"}
+{"t":"{{1 | call}}","f":"none","e":"template: t:1:6: executing \"t\" at <call>: error calling call: non-function <int Value> of type int"}
+{"t":"{{call .BinaryFunc `1`}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .BinaryFunc `1`>: error calling call: call of nil"}
+{"t":"{{call .BinaryFunc `1` `2` `3`}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .BinaryFunc `1` `2` `3`>: error calling call: call of nil"}
+{"t":"{{call .BinaryFunc 1 3}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .BinaryFunc 1 3>: error calling call: call of nil"}
+{"t":"{{call .BinaryFunc `1` 3}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .BinaryFunc `1` 3>: error calling call: call of nil"}
+{"t":"{{call .VariadicFunc 3}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .VariadicFunc 3>: error calling call: call of nil"}
+{"t":"{{call .VariadicFuncInt}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .VariadicFuncInt>: error calling call: call of nil"}
+{"t":"{{call .VariadicFuncInt `x`}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .VariadicFuncInt `x`>: error calling call: call of nil"}
+{"t":"{{call .VariadicFunc nil}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .VariadicFunc nil>: error calling call: call of nil"}
+{"t":"-{{.Method0 | .Method2 .U16}}-","f":"none","e":"template: t:1:14: executing \"t\" at <.Method2>: Method2 is not a method but has arguments"}
+{"t":"-{{call .VariadicFunc `llo` | call .VariadicFunc `he` }}-","f":"none","e":"template: t:1:3: executing \"t\" at <call .VariadicFunc `llo`>: error calling call: call of nil"}
+{"t":"{{ .Empty0 | call .NilOKFunc }}","f":"none","e":"template: t:1:13: executing \"t\" at <call .NilOKFunc>: error calling call: call of nil"}
+{"t":"{{ call .NilOKFunc .Empty0 }}","f":"none","e":"template: t:1:3: executing \"t\" at <call .NilOKFunc .Empty0>: error calling call: call of nil"}
+{"t":"{{ .Empty0 | .VariadicFunc }}","f":"none","e":"template: t:1:13: executing \"t\" at <.VariadicFunc>: VariadicFunc is not a method but has arguments"}
+{"t":"{{printf `%d %d %d` (1) (2 | add 3) (add 4 (add 5 6))}}","f":"none","e":"template: t:1: function \"add\" not defined"}
+{"t":"{{($).X}}","f":"none","r":"x"}
+{"t":"{{($.GetU).V}}","f":"none","r":"<no value>"}
+{"t":"{{($ | echo).X}}","f":"none","e":"template: t:1: function \"echo\" not defined"}
+{"t":"{{(makemap \"up\" \"down\" \"left\" \"right\").left}}","f":"none","e":"template: t:1: function \"makemap\" not defined"}
+{"t":"{{if true}}TRUE{{end}}","f":"none","r":"TRUE"}
+{"t":"{{if false}}TRUE{{else}}FALSE{{end}}","f":"none","r":"FALSE"}
+{"t":"{{if nil}}TRUE{{end}}","f":"none","e":"template: t:1:5: executing \"t\" at <nil>: nil is not a command"}
+{"t":"{{if .NonEmptyInterfaceTypedNil}}TRUE{{ end }}","f":"none","r":""}
+{"t":"{{if 1}}NON-ZERO{{else}}ZERO{{end}}","f":"none","r":"NON-ZERO"}
+{"t":"{{if 0}}NON-ZERO{{else}}ZERO{{end}}","f":"none","r":"ZERO"}
+{"t":"{{if 1.5}}NON-ZERO{{else}}ZERO{{end}}","f":"none","r":"NON-ZERO"}
+{"t":"{{if .FloatZero}}NON-ZERO{{else}}ZERO{{end}}","f":"none","r":"ZERO"}
+{"t":"{{if 1.5i}}NON-ZERO{{else}}ZERO{{end}}","f":"none","r":"NON-ZERO"}
+{"t":"{{if .ComplexZero}}NON-ZERO{{else}}ZERO{{end}}","f":"none","r":"ZERO"}
+{"t":"{{if .PI}}NON-ZERO{{else}}ZERO{{end}}","f":"none","r":"NON-ZERO"}
+{"t":"{{if .NIL}}NON-ZERO{{else}}ZERO{{end}}","f":"none","r":"ZERO"}
+{"t":"{{if .UPI}}NON-ZERO{{else}}ZERO{{end}}","f":"none","r":"ZERO"}
+{"t":"{{if .EmptyUPI}}NON-ZERO{{else}}ZERO{{end}}","f":"none","r":"ZERO"}
+{"t":"{{if ``}}NON-EMPTY{{else}}EMPTY{{end}}","f":"none","r":"EMPTY"}
+{"t":"{{if `notempty`}}NON-EMPTY{{else}}EMPTY{{end}}","f":"none","r":"NON-EMPTY"}
+{"t":"{{if .SIEmpty}}NON-EMPTY{{else}}EMPTY{{end}}","f":"none","r":"EMPTY"}
+{"t":"{{if .SI}}NON-EMPTY{{else}}EMPTY{{end}}","f":"none","r":"NON-EMPTY"}
+{"t":"{{if .MSIEmpty}}NON-EMPTY{{else}}EMPTY{{end}}","f":"none","r":"EMPTY"}
+{"t":"{{if .MSI}}NON-EMPTY{{else}}EMPTY{{end}}","f":"none","r":"NON-EMPTY"}
+{"t":"{{if .MXI.none}}NON-ZERO{{else}}ZERO{{end}}","f":"none","r":"ZERO"}
+{"t":"{{if not .MXI.none}}ZERO{{else}}NON-ZERO{{end}}","f":"none","r":"ZERO"}
+{"t":"{{if $x := true}}{{with $y := .I}}{{$x}},{{$y}}{{end}}{{end}}","f":"none","r":"true,17"}
+{"t":"{{if $x := true}}{{with $x := .I}}{{$x}},{{end}}{{$x}}{{end}}","f":"none","r":"17,true"}
+{"t":"{{if false}}FALSE{{else if true}}TRUE{{end}}","f":"none","r":"TRUE"}
+{"t":"{{if eq 1 3}}1{{else if eq 2 3}}2{{else if eq 3 3}}3{{end}}","f":"none","r":"3"}
+{"t":"{{print \"hello, print\"}}","f":"none","r":"hello, print"}
+{"t":"{{print 1 2 3}}","f":"none","r":"1 2 3"}
+{"t":"{{print nil}}","f":"none","r":"<nil>"}
+{"t":"{{println 1 2 3}}","f":"none","r":"1 2 3\n"}
+{"t":"{{printf \"%04x\" 127}}","f":"none","r":"007f"}
+{"t":"{{printf \"%g\" 3.5}}","f":"none","r":"3.5"}
+{"t":"{{printf \"%g\" 1+7i}}","f":"none","r":"(1+7i)"}
+{"t":"{{printf \"%s\" \"hello\"}}","f":"none","r":"hello"}
+{"t":"{{printf \"%#q\" zeroArgs}}","f":"none","e":"template: t:1: function \"zeroArgs\" not defined"}
+{"t":"{{printf \"%s\" .U.V}}","f":"none","r":"v"}
+{"t":"{{printf \"%s\" .Method0}}","f":"none","r":"%!s(<nil>)"}
+{"t":"{{with .I}}{{printf \"%d\" .}}{{end}}","f":"none","r":"17"}
+{"t":"{{with $x := .I}}{{printf \"%d\" $x}}{{end}}","f":"none","r":"17"}
+{"t":"{{printf \"%d %s %g %s\" 127 \"hello\" 7-3i .Method0}}","f":"none","r":"127 hello (7-3i) %!s(<nil>)"}
+{"t":"{{html \"<script>alert(\\\"XSS\\\");</script>\"}}","f":"none","r":"&lt;script&gt;alert(&#34;XSS&#34;);&lt;/script&gt;"}
+{"t":"{{printf \"<script>alert(\\\"XSS\\\");</script>\" | html}}","f":"none","r":"&lt;script&gt;alert(&#34;XSS&#34;);&lt;/script&gt;"}
+{"t":"{{html .PS}}","f":"none","r":"a string"}
+{"t":"{{html .NIL}}","f":"none","r":"&lt;no value&gt;"}
+{"t":"{{html .Empty0}}","f":"none","r":"&lt;no value&gt;"}
+{"t":"{{js .}}","f":"none","r":"map[AI:[3 4 5] Empty0:\\u003Cnil\\u003E Empty1:3 Empty2:empty2 Empty3:[7 8] Empty4:map[V:UinEmpty] Err:erroozle False:false I:17 MII:map[1:1] MSI:map[one:1 three:3 two:2] MSIEmpty:map[] MSIone:map[one:1] MXI:map[one:1] NIL:\\u003Cnil\\u003E NonEmptyInterface:map[X:x] PI:23 PS:a string PSI:[21 22 23] S:xyz SB:[true false] SI:[3 4 5] SMSI:[map[one:1 two:2] map[eleven:11 twelve:12]] Str:foozle True:true U:map[V:v] U16:16 V0:\\u003C6666\\u003E V1:\\u003C7777\\u003E V2:\\u003Cnil\\u003E W0:[888] W1:[999] W2:\\u003Cnil\\u003E X:x x:ex]"}
+{"t":"{{\"http://www.example.org/\"|urlquery}}","f":"none","r":"http%3A%2F%2Fwww.example.org%2F"}
+{"t":"{{not true}} {{not false}}","f":"none","r":"false true"}
+{"t":"{{and false 0}} {{and 1 0}} {{and 0 true}} {{and 1 1}}","f":"none","r":"false 0 0 1"}
+{"t":"{{or 0 0}} {{or 1 0}} {{or 0 true}} {{or 1 1}}","f":"none","r":"0 1 true 1"}
+{"t":"{{or 0 1 (die)}}","f":"none","e":"template: t:1: function \"die\" not defined"}
+{"t":"{{and 1 0 (die)}}","f":"none","e":"template: t:1: function \"die\" not defined"}
+{"t":"{{or 0 0 (die)}}","f":"none","e":"template: t:1: function \"die\" not defined"}
+{"t":"{{and 1 1 (die)}}","f":"none","e":"template: t:1: function \"die\" not defined"}
+{"t":"{{1 | and 1}}","f":"none","r":"1"}
+{"t":"{{0 | and 1}}","f":"none","r":"0"}
+{"t":"{{1 | or 0}}","f":"none","r":"1"}
+{"t":"{{0 | or 0}}","f":"none","r":"0"}
+{"t":"{{and 1 .Unknown}}","f":"none","r":"<no value>"}
+{"t":"{{or 0 .Unknown}}","f":"none","r":"<no value>"}
+{"t":"{{if and true 1 `hi`}}TRUE{{else}}FALSE{{end}}","f":"none","r":"TRUE"}
+{"t":"{{if and true 1 `hi` | not}}TRUE{{else}}FALSE{{end}}","f":"none","r":"FALSE"}
+{"t":"{{if true | not | and 1}}TRUE{{else}}FALSE{{end}}","f":"none","r":"FALSE"}
+{"t":"{{index .SI 0}}","f":"none","r":"3"}
+{"t":"{{index .SI 1}}","f":"none","r":"4"}
+{"t":"{{index .SI 10}}","f":"none","e":"template: t:1:2: executing \"t\" at <index .SI 10>: error calling index: index out of range: 10"}
+{"t":"{{index .SI `hello`}}","f":"none","e":"template: t:1:2: executing \"t\" at <index .SI `hello`>: error calling index: cannot index slice/array with type string"}
+{"t":"{{index .SI nil}}","f":"none","e":"template: t:1:2: executing \"t\" at <index .SI nil>: error calling index: cannot index slice/array with nil"}
+{"t":"{{index .MSI `one`}}","f":"none","r":"1"}
+{"t":"{{index .MSI `two`}}","f":"none","r":"2"}
+{"t":"{{index .MSI `XXX`}}","f":"none","r":"<no value>"}
+{"t":"{{index .MSI nil}}","f":"none","e":"template: t:1:2: executing \"t\" at <index .MSI nil>: error calling index: value is nil; should be of type string"}
+{"t":"{{index .MSI ``}}","f":"none","r":"<no value>"}
+{"t":"{{index .MSI 10}}","f":"none","e":"template: t:1:2: executing \"t\" at <index .MSI 10>: error calling index: value has type int; should be string"}
+{"t":"{{index .SMSI 1 `eleven`}}","f":"none","r":"11"}
+{"t":"{{index nil 1}}","f":"none","e":"template: t:1:2: executing \"t\" at <index nil 1>: error calling index: index of untyped nil"}
+{"t":"{{index .MI64S 2}}","f":"none","e":"template: t:1:2: executing \"t\" at <index .MI64S 2>: error calling index: index of untyped nil"}
+{"t":"{{index .MI32S 2}}","f":"none","e":"template: t:1:2: executing \"t\" at <index .MI32S 2>: error calling index: index of untyped nil"}
+{"t":"{{index .MUI64S 3}}","f":"none","e":"template: t:1:2: executing \"t\" at <index .MUI64S 3>: error calling index: index of untyped nil"}
+{"t":"{{index .MI8S 3}}","f":"none","e":"template: t:1:2: executing \"t\" at <index .MI8S 3>: error calling index: index of untyped nil"}
+{"t":"{{index .MUI8S 2}}","f":"none","e":"template: t:1:2: executing \"t\" at <index .MUI8S 2>: error calling index: index of untyped nil"}
+{"t":"{{index .Empty3 0}}","f":"none","r":"7"}
+{"t":"{{slice .SI}}","f":"none","r":"[3 4 5]"}
+{"t":"{{slice .SI 1}}","f":"none","r":"[4 5]"}
+{"t":"{{slice .SI 1 2}}","f":"none","r":"[4]"}
+{"t":"{{slice .SI -1}}","f":"none","e":"template: t:1:2: executing \"t\" at <slice .SI -1>: error calling slice: index out of range: -1"}
+{"t":"{{slice .SI 1 -2}}","f":"none","e":"template: t:1:2: executing \"t\" at <slice .SI 1 -2>: error calling slice: index out of range: -2"}
+{"t":"{{slice .SI 1 2 -1}}","f":"none","e":"template: t:1:2: executing \"t\" at <slice .SI 1 2 -1>: error calling slice: index out of range: -1"}
+{"t":"{{slice .SI 2 1}}","f":"none","e":"template: t:1:2: executing \"t\" at <slice .SI 2 1>: error calling slice: invalid slice index: 2 > 1"}
+{"t":"{{slice .SI 2 2 1}}","f":"none","e":"template: t:1:2: executing \"t\" at <slice .SI 2 2 1>: error calling slice: invalid slice index: 2 > 1"}
+{"t":"{{slice .SI 4 5}}","f":"none","e":"template: t:1:2: executing \"t\" at <slice .SI 4 5>: error calling slice: index out of range: 5"}
+{"t":"{{slice .SI 2 2 5}}","f":"none","e":"template: t:1:2: executing \"t\" at <slice .SI 2 2 5>: error calling slice: index out of range: 5"}
+{"t":"{{slice .SICap 6 10}}","f":"none","e":"template: t:1:2: executing \"t\" at <slice .SICap 6 10>: error calling slice: slice of untyped nil"}
+{"t":"{{slice .SICap 6 10 10}}","f":"none","e":"template: t:1:2: executing \"t\" at <slice .SICap 6 10 10>: error calling slice: slice of untyped nil"}
+{"t":"{{slice .SICap 10 11}}","f":"none","e":"template: t:1:2: executing \"t\" at <slice .SICap 10 11>: error calling slice: slice of untyped nil"}
+{"t":"{{slice .SICap 6 10 11}}","f":"none","e":"template: t:1:2: executing \"t\" at <slice .SICap 6 10 11>: error calling slice: slice of untyped nil"}
+{"t":"{{slice .AI}}","f":"none","r":"[3 4 5]"}
+{"t":"{{slice .AI 1}}","f":"none","r":"[4 5]"}
+{"t":"{{slice .AI 1 2}}","f":"none","r":"[4]"}
+{"t":"{{slice .PAI}}","f":"none","e":"template: t:1:2: executing \"t\" at <slice .PAI>: error calling slice: slice of untyped nil"}
+{"t":"{{slice .PAI 1}}","f":"none","e":"template: t:1:2: executing \"t\" at <slice .PAI 1>: error calling slice: slice of untyped nil"}
+{"t":"{{slice .PAI 1 2}}","f":"none","e":"template: t:1:2: executing \"t\" at <slice .PAI 1 2>: error calling slice: slice of untyped nil"}
+{"t":"{{slice .S}}","f":"none","r":"xyz"}
+{"t":"{{slice .S 0 1}}","f":"none","r":"x"}
+{"t":"{{slice .S 1}}","f":"none","r":"yz"}
+{"t":"{{slice .S 1 2}}","f":"none","r":"y"}
+{"t":"{{slice .S 1 5}}","f":"none","e":"template: t:1:2: executing \"t\" at <slice .S 1 5>: error calling slice: index out of range: 5"}
+{"t":"{{slice .S 1 2 2}}","f":"none","e":"template: t:1:2: executing \"t\" at <slice .S 1 2 2>: error calling slice: cannot 3-index slice a string"}
+{"t":"{{slice .Empty3 0 1}}","f":"none","r":"[7]"}
+{"t":"{{len .SI}}","f":"none","r":"3"}
+{"t":"{{len .MSI }}","f":"none","r":"3"}
+{"t":"{{len 3}}","f":"none","e":"template: t:1:2: executing \"t\" at <len 3>: error calling len: len of type int"}
+{"t":"{{len .Empty0}}","f":"none","e":"template: t:1:2: executing \"t\" at <len .Empty0>: error calling len: len of nil pointer"}
+{"t":"{{len .Empty3}}","f":"none","r":"2"}
+{"t":"{{with true}}{{.}}{{end}}","f":"none","r":"true"}
+{"t":"{{with false}}{{.}}{{else}}FALSE{{end}}","f":"none","r":"FALSE"}
+{"t":"{{with 1}}{{.}}{{else}}ZERO{{end}}","f":"none","r":"1"}
+{"t":"{{with 0}}{{.}}{{else}}ZERO{{end}}","f":"none","r":"ZERO"}
+{"t":"{{with 1.5}}{{.}}{{else}}ZERO{{end}}","f":"none","r":"1.5"}
+{"t":"{{with .FloatZero}}{{.}}{{else}}ZERO{{end}}","f":"none","r":"ZERO"}
+{"t":"{{with 1.5i}}{{.}}{{else}}ZERO{{end}}","f":"none","r":"(0+1.5i)"}
+{"t":"{{with .ComplexZero}}{{.}}{{else}}ZERO{{end}}","f":"none","r":"ZERO"}
+{"t":"{{with ``}}{{.}}{{else}}EMPTY{{end}}","f":"none","r":"EMPTY"}
+{"t":"{{with `notempty`}}{{.}}{{else}}EMPTY{{end}}","f":"none","r":"notempty"}
+{"t":"{{with .SIEmpty}}{{.}}{{else}}EMPTY{{end}}","f":"none","r":"EMPTY"}
+{"t":"{{with .SI}}{{.}}{{else}}EMPTY{{end}}","f":"none","r":"[3 4 5]"}
+{"t":"{{with .MSIEmpty}}{{.}}{{else}}EMPTY{{end}}","f":"none","r":"EMPTY"}
+{"t":"{{with .MSIone}}{{.}}{{else}}EMPTY{{end}}","f":"none","r":"map[one:1]"}
+{"t":"{{with .Empty4}}{{.V}}{{end}}","f":"none","r":"UinEmpty"}
+{"t":"{{with $x := .I}}{{$x}}{{end}}","f":"none","r":"17"}
+{"t":"{{with $x := $}}{{$x.U.V}}{{end}}","f":"none","r":"v"}
+{"t":"{{with $x := $}}{{$y := $.U.V}}{{$y}}{{end}}","f":"none","r":"v"}
+{"t":"{{with .NonEmptyInterfaceTypedNil}}TRUE{{ end }}","f":"none","r":""}
+{"t":"{{with 0}}{{.}}{{else with true}}{{.}}{{end}}","f":"none","r":"true"}
+{"t":"{{with 0}}{{.}}{{else with false}}{{.}}{{else with `notempty`}}{{.}}{{end}}","f":"none","r":"notempty"}
+{"t":"{{range .SI}}-{{.}}-{{end}}","f":"none","r":"-3--4--5-"}
+{"t":"{{range .SIEmpty}}-{{.}}-{{end}}","f":"none","r":""}
+{"t":"{{range .SI}}-{{.}}-{{else}}EMPTY{{end}}","f":"none","r":"-3--4--5-"}
+{"t":"{{range .SIEmpty}}-{{.}}-{{else}}EMPTY{{end}}","f":"none","r":"EMPTY"}
+{"t":"{{range .SI}}-{{.}}-{{break}}NOTREACHED{{else}}EMPTY{{end}}","f":"none","r":"-3-"}
+{"t":"{{range .SI}}-{{.}}-{{continue}}NOTREACHED{{else}}EMPTY{{end}}","f":"none","r":"-3--4--5-"}
+{"t":"{{range .SB}}-{{.}}-{{end}}","f":"none","r":"-true--false-"}
+{"t":"{{range .SI | .MAdd .I}}-{{.}}-{{end}}","f":"none","e":"template: t:1:14: executing \"t\" at <.MAdd>: MAdd is not a method but has arguments"}
+{"t":"{{range .MSI}}-{{.}}-{{end}}","f":"none","r":"-1--3--2-"}
+{"t":"{{range .MSIEmpty}}-{{.}}-{{end}}","f":"none","r":""}
+{"t":"{{range .MSI}}-{{.}}-{{else}}EMPTY{{end}}","f":"none","r":"-1--3--2-"}
+{"t":"{{range .MSIEmpty}}-{{.}}-{{else}}EMPTY{{end}}","f":"none","r":"EMPTY"}
+{"t":"{{range .Empty3}}-{{.}}-{{else}}EMPTY{{end}}","f":"none","r":"-7--8-"}
+{"t":"{{range .Empty0}}-{{.}}-{{end}}","f":"none","r":""}
+{"t":"{{range $x := .SI}}<{{$x}}>{{end}}","f":"none","r":"<3><4><5>"}
+{"t":"{{range $x, $y := .SI}}<{{$x}}={{$y}}>{{end}}","f":"none","r":"<0=3><1=4><2=5>"}
+{"t":"{{range $x := .MSIone}}<{{$x}}>{{end}}","f":"none","r":"<1>"}
+{"t":"{{range $x, $y := .MSIone}}<{{$x}}={{$y}}>{{end}}","f":"none","r":"<one=1>"}
+{"t":"{{range $x := .PSI}}<{{$x}}>{{end}}","f":"none","r":"<21><22><23>"}
+{"t":"{{range $x := .PSI}}<{{$foo:=$x}}{{$x}}>{{end}}","f":"none","r":"<21><22><23>"}
+{"t":"{{range $i, $x := count 5}}[{{$i}}]{{$x}}{{end}}","f":"none","e":"template: t:1: function \"count\" not defined"}
+{"t":"{{range $i, $x := count 0}}{{else}}empty{{end}}","f":"none","e":"template: t:1: function \"count\" not defined"}
+{"t":"{{range $i := .}}{{$i}}{{end}}","f":"none","r":"[3 4 5]<no value>3empty2[7 8]map[V:UinEmpty]erroozlefalse17map[1:1]map[one:1 three:3 two:2]map[]map[one:1]map[one:1]<no value>map[X:x]23a string[21 22 23]xyz[true false][3 4 5][map[one:1 two:2] map[eleven:11 twelve:12]]foozletruemap[V:v]16<6666><7777><no value>[888][999]<no value>xex"}
+{"t":"{{$i := 0}}{{range $i = .}}{{$i}}{{end}}","f":"none","r":"[3 4 5]<no value>3empty2[7 8]map[V:UinEmpty]erroozlefalse17map[1:1]map[one:1 three:3 two:2]map[]map[one:1]map[one:1]<no value>map[X:x]23a string[21 22 23]xyz[true false][3 4 5][map[one:1 two:2] map[eleven:11 twelve:12]]foozletruemap[V:v]16<6666><7777><no value>[888][999]<no value>xex"}
+{"t":"{{range $i, $c := .}}{{$c}}{{end}}","f":"none","r":"[3 4 5]<no value>3empty2[7 8]map[V:UinEmpty]erroozlefalse17map[1:1]map[one:1 three:3 two:2]map[]map[one:1]map[one:1]<no value>map[X:x]23a string[21 22 23]xyz[true false][3 4 5][map[one:1 two:2] map[eleven:11 twelve:12]]foozletruemap[V:v]16<6666><7777><no value>[888][999]<no value>xex"}
+{"t":"{{range $i, $c := .}}{{$i}}{{$c}}{{end}}","f":"none","r":"AI[3 4 5]Empty0<no value>Empty13Empty2empty2Empty3[7 8]Empty4map[V:UinEmpty]ErrerroozleFalsefalseI17MIImap[1:1]MSImap[one:1 three:3 two:2]MSIEmptymap[]MSIonemap[one:1]MXImap[one:1]NIL<no value>NonEmptyInterfacemap[X:x]PI23PSa stringPSI[21 22 23]SxyzSB[true false]SI[3 4 5]SMSI[map[one:1 two:2] map[eleven:11 twelve:12]]StrfoozleTruetrueUmap[V:v]U1616V0<6666>V1<7777>V2<no value>W0[888]W1[999]W2<no value>Xxxex"}
+{"t":"{{$i := 0}}{{$c := 0}}{{range $i, $c = .}}{{$i}}{{$c}}{{end}}","f":"none","r":"AI[3 4 5]Empty0<no value>Empty13Empty2empty2Empty3[7 8]Empty4map[V:UinEmpty]ErrerroozleFalsefalseI17MIImap[1:1]MSImap[one:1 three:3 two:2]MSIEmptymap[]MSIonemap[one:1]MXImap[one:1]NIL<no value>NonEmptyInterfacemap[X:x]PI23PSa stringPSI[21 22 23]SxyzSB[true false]SI[3 4 5]SMSI[map[one:1 two:2] map[eleven:11 twelve:12]]StrfoozleTruetrueUmap[V:v]U1616V0<6666>V1<7777>V2<no value>W0[888]W1[999]W2<no value>Xxxex"}
+{"t":"{{$i := 0}}{{$c := 0}}{{$x := 0}}{{range $i, $c = .}}{{$i}}{{$c}}{{end}}","f":"none","r":"AI[3 4 5]Empty0<no value>Empty13Empty2empty2Empty3[7 8]Empty4map[V:UinEmpty]ErrerroozleFalsefalseI17MIImap[1:1]MSImap[one:1 three:3 two:2]MSIEmptymap[]MSIonemap[one:1]MXImap[one:1]NIL<no value>NonEmptyInterfacemap[X:x]PI23PSa stringPSI[21 22 23]SxyzSB[true false]SI[3 4 5]SMSI[map[one:1 two:2] map[eleven:11 twelve:12]]StrfoozleTruetrueUmap[V:v]U1616V0<6666>V1<7777>V2<no value>W0[888]W1[999]W2<no value>Xxxex"}
+{"t":"{{$i := 0}}{{$x := 0}}{{range $i = .}}{{$i}}{{end}}","f":"none","r":"[3 4 5]<no value>3empty2[7 8]map[V:UinEmpty]erroozlefalse17map[1:1]map[one:1 three:3 two:2]map[]map[one:1]map[one:1]<no value>map[X:x]23a string[21 22 23]xyz[true false][3 4 5][map[one:1 two:2] map[eleven:11 twelve:12]]foozletruemap[V:v]16<6666><7777><no value>[888][999]<no value>xex"}
+{"t":"{{range $i := .}}{{$i}}{{else}}empty{{end}}","f":"none","r":"[3 4 5]<no value>3empty2[7 8]map[V:UinEmpty]erroozlefalse17map[1:1]map[one:1 three:3 two:2]map[]map[one:1]map[one:1]<no value>map[X:x]23a string[21 22 23]xyz[true false][3 4 5][map[one:1 two:2] map[eleven:11 twelve:12]]foozletruemap[V:v]16<6666><7777><no value>[888][999]<no value>xex"}
+{"t":"{{range $v := .}}{{print $v}}{{else}}empty{{end}}","f":"none","r":"[3 4 5]<nil>3empty2[7 8]map[V:UinEmpty]erroozlefalse17map[1:1]map[one:1 three:3 two:2]map[]map[one:1]map[one:1]<nil>map[X:x]23a string[21 22 23]xyz[true false][3 4 5][map[one:1 two:2] map[eleven:11 twelve:12]]foozletruemap[V:v]16<6666><7777><nil>[888][999]<nil>xex"}
+{"t":"{{range $v := 5}}{{printf \"%T%d\" $v $v}}{{end}}","f":"none","r":"int0int1int2int3int4"}
+{"t":"{{or .SI \"slice is empty\"}}","f":"none","r":"[3 4 5]"}
+{"t":"{{or .SIEmpty \"slice is empty\"}}","f":"none","r":"slice is empty"}
+{"t":"{{.MyError true}}","f":"none","e":"template: t:1:2: executing \"t\" at <.MyError>: MyError is not a method but has arguments"}
+{"t":"{{.MyError false}}","f":"none","e":"template: t:1:2: executing \"t\" at <.MyError>: MyError is not a method but has arguments"}
+{"t":"{{print 1234}}","f":"none","r":"1234"}
+{"t":"{{print 12_34}}","f":"none","r":"1234"}
+{"t":"{{print 0b101}}","f":"none","r":"5"}
+{"t":"{{print 0b_1_0_1}}","f":"none","r":"5"}
+{"t":"{{print 0B101}}","f":"none","r":"5"}
+{"t":"{{print 0377}}","f":"none","r":"255"}
+{"t":"{{print 0o377}}","f":"none","r":"255"}
+{"t":"{{print 0o_3_7_7}}","f":"none","r":"255"}
+{"t":"{{print 0O377}}","f":"none","r":"255"}
+{"t":"{{print 0x123}}","f":"none","r":"291"}
+{"t":"{{print 0x1_23}}","f":"none","r":"291"}
+{"t":"{{print 0X123ABC}}","f":"none","r":"1194684"}
+{"t":"{{print 123.4}}","f":"none","r":"123.4"}
+{"t":"{{print 0_0_1_2_3.4}}","f":"none","r":"123.4"}
+{"t":"{{print +0x1.ep+2}}","f":"none","r":"7.5"}
+{"t":"{{print +0x_1.e_0p+0_2}}","f":"none","r":"7.5"}
+{"t":"{{print +0X1.EP+2}}","f":"none","r":"7.5"}
+{"t":"{{print 1_2_3_4 7.5_00_00_00}}","f":"none","r":"1234 7.5"}
+{"t":"{{print 1234 0x0_1.e_0p+02}}","f":"none","r":"1234 7.5"}
+{"t":"{{range .MSIone}}{{if $.Method1 .}}X{{end}}{{end}}","f":"none","e":"template: t:1:23: executing \"t\" at <$.Method1>: Method1 is not a method but has arguments"}
+{"t":"{{.Method0}}","f":"none","r":"<no value>"}
+{"t":"{{$.NonEmptyInterface.Method0}}","f":"none","r":"<no value>"}
+{"t":"{{with $}}{{.Method0}}{{end}}","f":"none","r":"<no value>"}
+{"t":"{{if .Empty0}}non-nil{{else}}nil{{end}}","f":"none","r":"nil"}
+{"t":"{{.Str}}","f":"none","r":"foozle"}
+{"t":"{{.Err}}","f":"none","r":"erroozle"}
+{"t":"{{vfunc .V0 .V1}}","f":"none","e":"template: t:1: function \"vfunc\" not defined"}
+{"t":"{{vfunc .V0 .V0}}","f":"none","e":"template: t:1: function \"vfunc\" not defined"}
+{"t":"{{vfunc .V1 .V0}}","f":"none","e":"template: t:1: function \"vfunc\" not defined"}
+{"t":"{{vfunc .V1 .V1}}","f":"none","e":"template: t:1: function \"vfunc\" not defined"}
+{"t":"{{3 2}}","f":"none","e":"template: t:1:2: executing \"t\" at <3>: can't give argument to non-function 3"}
+{"t":"{{$x := 1}}{{$x 2}}","f":"none","e":"template: t:1:13: executing \"t\" at <$x>: can't give argument to non-function $x"}
+{"t":"{{$x := 1}}{{3 | $x}}","f":"none","e":"template: t:1:17: executing \"t\" at <$x>: can't give argument to non-function $x"}
+{"t":"{{3|oneArg}}","f":"none","e":"template: t:1: function \"oneArg\" not defined"}
+{"t":"{{4|dddArg 3}}","f":"none","e":"template: t:1: function \"dddArg\" not defined"}
+{"t":"{{.cause}}","f":"none","r":"<no value>"}
+{"t":"{{mapOfThree.three}}-{{(mapOfThree).three}}","f":"none","e":"template: t:1: function \"mapOfThree\" not defined"}
+{"t":"{{valueString .PS}}","f":"none","e":"template: t:1: function \"valueString\" not defined"}
+{"t":"{{printf `%T` 0xef}}","f":"none","r":"int"}
+{"t":"{{printf `%T` 0xEE}}","f":"none","r":"int"}
+{"t":"{{printf `%T` 0Xef}}","f":"none","r":"int"}
+{"t":"{{printf `%T` 0XEE}}","f":"none","r":"int"}
+{"t":"{{print (.Copy).I}}","f":"none","r":"<nil>"}
+{"t":"{{(nil).True}}","f":"none","e":"template: t:1:3: executing \"t\" at <nil>: nil is not a command"}
+{"t":"{{$x := nil}}{{$x.anything}}","f":"none","e":"template: t:1:8: executing \"t\" at <nil>: nil is not a command"}
+{"t":"{{$x := (1.0)}}{{$y := (\"hello\")}}{{$x.anything}}{{$y.true}}","f":"none","e":"template: t:1:38: executing \"t\" at <$x.anything>: can't evaluate field anything in type float64"}
+{"t":"{{valueString returnInt}}","f":"none","e":"template: t:1: function \"valueString\" not defined"}
+{"t":"{{true|printf}}","f":"none","e":"template: t:1:7: executing \"t\" at <printf>: wrong type for value; expected string; got bool"}
+{"t":"{{1|printf}}","f":"none","e":"template: t:1:4: executing \"t\" at <printf>: wrong type for value; expected string; got int"}
+{"t":"{{1.1|printf}}","f":"none","e":"template: t:1:6: executing \"t\" at <printf>: wrong type for value; expected string; got float64"}
+{"t":"{{'x'|printf}}","f":"none","e":"template: t:1:6: executing \"t\" at <printf>: wrong type for value; expected string; got int"}
+{"t":"{{0i|printf}}","f":"none","e":"template: t:1:5: executing \"t\" at <printf>: wrong type for value; expected string; got complex128"}
+{"t":"{{true|twoArgs \"xxx\"}}","f":"none","e":"template: t:1: function \"twoArgs\" not defined"}
+{"t":"{{\"aaa\" |twoArgs \"bbb\"}}","f":"none","e":"template: t:1: function \"twoArgs\" not defined"}
+{"t":"{{1|oneArg}}","f":"none","e":"template: t:1: function \"oneArg\" not defined"}
+{"t":"{{\"aaa\"|oneArg}}","f":"none","e":"template: t:1: function \"oneArg\" not defined"}
+{"t":"{{1+2i|printf \"%v\"}}","f":"none","r":"(1+2i)"}
+{"t":"{{\"aaa\"|printf }}","f":"none","r":"aaa"}
+{"t":"{{.NonEmptyInterface.X}}","f":"none","r":"x"}
+{"t":"-{{.NonEmptyInterface.Method1 1234}}-","f":"none","e":"template: t:1:21: executing \"t\" at <.NonEmptyInterface.Method1>: Method1 is not a method but has arguments"}
+{"t":"{{len .NonEmptyInterfacePtS}}","f":"none","e":"template: t:1:2: executing \"t\" at <len .NonEmptyInterfacePtS>: error calling len: reflect: call of reflect.Value.Type on zero Value"}
+{"t":"{{index .NonEmptyInterfacePtS 0}}","f":"none","e":"template: t:1:2: executing \"t\" at <index .NonEmptyInterfacePtS 0>: error calling index: index of untyped nil"}
+{"t":"{{range .NonEmptyInterfacePtS}}-{{.}}-{{end}}","f":"none","r":""}
+{"t":"{{eq . '.'}}","f":"none","e":"template: t:1:2: executing \"t\" at <eq . '.'>: error calling eq: incompatible types for comparison: map[string]interface {} and int"}
+{"t":"{{eq . 'e'}}","f":"none","e":"template: t:1:2: executing \"t\" at <eq . 'e'>: error calling eq: incompatible types for comparison: map[string]interface {} and int"}
+{"t":"{{eq . 'P'}}","f":"none","e":"template: t:1:2: executing \"t\" at <eq . 'P'>: error calling eq: incompatible types for comparison: map[string]interface {} and int"}
+{"t":"{{$i := 0}}{{$x := 0}}{{range $i = .AI}}{{end}}{{$i}}","f":"none","r":"5"}
+{"t":"{{$k := 0}}{{$v := 0}}{{range $k, $v = .AI}}{{$k}}={{$v}} {{end}}","f":"none","r":"0=3 1=4 2=5 "}
+{"t":"{{range $v := .}}{{printf \"%T%d\" $v $v}}{{end}}","f":"none","r":"[]interface {}[%!d(float64=3) %!d(float64=4) %!d(float64=5)]<nil>%!d(<nil>)float64%!d(float64=3)string%!d(string=empty2)[]interface {}[%!d(float64=7) %!d(float64=8)]map[string]interface {}map[%!d(string=V):%!d(string=UinEmpty)]string%!d(string=erroozle)bool%!d(bool=false)int17map[string]interface {}map[%!d(string=1):%!d(float64=1)]map[string]interface {}map[%!d(string=one):%!d(float64=1) %!d(string=three):%!d(float64=3) %!d(string=two):%!d(float64=2)]map[string]interface {}map[]map[string]interface {}map[%!d(string=one):%!d(float64=1)]map[string]interface {}map[%!d(string=one):%!d(float64=1)]<nil>%!d(<nil>)map[string]interface {}map[%!d(string=X):%!d(string=x)]float64%!d(float64=23)string%!d(string=a string)[]interface {}[%!d(float64=21) %!d(float64=22) %!d(float64=23)]string%!d(string=xyz)[]interface {}[%!d(bool=true) %!d(bool=false)][]interface {}[%!d(float64=3) %!d(float64=4) %!d(float64=5)][]interface {}[map[%!d(string=one):%!d(float64=1) %!d(string=two):%!d(float64=2)] map[%!d(string=eleven):%!d(float64=11) %!d(string=twelve):%!d(float64=12)]]string%!d(string=foozle)bool%!d(bool=true)map[string]interface {}map[%!d(string=V):%!d(string=v)]int16string%!d(string=<6666>)string%!d(string=<7777>)<nil>%!d(<nil>)string%!d(string=[888])string%!d(string=[999])<nil>%!d(<nil>)string%!d(string=x)string%!d(string=ex)"}
+{"t":"{{","f":"none","e":"template: t:1: unclosed action"}
+{"t":"line 1\nline 2\nline 3\n{{template \"one\" .}}\n{{define \"one\"}}{{template \"two\" .}}{{end}}\n{{define \"two\"}}{{template \"three\" .}}{{end}}\n{{define \"three\"}}{{index \"hi\" $}}{{end}}","f":"none","e":"template: t:7:20: executing \"three\" at <index \"hi\" $>: error calling index: cannot index slice/array with type map[string]interface {}"}
+{"t":"{{ err }}","f":"none","e":"template: t:1: function \"err\" not defined"}
+{"t":"{{define \"one\"}}one{{end}}{{define \"two\"}}two{{end}}","f":"none","r":""}
+{"t":"{{\"x\" | printf}}","f":"none","r":"x"}
+{"t":"{{if %s}}true{{else}}false{{end}}","f":"none","e":"template: t:1: unexpected \"%\" in if"}
+{"t":"{{.x}} {{.y}}","f":"none","r":"ex <no value>"}
+{"t":"hello\n\n{{`unterminated\n\n\n\n}}\n some more\n\n","f":"none","e":"template: t:3: unterminated raw quoted string"}
+{"t":"hello, {{.X.Y}}","f":"none","e":"template: t:1:11: executing \"t\" at <.X.Y>: can't evaluate field Y in type interface {}"}
+{"t":"a({{block \"inner\" .}}bar({{.}})baz{{end}})b","f":"none","r":"a(bar(map[AI:[3 4 5] Empty0:<nil> Empty1:3 Empty2:empty2 Empty3:[7 8] Empty4:map[V:UinEmpty] Err:erroozle False:false I:17 MII:map[1:1] MSI:map[one:1 three:3 two:2] MSIEmpty:map[] MSIone:map[one:1] MXI:map[one:1] NIL:<nil> NonEmptyInterface:map[X:x] PI:23 PS:a string PSI:[21 22 23] S:xyz SB:[true false] SI:[3 4 5] SMSI:[map[one:1 two:2] map[eleven:11 twelve:12]] Str:foozle True:true U:map[V:v] U16:16 V0:<6666> V1:<7777> V2:<nil> W0:[888] W1:[999] W2:<nil> X:x x:ex])baz)b"}
+{"t":"{{define \"inner\"}}foo({{.}})bar{{end}}","f":"none","r":""}
+{"t":"{{.MissingField}}","f":"none","r":"<no value>"}
+{"t":"{{.X}}","f":"none","r":"x"}
+{"t":"{{.MissingKey}}","f":"none","r":"<no value>"}
+{"t":"{{template \"tmpl\" .}}","f":"none","e":"template: t:1:11: executing \"t\" at <{{template \"tmpl\" .}}>: template \"tmpl\" not defined"}
+{"t":"{{range .}}{{.String}}{{end}}","f":"none","e":"template: t:1:13: executing \"t\" at <.String>: can't evaluate field String in type interface {}"}
+{"t":"{{with index . 0}}{{.String}}{{end}}","f":"none","e":"template: t:1:7: executing \"t\" at <index . 0>: error calling index: value has type int; should be string"}
+{"t":"{{index .Nil 1}}","f":"none","e":"template: t:1:2: executing \"t\" at <index .Nil 1>: error calling index: index of untyped nil"}
+{"t":"{{index .Slice 2}}","f":"none","e":"template: t:1:2: executing \"t\" at <index .Slice 2>: error calling index: index of untyped nil"}
+{"t":"{{index .Slice .Two}}","f":"none","e":"template: t:1:2: executing \"t\" at <index .Slice .Two>: error calling index: index of untyped nil"}
+{"t":"{{call .Nil 1}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .Nil 1>: error calling call: call of nil"}
+{"t":"{{call .PlusOne 1}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .PlusOne 1>: error calling call: call of nil"}
+{"t":"{{call .PlusOne .One}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .PlusOne .One>: error calling call: call of nil"}
+{"t":"{{and (index .Slice 0) true}}","f":"none","e":"template: t:1:7: executing \"t\" at <index .Slice 0>: error calling index: index of untyped nil"}
+{"t":"{{and .Zero true}}","f":"none","r":"<no value>"}
+{"t":"{{and (index .Slice 1) false}}","f":"none","e":"template: t:1:7: executing \"t\" at <index .Slice 1>: error calling index: index of untyped nil"}
+{"t":"{{and .One false}}","f":"none","r":"<no value>"}
+{"t":"{{or (index .Slice 0) false}}","f":"none","e":"template: t:1:6: executing \"t\" at <index .Slice 0>: error calling index: index of untyped nil"}
+{"t":"{{or .Zero false}}","f":"none","r":"false"}
+{"t":"{{or (index .Slice 1) true}}","f":"none","e":"template: t:1:6: executing \"t\" at <index .Slice 1>: error calling index: index of untyped nil"}
+{"t":"{{or .One true}}","f":"none","r":"true"}
+{"t":"{{not (index .Slice 0)}}","f":"none","e":"template: t:1:7: executing \"t\" at <index .Slice 0>: error calling index: index of untyped nil"}
+{"t":"{{not .Zero}}","f":"none","r":"true"}
+{"t":"{{not (index .Slice 1)}}","f":"none","e":"template: t:1:7: executing \"t\" at <index .Slice 1>: error calling index: index of untyped nil"}
+{"t":"{{not .One}}","f":"none","r":"true"}
+{"t":"{{eq (index .Slice 0) .Zero}}","f":"none","e":"template: t:1:6: executing \"t\" at <index .Slice 0>: error calling index: index of untyped nil"}
+{"t":"{{eq (index .Slice 1) .One}}","f":"none","e":"template: t:1:6: executing \"t\" at <index .Slice 1>: error calling index: index of untyped nil"}
+{"t":"{{ne (index .Slice 0) .Zero}}","f":"none","e":"template: t:1:6: executing \"t\" at <index .Slice 0>: error calling index: index of untyped nil"}
+{"t":"{{ne (index .Slice 1) .One}}","f":"none","e":"template: t:1:6: executing \"t\" at <index .Slice 1>: error calling index: index of untyped nil"}
+{"t":"{{ge (index .Slice 0) .One}}","f":"none","e":"template: t:1:6: executing \"t\" at <index .Slice 0>: error calling index: index of untyped nil"}
+{"t":"{{ge (index .Slice 1) .Zero}}","f":"none","e":"template: t:1:6: executing \"t\" at <index .Slice 1>: error calling index: index of untyped nil"}
+{"t":"{{gt (index .Slice 0) .One}}","f":"none","e":"template: t:1:6: executing \"t\" at <index .Slice 0>: error calling index: index of untyped nil"}
+{"t":"{{gt (index .Slice 1) .Zero}}","f":"none","e":"template: t:1:6: executing \"t\" at <index .Slice 1>: error calling index: index of untyped nil"}
+{"t":"{{le (index .Slice 0) .One}}","f":"none","e":"template: t:1:6: executing \"t\" at <index .Slice 0>: error calling index: index of untyped nil"}
+{"t":"{{le (index .Slice 1) .Zero}}","f":"none","e":"template: t:1:6: executing \"t\" at <index .Slice 1>: error calling index: index of untyped nil"}
+{"t":"{{lt (index .Slice 0) .One}}","f":"none","e":"template: t:1:6: executing \"t\" at <index .Slice 0>: error calling index: index of untyped nil"}
+{"t":"{{lt (index .Slice 1) .Zero}}","f":"none","e":"template: t:1:6: executing \"t\" at <index .Slice 1>: error calling index: index of untyped nil"}
+{"t":"{{doPanic}}","f":"none","e":"template: t:1: function \"doPanic\" not defined"}
+{"t":"{{call doPanic}}","f":"none","e":"template: t:1: function \"doPanic\" not defined"}
+{"t":"{{.GetU}}","f":"none","r":"<no value>"}
+{"t":"{{call .GetU}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .GetU>: error calling call: call of nil"}
+{"t":"{{call .PanicFunc}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .PanicFunc>: error calling call: call of nil"}
+{"t":"{{.NonEmptyInterfaceNil.Method0}}","f":"none","r":"<no value>"}
+{"t":"{{call .True}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .True>: error calling call: non-function .True of type bool"}
+{"t":"{{call .BinaryFunc 1}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .BinaryFunc 1>: error calling call: call of nil"}
+{"t":"{{call .TooFewReturnCountFunc}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .TooFewReturnCountFunc>: error calling call: call of nil"}
+{"t":"{{call .TooManyReturnCountFunc}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .TooManyReturnCountFunc>: error calling call: call of nil"}
+{"t":"{{call .InvalidReturnTypeFunc}}","f":"none","e":"template: t:1:2: executing \"t\" at <call .InvalidReturnTypeFunc>: error calling call: call of nil"}
+{"t":"{{call (len \"test\")}}","f":"none","e":"template: t:1:2: executing \"t\" at <call (len \"test\")>: error calling call: non-function len \"test\" of type int"}
+{"t":"{{ (.)  }}","f":"none","r":"map[AI:[3 4 5] Empty0:<nil> Empty1:3 Empty2:empty2 Empty3:[7 8] Empty4:map[V:UinEmpty] Err:erroozle False:false I:17 MII:map[1:1] MSI:map[one:1 three:3 two:2] MSIEmpty:map[] MSIone:map[one:1] MXI:map[one:1] NIL:<nil> NonEmptyInterface:map[X:x] PI:23 PS:a string PSI:[21 22 23] S:xyz SB:[true false] SI:[3 4 5] SMSI:[map[one:1 two:2] map[eleven:11 twelve:12]] Str:foozle True:true U:map[V:v] U16:16 V0:<6666> V1:<7777> V2:<nil> W0:[888] W1:[999] W2:<nil> X:x x:ex]"}
+{"t":"{{ (call .)  }}","f":"none","e":"template: t:1:4: executing \"t\" at <call .>: error calling call: non-function . of type map[string]interface {}"}
+{"t":"{{range .}}{{end}}","f":"none","r":""}
+{"t":"{{ template \"bar\" . }}","f":"none","e":"template: t:1:12: executing \"t\" at <{{template \"bar\" .}}>: template \"bar\" not defined"}
+{"t":"{{ .S }}","f":"none","r":"xyz"}
+{"t":"{{define \"foo\"}} FOO {{end}}","f":"none","r":""}
+{"t":"{{define \"foo\"}} FOO {{end}}{{define \"bar\"}} BAR {{end}}","f":"none","r":""}
+{"t":"{{define \"foo\"}} FOO ","f":"none","e":"template: t:1: unexpected EOF"}
+{"t":"{{define \"foo}} FOO ","f":"none","e":"template: t:1: unterminated quoted string"}
+{"t":"{{template \"x\" .SI}}","f":"none","e":"template: t:1:11: executing \"t\" at <{{template \"x\" .SI}}>: template \"x\" not defined"}
+{"t":"{{template \"x\"}}","f":"none","e":"template: t:1:11: executing \"t\" at <{{template \"x\"}}>: template \"x\" not defined"}
+{"t":"{{template \"dot\" .I}}","f":"none","e":"template: t:1:11: executing \"t\" at <{{template \"dot\" .I}}>: template \"dot\" not defined"}
+{"t":"{{template \"dot\" .SI}}","f":"none","e":"template: t:1:11: executing \"t\" at <{{template \"dot\" .SI}}>: template \"dot\" not defined"}
+{"t":"{{template \"dotV\" .U}}","f":"none","e":"template: t:1:11: executing \"t\" at <{{template \"dotV\" .U}}>: template \"dotV\" not defined"}
+{"t":"{{template \"nested\" .I}}","f":"none","e":"template: t:1:11: executing \"t\" at <{{template \"nested\" .I}}>: template \"nested\" not defined"}
+{"t":"{{template \"nested\" $x:=.SI}},{{index $x 1}}","f":"none","e":"template: t:1:11: executing \"t\" at <{{template \"nested\" $x := .SI}}>: template \"nested\" not defined"}
+{"t":"{{oneArg \"joe\"}}","f":"none","e":"template: t:1: function \"oneArg\" not defined"}
+{"t":"{{oneArg .}}","f":"none","e":"template: t:1: function \"oneArg\" not defined"}
+{"t":"\n\t{{define \"x\"}}TEXT{{end}}\n\t{{define \"dotV\"}}{{.V}}{{end}}\n","f":"none","r":"\n\t\n\t\n"}
+{"t":"\n\t{{define \"dot\"}}{{.}}{{end}}\n\t{{define \"nested\"}}{{template \"dot\" .}}{{end}}\n","f":"none","r":"\n\t\n\t\n"}
+{"t":"{{template \"tmpl1.tmpl\"}}{{template \"tmpl2.tmpl\"}}","f":"none","e":"template: t:1:11: executing \"t\" at <{{template \"tmpl1.tmpl\"}}>: template \"tmpl1.tmpl\" not defined"}
+{"t":"{{define \"a\"}}{{template \"b\"}}{{template \"c\"}}{{end}}","f":"none","r":""}
+{"t":"{{define \"b\"}}b{{end}}","f":"none","r":""}
+{"t":"{{define \"c\"}}root{{end}}","f":"none","r":""}
+{"t":"{{define \"c\"}}clone{{end}}","f":"none","r":""}
+{"t":"{{define \"e\"}}{{.Foo}}{{end}}","f":"none","r":""}
+{"t":"{{define \"master\"}}{{end}}","f":"none","r":""}
+{"t":"{{define \"test\"}}foo{{end}}","f":"none","r":""}
+{"t":"{{define \"test\"}}bar{{end}}","f":"none","r":""}
+{"t":"{{define \"foo\"}}test{{end}}","f":"none","r":""}
+{"t":"{{define \"test\"}}{{end}}","f":"none","r":""}
+{"t":"{{define \"test\"}}{{/* this is a comment */}}{{end}}","f":"none","r":""}
+{"t":"{{.}}","f":"none","r":"map[AI:[3 4 5] Empty0:<nil> Empty1:3 Empty2:empty2 Empty3:[7 8] Empty4:map[V:UinEmpty] Err:erroozle False:false I:17 MII:map[1:1] MSI:map[one:1 three:3 two:2] MSIEmpty:map[] MSIone:map[one:1] MXI:map[one:1] NIL:<nil> NonEmptyInterface:map[X:x] PI:23 PS:a string PSI:[21 22 23] S:xyz SB:[true false] SI:[3 4 5] SMSI:[map[one:1 two:2] map[eleven:11 twelve:12]] Str:foozle True:true U:map[V:v] U16:16 V0:<6666> V1:<7777> V2:<nil> W0:[888] W1:[999] W2:<nil> X:x x:ex]"}
+{"t":"{{/* a comment */}}","f":"none","r":""}
+{"t":"{{define \"stylesheet\"}}stylesheet{{end}}","f":"none","r":""}
+{"t":"{{block \"stylesheet\" .}}{{end}}","f":"none","r":""}
+{"t":"{{template \"xhtml\" .}}","f":"none","e":"template: t:1:11: executing \"t\" at <{{template \"xhtml\" .}}>: template \"xhtml\" not defined"}
+{"t":"`now is{{\n}}the time`","f":"none","e":"template: t:2: missing value for command"}
+{"t":"hello-{{/* this is a comment */}}-world","f":"none","r":"hello--world"}
+{"t":"{{,@% }}","f":"none","e":"template: t:1: unexpected \",\" in command"}
+{"t":"{{((3))}}","f":"none","r":"3"}
+{"t":"{{}}","f":"none","e":"template: t:1: missing value for command"}
+{"t":"{{for}}","f":"none","e":"template: t:1: function \"for\" not defined"}
+{"t":"{{block \"foo\" .}}","f":"none","e":"template: t:1: unexpected EOF"}
+{"t":"{{\"abc \\n\\t\\\" \"}}","f":"none","r":"abc \n\t\" "}
+{"t":"{{1 02 0x14 0X14 -7.2i 1e3 1E3 +1.2e-4 4.2i 1+2i 1_2 0x1.e_fp4 0X1.E_FP4}}","f":"none","e":"template: t:1:2: executing \"t\" at <1>: can't give argument to non-function 1"}
+{"t":"{{'a' '\\n' '\\'' '\\\\' '\\u00FF' '\\xFF' '本'}}","f":"none","e":"template: t:1:2: executing \"t\" at <'a'>: can't give argument to non-function 'a'"}
+{"t":"{{true false}}","f":"none","e":"template: t:1:2: executing \"t\" at <true>: can't give argument to non-function true"}
+{"t":"{{.x . .2 .x.y.z}}","f":"none","e":"template: t:1:2: executing \"t\" at <.x>: x is not a method but has arguments"}
+{"t":"{{range if else end with}}","f":"none","e":"template: t:1: unexpected <if> in range"}
+{"t":"{{$c := printf $ $hello $23 $ $var.Field .Method}}","f":"none","e":"template: t:1: undefined variable \"$hello\""}
+{"t":"{{$x 23}}","f":"none","e":"template: t:1: undefined variable \"$x\""}
+{"t":"intro {{echo hi 1.2 |noargs|args 1 \"hi\"}} outro","f":"none","e":"template: t:1: function \"echo\" not defined"}
+{"t":"{{$v := 3}}","f":"none","r":""}
+{"t":"{{$v , $w := 3}}","f":"none","e":"template: t:1: too many declarations in command"}
+{"t":"{{(.X).Y}}","f":"none","e":"template: t:1:3: executing \"t\" at <.X>: can't evaluate field Y in type string"}
+{"t":"hello- {{- 3 -}} -world","f":"none","r":"hello-3-world"}
+{"t":"hello- {{- /* hello */ -}} -world","f":"none","r":"hello--world"}
+{"t":"#{{\u0001}}","f":"none","e":"template: t:1: unrecognized character in action: U+0001"}
+{"t":"{{range","f":"none","e":"template: t:1: unclosed action"}
+{"t":"{{\"\n\"}}","f":"none","e":"template: t:1: unterminated quoted string"}
+{"t":"{{`xx}}","f":"none","e":"template: t:1: unterminated raw quoted string"}
+{"t":"{{'\n}}","f":"none","e":"template: t:1: unterminated character constant"}
+{"t":"{{3k}}","f":"none","e":"template: t:1: bad number syntax: \"3k\""}
+{"t":"{{(3}}","f":"none","e":"template: t:1: unclosed left paren"}
+{"t":"{{3)}}","f":"none","e":"template: t:1: unexpected right paren"}
+{"t":"{{|||||}}","f":"none","e":"template: t:1: unexpected \"|\" in command"}
+{"t":"hello-{{/*/}}-world","f":"none","e":"template: t:1: unclosed comment"}
+{"t":"hello-{{/* */ }}-world","f":"none","e":"template: t:1: comment ends before closing delimiter"}
+{"t":"$$,@%{{}}@@","f":"none","e":"template: t:1: missing value for command"}
+{"t":"{{hub .host hub}}","f":"none","e":"template: t:1: function \"hub\" not defined"}
+{"t":"{{hub","f":"none","e":"template: t:1: function \"hub\" not defined"}
+{"t":"{{- .x -}} {{- - .x - -}}","f":"none","e":"template: t:1: illegal number syntax: \"-\""}
+{"t":"{{- ","f":"none","e":"template: t:1: unclosed action"}
+{"t":"{{,@%#}}","f":"none","e":"template: t:1: unexpected \",\" in command"}
+{"t":"0123{{hello}}xyz","f":"none","e":"template: t:1: function \"hello\" not defined"}
+{"t":"{{x -}}\n{{y}}","f":"none","e":"template: t:1: function \"x\" not defined"}
+{"t":"{{x}}\n{{- y}}","f":"none","e":"template: t:1: function \"x\" not defined"}
+{"t":"{{/*\n*/}}\n{{undefinedFunction \"test\"}}","f":"none","e":"template: t:3: function \"undefinedFunction\" not defined"}
+{"t":"{{/*\n\n\n*/}}","f":"none","r":""}
+{"t":"{{printf}}","f":"none","e":"template: t:1:2: executing \"t\" at <printf>: wrong number of args for printf: want at least 1 got 0"}
+{"t":"{{with $x := 3}}{{$x 23}}{{end}}","f":"none","e":"template: t:1:18: executing \"t\" at <$x>: can't give argument to non-function $x"}
+{"t":"{{printf `%d` 23}}","f":"none","r":"23"}
+{"t":"{{.X|.Y}}","f":"none","e":"template: t:1:5: executing \"t\" at <.Y>: Y is not a method but has arguments"}
+{"t":"{{.X | .Y}}","f":"none","e":"template: t:1:7: executing \"t\" at <.Y>: Y is not a method but has arguments"}
+{"t":"{{$x := .X|.Y}}","f":"none","e":"template: t:1:11: executing \"t\" at <.Y>: Y is not a method but has arguments"}
+{"t":"{{$x := .X | .Y}}","f":"none","e":"template: t:1:13: executing \"t\" at <.Y>: Y is not a method but has arguments"}
+{"t":"{{.X (.Y .Z) (.A | .B .C) (.E)}}","f":"none","e":"template: t:1:2: executing \"t\" at <.X>: X is not a method but has arguments"}
+{"t":"{{(.Y .Z).Field}}","f":"none","e":"template: t:1:3: executing \"t\" at <.Y>: Y is not a method but has arguments"}
+{"t":"{{if .X}}hello{{end}}","f":"none","r":"hello"}
+{"t":"{{if .X}}\"hello\"{{end}}","f":"none","r":"\"hello\""}
+{"t":"{{if .X}}true{{else}}false{{end}}","f":"none","r":"true"}
+{"t":"{{if .X}}\"true\"{{else}}\"false\"{{end}}","f":"none","r":"\"true\""}
+{"t":"{{if .X}}true{{else if .Y}}false{{end}}","f":"none","r":"true"}
+{"t":"{{if .X}}\"true\"{{else}}{{if .Y}}\"false\"{{end}}{{end}}","f":"none","r":"\"true\""}
+{"t":"+{{if .X}}X{{else if .Y}}Y{{else if .Z}}Z{{end}}+","f":"none","r":"+X+"}
+{"t":"\"+\"{{if .X}}\"X\"{{else}}{{if .Y}}\"Y\"{{else}}{{if .Z}}\"Z\"{{end}}{{end}}{{end}}\"+\"","f":"none","r":"\"+\"\"X\"\"+\""}
+{"t":"{{range .X}}hello{{end}}","f":"none","e":"template: t:1:8: executing \"t\" at <.X>: range can't iterate over x"}
+{"t":"{{range .X}}\"hello\"{{end}}","f":"none","e":"template: t:1:8: executing \"t\" at <.X>: range can't iterate over x"}
+{"t":"{{range .X.Y.Z}}hello{{end}}","f":"none","e":"template: t:1:10: executing \"t\" at <.X.Y.Z>: can't evaluate field Y in type interface {}"}
+{"t":"{{range .X.Y.Z}}\"hello\"{{end}}","f":"none","e":"template: t:1:10: executing \"t\" at <.X.Y.Z>: can't evaluate field Y in type interface {}"}
+{"t":"{{range .X}}hello{{range .Y}}goodbye{{end}}{{end}}","f":"none","e":"template: t:1:8: executing \"t\" at <.X>: range can't iterate over x"}
+{"t":"{{range .X}}\"hello\"{{range .Y}}\"goodbye\"{{end}}{{end}}","f":"none","e":"template: t:1:8: executing \"t\" at <.X>: range can't iterate over x"}
+{"t":"{{range .X}}true{{else}}false{{end}}","f":"none","e":"template: t:1:8: executing \"t\" at <.X>: range can't iterate over x"}
+{"t":"{{range .X}}\"true\"{{else}}\"false\"{{end}}","f":"none","e":"template: t:1:8: executing \"t\" at <.X>: range can't iterate over x"}
+{"t":"{{range .X|.M}}true{{else}}false{{end}}","f":"none","e":"template: t:1:11: executing \"t\" at <.M>: M is not a method but has arguments"}
+{"t":"{{range .X | .M}}\"true\"{{else}}\"false\"{{end}}","f":"none","e":"template: t:1:13: executing \"t\" at <.M>: M is not a method but has arguments"}
+{"t":"{{range .SI}}{{.}}{{end}}","f":"none","r":"345"}
+{"t":"{{range $x := .SI}}{{.}}{{end}}","f":"none","r":"345"}
+{"t":"{{range $x, $y := .SI}}{{.}}{{end}}","f":"none","r":"345"}
+{"t":"{{range .SI}}{{.}}{{break}}{{end}}","f":"none","r":"3"}
+{"t":"{{range .SI}}{{.}}{{continue}}{{end}}","f":"none","r":"345"}
+{"t":"{{range .SI 1 -3.2i true false 'a' nil}}{{end}}","f":"none","e":"template: t:1:8: executing \"t\" at <.SI>: SI is not a method but has arguments"}
+{"t":"{{template `x`}}","f":"none","e":"template: t:1:11: executing \"t\" at <{{template \"x\"}}>: template \"x\" not defined"}
+{"t":"{{template `x` .Y}}","f":"none","e":"template: t:1:11: executing \"t\" at <{{template \"x\" .Y}}>: template \"x\" not defined"}
+{"t":"{{template \"x\" .Y}}","f":"none","e":"template: t:1:11: executing \"t\" at <{{template \"x\" .Y}}>: template \"x\" not defined"}
+{"t":"{{with .X}}hello{{end}}","f":"none","r":"hello"}
+{"t":"{{with .X}}\"hello\"{{end}}","f":"none","r":"\"hello\""}
+{"t":"{{with .X}}hello{{else}}goodbye{{end}}","f":"none","r":"hello"}
+{"t":"{{with .X}}\"hello\"{{else}}\"goodbye\"{{end}}","f":"none","r":"\"hello\""}
+{"t":"{{with .X}}hello{{else with .Y}}goodbye{{end}}","f":"none","r":"hello"}
+{"t":"{{with .X}}\"hello\"{{else}}{{with .Y}}\"goodbye\"{{end}}{{end}}","f":"none","r":"\"hello\""}
+{"t":"{{with .X}}X{{else with .Y}}Y{{else with .Z}}Z{{end}}","f":"none","r":"X"}
+{"t":"{{with .X}}\"X\"{{else}}{{with .Y}}\"Y\"{{else}}{{with .Z}}\"Z\"{{end}}{{end}}{{end}}","f":"none","r":"\"X\""}
+{"t":"x \r\n\t{{- 3}}","f":"none","r":"x3"}
+{"t":"\"x\"{{3}}","f":"none","r":"\"x\"3"}
+{"t":"{{3 -}}\n\n\ty","f":"none","r":"3y"}
+{"t":"{{3}}\"y\"","f":"none","r":"3\"y\""}
+{"t":"x \r\n\t{{- 3 -}}\n\n\ty","f":"none","r":"x3y"}
+{"t":"\"x\"{{3}}\"y\"","f":"none","r":"\"x\"3\"y\""}
+{"t":"x\n{{-  3   -}}\ny","f":"none","r":"x3y"}
+{"t":"x \r\n\t{{- /* hi */}}","f":"none","r":"x"}
+{"t":"{{/* hi */ -}}\n\n\ty","f":"none","r":"y"}
+{"t":"x \r\n\t{{- /* */ -}}\n\n\ty","f":"none","r":"xy"}
+{"t":"{{block \"foo\" .}}hello{{end}}","f":"none","r":"hello"}
+{"t":"{{template \"foo\" .}}","f":"none","e":"template: t:1:11: executing \"t\" at <{{template \"foo\" .}}>: template \"foo\" not defined"}
+{"t":"{{ $x \n := \n 1 \n }}","f":"none","r":""}
+{"t":"{{$x := 1}}","f":"none","r":""}
+{"t":"{{\n}}","f":"none","e":"template: t:2: missing value for command"}
+{"t":"{{\n\"x\"\n|\nprintf\n}}","f":"none","r":"x"}
+{"t":"{{/*\nhello\n*/}}","f":"none","r":""}
+{"t":"{{-\n/*\nhello\n*/\n-}}","f":"none","r":""}
+{"t":"{{range .SI}}{{.}}{{ continue }}{{end}}","f":"none","r":"345"}
+{"t":"{{range .SI}}{{.}}{{ break }}{{end}}","f":"none","r":"3"}
+{"t":"hello{{range","f":"none","e":"template: t:1: unclosed action"}
+{"t":"{{end}}","f":"none","e":"template: t:1: unexpected {{end}}"}
+{"t":"{{else}}","f":"none","e":"template: t:1: unexpected {{else}}"}
+{"t":"{{if .X}}hello{{end}}{{else}}","f":"none","e":"template: t:1: unexpected {{else}}"}
+{"t":"{{if .X}}1{{else}}2{{else}}3{{end}}","f":"none","e":"template: t:1: expected end; found {{else}}"}
+{"t":"hello{{range .x}}","f":"none","e":"template: t:1: unexpected EOF"}
+{"t":"hello{{range .x}}{{else}}","f":"none","e":"template: t:1: unexpected EOF"}
+{"t":"hello{{undefined}}","f":"none","e":"template: t:1: function \"undefined\" not defined"}
+{"t":"{{$x}}","f":"none","e":"template: t:1: undefined variable \"$x\""}
+{"t":"{{with $x := 4}}{{end}}{{$x}}","f":"none","e":"template: t:1: undefined variable \"$x\""}
+{"t":"{{template $v}}","f":"none","e":"template: t:1: unexpected \"$v\" in template clause"}
+{"t":"{{with $x.Y := 4}}{{end}}","f":"none","e":"template: t:1: undefined variable \"$x\""}
+{"t":"{{template .X}}","f":"none","e":"template: t:1: unexpected \".X\" in template clause"}
+{"t":"{{printf 3, 4}}","f":"none","e":"template: t:1: unexpected \",\" in operand"}
+{"t":"{{with $v, $u := 3}}{{end}}","f":"none","e":"template: t:1: too many declarations in with"}
+{"t":"{{range $u, $v, $w := 3}}{{end}}","f":"none","e":"template: t:1: too many declarations in range"}
+{"t":"{{printf (printf .).}}","f":"none","e":"template: t:1: unexpected <.> in operand"}
+{"t":"{{printf 3`x`}}","f":"none","e":"template: t:1: unexpected \"`x`\" in operand"}
+{"t":"{{printf `x`.}}","f":"none","e":"template: t:1: unexpected <.> in operand"}
+{"t":"{{if .X}}a{{else if .Y}}b{{end}}{{end}}","f":"none","e":"template: t:1: unexpected {{end}}"}
+{"t":"{{range .}}{{end}} {{break}}","f":"none","e":"template: t:1: {{break}} outside {{range}}"}
+{"t":"{{range .}}{{end}} {{continue}}","f":"none","e":"template: t:1: {{continue}} outside {{range}}"}
+{"t":"{{range .}}{{else}}{{break}}{{end}}","f":"none","e":"template: t:1: {{break}} outside {{range}}"}
+{"t":"{{range .}}{{else}}{{continue}}{{end}}","f":"none","e":"template: t:1: {{continue}} outside {{range}}"}
+{"t":"{{$x := 0}}{{$x}}","f":"none","r":"0"}
+{"t":"{{$x += 1}}{{$x}}","f":"none","e":"template: t:1: undefined variable \"$x\""}
+{"t":"{{$x ! 2}}{{$x}}","f":"none","e":"template: t:1: undefined variable \"$x\""}
+{"t":"{{$x % 3}}{{$x}}","f":"none","e":"template: t:1: undefined variable \"$x\""}
+{"t":"{{range $x := $y := 3}}{{end}}","f":"none","e":"template: t:1: undefined variable \"$y\""}
+{"t":"{{$x:=.}}{{$x!2}}","f":"none","e":"template: t:1: bad character U+0021 '!'"}
+{"t":"{{$x:=.}}{{$x+2}}","f":"none","e":"template: t:1: bad character U+002B '+'"}
+{"t":"{{$x:=.}}{{$x +2}}","f":"none","e":"template: t:1:11: executing \"t\" at <$x>: can't give argument to non-function $x"}
+{"t":"{{$x := .}}{{$x +2}}","f":"none","e":"template: t:1:13: executing \"t\" at <$x>: can't give argument to non-function $x"}
+{"t":"{{range $x := 0}}{{$x}}{{end}}","f":"none","r":""}
+{"t":"{{range $x = 0}}{{$x}}{{end}}","f":"none","e":"template: t:1:13: executing \"t\" at <0>: undefined variable: $x"}
+{"t":"{{1.E}}","f":"none","e":"template: t:1: illegal number syntax: \"1.E\""}
+{"t":"{{0.1.E}}","f":"none","e":"template: t:1: unexpected . after term \"0.1\""}
+{"t":"{{true.E}}","f":"none","e":"template: t:1: unexpected . after term \"true\""}
+{"t":"{{'a'.any}}","f":"none","e":"template: t:1: unexpected . after term \"'a'\""}
+{"t":"{{\"hello\".guys}}","f":"none","e":"template: t:1: unexpected . after term \"\\\"hello\\\"\""}
+{"t":"{{..E}}","f":"none","e":"template: t:1: unexpected . after term \".\""}
+{"t":"{{nil.E}}","f":"none","e":"template: t:1: unexpected . after term \"nil\""}
+{"t":"{{12|.}}","f":"none","e":"template: t:1: non executable command in pipeline stage 2"}
+{"t":"{{.|12|printf}}","f":"none","e":"template: t:1: non executable command in pipeline stage 2"}
+{"t":"{{.|printf|\"error\"}}","f":"none","e":"template: t:1: non executable command in pipeline stage 3"}
+{"t":"{{12|printf|'e'}}","f":"none","e":"template: t:1: non executable command in pipeline stage 3"}
+{"t":"{{.|true}}","f":"none","e":"template: t:1: non executable command in pipeline stage 2"}
+{"t":"{{'c'|nil}}","f":"none","e":"template: t:1: non executable command in pipeline stage 2"}
+{"t":"{{printf \"%d\" ( ) }}","f":"none","e":"template: t:1: missing value for parenthesized pipeline"}
+{"t":"{{block \"foo\"}}hello{{end}}","f":"none","e":"template: t:1: missing value for block clause"}
+{"t":"{{ (( 1 )) }}","f":"none","r":"1"}
+{"t":"{{((1))}}","f":"none","r":"1"}
+{"t":"{{ ((( 1 ))) }}","f":"none","r":"1"}
+{"t":"{{(((1)))}}","f":"none","r":"1"}
+{"t":"{{ (((( 1 )))) }}","f":"none","r":"1"}
+{"t":"{{ ((( 1 ))) | printf }}","f":"none","e":"template: t:1:15: executing \"t\" at <printf>: wrong type for value; expected string; got int"}
+{"t":"{{(((1))) | printf}}","f":"none","e":"template: t:1:12: executing \"t\" at <printf>: wrong type for value; expected string; got int"}
+{"t":"{{ (((( 1 )))) | printf }}","f":"none","e":"template: t:1:17: executing \"t\" at <printf>: wrong type for value; expected string; got int"}
+{"t":"{{ if ((( true ))) }}YES{{ end }}","f":"none","r":"YES"}
+{"t":"{{if (((true)))}}\"YES\"{{end}}","f":"none","r":"\"YES\""}
+{"t":"{{ if (((( true )))) }}YES{{ end }}","f":"none","r":"YES"}
+{"t":"\"x\"{{/* hi */}}","f":"none","r":"\"x\""}
+{"t":"{{/* hi */}}\"y\"","f":"none","r":"\"y\""}
+{"t":"\"x\"{{/* */}}\"y\"","f":"none","r":"\"x\"\"y\""}
+{"t":"{{range .X}}{{break 20}}{{end}}","f":"none","e":"template: t:1: unexpected \"20\" in {{break}}"}
+{"t":"{{fn 1 2}}","f":"none","e":"template: t:1: function \"fn\" not defined"}
+{"t":"{{/* comment */}}","f":"none","r":""}
+{"t":"{{define \"x\"}}something{{end}}","f":"none","r":""}
+{"t":"{{define `x`}}something{{end}}\n\n{{define `y`}}something{{end}}\n\n","f":"none","r":"\n\n\n\n"}
+{"t":"{{define `x`}}something{{end}}\nx\n{{define `y`}}something{{end}}\ny\n","f":"none","r":"\nx\n\ny\n"}
+{"t":"{{define `x`}}something{{end}}{{if 3}}foo{{end}}","f":"none","r":"foo"}
+{"t":"{{if true}}{{end}}","f":"none","r":""}
+{"t":"line1\n{{","f":"none","e":"template: t:2: unclosed action"}
+{"t":"line1\n{{define `x`}}line2\n{{","f":"none","e":"template: t:3: unclosed action"}
+{"t":"line1\n{{\"x\"\n\"y\"\n","f":"none","e":"template: t:4: unclosed action started at t:2"}
+{"t":"{{\n\n\n\n\n","f":"none","e":"template: t:6: unclosed action started at t:1"}
+{"t":"line1\n{{\nx\n}}","f":"none","e":"template: t:3: function \"x\" not defined"}
+{"t":"{{foo}}","f":"none","e":"template: t:1: function \"foo\" not defined"}
+{"t":"{{/*}}","f":"none","e":"template: t:1: unclosed comment"}
+{"t":"{{/*\nhello\n}}","f":"none","e":"template: t:1: unclosed comment"}
+{"t":"{{.X (1 2 3}}","f":"none","e":"template: t:1: unclosed left paren"}
+{"t":"{{.X 1 2 3 ) }}","f":"none","e":"template: t:1: unexpected right paren"}
+{"t":"{{(.X 1 2 3","f":"none","e":"template: t:1: unclosed action"}
+{"t":"{{`x`3}}","f":"none","e":"template: t:1: unexpected \"3\" in operand"}
+{"t":"{{a#}}","f":"none","e":"template: t:1: bad character U+0023 '#'"}
+{"t":"{{'a}}","f":"none","e":"template: t:1: unterminated character constant"}
+{"t":"{{\"a}}","f":"none","e":"template: t:1: unterminated quoted string"}
+{"t":"{{`a}}","f":"none","e":"template: t:1: unterminated raw quoted string"}
+{"t":"{{0xi}}","f":"none","e":"template: t:1: illegal number syntax: \"0xi\""}
+{"t":"{{define `a`}}a{{end}}{{define `a`}}b{{end}}","f":"none","e":"template: t:1: template: multiple definition of template \"a\""}
+{"t":"{{range .X}}","f":"none","e":"template: t:1: unexpected EOF"}
+{"t":"{{$x := 23}}{{with $x.y := 3}}{{$x 23}}{{end}}","f":"none","e":"template: t:1: unexpected \":=\" in operand"}
+{"t":"{{$a,$b,$c := 23}}","f":"none","e":"template: t:1: too many declarations in command"}
+{"t":"{{$a}}","f":"none","e":"template: t:1: undefined variable \"$a\""}
+{"t":"{{true.any}}","f":"none","e":"template: t:1: unexpected . after term \"true\""}
+{"t":"{{12|false}}","f":"none","e":"template: t:1: non executable command in pipeline stage 2"}
+{"t":"{{ ( ) }}","f":"none","e":"template: t:1: missing value for parenthesized pipeline"}
+{"t":"{{ $v := `\n` }} {{","f":"none","e":"template: t:2: unclosed action"}
+{"t":"{{range $k}}{{end}}","f":"none","e":"template: t:1: undefined variable \"$k\""}
+{"t":"{{range $k, $v}}{{end}}","f":"none","e":"template: t:1: undefined variable \"$v\""}
+{"t":"{{range $k,}}{{end}}","f":"none","e":"template: t:1: missing value for range"}
+{"t":"{{range $k, $v := }}{{end}}","f":"none","e":"template: t:1: missing value for range"}
+{"t":"{{range $k, .}}{{end}}","f":"none","e":"template: t:1: range can only initialize variables"}
+{"t":"{{range $k, 123 := .}}{{end}}","f":"none","e":"template: t:1: range can only initialize variables"}
+{"t":"a{{block \"inner\" .}}bar{{.}}baz{{end}}b","f":"none","r":"abarmap[AI:[3 4 5] Empty0:<nil> Empty1:3 Empty2:empty2 Empty3:[7 8] Empty4:map[V:UinEmpty] Err:erroozle False:false I:17 MII:map[1:1] MSI:map[one:1 three:3 two:2] MSIEmpty:map[] MSIone:map[one:1] MXI:map[one:1] NIL:<nil> NonEmptyInterface:map[X:x] PI:23 PS:a string PSI:[21 22 23] S:xyz SB:[true false] SI:[3 4 5] SMSI:[map[one:1 two:2] map[eleven:11 twelve:12]] Str:foozle True:true U:map[V:v] U16:16 V0:<6666> V1:<7777> V2:<nil> W0:[888] W1:[999] W2:<nil> X:x x:ex]bazb"}
+{"t":"a{{template \"inner\" .}}b","f":"none","e":"template: t:1:12: executing \"t\" at <{{template \"inner\" .}}>: template \"inner\" not defined"}
+{"t":"bar{{.}}baz","f":"none","r":"barmap[AI:[3 4 5] Empty0:<nil> Empty1:3 Empty2:empty2 Empty3:[7 8] Empty4:map[V:UinEmpty] Err:erroozle False:false I:17 MII:map[1:1] MSI:map[one:1 three:3 two:2] MSIEmpty:map[] MSIone:map[one:1] MXI:map[one:1] NIL:<nil> NonEmptyInterface:map[X:x] PI:23 PS:a string PSI:[21 22 23] S:xyz SB:[true false] SI:[3 4 5] SMSI:[map[one:1 two:2] map[eleven:11 twelve:12]] Str:foozle True:true U:map[V:v] U16:16 V0:<6666> V1:<7777> V2:<nil> W0:[888] W1:[999] W2:<nil> X:x x:ex]baz"}
+{"t":"{{printf 1234}}\n","f":"none","e":"template: t:1:9: executing \"t\" at <1234>: expected string; found 1234"}
+{"t":"{{1234}}\n","f":"none","r":"1234\n"}
+{"t":"\n{{(printf .Field1.Field2.Field3).Value}}\n{{$x := (printf .Field1.Field2.Field3).Value}}\n{{$y := (printf $x.Field1.Field2.Field3).Value}}\n{{$z := $y.Field1.Field2.Field3}}\n{{if contains $y $z}}\n\t{{printf \"%q\" $y}}\n{{else}}\n\t{{printf \"%q\" $x}}\n{{end}}\n{{with $z.Field1 | contains \"boring\"}}\n\t{{printf \"%q\" . | printf \"%s\"}}\n{{else}}\n\t{{printf \"%d %d %d\" 11 11 11}}\n\t{{printf \"%d %d %s\" 22 22 $x.Field1.Field2.Field3 | printf \"%s\"}}\n\t{{printf \"%v\" (contains $z.Field1.Field2 $y)}}\n{{end}}\n","f":"none","e":"template: t:6: function \"contains\" not defined"}
+{"data":{}}
+{"t":"{{printf \"%d\" 12345}}","r":"12345"}
+{"t":"{{printf \"%v\" 12345}}","r":"12345"}
+{"t":"{{printf \"%t\" true}}","r":"true"}
+{"t":"{{printf \"%s\" \"abc\"}}","r":"abc"}
+{"t":"{{printf \"%q\" \"abc\"}}","r":"\"abc\""}
+{"t":"{{printf \"%x\" \"abc\"}}","r":"616263"}
+{"t":"{{printf \"%x\" \"\\xff\\xf0\\x0f\\xff\"}}","r":"fff00fff"}
+{"t":"{{printf \"%X\" \"\\xff\\xf0\\x0f\\xff\"}}","r":"FFF00FFF"}
+{"t":"{{printf \"%x\" \"\"}}","r":""}
+{"t":"{{printf \"% x\" \"\"}}","r":""}
+{"t":"{{printf \"%#x\" \"\"}}","r":""}
+{"t":"{{printf \"%# x\" \"\"}}","r":""}
+{"t":"{{printf \"%x\" \"xyz\"}}","r":"78797a"}
+{"t":"{{printf \"%X\" \"xyz\"}}","r":"78797A"}
+{"t":"{{printf \"% x\" \"xyz\"}}","r":"78 79 7a"}
+{"t":"{{printf \"% X\" \"xyz\"}}","r":"78 79 7A"}
+{"t":"{{printf \"%#x\" \"xyz\"}}","r":"0x78797a"}
+{"t":"{{printf \"%#X\" \"xyz\"}}","r":"0X78797A"}
+{"t":"{{printf \"%# x\" \"xyz\"}}","r":"0x78 0x79 0x7a"}
+{"t":"{{printf \"%# X\" \"xyz\"}}","r":"0X78 0X79 0X7A"}
+{"t":"{{printf \"%q\" \"\"}}","r":"\"\""}
+{"t":"{{printf \"%#q\" \"\"}}","r":"``"}
+{"t":"{{printf \"%q\" \"\\\"\"}}","r":"\"\\\"\""}
+{"t":"{{printf \"%#q\" \"\\\"\"}}","r":"`\"`"}
+{"t":"{{printf \"%q\" \"`\"}}","r":"\"`\""}
+{"t":"{{printf \"%#q\" \"`\"}}","r":"\"`\""}
+{"t":"{{printf \"%q\" \"\\n\"}}","r":"\"\\n\""}
+{"t":"{{printf \"%#q\" \"\\n\"}}","r":"\"\\n\""}
+{"t":"{{printf \"%q\" `\\n`}}","r":"\"\\\\n\""}
+{"t":"{{printf \"%#q\" `\\n`}}","r":"`\\n`"}
+{"t":"{{printf \"%#q\" \"abc\"}}","r":"`abc`"}
+{"t":"{{printf \"%q\" \"日本語\"}}","r":"\"日本語\""}
+{"t":"{{printf \"%+q\" \"日本語\"}}","r":"\"\\u65e5\\u672c\\u8a9e\""}
+{"t":"{{printf \"%#q\" \"日本語\"}}","r":"`日本語`"}
+{"t":"{{printf \"%#+q\" \"日本語\"}}","r":"`日本語`"}
+{"t":"{{printf \"%q\" \"\\a\\b\\f\\n\\r\\t\\v\\\"\\\\\"}}","r":"\"\\a\\b\\f\\n\\r\\t\\v\\\"\\\\\""}
+{"t":"{{printf \"%+q\" \"\\a\\b\\f\\n\\r\\t\\v\\\"\\\\\"}}","r":"\"\\a\\b\\f\\n\\r\\t\\v\\\"\\\\\""}
+{"t":"{{printf \"%#q\" \"\\a\\b\\f\\n\\r\\t\\v\\\"\\\\\"}}","r":"\"\\a\\b\\f\\n\\r\\t\\v\\\"\\\\\""}
+{"t":"{{printf \"%#+q\" \"\\a\\b\\f\\n\\r\\t\\v\\\"\\\\\"}}","r":"\"\\a\\b\\f\\n\\r\\t\\v\\\"\\\\\""}
+{"t":"{{printf \"%q\" \"☺\"}}","r":"\"☺\""}
+{"t":"{{printf \"% q\" \"☺\"}}","r":"\"☺\""}
+{"t":"{{printf \"%+q\" \"☺\"}}","r":"\"\\u263a\""}
+{"t":"{{printf \"%#q\" \"☺\"}}","r":"`☺`"}
+{"t":"{{printf \"%#+q\" \"☺\"}}","r":"`☺`"}
+{"t":"{{printf \"%10q\" \"⌘\"}}","r":"       \"⌘\""}
+{"t":"{{printf \"%+10q\" \"⌘\"}}","r":"  \"\\u2318\""}
+{"t":"{{printf \"%-10q\" \"⌘\"}}","r":"\"⌘\"       "}
+{"t":"{{printf \"%+-10q\" \"⌘\"}}","r":"\"\\u2318\"  "}
+{"t":"{{printf \"%010q\" \"⌘\"}}","r":"0000000\"⌘\""}
+{"t":"{{printf \"%+010q\" \"⌘\"}}","r":"00\"\\u2318\""}
+{"t":"{{printf \"%-010q\" \"⌘\"}}","r":"\"⌘\"       "}
+{"t":"{{printf \"%+-010q\" \"⌘\"}}","r":"\"\\u2318\"  "}
+{"t":"{{printf \"%#8q\" \"\\n\"}}","r":"    \"\\n\""}
+{"t":"{{printf \"%#+8q\" \"\\r\"}}","r":"    \"\\r\""}
+{"t":"{{printf \"%#-8q\" \"\\t\"}}","r":"`\t`     "}
+{"t":"{{printf \"%#+-8q\" \"\\b\"}}","r":"\"\\b\"    "}
+{"t":"{{printf \"%q\" \"abc\\xffdef\"}}","r":"\"abc\\xffdef\""}
+{"t":"{{printf \"%+q\" \"abc\\xffdef\"}}","r":"\"abc\\xffdef\""}
+{"t":"{{printf \"%#q\" \"abc\\xffdef\"}}","r":"\"abc\\xffdef\""}
+{"t":"{{printf \"%#+q\" \"abc\\xffdef\"}}","r":"\"abc\\xffdef\""}
+{"t":"{{printf \"%q\" \"\\U0010ffff\"}}","r":"\"\\U0010ffff\""}
+{"t":"{{printf \"%+q\" \"\\U0010ffff\"}}","r":"\"\\U0010ffff\""}
+{"t":"{{printf \"%#q\" \"\\U0010ffff\"}}","r":"`􏿿`"}
+{"t":"{{printf \"%#+q\" \"\\U0010ffff\"}}","r":"`􏿿`"}
+{"t":"{{printf \"%c\" 0xe4}}","r":"ä"}
+{"t":"{{printf \"%c\" 0x672c}}","r":"本"}
+{"t":"{{printf \"%c\" '日'}}","r":"日"}
+{"t":"{{printf \"%.0c\" '⌘'}}","r":"⌘"}
+{"t":"{{printf \"%3c\" '⌘'}}","r":"  ⌘"}
+{"t":"{{printf \"%-3c\" '⌘'}}","r":"⌘  "}
+{"t":"{{printf \"%c\" '\\U00000e00'}}","r":"฀"}
+{"t":"{{printf \"%c\" '\\U0010ffff'}}","r":"􏿿"}
+{"t":"{{printf \"%c\" -1}}","r":"�"}
+{"t":"{{printf \"%c\" 0xDC80}}","r":"�"}
+{"t":"{{printf \"%c\" (int64 0xFFFFFFFFF)}}","r":"�"}
+{"t":"{{printf \"%q\" '\"'}}","r":"'\"'"}
+{"t":"{{printf \"%+q\" '\"'}}","r":"'\"'"}
+{"t":"{{printf \"%q\" '\\''}}","r":"'\\''"}
+{"t":"{{printf \"%+q\" '\\''}}","r":"'\\''"}
+{"t":"{{printf \"%q\" '`'}}","r":"'`'"}
+{"t":"{{printf \"%+q\" '`'}}","r":"'`'"}
+{"t":"{{printf \"%q\" 'x'}}","r":"'x'"}
+{"t":"{{printf \"%+q\" 'x'}}","r":"'x'"}
+{"t":"{{printf \"%q\" 'ÿ'}}","r":"'ÿ'"}
+{"t":"{{printf \"%+q\" 'ÿ'}}","r":"'\\u00ff'"}
+{"t":"{{printf \"%q\" '\\n'}}","r":"'\\n'"}
+{"t":"{{printf \"%+q\" '\\n'}}","r":"'\\n'"}
+{"t":"{{printf \"%q\" '☺'}}","r":"'☺'"}
+{"t":"{{printf \"%+q\" '☺'}}","r":"'\\u263a'"}
+{"t":"{{printf \"% q\" '☺'}}","r":"'☺'"}
+{"t":"{{printf \"%.0q\" '☺'}}","r":"'☺'"}
+{"t":"{{printf \"%10q\" '⌘'}}","r":"       '⌘'"}
+{"t":"{{printf \"%+10q\" '⌘'}}","r":"  '\\u2318'"}
+{"t":"{{printf \"%-10q\" '⌘'}}","r":"'⌘'       "}
+{"t":"{{printf \"%+-10q\" '⌘'}}","r":"'\\u2318'  "}
+{"t":"{{printf \"%010q\" '⌘'}}","r":"0000000'⌘'"}
+{"t":"{{printf \"%+010q\" '⌘'}}","r":"00'\\u2318'"}
+{"t":"{{printf \"%-010q\" '⌘'}}","r":"'⌘'       "}
+{"t":"{{printf \"%+-010q\" '⌘'}}","r":"'\\u2318'  "}
+{"t":"{{printf \"%q\" '\\U00000e00'}}","r":"'\\u0e00'"}
+{"t":"{{printf \"%q\" '\\U0010ffff'}}","r":"'\\U0010ffff'"}
+{"t":"{{printf \"%q\" 0xDC80}}","r":"'�'"}
+{"t":"{{printf \"%q\" (int64 0xFFFFFFFFF)}}","r":"'�'"}
+{"t":"{{printf \"%5s\" \"abc\"}}","r":"  abc"}
+{"t":"{{printf \"%2s\" \"\\u263a\"}}","r":" ☺"}
+{"t":"{{printf \"%-5s\" \"abc\"}}","r":"abc  "}
+{"t":"{{printf \"%05s\" \"abc\"}}","r":"00abc"}
+{"t":"{{printf \"%5s\" \"abcdefghijklmnopqrstuvwxyz\"}}","r":"abcdefghijklmnopqrstuvwxyz"}
+{"t":"{{printf \"%.5s\" \"abcdefghijklmnopqrstuvwxyz\"}}","r":"abcde"}
+{"t":"{{printf \"%.0s\" \"日本語日本語\"}}","r":""}
+{"t":"{{printf \"%.5s\" \"日本語日本語\"}}","r":"日本語日本"}
+{"t":"{{printf \"%.10s\" \"日本語日本語\"}}","r":"日本語日本語"}
+{"t":"{{printf \"%08q\" \"abc\"}}","r":"000\"abc\""}
+{"t":"{{printf \"%-8q\" \"abc\"}}","r":"\"abc\"   "}
+{"t":"{{printf \"%.5q\" \"abcdefghijklmnopqrstuvwxyz\"}}","r":"\"abcde\""}
+{"t":"{{printf \"%.5x\" \"abcdefghijklmnopqrstuvwxyz\"}}","r":"6162636465"}
+{"t":"{{printf \"%.3q\" \"日本語日本語\"}}","r":"\"日本語\""}
+{"t":"{{printf \"%.1q\" \"日本語\"}}","r":"\"日\""}
+{"t":"{{printf \"%.1x\" \"日本語\"}}","r":"e6"}
+{"t":"{{printf \"%10.1q\" \"日本語日本語\"}}","r":"       \"日\""}
+{"t":"{{printf \"%10v\" nil}}","r":"     <nil>"}
+{"t":"{{printf \"%-10v\" nil}}","r":"<nil>     "}
+{"t":"{{printf \"%.d\" 0}}","r":""}
+{"t":"{{printf \"%.0d\" 0}}","r":""}
+{"t":"{{printf \"%6.0d\" 0}}","r":"      "}
+{"t":"{{printf \"%06.0d\" 0}}","r":"      "}
+{"t":"{{printf \"% d\" 12345}}","r":" 12345"}
+{"t":"{{printf \"%+d\" 12345}}","r":"+12345"}
+{"t":"{{printf \"%+d\" -12345}}","r":"-12345"}
+{"t":"{{printf \"%b\" 7}}","r":"111"}
+{"t":"{{printf \"%b\" -6}}","r":"-110"}
+{"t":"{{printf \"%#b\" 7}}","r":"0b111"}
+{"t":"{{printf \"%#b\" -6}}","r":"-0b110"}
+{"t":"{{printf \"%o\" 01234}}","r":"1234"}
+{"t":"{{printf \"%o\" -01234}}","r":"-1234"}
+{"t":"{{printf \"%#o\" 01234}}","r":"01234"}
+{"t":"{{printf \"%#o\" -01234}}","r":"-01234"}
+{"t":"{{printf \"%O\" 01234}}","r":"0o1234"}
+{"t":"{{printf \"%O\" -01234}}","r":"-0o1234"}
+{"t":"{{printf \"%#X\" 0}}","r":"0X0"}
+{"t":"{{printf \"%x\" 0x12abcdef}}","r":"12abcdef"}
+{"t":"{{printf \"%X\" 0x12abcdef}}","r":"12ABCDEF"}
+{"t":"{{printf \"%.20b\" 7}}","r":"00000000000000000111"}
+{"t":"{{printf \"%10d\" 12345}}","r":"     12345"}
+{"t":"{{printf \"%10d\" -12345}}","r":"    -12345"}
+{"t":"{{printf \"%+10d\" 12345}}","r":"    +12345"}
+{"t":"{{printf \"%010d\" 12345}}","r":"0000012345"}
+{"t":"{{printf \"%010d\" -12345}}","r":"-000012345"}
+{"t":"{{printf \"%20.8d\" 1234}}","r":"            00001234"}
+{"t":"{{printf \"%20.8d\" -1234}}","r":"           -00001234"}
+{"t":"{{printf \"%020.8d\" 1234}}","r":"            00001234"}
+{"t":"{{printf \"%020.8d\" -1234}}","r":"           -00001234"}
+{"t":"{{printf \"%-20.8d\" 1234}}","r":"00001234            "}
+{"t":"{{printf \"%-20.8d\" -1234}}","r":"-00001234           "}
+{"t":"{{printf \"%-#20.8x\" 0x1234abc}}","r":"0x01234abc          "}
+{"t":"{{printf \"%-#20.8X\" 0x1234abc}}","r":"0X01234ABC          "}
+{"t":"{{printf \"%-#20.8o\" 01234}}","r":"00001234            "}
+{"t":"{{printf \"%068d\" 1}}","r":"00000000000000000000000000000000000000000000000000000000000000000001"}
+{"t":"{{printf \"%068d\" -1}}","r":"-0000000000000000000000000000000000000000000000000000000000000000001"}
+{"t":"{{printf \"%#.68x\" 42}}","r":"0x0000000000000000000000000000000000000000000000000000000000000000002a"}
+{"t":"{{printf \"%.68d\" -42}}","r":"-00000000000000000000000000000000000000000000000000000000000000000042"}
+{"t":"{{printf \"%+.68d\" 42}}","r":"+00000000000000000000000000000000000000000000000000000000000000000042"}
+{"t":"{{printf \"% .68d\" 42}}","r":" 00000000000000000000000000000000000000000000000000000000000000000042"}
+{"t":"{{printf \"% +.68d\" 42}}","r":"+00000000000000000000000000000000000000000000000000000000000000000042"}
+{"t":"{{printf \"%U\" 0}}","r":"U+0000"}
+{"t":"{{printf \"%U\" -1}}","r":"U+FFFFFFFFFFFFFFFF"}
+{"t":"{{printf \"%U\" '\\n'}}","r":"U+000A"}
+{"t":"{{printf \"%#U\" '\\n'}}","r":"U+000A"}
+{"t":"{{printf \"%+U\" 'x'}}","r":"U+0078"}
+{"t":"{{printf \"%# U\" 'x'}}","r":"U+0078 'x'"}
+{"t":"{{printf \"%#.2U\" 'x'}}","r":"U+0078 'x'"}
+{"t":"{{printf \"%U\" '\\u263a'}}","r":"U+263A"}
+{"t":"{{printf \"%#U\" '\\u263a'}}","r":"U+263A '☺'"}
+{"t":"{{printf \"%U\" '\\U0001D6C2'}}","r":"U+1D6C2"}
+{"t":"{{printf \"%#U\" '\\U0001D6C2'}}","r":"U+1D6C2 '𝛂'"}
+{"t":"{{printf \"%#14.6U\" '⌘'}}","r":"  U+002318 '⌘'"}
+{"t":"{{printf \"%#-14.6U\" '⌘'}}","r":"U+002318 '⌘'  "}
+{"t":"{{printf \"%#014.6U\" '⌘'}}","r":"  U+002318 '⌘'"}
+{"t":"{{printf \"%#-014.6U\" '⌘'}}","r":"U+002318 '⌘'  "}
+{"t":"{{printf \"%#.68U\" '日'}}","r":"U+000000000000000000000000000000000000000000000000000000000000000065E5 '日'"}
+{"t":"{{printf \"%+.3e\" 0.0}}","r":"+0.000e+00"}
+{"t":"{{printf \"%+.3e\" 1.0}}","r":"+1.000e+00"}
+{"t":"{{printf \"%+.3x\" 0.0}}","r":"+0x0.000p+00"}
+{"t":"{{printf \"%+.3x\" 1.0}}","r":"+0x1.000p+00"}
+{"t":"{{printf \"%+.3f\" -1.0}}","r":"-1.000"}
+{"t":"{{printf \"%+.3F\" -1.0}}","r":"-1.000"}
+{"t":"{{printf \"%+07.2f\" 1.0}}","r":"+001.00"}
+{"t":"{{printf \"%+07.2f\" -1.0}}","r":"-001.00"}
+{"t":"{{printf \"%-07.2f\" 1.0}}","r":"1.00   "}
+{"t":"{{printf \"%-07.2f\" -1.0}}","r":"-1.00  "}
+{"t":"{{printf \"%+-07.2f\" 1.0}}","r":"+1.00  "}
+{"t":"{{printf \"%+-07.2f\" -1.0}}","r":"-1.00  "}
+{"t":"{{printf \"%-+07.2f\" 1.0}}","r":"+1.00  "}
+{"t":"{{printf \"%-+07.2f\" -1.0}}","r":"-1.00  "}
+{"t":"{{printf \"%+10.2f\" -1.0}}","r":"     -1.00"}
+{"t":"{{printf \"% .3E\" -1.0}}","r":"-1.000E+00"}
+{"t":"{{printf \"% .3e\" 1.0}}","r":" 1.000e+00"}
+{"t":"{{printf \"% .3X\" -1.0}}","r":"-0X1.000P+00"}
+{"t":"{{printf \"% .3x\" 1.0}}","r":" 0x1.000p+00"}
+{"t":"{{printf \"%+.3g\" 0.0}}","r":"+0"}
+{"t":"{{printf \"%+.3g\" 1.0}}","r":"+1"}
+{"t":"{{printf \"%+.3g\" -1.0}}","r":"-1"}
+{"t":"{{printf \"% .3g\" -1.0}}","r":"-1"}
+{"t":"{{printf \"% .3g\" 1.0}}","r":" 1"}
+{"t":"{{printf \"%b\" 1.0}}","r":"4503599627370496p-52"}
+{"t":"{{printf \"%#g\" 1e-323}}","r":"1.00000e-323"}
+{"t":"{{printf \"%#g\" -1.0}}","r":"-1.00000"}
+{"t":"{{printf \"%#g\" 1.1}}","r":"1.10000"}
+{"t":"{{printf \"%#g\" 123456.0}}","r":"123456."}
+{"t":"{{printf \"%#g\" 1234567.0}}","r":"1.234567e+06"}
+{"t":"{{printf \"%#g\" 1230000.0}}","r":"1.23000e+06"}
+{"t":"{{printf \"%#g\" 1000000.0}}","r":"1.00000e+06"}
+{"t":"{{printf \"%#.0f\" 1.0}}","r":"1."}
+{"t":"{{printf \"%#.0e\" 1.0}}","r":"1.e+00"}
+{"t":"{{printf \"%#.0x\" 1.0}}","r":"0x1.p+00"}
+{"t":"{{printf \"%#.0g\" 1.0}}","r":"1."}
+{"t":"{{printf \"%#.0g\" 1100000.0}}","r":"1.e+06"}
+{"t":"{{printf \"%#.4f\" 1.0}}","r":"1.0000"}
+{"t":"{{printf \"%#.4e\" 1.0}}","r":"1.0000e+00"}
+{"t":"{{printf \"%#.4x\" 1.0}}","r":"0x1.0000p+00"}
+{"t":"{{printf \"%#.4g\" 1.0}}","r":"1.000"}
+{"t":"{{printf \"%#.4g\" 100000.0}}","r":"1.000e+05"}
+{"t":"{{printf \"%#.4g\" 1.234}}","r":"1.234"}
+{"t":"{{printf \"%#.4g\" 0.1234}}","r":"0.1234"}
+{"t":"{{printf \"%#.4g\" 1.23}}","r":"1.230"}
+{"t":"{{printf \"%#.4g\" 0.123}}","r":"0.1230"}
+{"t":"{{printf \"%#.4g\" 1.2}}","r":"1.200"}
+{"t":"{{printf \"%#.4g\" 0.12}}","r":"0.1200"}
+{"t":"{{printf \"%#.4g\" 10.2}}","r":"10.20"}
+{"t":"{{printf \"%#.4g\" 0.0}}","r":"0.000"}
+{"t":"{{printf \"%#.4g\" 0.012}}","r":"0.01200"}
+{"t":"{{printf \"%#.0f\" 123.0}}","r":"123."}
+{"t":"{{printf \"%#.0e\" 123.0}}","r":"1.e+02"}
+{"t":"{{printf \"%#.0x\" 123.0}}","r":"0x1.p+07"}
+{"t":"{{printf \"%#.0g\" 123.0}}","r":"1.e+02"}
+{"t":"{{printf \"%#.4f\" 123.0}}","r":"123.0000"}
+{"t":"{{printf \"%#.4e\" 123.0}}","r":"1.2300e+02"}
+{"t":"{{printf \"%#.4x\" 123.0}}","r":"0x1.ec00p+06"}
+{"t":"{{printf \"%#.4g\" 123.0}}","r":"123.0"}
+{"t":"{{printf \"%#.4g\" 123000.0}}","r":"1.230e+05"}
+{"t":"{{printf \"%#9.4g\" 1.0}}","r":"    1.000"}
+{"t":"{{printf \"%#b\" 1.0}}","r":"4503599627370496p-52"}
+{"t":"{{printf \"%.4b\" -1.0}}","r":"-4503599627370496p-52"}
+{"t":"{{printf \"%.68f\" 1.0}}","r":"1.00000000000000000000000000000000000000000000000000000000000000000000"}
+{"t":"{{printf \"%.68f\" -1.0}}","r":"-1.00000000000000000000000000000000000000000000000000000000000000000000"}
+{"t":"{{printf \"%.f\" 0i}}","r":"(0+0i)"}
+{"t":"{{printf \"% .f\" 0i}}","r":"( 0+0i)"}
+{"t":"{{printf \"%+.f\" 0i}}","r":"(+0+0i)"}
+{"t":"{{printf \"% +.f\" 0i}}","r":"(+0+0i)"}
+{"t":"{{printf \"%+.3e\" 0i}}","r":"(+0.000e+00+0.000e+00i)"}
+{"t":"{{printf \"%+.3x\" 0i}}","r":"(+0x0.000p+00+0x0.000p+00i)"}
+{"t":"{{printf \"%+.3f\" 0i}}","r":"(+0.000+0.000i)"}
+{"t":"{{printf \"%+.3g\" 0i}}","r":"(+0+0i)"}
+{"t":"{{printf \"%.3e\" 0i}}","r":"(0.000e+00+0.000e+00i)"}
+{"t":"{{printf \"%.3x\" 0i}}","r":"(0x0.000p+00+0x0.000p+00i)"}
+{"t":"{{printf \"%.3f\" 0i}}","r":"(0.000+0.000i)"}
+{"t":"{{printf \"%.3F\" 0i}}","r":"(0.000+0.000i)"}
+{"t":"{{printf \"%.3g\" 0i}}","r":"(0+0i)"}
+{"t":"{{printf \"%#g\" 1e-10i}}","r":"(0.00000+1.00000e-10i)"}
+{"t":"{{printf \"%e\" 1.0}}","r":"1.000000e+00"}
+{"t":"{{printf \"%e\" 1234.5678e3}}","r":"1.234568e+06"}
+{"t":"{{printf \"%e\" 1234.5678e-8}}","r":"1.234568e-05"}
+{"t":"{{printf \"%e\" -7.0}}","r":"-7.000000e+00"}
+{"t":"{{printf \"%e\" -1e-9}}","r":"-1.000000e-09"}
+{"t":"{{printf \"%f\" 1234.5678e3}}","r":"1234567.800000"}
+{"t":"{{printf \"%f\" 1234.5678e-8}}","r":"0.000012"}
+{"t":"{{printf \"%f\" -7.0}}","r":"-7.000000"}
+{"t":"{{printf \"%f\" -1e-9}}","r":"-0.000000"}
+{"t":"{{printf \"%g\" 1234.5678e3}}","r":"1.2345678e+06"}
+{"t":"{{printf \"%g\" 1234.5678e-8}}","r":"1.2345678e-05"}
+{"t":"{{printf \"%g\" -7.0}}","r":"-7"}
+{"t":"{{printf \"%g\" -1e-9}}","r":"-1e-09"}
+{"t":"{{printf \"%E\" 1.0}}","r":"1.000000E+00"}
+{"t":"{{printf \"%E\" 1234.5678e3}}","r":"1.234568E+06"}
+{"t":"{{printf \"%E\" 1234.5678e-8}}","r":"1.234568E-05"}
+{"t":"{{printf \"%E\" -7.0}}","r":"-7.000000E+00"}
+{"t":"{{printf \"%E\" -1e-9}}","r":"-1.000000E-09"}
+{"t":"{{printf \"%G\" 1234.5678e3}}","r":"1.2345678E+06"}
+{"t":"{{printf \"%G\" 1234.5678e-8}}","r":"1.2345678E-05"}
+{"t":"{{printf \"%G\" -7.0}}","r":"-7"}
+{"t":"{{printf \"%G\" -1e-9}}","r":"-1E-09"}
+{"t":"{{printf \"%20.5s\" \"qwertyuiop\"}}","r":"               qwert"}
+{"t":"{{printf \"%.5s\" \"qwertyuiop\"}}","r":"qwert"}
+{"t":"{{printf \"%-20.5s\" \"qwertyuiop\"}}","r":"qwert               "}
+{"t":"{{printf \"%20c\" 'x'}}","r":"                   x"}
+{"t":"{{printf \"%-20c\" 'x'}}","r":"x                   "}
+{"t":"{{printf \"%20.6e\" 1.2345e3}}","r":"        1.234500e+03"}
+{"t":"{{printf \"%20.6e\" 1.2345e-3}}","r":"        1.234500e-03"}
+{"t":"{{printf \"%20e\" 1.2345e3}}","r":"        1.234500e+03"}
+{"t":"{{printf \"%20e\" 1.2345e-3}}","r":"        1.234500e-03"}
+{"t":"{{printf \"%20.8e\" 1.2345e3}}","r":"      1.23450000e+03"}
+{"t":"{{printf \"%20f\" 1.23456789e3}}","r":"         1234.567890"}
+{"t":"{{printf \"%20f\" 1.23456789e-3}}","r":"            0.001235"}
+{"t":"{{printf \"%20f\" 12345678901.23456789}}","r":"  12345678901.234568"}
+{"t":"{{printf \"%-20f\" 1.23456789e3}}","r":"1234.567890         "}
+{"t":"{{printf \"%20.8f\" 1.23456789e3}}","r":"       1234.56789000"}
+{"t":"{{printf \"%20.8f\" 1.23456789e-3}}","r":"          0.00123457"}
+{"t":"{{printf \"%g\" 1.23456789e3}}","r":"1234.56789"}
+{"t":"{{printf \"%g\" 1.23456789e-3}}","r":"0.00123456789"}
+{"t":"{{printf \"%g\" 1.23456789e20}}","r":"1.23456789e+20"}
+{"t":"{{printf \"%v\" 1.2345678}}","r":"1.2345678"}
+{"t":"{{printf \"%#v\" 1000000000}}","r":"1000000000"}
+{"t":"{{printf \"%#v\" \"foo\"}}","r":"\"foo\""}
+{"t":"{{printf \"%#v\" 1.2345678}}","r":"1.2345678"}
+{"t":"{{printf \"%#v\" 1.0}}","r":"1"}
+{"t":"{{printf \"%#v\" 1000000.0}}","r":"1e+06"}
+{"t":"{{printf \"%2x\" \"\"}}","r":"  "}
+{"t":"{{printf \"%#2x\" \"\"}}","r":"  "}
+{"t":"{{printf \"% 02x\" \"\"}}","r":"00"}
+{"t":"{{printf \"%# 02x\" \"\"}}","r":"00"}
+{"t":"{{printf \"%-2x\" \"\"}}","r":"  "}
+{"t":"{{printf \"%-02x\" \"\"}}","r":"  "}
+{"t":"{{printf \"%8x\" \"\\xab\"}}","r":"      ab"}
+{"t":"{{printf \"% 8x\" \"\\xab\"}}","r":"      ab"}
+{"t":"{{printf \"%#8x\" \"\\xab\"}}","r":"    0xab"}
+{"t":"{{printf \"%# 8x\" \"\\xab\"}}","r":"    0xab"}
+{"t":"{{printf \"%08x\" \"\\xab\"}}","r":"000000ab"}
+{"t":"{{printf \"% 08x\" \"\\xab\"}}","r":"000000ab"}
+{"t":"{{printf \"%#08x\" \"\\xab\"}}","r":"00000xab"}
+{"t":"{{printf \"%# 08x\" \"\\xab\"}}","r":"00000xab"}
+{"t":"{{printf \"%10x\" \"\\xab\\xcd\"}}","r":"      abcd"}
+{"t":"{{printf \"% 10x\" \"\\xab\\xcd\"}}","r":"     ab cd"}
+{"t":"{{printf \"%#10x\" \"\\xab\\xcd\"}}","r":"    0xabcd"}
+{"t":"{{printf \"%# 10x\" \"\\xab\\xcd\"}}","r":" 0xab 0xcd"}
+{"t":"{{printf \"%010x\" \"\\xab\\xcd\"}}","r":"000000abcd"}
+{"t":"{{printf \"% 010x\" \"\\xab\\xcd\"}}","r":"00000ab cd"}
+{"t":"{{printf \"%#010x\" \"\\xab\\xcd\"}}","r":"00000xabcd"}
+{"t":"{{printf \"%# 010x\" \"\\xab\\xcd\"}}","r":"00xab 0xcd"}
+{"t":"{{printf \"%-10X\" \"\\xab\"}}","r":"AB        "}
+{"t":"{{printf \"% -010X\" \"\\xab\"}}","r":"AB        "}
+{"t":"{{printf \"%#-10X\" \"\\xab\\xcd\"}}","r":"0XABCD    "}
+{"t":"{{printf \"%# -010X\" \"\\xab\\xcd\"}}","r":"0XAB 0XCD "}
+{"t":"{{printf \"%10T\" nil}}","r":"     <nil>"}
+{"t":"{{printf \"%-10T\" nil}}","r":"<nil>     "}
+{"t":"{{printf \"%p\" 27}}","r":"%!p(int=27)"}
+{"t":"{{printf \"%p\" nil}}","r":"%!p(<nil>)"}
+{"t":"{{printf \"%#p\" nil}}","r":"%!p(<nil>)"}
+{"t":"{{printf \"%v\" nil}}","r":"<nil>"}
+{"t":"{{printf \"%#v\" nil}}","r":"<nil>"}
+{"t":"{{printf \"%s %\" \"hello\"}}","r":"hello %!(NOVERB)"}
+{"t":"{{printf \"%s %.2\" \"hello\"}}","r":"hello %!(NOVERB)"}
+{"t":"{{printf \"%017091901790959340919092959340919017929593813360\" 0}}","r":"%!(NOVERB)%!(EXTRA int=0)"}
+{"t":"{{printf \"%184467440737095516170v\" 0}}","r":"%!(NOVERB)%!(EXTRA int=0)"}
+{"t":"{{printf \"%010.2\" \"12345\"}}","r":"%!(NOVERB)%!(EXTRA string=12345)"}
+{"t":"{{printf \"%.2f\" 1.0}}","r":"1.00"}
+{"t":"{{printf \"%.2f\" -1.0}}","r":"-1.00"}
+{"t":"{{printf \"% .2f\" 1.0}}","r":" 1.00"}
+{"t":"{{printf \"% .2f\" -1.0}}","r":"-1.00"}
+{"t":"{{printf \"%+.2f\" 1.0}}","r":"+1.00"}
+{"t":"{{printf \"%+.2f\" -1.0}}","r":"-1.00"}
+{"t":"{{printf \"%7.2f\" 1.0}}","r":"   1.00"}
+{"t":"{{printf \"%7.2f\" -1.0}}","r":"  -1.00"}
+{"t":"{{printf \"% 7.2f\" 1.0}}","r":"   1.00"}
+{"t":"{{printf \"% 7.2f\" -1.0}}","r":"  -1.00"}
+{"t":"{{printf \"%+7.2f\" 1.0}}","r":"  +1.00"}
+{"t":"{{printf \"%+7.2f\" -1.0}}","r":"  -1.00"}
+{"t":"{{printf \"% +7.2f\" 1.0}}","r":"  +1.00"}
+{"t":"{{printf \"% +7.2f\" -1.0}}","r":"  -1.00"}
+{"t":"{{printf \"%07.2f\" 1.0}}","r":"0001.00"}
+{"t":"{{printf \"%07.2f\" -1.0}}","r":"-001.00"}
+{"t":"{{printf \"% 07.2f\" 1.0}}","r":" 001.00"}
+{"t":"{{printf \"% 07.2f\" -1.0}}","r":"-001.00"}
+{"t":"{{printf \"% +07.2f\" 1.0}}","r":"+001.00"}
+{"t":"{{printf \"% +07.2f\" -1.0}}","r":"-001.00"}
+{"t":"{{printf \"%0-5s\" \"abc\"}}","r":"abc  "}
+{"t":"{{printf \"%-05.1f\" 1.0}}","r":"1.0  "}
+{"t":"{{printf \"%.\" 3}}","r":"%!.(int=3)"}
+{"t":"{{printf \"%☠\" nil}}","r":"%!☠(<nil>)"}
+{"t":"{{printf \"%☠\" \"hello\"}}","r":"%!☠(string=hello)"}
+{"t":"{{printf \"%☠\" 1.2345678}}","r":"%!☠(float64=1.2345678)"}

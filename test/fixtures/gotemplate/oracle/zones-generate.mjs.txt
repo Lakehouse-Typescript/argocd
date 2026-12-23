@@ -1,0 +1,30 @@
+// Turns zones.jsonl into src/gotemplate/zones.ts.
+import fs from 'node:fs';
+const rows = fs.readFileSync(process.argv[2], 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+const groups = new Map();
+for (const [name, spans] of rows) {
+  const last = new Map();
+  const parts = [];
+  for (const s of spans) {
+    const label = s.n + (s.d ? '*' : '');
+    if (last.get(s.o) === label) continue;
+    const changed = last.has(s.o);
+    last.set(s.o, label);
+    parts.push(`${label}=${s.o / 60}${changed ? `@${s.f}` : ''}`);
+  }
+  const key = parts.join(',');
+  groups.set(key, [...(groups.get(key) ?? []), name]);
+}
+const lines = [...groups].map(([key, names]) => `  '${key} ${names.join(' ')}',`);
+console.log(`/**
+ * The time zone names Go knows and the abbreviations each zone has used since 1970, from the tzdata that ships
+ * with Go 1.27.5 (generated; test/fixtures/gotemplate/README.md tells how). \`Intl\` knows the offsets but not
+ * the abbreviations.
+ *
+ * An entry is \`abbreviation=minutes east of UTC\`, with \`*\` after the abbreviation of daylight saving time, and
+ * with \`@since\` (Unix time) when it replaces an earlier entry for the same offset. The names of the zones that the
+ * entries apply to follow.
+ */
+export const ZONES: readonly string[] = [
+${lines.join('\n')}
+];`);

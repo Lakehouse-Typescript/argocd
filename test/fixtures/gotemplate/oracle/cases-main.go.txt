@@ -1,0 +1,264 @@
+// Command cases runs every template case of the given fixture files through Go and writes the results back.
+//
+// Each file holds one JSON object per line. The first line may be {"data": ...}, the data of all cases that have
+// none of their own. A case has these fields; all but "t" are optional:
+//
+//	t  template text
+//	d  data; {"$int": 1}, {"$strings": [...]}, {"$labels": {...}}, {"$time": "..."} make other Go types
+//	n  template name (default "t")
+//	f  function library: "sprig" (default), "appset", "notify" (sprig, with the helpers in the data) or "none"
+//	o  options, for example ["missingkey=error"]
+//	x  delimiters, for example ["<<", ">>"]
+//	z  TZ of the process (default "UTC")
+//	r  the output, or {"base64": "..."} when it is not valid UTF-8
+//	e  the error
+//
+// The time zone is fixed when a Go process starts, so the program runs itself once for each zone.
+package main
+
+import (
+	"bufio"
+	"bytes"
+	"encoding/base64"
+	"encoding/json"
+	"fmt"
+	"maps"
+	"os"
+	"os/exec"
+	"slices"
+	"strings"
+	"text/template"
+	"time"
+	"unicode/utf8"
+
+	"github.com/Masterminds/sprig/v3"
+	"github.com/gosimple/slug"
+)
+
+type testCase struct {
+	Data       json.RawMessage `json:"data,omitempty"`
+	Template   *string         `json:"t,omitempty"`
+	Own        json.RawMessage `json:"d,omitempty"`
+	Name       string          `json:"n,omitempty"`
+	Functions  string          `json:"f,omitempty"`
+	Options    []string        `json:"o,omitempty"`
+	Delimiters []string        `json:"x,omitempty"`
+	Zone       string          `json:"z,omitempty"`
+	Result     any             `json:"r,omitempty"`
+	Error      *string         `json:"e,omitempty"`
+}
+
+// slugifyName is SlugifyName of applicationset/utils/utils.go without its log messages.
+func slugifyName(args ...any) string {
+	maxSize := 50
+	EnableSmartTruncate := true
+	name := ""
+	for idx, arg := range args {
+		switch idx {
+		case len(args) - 1:
+			name = arg.(string)
+		case 0:
+			maxSize = arg.(int)
+		case 1:
+			EnableSmartTruncate = arg.(bool)
+		}
+	}
+	sanitizedName := SanitizeName(name)
+	slug.EnableSmartTruncate = EnableSmartTruncate
+	slug.MaxLength = maxSize
+	return slug.Make(sanitizedName)
+}
+
+func functions(kind string) template.FuncMap {
+	funcs := sprig.TxtFuncMap()
+	delete(funcs, "env")
+	delete(funcs, "expandenv")
+	delete(funcs, "getHostByName")
+	switch kind {
+	case "none":
+		return template.FuncMap{}
+	case "appset":
+		funcs["normalize"] = SanitizeName
+		funcs["slugify"] = slugifyName
+		funcs["toYaml"] = toYAML
+		funcs["fromYaml"] = fromYAML
+		funcs["fromYamlArray"] = fromYAMLArray
+	}
+	return funcs
+}
+
+func convert(value any) any {
+	switch v := value.(type) {
+	case []any:
+		for i := range v {
+			v[i] = convert(v[i])
+		}
+	case map[string]any:
+		if len(v) == 1 {
+			for key, inner := range v {
+				switch key {
+				case "$int":
+					return int(inner.(float64))
+				case "$int64":
+					return int64(inner.(float64))
+				case "$strings":
+					out := []string{}
+					for _, item := range inner.([]any) {
+						out = append(out, item.(string))
+					}
+					return out
+				case "$labels":
+					out := map[string]string{}
+					for k, item := range inner.(map[string]any) {
+						out[k] = item.(string)
+					}
+					return out
+				case "$time":
+					t, err := time.Parse(time.RFC3339Nano, inner.(string))
+					if err != nil {
+						panic(err)
+					}
+					return t
+				}
+			}
+		}
+		for key := range v {
+			v[key] = convert(v[key])
+		}
+	}
+	return value
+}
+
+func run(c *testCase, shared json.RawMessage) (out string, err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("%v", r)
+		}
+	}()
+	raw := c.Own
+	if raw == nil {
+		raw = shared
+	}
+	var data any
+	if raw != nil {
+		if err := json.Unmarshal(raw, &data); err != nil {
+			panic(err)
+		}
+	}
+	name := c.Name
+	if name == "" {
+		name = "t"
+	}
+	t := template.New(name).Funcs(functions(c.Functions)).Option(c.Options...)
+	if len(c.Delimiters) == 2 {
+		t = t.Delims(c.Delimiters[0], c.Delimiters[1])
+	}
+	if c.Functions == "appset" {
+		t = withTplFunc(t)
+	}
+	t, err = t.Parse(*c.Template)
+	if err != nil {
+		return "", err
+	}
+	var buf bytes.Buffer
+	data = convert(data)
+	if c.Functions == "notify" {
+		data = addHelpers(data)
+	}
+	if err := t.Execute(&buf, data); err != nil {
+		return "", err
+	}
+	return buf.String(), nil
+}
+
+func encode(text string) any {
+	if utf8.ValidString(text) {
+		return text
+	}
+	return map[string]string{"base64": base64.StdEncoding.EncodeToString([]byte(text))}
+}
+
+func read(file string) []*testCase {
+	content, err := os.ReadFile(file)
+	if err != nil {
+		panic(err)
+	}
+	var cases []*testCase
+	scanner := bufio.NewScanner(bytes.NewReader(content))
+	scanner.Buffer(nil, 1<<26)
+	for scanner.Scan() {
+		if strings.TrimSpace(scanner.Text()) == "" {
+			continue
+		}
+		c := &testCase{}
+		if err := json.Unmarshal(scanner.Bytes(), c); err != nil {
+			panic(fmt.Sprintf("%s: %s: %s", file, err, scanner.Text()))
+		}
+		cases = append(cases, c)
+	}
+	return cases
+}
+
+func write(file string, cases []*testCase) {
+	var buf bytes.Buffer
+	encoder := json.NewEncoder(&buf)
+	encoder.SetEscapeHTML(false)
+	for _, c := range cases {
+		if err := encoder.Encode(c); err != nil {
+			panic(err)
+		}
+	}
+	if err := os.WriteFile(file, buf.Bytes(), 0o644); err != nil {
+		panic(err)
+	}
+}
+
+// runZone fills in the cases of one zone; it is the whole work of a child process.
+func runZone(cases []*testCase, zone string) {
+	var shared json.RawMessage
+	for _, c := range cases {
+		if c.Template == nil {
+			shared = c.Data
+			continue
+		}
+		if c.Zone != zone {
+			continue
+		}
+		c.Result, c.Error = nil, nil
+		out, err := run(c, shared)
+		if err != nil {
+			message := err.Error()
+			c.Error = &message
+		} else {
+			c.Result = encode(out)
+		}
+	}
+}
+
+func main() {
+	zone, isChild := os.LookupEnv("ORACLE_ZONE")
+	for _, file := range os.Args[1:] {
+		cases := read(file)
+		if isChild {
+			runZone(cases, zone)
+			write(file, cases)
+			continue
+		}
+		zones := map[string]bool{"": true}
+		for _, c := range cases {
+			zones[c.Zone] = true
+		}
+		for _, zone := range slices.Sorted(maps.Keys(zones)) {
+			tz := zone
+			if tz == "" {
+				tz = "UTC"
+			}
+			command := exec.Command(os.Args[0], file)
+			command.Env = append(os.Environ(), "ORACLE_ZONE="+zone, "TZ="+tz)
+			command.Stderr = os.Stderr
+			if err := command.Run(); err != nil {
+				panic(err)
+			}
+		}
+	}
+}

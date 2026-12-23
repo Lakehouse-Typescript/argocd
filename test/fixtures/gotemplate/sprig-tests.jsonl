@@ -1,0 +1,374 @@
+{"data":{"V":"a","top":{"foo":"bar"},"text":"text","Foo":"foo","count":{"$int":2},"list":["a","b"]}}
+{"t":"{{\"abc\" | sha512sum}}","r":"ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f"}
+{"t":"{{\"abc\" | sha256sum}}","r":"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"}
+{"t":"{{\"abc\" | sha1sum}}","r":"a9993e364706816aba3e25717850c26c9cd0d89d"}
+{"t":"{{\"abc\" | adler32sum}}","r":"38600999"}
+{"t":"{{htpasswd .Username .Password}}","e":"template: t:1:11: executing \"t\" at <.Username>: invalid value; expected string"}
+{"t":"{{derivePassword 1 \"long\" \"password\" \"user\" \"example.com\"}}","r":"ZedaFaxcZaso9*"}
+{"t":"{{derivePassword 2 \"long\" \"password\" \"user\" \"example.com\"}}","r":"Fovi2@JifpTupx"}
+{"t":"{{derivePassword 1 \"maximum\" \"password\" \"user\" \"example.com\"}}","r":"pf4zS1LjCg&LjhsZ7T2~"}
+{"t":"{{derivePassword 1 \"medium\" \"password\" \"user\" \"example.com\"}}","r":"ZedJuz8$"}
+{"t":"{{derivePassword 1 \"basic\" \"password\" \"user\" \"example.com\"}}","r":"pIS54PLs"}
+{"t":"{{derivePassword 1 \"short\" \"password\" \"user\" \"example.com\"}}","r":"Zed5"}
+{"t":"{{derivePassword 1 \"pin\" \"password\" \"user\" \"example.com\"}}","r":"6685"}
+{"t":"{{genPrivateKey \"bad\"}}","r":"Unknown type bad"}
+{"t":"{{- $ca := buildCustomCert \"%s\" \"%s\"}}\n{{- $ca.Cert }}","e":"template: t:1:11: executing \"t\" at <buildCustomCert \"%s\" \"%s\">: error calling buildCustomCert: unable to decode base64 certificate"}
+{"t":"{{- $ca := %s \"%s\" 365 }}\n{{ $ca.Cert }}\n","e":"template: t:1: unexpected \"%\" in command"}
+{"t":"{{- $cert := %s \"%s\" (list \"%s\" \"%s\") (list \"%s\" \"%s\") 365 }}\n{{ $cert.Cert }}","e":"template: t:1: unexpected \"%\" in command"}
+{"t":"{{- $ca := %s \"foo\" 365 }}\n{{- $cert := %s \"%s\" (list \"%s\" \"%s\") (list \"%s\" \"%s\") 365 $ca }}\n{{ $cert.Cert }}\n","e":"template: t:1: unexpected \"%\" in command"}
+{"t":"{{\"plaintext\" | encryptAES \"secretkey\" | decryptAES \"secretkey\"}}","r":"plaintext"}
+{"t":"{{ htmlDate 0}}","r":"1970-01-01"}
+{"t":"{{toDate \"2006-01-02\" \"2017-12-31\" | date \"02/01/2006\"}}","r":"31/12/2017"}
+{"t":"{{ duration .Secs }}","r":"0s"}
+{"t":"{{\"\" | default \"foo\"}}","r":"foo"}
+{"t":"{{default \"foo\" 234}}","r":"234"}
+{"t":"{{default \"foo\" 2.34}}","r":"2.34"}
+{"t":"{{ .Nothing | default \"123\" }}","r":"123"}
+{"t":"{{ default \"123\" }}","r":"123"}
+{"t":"{{if empty 1}}1{{else}}0{{end}}","r":"0"}
+{"t":"{{if empty 0}}1{{else}}0{{end}}","r":"1"}
+{"t":"{{if empty \"\"}}1{{else}}0{{end}}","r":"1"}
+{"t":"{{if empty 0.0}}1{{else}}0{{end}}","r":"1"}
+{"t":"{{if empty false}}1{{else}}0{{end}}","r":"1"}
+{"t":"{{if empty .top.NoSuchThing}}1{{else}}0{{end}}","r":"1"}
+{"t":"{{if empty .bottom.NoSuchThing}}1{{else}}0{{end}}","r":"1"}
+{"t":"{{ coalesce 1 }}","r":"1"}
+{"t":"{{ coalesce \"\" 0 nil 2 }}","r":"2"}
+{"t":"{{ $two := 2 }}{{ coalesce \"\" 0 nil $two }}","r":"2"}
+{"t":"{{ $two := 2 }}{{ coalesce \"\" $two 0 0 0 }}","r":"2"}
+{"t":"{{ $two := 2 }}{{ coalesce \"\" $two 3 4 5 }}","r":"2"}
+{"t":"{{ coalesce }}","r":"<no value>"}
+{"t":"{{ coalesce .top.NoSuchThing .bottom .bottom.dollar \"airplane\"}}","r":"airplane"}
+{"t":"{{ all 1 }}","r":"true"}
+{"t":"{{ all \"\" 0 nil 2 }}","r":"false"}
+{"t":"{{ $two := 2 }}{{ all \"\" 0 nil $two }}","r":"false"}
+{"t":"{{ $two := 2 }}{{ all \"\" $two 0 0 0 }}","r":"false"}
+{"t":"{{ $two := 2 }}{{ all \"\" $two 3 4 5 }}","r":"false"}
+{"t":"{{ all }}","r":"true"}
+{"t":"{{ all .top.NoSuchThing .bottom .bottom.dollar \"airplane\"}}","r":"false"}
+{"t":"{{ any 1 }}","r":"true"}
+{"t":"{{ any \"\" 0 nil 2 }}","r":"true"}
+{"t":"{{ $two := 2 }}{{ any \"\" 0 nil $two }}","r":"true"}
+{"t":"{{ $two := 2 }}{{ any \"\" $two 3 4 5 }}","r":"true"}
+{"t":"{{ $zero := 0 }}{{ any \"\" $zero 0 0 0 }}","r":"false"}
+{"t":"{{ any }}","r":"false"}
+{"t":"{{ any .top.NoSuchThing .bottom .bottom.dollar \"airplane\"}}","r":"true"}
+{"t":"{{.Input | fromJson}}","e":"template: t:1:11: executing \"t\" at <fromJson>: invalid value; expected string"}
+{"t":"{{(.Input | fromJson).foo}}","e":"template: t:1:12: executing \"t\" at <fromJson>: invalid value; expected string"}
+{"t":"{{.Top | toJson}}","r":"null"}
+{"t":"{{.Top | toPrettyJson}}","r":"null"}
+{"t":"{{.Top | toRawJson}}","r":"null"}
+{"t":"{{true | ternary \"foo\" \"bar\"}}","r":"foo"}
+{"t":"{{ternary \"foo\" \"bar\" true}}","r":"foo"}
+{"t":"{{false | ternary \"foo\" \"bar\"}}","r":"bar"}
+{"t":"{{ternary \"foo\" \"bar\" false}}","r":"bar"}
+{"t":"{{$d := dict 1 2 \"three\" \"four\" 5}}{{range $k, $v := $d}}{{$k}}{{$v}}{{end}}","r":"125threefour"}
+{"t":"{{$t := dict \"I\" \"shot\" \"the\" \"albatross\"}}{{$t.the}} {{$t.I}}","r":"albatross shot"}
+{"t":"{{- $d := dict \"one\" 1 \"two\" 222222 -}}\n\t{{- $_ := unset $d \"two\" -}}\n\t{{- range $k, $v := $d}}{{$k}}{{$v}}{{- end -}}\n\t","r":"one1"}
+{"t":"{{- $d := dict \"one\" 1 \"two\" 222222 -}}\n\t{{- if hasKey $d \"one\" -}}1{{- end -}}\n\t","r":"1"}
+{"t":"\n\t{{- $d := dict \"one\" 1 \"two\" 222222 -}}\n\t{{- $d2 := dict \"one\" 1 \"two\" 33333 -}}\n\t{{- $d3 := dict \"one\" 1 -}}\n\t{{- $d4 := dict \"one\" 1 \"two\" 4444 -}}\n\t{{- pluck \"two\" $d $d2 $d3 $d4 -}}\n\t","r":"[222222 33333 4444]"}
+{"t":"{{ dict \"foo\" 1 \"bar\" 2 | keys | sortAlpha }}","r":"[bar foo]"}
+{"t":"{{ dict | keys }}","r":"[]"}
+{"t":"{{ keys (dict \"foo\" 1) (dict \"bar\" 2) (dict \"bar\" 3) | uniq | sortAlpha }}","r":"[bar foo]"}
+{"t":"{{- $d := dict \"one\" 1 \"two\" 222222 }}{{ pick $d \"two\" | len -}}","r":"1"}
+{"t":"{{- $d := dict \"one\" 1 \"two\" 222222 }}{{ pick $d \"two\" -}}","r":"map[two:222222]"}
+{"t":"{{- $d := dict \"one\" 1 \"two\" 222222 }}{{ pick $d \"one\" \"two\" | len -}}","r":"2"}
+{"t":"{{- $d := dict \"one\" 1 \"two\" 222222 }}{{ pick $d \"one\" \"two\" \"three\" | len -}}","r":"2"}
+{"t":"{{- $d := dict }}{{ pick $d \"two\" | len -}}","r":"0"}
+{"t":"{{- $d := dict \"one\" 1 \"two\" 222222 }}{{ omit $d \"one\" | len -}}","r":"1"}
+{"t":"{{- $d := dict \"one\" 1 \"two\" 222222 }}{{ omit $d \"one\" -}}","r":"map[two:222222]"}
+{"t":"{{- $d := dict \"one\" 1 \"two\" 222222 }}{{ omit $d \"one\" \"two\" | len -}}","r":"0"}
+{"t":"{{- $d := dict \"one\" 1 \"two\" 222222 }}{{ omit $d \"two\" \"three\" | len -}}","r":"1"}
+{"t":"{{- $d := dict }}{{ omit $d \"two\" | len -}}","r":"0"}
+{"t":"{{- $d := dict \"one\" 1 }}{{ get $d \"one\" -}}","r":"1"}
+{"t":"{{- $d := dict \"one\" 1 \"two\" \"2\" }}{{ get $d \"two\" -}}","r":"2"}
+{"t":"{{- $d := dict }}{{ get $d \"two\" -}}","r":""}
+{"t":"{{- $d := dict \"one\" 1 \"two\" 222222 -}}\n\t{{- $_ := set $d \"two\" 2 -}}\n\t{{- $_ := set $d \"three\" 3 -}}\n\t{{- if hasKey $d \"one\" -}}{{$d.one}}{{- end -}}\n\t{{- if hasKey $d \"two\" -}}{{$d.two}}{{- end -}}\n\t{{- if hasKey $d \"three\" -}}{{$d.three}}{{- end -}}\n\t","r":"123"}
+{"t":"{{merge .dst .src1 .src2}}","r":"map[]"}
+{"t":"{{mergeOverwrite .dst .src1 .src2}}","r":"map[]"}
+{"t":"{{- $d := dict \"a\" 1 \"b\" 2 }}{{ values $d | sortAlpha | join \",\" }}","r":"1,2"}
+{"t":"{{- $d := dict \"a\" \"first\" \"b\" 2 }}{{ values $d | sortAlpha | join \",\" }}","r":"2,first"}
+{"t":"{{- $d := dict \"a\" 1 \"b\" 2 | deepCopy }}{{ values $d | sortAlpha | join \",\" }}","r":"1,2"}
+{"t":"{{- $d := dict \"a\" 1 \"b\" 2 | deepCopy }}{{ keys $d | sortAlpha | join \",\" }}","r":"a,b"}
+{"t":"{{- $one := dict \"foo\" (dict \"bar\" \"baz\") \"qux\" true -}}{{ deepCopy $one }}","r":"map[foo:map[bar:baz] qux:true]"}
+{"t":"{{- $d := dict \"a\" 1 \"b\" 2 | mustDeepCopy }}{{ values $d | sortAlpha | join \",\" }}","r":"1,2"}
+{"t":"{{- $d := dict \"a\" 1 \"b\" 2 | mustDeepCopy }}{{ keys $d | sortAlpha | join \",\" }}","r":"a,b"}
+{"t":"{{- $one := dict \"foo\" (dict \"bar\" \"baz\") \"qux\" true -}}{{ mustDeepCopy $one }}","r":"map[foo:map[bar:baz] qux:true]"}
+{"t":"{{- $d := dict \"a\" (dict \"b\" (dict \"c\" 1)) }}{{ dig \"a\" \"b\" \"c\" \"\" $d }}","r":"1"}
+{"t":"{{- $d := dict \"a\" (dict \"b\" (dict \"c\" 1)) }}{{ dig \"a\" \"b\" \"z\" \"2\" $d }}","r":"2"}
+{"t":"{{ dict \"a\" 1 | dig \"a\" \"\" }}","r":"1"}
+{"t":"{{ dict \"a\" 1 | dig \"z\" \"2\" }}","r":"2"}
+{"t":"Hello {{.Name | trim | lower}}","e":"template: t:1:16: executing \"t\" at <trim>: invalid value; expected string"}
+{"t":"{{fail \"%s\"}}","e":"template: t:1:2: executing \"t\" at <fail \"%s\">: error calling fail: %s"}
+{"t":"{{ osBase \"foo/bar\" }}","r":"bar"}
+{"t":"{{ osDir \"foo/bar/baz\" }}","r":"foo/bar"}
+{"t":"{{ osIsAbs \"/foo\" }}","r":"true"}
+{"t":"{{ osIsAbs \"foo\" }}","r":"false"}
+{"t":"{{ osClean \"/foo/../foo/../bar\" }}","r":"/bar"}
+{"t":"{{ osExt \"/foo/bar/baz.txt\" }}","r":".txt"}
+{"t":"{{env \"FOO\"}}","e":"template: t:1: function \"env\" not defined"}
+{"t":"{{expandenv \"Hello $FOO\"}}","e":"template: t:1: function \"expandenv\" not defined"}
+{"t":"{{ base \"foo/bar\" }}","r":"bar"}
+{"t":"{{ dir \"foo/bar/baz\" }}","r":"foo/bar"}
+{"t":"{{ isAbs \"/foo\" }}","r":"true"}
+{"t":"{{ isAbs \"foo\" }}","r":"false"}
+{"t":"{{ clean \"/foo/../foo/../bar\" }}","r":"/bar"}
+{"t":"{{ ext \"/foo/bar/baz.txt\" }}","r":".txt"}
+{"t":"{{ snakecase \"FirstName\" }}","r":"first_name"}
+{"t":"{{ snakecase \"HTTPServer\" }}","r":"http_server"}
+{"t":"{{ snakecase \"NoHTTPS\" }}","r":"no_https"}
+{"t":"{{ snakecase \"GO_PATH\" }}","r":"go_path"}
+{"t":"{{ snakecase \"GO PATH\" }}","r":"go_path"}
+{"t":"{{ snakecase \"GO-PATH\" }}","r":"go_path"}
+{"t":"{{ camelcase \"http_server\" }}","r":"HttpServer"}
+{"t":"{{ camelcase \"_camel_case\" }}","r":"_CamelCase"}
+{"t":"{{ camelcase \"no_https\" }}","r":"NoHttps"}
+{"t":"{{ camelcase \"_complex__case_\" }}","r":"_Complex_Case_"}
+{"t":"{{ camelcase \"all\" }}","r":"All"}
+{"t":"{{ kebabcase \"FirstName\" }}","r":"first-name"}
+{"t":"{{ kebabcase \"HTTPServer\" }}","r":"http-server"}
+{"t":"{{ kebabcase \"NoHTTPS\" }}","r":"no-https"}
+{"t":"{{ kebabcase \"GO_PATH\" }}","r":"go-path"}
+{"t":"{{ kebabcase \"GO PATH\" }}","r":"go-path"}
+{"t":"{{ kebabcase \"GO-PATH\" }}","r":"go-path"}
+{"t":"{{ regexQuoteMeta \"1.2.3\" }}","r":"1\\.2\\.3"}
+{"t":"{{ regexQuoteMeta \"pretzel\" }}","r":"pretzel"}
+{"t":"{{ osBase \"C:\\\\foo\\\\bar\" }}","r":"C:\\foo\\bar"}
+{"t":"{{ osDir \"C:\\\\foo\\\\bar\\\\baz\" }}","r":"."}
+{"t":"{{ osIsAbs \"C:\\\\foo\" }}","r":"false"}
+{"t":"{{ osClean \"C:\\\\foo\\\\..\\\\foo\\\\..\\\\bar\" }}","r":"C:\\foo\\..\\foo\\..\\bar"}
+{"t":"{{ osExt \"C:\\\\foo\\\\bar\\\\baz.txt\" }}","r":".txt"}
+{"t":"{{- $target := dict -}}\n\t\t\t{{- $one := dict \"foo\" (dict \"bar\" \"baz\") \"qux\" true -}}\n\t\t\t{{- $two := dict \"foo\" (dict \"bar\" \"baz2\") \"qux\" false -}}\n\t\t\t{{- mergeOverwrite $target $one | toString | trunc 0 }}{{ $__ := mergeOverwrite $target $two }}{{ $one }}","r":"map[foo:map[bar:baz2] qux:true]"}
+{"t":"{{- $target := dict -}}\n\t\t\t{{- $one := dict \"foo\" (dict \"bar\" \"baz\") \"qux\" true -}}\n\t\t\t{{- $two := dict \"foo\" (dict \"bar\" \"baz2\") \"qux\" false -}}\n\t\t\t{{- deepCopy $one | mergeOverwrite $target | toString | trunc 0 }}{{ $__ := mergeOverwrite $target $two }}{{ $one }}","r":"map[foo:map[bar:baz] qux:true]"}
+{"t":"{{$t := tuple 1 \"a\" \"foo\"}}{{index $t 2}}{{index $t 0 }}{{index $t 1}}","r":"foo1a"}
+{"t":"{{$t := list 1 \"a\" \"foo\"}}{{index $t 2}}{{index $t 0 }}{{index $t 1}}","r":"foo1a"}
+{"t":"{{ $t := tuple 1 2 3  }}{{ append $t 4 | len }}","r":"4"}
+{"t":"{{ $t := tuple 1 2 3 4  }}{{ append $t 5 | join \"-\" }}","r":"1-2-3-4-5"}
+{"t":"{{ $t := regexSplit \"/\" \"foo/bar/baz\" -1 }}{{ append $t \"qux\" | join \"-\" }}","r":"foo-bar-baz-qux"}
+{"t":"{{ $t := tuple 1 2 3  }}{{ mustAppend $t 4 | len }}","r":"4"}
+{"t":"{{ $t := tuple 1 2 3 4  }}{{ mustAppend $t 5 | join \"-\" }}","r":"1-2-3-4-5"}
+{"t":"{{ $t := regexSplit \"/\" \"foo/bar/baz\" -1 }}{{ mustPush $t \"qux\" | join \"-\" }}","r":"foo-bar-baz-qux"}
+{"t":"{{ tuple 1 2 3 4 5 6 7 | chunk 3 | len }}","r":"3"}
+{"t":"{{ tuple | chunk 3 | len }}","r":"0"}
+{"t":"{{ range ( tuple 1 2 3 4 5 6 7 8 9 | chunk 3 ) }}{{. | join \"-\"}}|{{end}}","r":"1-2-3|4-5-6|7-8-9|"}
+{"t":"{{ range ( tuple 1 2 3 4 5 6 7 8 | chunk 3 ) }}{{. | join \"-\"}}|{{end}}","r":"1-2-3|4-5-6|7-8|"}
+{"t":"{{ range ( tuple 1 2 | chunk 3 ) }}{{. | join \"-\"}}|{{end}}","r":"1-2|"}
+{"t":"{{ tuple 1 2 3 4 5 6 7 | mustChunk 3 | len }}","r":"3"}
+{"t":"{{ tuple | mustChunk 3 | len }}","r":"0"}
+{"t":"{{ range ( tuple 1 2 3 4 5 6 7 8 9 | mustChunk 3 ) }}{{. | join \"-\"}}|{{end}}","r":"1-2-3|4-5-6|7-8-9|"}
+{"t":"{{ range ( tuple 1 2 3 4 5 6 7 8 | mustChunk 3 ) }}{{. | join \"-\"}}|{{end}}","r":"1-2-3|4-5-6|7-8|"}
+{"t":"{{ range ( tuple 1 2 | mustChunk 3 ) }}{{. | join \"-\"}}|{{end}}","r":"1-2|"}
+{"t":"{{ $t := tuple 1 2 3  }}{{ prepend $t 0 | len }}","r":"4"}
+{"t":"{{ $t := tuple 1 2 3 4  }}{{ prepend $t 0 | join \"-\" }}","r":"0-1-2-3-4"}
+{"t":"{{ $t := regexSplit \"/\" \"foo/bar/baz\" -1 }}{{ prepend $t \"qux\" | join \"-\" }}","r":"qux-foo-bar-baz"}
+{"t":"{{ $t := tuple 1 2 3  }}{{ mustPrepend $t 0 | len }}","r":"4"}
+{"t":"{{ $t := tuple 1 2 3 4  }}{{ mustPrepend $t 0 | join \"-\" }}","r":"0-1-2-3-4"}
+{"t":"{{ $t := regexSplit \"/\" \"foo/bar/baz\" -1 }}{{ mustPrepend $t \"qux\" | join \"-\" }}","r":"qux-foo-bar-baz"}
+{"t":"{{ list 1 2 3 | first }}","r":"1"}
+{"t":"{{ list | first }}","r":"<no value>"}
+{"t":"{{ regexSplit \"/src/\" \"foo/src/bar\" -1 | first }}","r":"foo"}
+{"t":"{{ list 1 2 3 | mustFirst }}","r":"1"}
+{"t":"{{ list | mustFirst }}","r":"<no value>"}
+{"t":"{{ regexSplit \"/src/\" \"foo/src/bar\" -1 | mustFirst }}","r":"foo"}
+{"t":"{{ list 1 2 3 | last }}","r":"3"}
+{"t":"{{ list | last }}","r":"<no value>"}
+{"t":"{{ regexSplit \"/src/\" \"foo/src/bar\" -1 | last }}","r":"bar"}
+{"t":"{{ list 1 2 3 | mustLast }}","r":"3"}
+{"t":"{{ list | mustLast }}","r":"<no value>"}
+{"t":"{{ regexSplit \"/src/\" \"foo/src/bar\" -1 | mustLast }}","r":"bar"}
+{"t":"{{ list 1 2 3 | initial | len }}","r":"2"}
+{"t":"{{ list 1 2 3 | initial | last }}","r":"2"}
+{"t":"{{ list 1 2 3 | initial | first }}","r":"1"}
+{"t":"{{ list | initial }}","r":"[]"}
+{"t":"{{ regexSplit \"/\" \"foo/bar/baz\" -1 | initial }}","r":"[foo bar]"}
+{"t":"{{ list 1 2 3 | mustInitial | len }}","r":"2"}
+{"t":"{{ list 1 2 3 | mustInitial | last }}","r":"2"}
+{"t":"{{ list 1 2 3 | mustInitial | first }}","r":"1"}
+{"t":"{{ list | mustInitial }}","r":"[]"}
+{"t":"{{ regexSplit \"/\" \"foo/bar/baz\" -1 | mustInitial }}","r":"[foo bar]"}
+{"t":"{{ list 1 2 3 | rest | len }}","r":"2"}
+{"t":"{{ list 1 2 3 | rest | last }}","r":"3"}
+{"t":"{{ list 1 2 3 | rest | first }}","r":"2"}
+{"t":"{{ list | rest }}","r":"[]"}
+{"t":"{{ regexSplit \"/\" \"foo/bar/baz\" -1 | rest }}","r":"[bar baz]"}
+{"t":"{{ list 1 2 3 | mustRest | len }}","r":"2"}
+{"t":"{{ list 1 2 3 | mustRest | last }}","r":"3"}
+{"t":"{{ list 1 2 3 | mustRest | first }}","r":"2"}
+{"t":"{{ list | mustRest }}","r":"[]"}
+{"t":"{{ regexSplit \"/\" \"foo/bar/baz\" -1 | mustRest }}","r":"[bar baz]"}
+{"t":"{{ list 1 2 3 | reverse | first }}","r":"3"}
+{"t":"{{ list 1 2 3 | reverse | rest | first }}","r":"2"}
+{"t":"{{ list 1 2 3 | reverse | last }}","r":"1"}
+{"t":"{{ list 1 2 3 4 | reverse }}","r":"[4 3 2 1]"}
+{"t":"{{ list 1 | reverse }}","r":"[1]"}
+{"t":"{{ list | reverse }}","r":"[]"}
+{"t":"{{ regexSplit \"/\" \"foo/bar/baz\" -1 | reverse }}","r":"[baz bar foo]"}
+{"t":"{{ list 1 2 3 | mustReverse | first }}","r":"3"}
+{"t":"{{ list 1 2 3 | mustReverse | rest | first }}","r":"2"}
+{"t":"{{ list 1 2 3 | mustReverse | last }}","r":"1"}
+{"t":"{{ list 1 2 3 4 | mustReverse }}","r":"[4 3 2 1]"}
+{"t":"{{ list 1 | mustReverse }}","r":"[1]"}
+{"t":"{{ list | mustReverse }}","r":"[]"}
+{"t":"{{ regexSplit \"/\" \"foo/bar/baz\" -1 | mustReverse }}","r":"[baz bar foo]"}
+{"t":"{{ list 1 0 \"\" \"hello\" | compact }}","r":"[1 hello]"}
+{"t":"{{ list \"\" \"\" | compact }}","r":"[]"}
+{"t":"{{ list | compact }}","r":"[]"}
+{"t":"{{ regexSplit \"/\" \"foo//bar\" -1 | compact }}","r":"[foo bar]"}
+{"t":"{{ list 1 0 \"\" \"hello\" | mustCompact }}","r":"[1 hello]"}
+{"t":"{{ list \"\" \"\" | mustCompact }}","r":"[]"}
+{"t":"{{ list | mustCompact }}","r":"[]"}
+{"t":"{{ regexSplit \"/\" \"foo//bar\" -1 | mustCompact }}","r":"[foo bar]"}
+{"t":"{{ list 1 2 3 4 | uniq }}","r":"[1 2 3 4]"}
+{"t":"{{ list \"a\" \"b\" \"c\" \"d\" | uniq }}","r":"[a b c d]"}
+{"t":"{{ list 1 1 1 1 2 2 2 2 | uniq }}","r":"[1 2]"}
+{"t":"{{ list \"foo\" 1 1 1 1 \"foo\" \"foo\" | uniq }}","r":"[foo 1]"}
+{"t":"{{ list | uniq }}","r":"[]"}
+{"t":"{{ regexSplit \"/\" \"foo/foo/bar\" -1 | uniq }}","r":"[foo bar]"}
+{"t":"{{ list 1 2 3 4 | mustUniq }}","r":"[1 2 3 4]"}
+{"t":"{{ list \"a\" \"b\" \"c\" \"d\" | mustUniq }}","r":"[a b c d]"}
+{"t":"{{ list 1 1 1 1 2 2 2 2 | mustUniq }}","r":"[1 2]"}
+{"t":"{{ list \"foo\" 1 1 1 1 \"foo\" \"foo\" | mustUniq }}","r":"[foo 1]"}
+{"t":"{{ list | mustUniq }}","r":"[]"}
+{"t":"{{ regexSplit \"/\" \"foo/foo/bar\" -1 | mustUniq }}","r":"[foo bar]"}
+{"t":"{{ without (list 1 2 3 4) 1 }}","r":"[2 3 4]"}
+{"t":"{{ without (list \"a\" \"b\" \"c\" \"d\") \"a\" }}","r":"[b c d]"}
+{"t":"{{ without (list 1 1 1 1 2) 1 }}","r":"[2]"}
+{"t":"{{ without (list) 1 }}","r":"[]"}
+{"t":"{{ without (list 1 2 3) }}","r":"[1 2 3]"}
+{"t":"{{ without list }}","r":"[]"}
+{"t":"{{ without (regexSplit \"/\" \"foo/bar/baz\" -1 ) \"foo\" }}","r":"[bar baz]"}
+{"t":"{{ mustWithout (list 1 2 3 4) 1 }}","r":"[2 3 4]"}
+{"t":"{{ mustWithout (list \"a\" \"b\" \"c\" \"d\") \"a\" }}","r":"[b c d]"}
+{"t":"{{ mustWithout (list 1 1 1 1 2) 1 }}","r":"[2]"}
+{"t":"{{ mustWithout (list) 1 }}","r":"[]"}
+{"t":"{{ mustWithout (list 1 2 3) }}","r":"[1 2 3]"}
+{"t":"{{ mustWithout list }}","r":"[]"}
+{"t":"{{ mustWithout (regexSplit \"/\" \"foo/bar/baz\" -1 ) \"foo\" }}","r":"[bar baz]"}
+{"t":"{{ list 1 2 3 | has 1 }}","r":"true"}
+{"t":"{{ list 1 2 3 | has 4 }}","r":"false"}
+{"t":"{{ regexSplit \"/\" \"foo/bar/baz\" -1 | has \"bar\" }}","r":"true"}
+{"t":"{{ has \"bar\" nil }}","r":"false"}
+{"t":"{{ list 1 2 3 | mustHas 1 }}","r":"true"}
+{"t":"{{ list 1 2 3 | mustHas 4 }}","r":"false"}
+{"t":"{{ regexSplit \"/\" \"foo/bar/baz\" -1 | mustHas \"bar\" }}","r":"true"}
+{"t":"{{ mustHas \"bar\" nil }}","r":"false"}
+{"t":"{{ slice (list 1 2 3) }}","r":"[1 2 3]"}
+{"t":"{{ slice (list 1 2 3) 0 1 }}","r":"[1]"}
+{"t":"{{ slice (list 1 2 3) 1 3 }}","r":"[2 3]"}
+{"t":"{{ slice (list 1 2 3) 1 }}","r":"[2 3]"}
+{"t":"{{ slice (regexSplit \"/\" \"foo/bar/baz\" -1) 1 2 }}","r":"[bar]"}
+{"t":"{{ mustSlice (list 1 2 3) }}","r":"[1 2 3]"}
+{"t":"{{ mustSlice (list 1 2 3) 0 1 }}","r":"[1]"}
+{"t":"{{ mustSlice (list 1 2 3) 1 3 }}","r":"[2 3]"}
+{"t":"{{ mustSlice (list 1 2 3) 1 }}","r":"[2 3]"}
+{"t":"{{ mustSlice (regexSplit \"/\" \"foo/bar/baz\" -1) 1 2 }}","r":"[bar]"}
+{"t":"{{ concat (list 1 2 3) }}","r":"[1 2 3]"}
+{"t":"{{ concat (list 1 2 3) (list 4 5) }}","r":"[1 2 3 4 5]"}
+{"t":"{{ concat (list 1 2 3) (list 4 5) (list) }}","r":"[1 2 3 4 5]"}
+{"t":"{{ concat (list 1 2 3) (list 4 5) (list nil) }}","r":"[1 2 3 4 5 <nil>]"}
+{"t":"{{ concat (list 1 2 3) (list 4 5) (list ( list \"foo\" ) ) }}","r":"[1 2 3 4 5 [foo]]"}
+{"t":"{{\"www.google.com\" | getHostByName}}","e":"template: t:1: function \"getHostByName\" not defined"}
+{"t":"{{range $i, $e := until 5}}{{$i}}{{$e}}{{end}}","r":"0011223344"}
+{"t":"{{range $i, $e := until -5}}{{$i}}{{$e}} {{end}}","r":"00 1-1 2-2 3-3 4-4 "}
+{"t":"{{range $i, $e := untilStep 0 5 1}}{{$i}}{{$e}}{{end}}","r":"0011223344"}
+{"t":"{{range $i, $e := untilStep 3 6 1}}{{$i}}{{$e}}{{end}}","r":"031425"}
+{"t":"{{range $i, $e := untilStep 0 -10 -2}}{{$i}}{{$e}} {{end}}","r":"00 1-2 2-4 3-6 4-8 "}
+{"t":"{{range $i, $e := untilStep 3 0 1}}{{$i}}{{$e}}{{end}}","r":""}
+{"t":"{{range $i, $e := untilStep 3 99 0}}{{$i}}{{$e}}{{end}}","r":""}
+{"t":"{{range $i, $e := untilStep 3 99 -1}}{{$i}}{{$e}}{{end}}","r":""}
+{"t":"{{range $i, $e := untilStep 3 0 0}}{{$i}}{{$e}}{{end}}","r":""}
+{"t":"{{ biggest 1 2 3 345 5 6 7}}","r":"345"}
+{"t":"{{ max 345}}","r":"345"}
+{"t":"{{ maxf 1 2 3 345.7 5 6 7}}","r":"345.7"}
+{"t":"{{ max 345 }}","r":"345"}
+{"t":"{{ min 1 2 3 345 5 6 7}}","r":"1"}
+{"t":"{{ min 345}}","r":"345"}
+{"t":"{{ minf 1.4 2 3 345.6 5 6 7}}","r":"1.4"}
+{"t":"{{ minf 345 }}","r":"345"}
+{"t":"{{ 3 | add1 }}","r":"4"}
+{"t":"{{ 3.4 | add1f }}","r":"4.4"}
+{"t":"{{ 3 | add 1 2}}","r":"6"}
+{"t":"{{ 3 | addf 1.5 2.2}}","r":"6.7"}
+{"t":"{{ 4 | div 5 }}","r":"1"}
+{"t":"{{ 2 | divf 5 4 }}","r":"0.625"}
+{"t":"{{ 1 | mul \"2\" 3 \"4\"}}","r":"24"}
+{"t":"{{ 1.2 | mulf \"2.4\" 10 \"4\"}}","r":"115.2"}
+{"t":"{{ 3 | sub 14 }}","r":"11"}
+{"t":"{{ 3 | subf 4.5 1 }}","r":"0.5"}
+{"t":"{{ randInt %d %d }}","e":"template: t:1: unexpected \"%\" in operand"}
+{"t":"{{seq 0 1 3}}","r":"0 1 2 3"}
+{"t":"{{seq 0 3 10}}","r":"0 3 6 9"}
+{"t":"{{seq 3 3 2}}","r":""}
+{"t":"{{seq 3 -3 2}}","r":"3"}
+{"t":"{{seq}}","r":""}
+{"t":"{{seq 0 4}}","r":"0 1 2 3 4"}
+{"t":"{{seq 5}}","r":"1 2 3 4 5"}
+{"t":"{{seq -5}}","r":"1 0 -1 -2 -3 -4 -5"}
+{"t":"{{seq 0}}","r":"1 0"}
+{"t":"{{seq 0 1 2 3}}","r":""}
+{"t":"{{seq 0 -4}}","r":"0 -1 -2 -3 -4"}
+{"t":"{{typeOf .}}","r":"map[string]interface {}"}
+{"t":"{{kindOf .}}","r":"map"}
+{"t":"{{if typeIs \"*sprig.fixtureTO\" .}}t{{else}}f{{end}}","r":"f"}
+{"t":"{{if typeIsLike \"string\" .}}t{{else}}f{{end}}","r":"f"}
+{"t":"{{if kindIs \"ptr\" .}}t{{else}}f{{end}}","r":"f"}
+{"t":"{{ semverCompare \"1.2.3\" \"1.2.3\" }}","r":"true"}
+{"t":"{{ semverCompare \"^1.2.0\" \"1.2.3\" }}","r":"true"}
+{"t":"{{ semverCompare \"^1.2.0\" \"2.2.3\" }}","r":"false"}
+{"t":"{{ $s := semver \"1.2.3-beta.1+c0ff33\" }}{{ $s.Prerelease }}","r":"beta.1"}
+{"t":"{{ $s := semver \"1.2.3-beta.1+c0ff33\" }}{{ $s.Major}}","r":"1"}
+{"t":"{{ semver \"1.2.3\" | (semver \"1.2.3\").Compare }}","r":"0"}
+{"t":"{{ semver \"1.2.3\" | (semver \"1.3.3\").Compare }}","r":"1"}
+{"t":"{{ semver \"1.4.3\" | (semver \"1.2.3\").Compare }}","r":"-1"}
+{"t":"{{\"fooo\" | substr 0 3 }}","r":"foo"}
+{"t":"{{\"foo\" | substr 0 10 }}","r":"foo"}
+{"t":"{{ \"foooooo\" | trunc 3 }}","r":"foo"}
+{"t":"{{ \"baaaaaar\" | trunc -3 }}","r":"aar"}
+{"t":"{{ \"baaaaaar\" | trunc -999 }}","r":"baaaaaar"}
+{"t":"{{ \"baaaaaz\" | trunc 0 }}","r":""}
+{"t":"{{quote \"a\" \"b\" \"c\"}}","r":"\"a\" \"b\" \"c\""}
+{"t":"{{quote \"\\\"a\\\"\" \"b\" \"c\"}}","r":"\"\\\"a\\\"\" \"b\" \"c\""}
+{"t":"{{quote 1 2 3 }}","r":"\"1\" \"2\" \"3\""}
+{"t":"{{ .value | quote }}","r":""}
+{"t":"{{squote \"a\" \"b\" \"c\"}}","r":"'a' 'b' 'c'"}
+{"t":"{{squote 1 2 3 }}","r":"'1' '2' '3'"}
+{"t":"{{ .value | squote }}","r":""}
+{"t":"{{if contains \"cat\" \"fair catch\"}}1{{end}}","r":"1"}
+{"t":"{{if hasPrefix \"cat\" \"catch\"}}1{{end}}","r":"1"}
+{"t":"{{if hasSuffix \"cat\" \"ducat\"}}1{{end}}","r":"1"}
+{"t":"{{trim \"   5.00   \"}}","r":"5.00"}
+{"t":"{{trimAll \"$\" \"$5.00$\"}}","r":"5.00"}
+{"t":"{{trimPrefix \"$\" \"$5.00\"}}","r":"5.00"}
+{"t":"{{trimSuffix \"$\" \"5.00$\"}}","r":"5.00"}
+{"t":"{{$v := \"foo$bar$baz\" | split \"$\"}}{{$v._0}}","r":"foo"}
+{"t":"{{$v := \"foo$bar$baz\" | splitn \"$\" 2}}{{$v._0}}","r":"foo"}
+{"t":"{{ toString 1 | kindOf }}","r":"string"}
+{"t":"{{ $s := list 1 2 3 | toStrings }}{{ index $s 1 | kindOf }}","r":"string"}
+{"t":"{{ list 1 .value 2 | toStrings }}","r":"[1 2]"}
+{"t":"{{ tuple \"a\" \"b\" \"c\" | join \"-\" }}","r":"a-b-c"}
+{"t":"{{ tuple 1 2 3 | join \"-\" }}","r":"1-2-3"}
+{"t":"{{ join \"-\" .V }}","r":"a"}
+{"t":"{{ join \"-\" .value }}","r":""}
+{"t":"{{ list \"c\" \"a\" \"b\" | sortAlpha | join \"\" }}","r":"abc"}
+{"t":"{{ list 2 1 4 3 | sortAlpha | join \"\" }}","r":"1234"}
+{"t":"{{b64enc \"coffee\"}}","r":"Y29mZmVl"}
+{"t":"{{b64dec %q}}","e":"template: t:1: unexpected \"%\" in operand"}
+{"t":"{{b32enc \"coffee\"}}","r":"MNXWMZTFMU======"}
+{"t":"{{b32dec %q}}","e":"template: t:1: unexpected \"%\" in operand"}
+{"t":"{{abbrev 5 \"hello world\"}}","r":"he..."}
+{"t":"{{abbrevboth 5 10 \"1234 5678 9123\"}}","r":"...5678..."}
+{"t":"{{nospace \"h e l l o \"}}","r":"hello"}
+{"t":"{{untitle \"First Try\"}}","r":"first try"}
+{"t":"{{initials \"First Try\"}}","r":"FT"}
+{"t":"{{wrap 5 \"Hello World\"}}","r":"Hello\nWorld"}
+{"t":"{{wrapWith 5 \"\\t\" \"Hello World\"}}","r":"Hello\tWorld"}
+{"t":"{{$b := \"b\"}}{{\"c\" | cat \"a\" $b}}","r":"a b c"}
+{"t":"{{ .value | cat \"a\" \"b\"}}","r":"a b"}
+{"t":"{{indent 4 \"a\\nb\\nc\"}}","r":"    a\n    b\n    c"}
+{"t":"{{nindent 4 \"a\\nb\\nc\"}}","r":"\n    a\n    b\n    c"}
+{"t":"{{\"I Am Henry VIII\" | replace \" \" \"-\"}}","r":"I-Am-Henry-VIII"}
+{"t":"{{$num := len \"two\"}}{{$num}} {{$num | plural \"1 char\" \"chars\"}}","r":"3 chars"}
+{"t":"{{len \"t\" | plural \"cheese\" \"%d chars\"}}","r":"cheese"}
+{"t":"{{ index ( urlParse \"proto://auth@host:80/path?query#fragment\" ) \"host\" }}","r":"host:80"}
+{"t":"{{ urlJoin (dict \"fragment\" \"fragment\" \"host\" \"host:80\" \"path\" \"/path\" \"query\" \"query\" \"scheme\" \"proto\") }}","r":"proto://host:80/path?query#fragment"}
+{"t":"{{ urlJoin (dict \"fragment\" \"fragment\" \"host\" \"host:80\" \"path\" \"/path\" \"scheme\" \"proto\" \"userinfo\" \"ASDJKJSD\") }}","r":"proto://ASDJKJSD@host:80/path#fragment"}

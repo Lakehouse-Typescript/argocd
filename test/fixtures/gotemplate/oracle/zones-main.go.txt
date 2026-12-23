@@ -1,0 +1,57 @@
+// zones: prints, for every tzdata zone, the abbreviations used since 1970 as JSON lines.
+package main
+
+import (
+	"archive/zip"
+	"encoding/json"
+	"os"
+	"runtime"
+	"sort"
+	"strings"
+	"time"
+)
+
+type span struct {
+	From int64  `json:"f"`
+	Off  int    `json:"o"`
+	Name string `json:"n"`
+	DST  bool   `json:"d"`
+}
+
+func main() {
+	r, err := zip.OpenReader(runtime.GOROOT() + "/lib/time/zoneinfo.zip")
+	if err != nil {
+		panic(err)
+	}
+	out := map[string][]span{}
+	for _, f := range r.File {
+		if strings.HasSuffix(f.Name, "/") {
+			continue
+		}
+		loc, err := time.LoadLocation(f.Name)
+		if err != nil {
+			panic(err)
+		}
+		t := time.Unix(0, 0).In(loc)
+		var spans []span
+		for t.Year() < 2045 {
+			n, o := t.Zone()
+			spans = append(spans, span{t.Unix(), o, n, t.IsDST()})
+			_, end := t.ZoneBounds()
+			if end.IsZero() {
+				break
+			}
+			t = end
+		}
+		out[f.Name] = spans
+	}
+	names := make([]string, 0, len(out))
+	for n := range out {
+		names = append(names, n)
+	}
+	sort.Strings(names)
+	e := json.NewEncoder(os.Stdout)
+	for _, n := range names {
+		e.Encode([]any{n, out[n]})
+	}
+}
