@@ -17,7 +17,7 @@ import { ResourceOperations, type WriteGate } from './apply.ts';
 import { ClusterCache, type ClusterCacheScope, type ClusterCacheStatus, type RespectRbac } from './cache.ts';
 import type { ClusterCacheSettings } from './cache-settings.ts';
 import { KubeClient, type KubeClientOptions, type SentRequest } from './client.ts';
-import { connectionForCluster } from './config.ts';
+import { type ConnectCluster, connectionForCluster } from './config.ts';
 import { apiVersionStrings, wrap } from './discovery.ts';
 import { applicationOf } from './hierarchy.ts';
 import { detailsOf, isIrrelevantUpdate, manifestHash, mayIgnoreUpdates, type ResourceInfo } from './info.ts';
@@ -72,6 +72,8 @@ export interface LiveStateOptions {
     | undefined;
   cache?: Partial<ClusterCacheSettings>;
   client?: KubeClientOptions;
+  /** Finds out how to reach a cluster; by default from its configuration. */
+  connect?: ConnectCluster;
   /** Longest run of one jq expression of `ignoreResourceUpdates`. */
   jqTimeoutMs?: number;
   logger?: Logger;
@@ -164,8 +166,9 @@ export class ClusterLiveState implements LiveState, AsyncDisposable {
       logger: this.#logger,
       ...this.#options.client,
     };
+    const { connect = connectionForCluster } = this.#options;
     try {
-      return new KubeClient(connectionForCluster(cluster), options);
+      return new KubeClient(connect(cluster), options);
     } catch (error) {
       throw wrap('error getting cluster: error getting cluster RESTConfig', error);
     }

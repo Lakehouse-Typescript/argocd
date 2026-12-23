@@ -3,7 +3,7 @@ import { isDeepStrictEqual } from 'node:util';
 import type { Cluster } from '../api/types.ts';
 import { ResourceOperations } from '../cluster/apply.ts';
 import { KubeClient, type KubeClientOptions } from '../cluster/client.ts';
-import { type ClusterConnection, connectionForCluster } from '../cluster/config.ts';
+import { type ConnectCluster, connectionForCluster } from '../cluster/config.ts';
 import { Discovery } from '../cluster/discovery.ts';
 import { type Logger, silentLogger } from '../log.ts';
 
@@ -18,7 +18,7 @@ export interface ClusterAccess {
 /** Options of {@link ClusterClients}. */
 export interface ClusterClientsOptions {
   /** Finds out how to reach a cluster; by default from its own configuration. */
-  readonly connect?: (cluster: Pick<Cluster, 'server' | 'config'>) => ClusterConnection;
+  readonly connect?: ConnectCluster;
   readonly client?: KubeClientOptions;
   readonly logger?: Logger;
 }
@@ -29,13 +29,13 @@ interface Entry extends ClusterAccess {
 
 /** Keeps one client per cluster. */
 export class ClusterClients implements AsyncDisposable {
-  readonly #connect: NonNullable<ClusterClientsOptions['connect']>;
+  readonly #connect: ConnectCluster;
   readonly #options: KubeClientOptions;
   readonly #logger: Logger;
   readonly #entries = new Map<string, Entry>();
 
   constructor({ connect, client = {}, logger = silentLogger }: ClusterClientsOptions = {}) {
-    this.#connect = connect ?? ((cluster) => connectionForCluster(cluster));
+    this.#connect = connect ?? connectionForCluster;
     this.#options = { userAgent: 'argocd-server', logger, ...client };
     this.#logger = logger;
   }

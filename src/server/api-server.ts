@@ -78,6 +78,8 @@ export type SessionHandler = (
 export interface PartsTools {
   readonly context: ServerContext;
   readonly metrics: ServerMetrics;
+  /** Aborted when the server begins to close. What does not end by itself, such as a terminal, has to end then. */
+  readonly closing: AbortSignal;
   /** Only lets requests through that have the session cookie of the user interface. */
   withSession(handler: SessionHandler): HttpHandler;
 }
@@ -382,7 +384,7 @@ export class ApiServer implements AsyncDisposable {
             const claims = await authenticator.authenticateCookie(request, response);
             if (claims !== undefined) await handler(request, response, claims);
           };
-    const others = (await parts?.({ context, metrics, withSession })) ?? {};
+    const others = (await parts?.({ context, metrics, closing: this.#closing.signal, withSession })) ?? {};
     if (others.close !== undefined) this.#cleanups.push(() => others.close?.());
     return {
       dispatcher: this.#createDispatcher(context, authenticator, others.services ?? {}),

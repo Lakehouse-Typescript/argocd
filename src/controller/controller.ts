@@ -9,6 +9,7 @@ import { repeat } from '../async.ts';
 import type { WriteGate } from '../cluster/apply.ts';
 import type { ClusterCacheSettings } from '../cluster/cache-settings.ts';
 import type { KubeClient, KubeClientOptions } from '../cluster/client.ts';
+import type { ConnectCluster } from '../cluster/config.ts';
 import { ClusterLiveState } from '../cluster/live-state.ts';
 import type { CommitService } from '../commit/index.ts';
 import { errorMessage, isArgoError } from '../errors.ts';
@@ -116,6 +117,8 @@ export interface ApplicationControllerOptions {
   applicationNamespaces?: readonly string[];
   sharding?: ShardingOptions;
   tuning?: ControllerTuning;
+  /** Finds out how to reach the clusters of applications; by default from their configuration. */
+  connect?: ConnectCluster;
   /** Reasons of the Kubernetes events to create; `all` by default. */
   eventReasons?: readonly string[];
   metrics?: ControllerMetricsRecorder;
@@ -506,7 +509,7 @@ export class ApplicationController implements AsyncDisposable {
   // Parts
 
   #createLiveState(): ClusterLiveState {
-    const { settings } = this.#options;
+    const { settings, connect } = this.#options;
     const { clusterCache, clusterClient, jqTimeoutMs, maxWrites } = this.#tuning;
     const metrics = this.#metrics;
     const writes = new Semaphore(Math.max(0, maxWrites));
@@ -533,6 +536,7 @@ export class ApplicationController implements AsyncDisposable {
         metrics.countRequest(application, server, request),
       gate,
       ...(clusterCache && { cache: clusterCache }),
+      ...(connect && { connect }),
       client: { metrics: metrics.clients, ...clusterClient },
       ...(jqTimeoutMs !== undefined && { jqTimeoutMs }),
       logger: this.#logger,

@@ -54,18 +54,17 @@ export async function openExec(
   if (options.tty) query.set('tty', 'true');
   else query.set('stderr', 'true');
   const path = `/api/v1/namespaces/${encodeURIComponent(namespace)}/pods/${encodeURIComponent(pod)}/exec`;
-  const socket = await openSocket(transport, headers, path, query, pod, options.signal);
-  return new Session(socket, options.signal);
+  return openSession(transport, headers, path, query, pod, options.signal);
 }
 
-async function openSocket(
+async function openSession(
   transport: Transport,
   headers: Record<string, string | string[]>,
   path: string,
   query: URLSearchParams,
   pod: string,
   signal: AbortSignal | undefined,
-): Promise<WebSocket> {
+): Promise<Session> {
   const { agent, credentials } = await transport.prepare();
   const url = transport.url(path, query);
   // The agent does the encryption, so the WebSocket library must not add its own.
@@ -89,7 +88,8 @@ async function openSocket(
     const settle = (): void => signal?.removeEventListener('abort', onAbort);
     socket.once('open', () => {
       settle();
-      resolve(socket);
+      // Not later, since output can arrive together with the answer that opens the connection.
+      resolve(new Session(socket, signal));
     });
     socket.once('error', (error) => {
       settle();

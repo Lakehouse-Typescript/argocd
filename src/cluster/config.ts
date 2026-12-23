@@ -93,6 +93,15 @@ export function connectionForCluster(
   };
 }
 
+/** Finds out how to reach a cluster that is registered in Argo CD. */
+export type ConnectCluster = (cluster: { server: string; config: ClusterConfig }) => ClusterConnection;
+
+/** For a program that runs outside of the cluster of Argo CD: reaches that cluster in the given way. */
+export const connectFromOutside =
+  (home: ClusterConnection): ConnectCluster =>
+  (cluster) =>
+    cluster.server === IN_CLUSTER_SERVER ? home : connectionForCluster(cluster);
+
 function baseConnection(
   { server, config }: { server: string; config: ClusterConfig },
   options: InClusterOptions,
