@@ -17,6 +17,7 @@ Files copied, generated or ported from works under the Apache License 2.0
 - src/smd: ported from sigs.k8s.io/structured-merge-diff, Copyright The Kubernetes Authors
 - src/yaml and test/fixtures/yaml/go-yaml-tables.json: ported from go-yaml v2, Copyright 2011-2016 Canonical Ltd., and
   from sigs.k8s.io/yaml, Copyright The Kubernetes Authors
+- src/applicationset/transliteration-data.ts: generated from github.com/gosimple/unidecode, Copyright 2014 Rainy Cape S.L.
 - src/jsonnet/std-source.ts: the standard library of Jsonnet, Copyright 2015 Google Inc.
 
 Files ported from the Go standard library
