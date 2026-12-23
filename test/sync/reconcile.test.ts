@@ -63,3 +63,12 @@ test('an object served under two groups counts once, under the group that is wan
   assert.deepEqual(groups([object('apps/v1', 'Deployment', 'web')]), ['apps/v1']);
   assert.equal(groups([]).length, 1);
 });
+
+test('live objects without a target always come in the same order', () => {
+  const [a, b, c] = ['a', 'b', 'c'].map((name, index) => object('v1', 'Pod', name, { uid: String(index) }));
+  for (const live of [byKey(a!, b!, c!), byKey(c!, a!, b!)])
+    assert.deepEqual(
+      reconcile([], live, 'default', isNamespaced).resources.map((resource) => nameOf(resource.live)),
+      ['a', 'b', 'c'],
+    );
+});

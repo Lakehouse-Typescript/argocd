@@ -8,13 +8,17 @@ import type {
   HelmOptions,
   HostInfo,
   KustomizeOptions,
+  OperationState,
   RepoCreds,
   Repository,
   ResourceDiff,
   ResourceNode,
 } from '../api/types.ts';
 import type { ResourceOverrides } from '../diff/ignore.ts';
+import type { ServerSideDryRun } from '../diff/server-side.ts';
 import type { KubernetesObject, ResourceKey } from '../kube/types.ts';
+import type { PermissionSource } from '../project/validate-application.ts';
+import type { TypeParser } from '../smd/index.ts';
 import type { SyncCluster } from '../sync/types.ts';
 
 /** Which resources Argo CD ignores altogether, from `resource.exclusions`, `resource.inclusions` and selectors. */
@@ -39,10 +43,12 @@ export interface ControllerSettings {
   getSensitiveAnnotations(): string[];
   getAllowedNodeLabels(): string[];
   isImpersonationEnabled(): boolean;
+  /** True when a sync must fail rather than use the controller's own account, if no service account matches. */
+  isImpersonationEnforced(): boolean;
 }
 
 /** Repositories and clusters with their credentials, from the secrets in Argo CD's namespace. */
-export interface ControllerDatabase {
+export interface ControllerDatabase extends PermissionSource {
   /** Finds the cluster of a destination, by its server or its name. */
   getDestinationCluster(destination: ApplicationDestination): Promise<Cluster>;
   /** Clusters that belong to one project only. */
@@ -55,13 +61,26 @@ export interface ControllerDatabase {
   getAllOciRepositoryCredentials(): Promise<RepoCreds[]>;
 }
 
+/** Writes to a cluster, and asks it what a write would do. */
+export interface ClusterOperations extends SyncCluster {
+  /** What a server-side apply would leave in the cluster, with its `metadata.managedFields`. */
+  dryRunApply: ServerSideDryRun;
+  /**
+   * Creates an object as it is, unlike `create` without the checks of kubectl. Throws an API error with the reason
+   * `AlreadyExists` when the name is taken.
+   */
+  createObject(object: KubernetesObject, signal?: AbortSignal): Promise<KubernetesObject>;
+}
+
 /** The live state of one cluster. */
 export interface LiveCluster {
   readonly server: string;
-  /** Version of Kubernetes, such as `1.37`. */
+  /** Version of Kubernetes, such as `v1.37.4`. */
   readonly kubeVersion: string;
   /** Everything the API server offers, as `group/version` and `group/version/Kind`, for rendering charts. */
   readonly apiVersions: readonly string[];
+  /** The schema of the cluster. */
+  readonly types: TypeParser | undefined;
   /** `undefined` for a kind that the cluster does not know. */
   isNamespaced(group: string, kind: string): boolean | undefined;
   /** Live objects that belong to the application, and those that have the same key as one of the targets. */
@@ -81,8 +100,8 @@ export interface LiveCluster {
   ): void;
   /** Nodes on which the given pods run, with their capacity and how much of it is requested. */
   getHosts(pods: ReadonlySet<string>, nodeLabels: readonly string[]): HostInfo[];
-  /** Writes to the cluster, on behalf of a service account when one is given. */
-  operations(impersonate?: string): SyncCluster;
+  /** Writes to the cluster for an application, on behalf of a service account when one is given. */
+  operations(application: Application, impersonate?: string): ClusterOperations;
 }
 
 /** The live state of all clusters. */
@@ -98,10 +117,20 @@ export interface AppStateCache {
   setManagedResources(instanceName: string, resources: readonly ResourceDiff[] | undefined): Promise<void>;
   getResourcesTree(instanceName: string): Promise<ApplicationTree | undefined>;
   setResourcesTree(instanceName: string, tree: ApplicationTree | undefined): Promise<void>;
+  /** Makes sure that the next values are written, since another controller may have changed them meanwhile. */
+  invalidate(instanceName: string): void;
 }
 
 /** Projects as the controller sees them, with the global projects merged in. */
 export interface ProjectSource {
   /** Throws NOT_FOUND for a missing project, PERMISSION_DENIED when it does not permit the application's namespace. */
-  getProject(application: Application): Promise<AppProject>;
+  getProject(application: Application): AppProject;
+}
+
+/** What the controller counts for its metrics. */
+export interface ControllerMetrics {
+  /** An operation has ended. The server is empty when the cluster of the application is not known. */
+  countOperation(application: Application, server: string, state: OperationState): void;
+  countReconciliation(application: Application, server: string, milliseconds: number): void;
+  setOrphanedResources(application: Application, count: number): void;
 }

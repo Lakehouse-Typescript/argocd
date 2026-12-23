@@ -21,8 +21,12 @@ export const IN_CLUSTER_SERVER = 'https://kubernetes.default.svc';
 export const IN_CLUSTER_NAME = 'in-cluster';
 /** Asks the controller for a refresh; `hard` also ignores cached manifests. */
 export const REFRESH_ANNOTATION = 'argocd.argoproj.io/refresh';
+/** When the refresh was asked for, so that another request during a refresh is not lost. */
+export const REFRESH_TIME_ANNOTATION = 'argocd.argoproj.io/refresh-timestamp';
 /** Asks the controller to hydrate the application's dry source again. */
 export const HYDRATE_ANNOTATION = 'argocd.argoproj.io/hydrate';
+/** When the hydration was asked for. */
+export const HYDRATE_TIME_ANNOTATION = 'argocd.argoproj.io/hydrate-timestamp';
 /** Paths that matter for an application, so that other commits need no comparison. */
 export const MANIFEST_GENERATE_PATHS_ANNOTATION = 'argocd.argoproj.io/manifest-generate-paths';
 /** Options of the comparison, such as `ServerSideDiff=true` or `IgnoreExtraneous`. */
@@ -35,7 +39,8 @@ export const PRE_DELETE_FINALIZER = 'pre-delete-finalizer.argocd.argoproj.io';
 /** Finalizer that runs the PostDelete hooks. */
 export const POST_DELETE_FINALIZER = 'post-delete-finalizer.argocd.argoproj.io';
 
-const RESOURCE_FINALIZERS: readonly string[] = [
+/** The finalizers that make deletion cascade: the plain one, and those with a propagation policy. */
+export const RESOURCE_FINALIZERS: readonly string[] = [
   RESOURCES_FINALIZER,
   `${RESOURCES_FINALIZER}/foreground`,
   `${RESOURCES_FINALIZER}/background`,
@@ -102,10 +107,14 @@ export const isRefSource = (source: ApplicationSource): boolean => Boolean(sourc
 export const isChartSource = (source: ApplicationSource): boolean => Boolean(source.chart);
 
 /** What a comparison with these sources records in the status. */
-export function comparedTo(spec: ApplicationSpec, sources: readonly ApplicationSource[]): ComparedTo {
+export function comparedTo(
+  spec: ApplicationSpec,
+  sources: readonly ApplicationSource[],
+  isMultiSource = hasMultipleSources(spec),
+): ComparedTo {
   const [source] = sources;
   return {
-    ...(hasMultipleSources(spec) ? { sources: [...sources] } : source ? { source } : {}),
+    ...(isMultiSource ? { sources: [...sources] } : source ? { source } : {}),
     destination: spec.destination,
     ...(spec.ignoreDifferences ? { ignoreDifferences: spec.ignoreDifferences } : {}),
   };
@@ -116,6 +125,16 @@ export function syncedRevisions(status: ApplicationStatus | undefined): string[]
   const { revision, revisions = [] } = status?.sync ?? {};
   if (revisions.length > 0) return revisions;
   return revision ? [revision] : [];
+}
+
+/** True when the last comparison is older than the given time, or there was none; 0 means that it never expires. */
+export function isExpired(
+  status: ApplicationStatus | undefined,
+  milliseconds: number,
+  now = Date.now(),
+): boolean {
+  if (!status?.reconciledAt) return true;
+  return milliseconds > 0 && Date.parse(status.reconciledAt) + milliseconds < now;
 }
 
 /** True for lists of the same options, and for equal parts of a spec: fields with empty values count as missing. */

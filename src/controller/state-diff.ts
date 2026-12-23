@@ -10,9 +10,12 @@ import {
   trustedManagers,
 } from '../diff/ignore.ts';
 import { type DiffResult, diffResource } from '../diff/index.ts';
+import { normalizeManagedFields, resolveParseableType } from '../diff/managed-fields.ts';
+import { type ServerSideDryRun, serverSideDiff } from '../diff/server-side.ts';
 import { wrapError } from '../errors.ts';
 import { cloneJson, stringifyJson } from '../json/index.ts';
-import { type KubernetesObject, keyText, resourceKeyOf } from '../kube/types.ts';
+import { gvkOf, type KubernetesObject, keyText, resourceKeyOf } from '../kube/types.ts';
+import type { TypeParser } from '../smd/index.ts';
 import { normalizeTracking } from '../tracking/index.ts';
 
 /** A wanted object with its live counterpart; one of them may be missing. */
@@ -31,19 +34,12 @@ export interface StateDiff {
   predictedLive: string;
 }
 
-/** Drops fields that a trusted field manager set from both objects. */
-export type ManagedFieldsNormalizer = (
-  live: KubernetesObject,
-  target: KubernetesObject,
-  managers: readonly string[],
-) => { live: KubernetesObject; target: KubernetesObject };
-
-/** Compares by letting the API server apply the target without storing the result. */
-export type ServerSideDiff = (
-  target: KubernetesObject,
-  live: KubernetesObject,
-  normalize: Normalizer,
-) => Promise<DiffResult>;
+/** Lets the API server do the comparison, by applying targets without storing the result. */
+export interface ServerSideComparison {
+  dryRun: ServerSideDryRun;
+  /** Also count what mutating webhooks change as a difference. */
+  includeMutationWebhook?: boolean;
+}
 
 /** Settings of {@link stateDiffs}. */
 export interface StateDiffOptions extends NormalizerOptions {
@@ -54,10 +50,15 @@ export interface StateDiffOptions extends NormalizerOptions {
   trackingMethod: string;
   /** Results of the last comparison; those of live objects that did not change since are taken over. */
   cached?: readonly ResourceDiff[] | undefined;
-  normalizeManagedFields: ManagedFieldsNormalizer;
+  /** The schema of the cluster, for custom resources. */
+  types?: TypeParser | undefined;
   /** When given, objects that exist on both sides are compared by the API server. */
-  serverSideDiff?: ServerSideDiff | undefined;
+  serverSide?: ServerSideComparison | undefined;
+  signal?: AbortSignal | undefined;
 }
+
+/** Field manager of the controller's server-side applies. */
+const FIELD_MANAGER = 'argocd-controller';
 
 /** Dry runs in flight per application. */
 const MAX_DRY_RUNS = 10;
@@ -136,9 +137,10 @@ function alignPair({ target, live }: ObjectPair, options: StateDiffOptions): Obj
   if (!target || !live) return { target, live };
   const tracked = alignTracking(target, live, options);
   const managers = trustedManagers(target, options.ignoreDifferences, options.overrides);
-  return managers.length > 0
-    ? options.normalizeManagedFields(tracked, target, managers)
-    : { target, live: tracked };
+  if (managers.length === 0) return { target, live: tracked };
+  const type = resolveParseableType(gvkOf(target), options.types);
+  const { live: rest, config } = normalizeManagedFields(tracked, target, managers, type);
+  return { target: config, live: rest };
 }
 
 function alignTracking(
@@ -171,7 +173,15 @@ function comparePair(
   normalize: Normalizer,
   options: StateDiffOptions,
 ): DiffResult | Promise<DiffResult> {
-  const { serverSideDiff, ignoreAggregatedRoles } = options;
-  if (serverSideDiff && target && live) return serverSideDiff(target, live, normalize);
-  return diffResource(target, live, { ignoreAggregatedRoles, ...(serverSideDiff ? {} : { normalize }) });
+  const { serverSide, ignoreAggregatedRoles, types, signal } = options;
+  if (!serverSide) return diffResource(target, live, { ignoreAggregatedRoles, normalize });
+  return serverSideDiff(target, live, {
+    ignoreAggregatedRoles,
+    normalize,
+    dryRun: serverSide.dryRun,
+    manager: FIELD_MANAGER,
+    parser: types,
+    ignoreMutationWebhook: !serverSide.includeMutationWebhook,
+    signal,
+  });
 }

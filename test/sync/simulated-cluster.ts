@@ -4,15 +4,17 @@
  *
  * All annotations start with `test.example.com/`:
  * - `health`: comma-separated health at each age, `error` for a failing check; none for kinds without health
- * - `apply`: `fail` for writes that fail, `invalid` for objects that fail the dry run too
+ * - `apply`: `fail` for writes that fail, `invalid` for objects that fail the dry run too, `gone` and `long` for errors
+ *   of the API server about unknown kinds and long annotations
  * - `update`, `delete`, `migrate`: `fail` for operations that fail
  * - `touch`: `true` for objects that somebody changes all the time
  * - `vanish`: age at which the object disappears
  * Objects with the finalizer `example.com/hold` need one step to be deleted, names with `hidden` cannot be read.
  */
+import { KubernetesApiError } from '../../src/cluster/api-error.ts';
 import { ArgoError } from '../../src/errors.ts';
 import type { HealthStatus } from '../../src/health/index.ts';
-import { cloneJson } from '../../src/json/index.ts';
+import { cloneJson, compareStrings } from '../../src/json/index.ts';
 import {
   annotationOf,
   type GroupVersionKind,
@@ -28,6 +30,10 @@ import type { ApiResource, ApplyOptions, DryRun, SyncCluster } from '../../src/s
 
 const CLUSTER_WIDE = ['Namespace', 'ClusterRole', 'CustomResourceDefinition'];
 const KINDS = ['ConfigMap', 'Service', 'Deployment', 'Job', 'Pod', ...CLUSTER_WIDE];
+const API_ERRORS: Record<string, string> = {
+  gone: 'the server could not find the requested resource',
+  long: 'metadata.annotations: Too long: must have at most 262144 bytes',
+};
 const VERBS = ['get', 'update', 'delete', 'patch', 'create'];
 
 const rule = (object: unknown, name: string): string =>
@@ -47,6 +53,12 @@ export class SimulatedCluster implements SyncCluster {
       const defined = kindDefined(object);
       if (defined !== undefined) this.#customKinds.add(defined);
     }
+  }
+
+  /** Deletes one of the objects behind the controller's back. */
+  lose(index: number): void {
+    const keys = [...this.objects.keys()].sort(compareStrings);
+    if (keys.length > 0) this.objects.delete(keys[index % keys.length]!);
   }
 
   isNamespaced = (group: string, kind: string): boolean | undefined =>
@@ -145,18 +157,31 @@ export class SimulatedCluster implements SyncCluster {
     return this.#write('create', object, options.dryRun, `validate=${options.validate}`);
   }
 
+  async createObject(object: KubernetesObject): Promise<KubernetesObject> {
+    const key = this.#key(object);
+    this.log.push(`post ${key}`);
+    if (rule(object, 'apply') === 'fail') throw failure(`creation of ${key} failed`);
+    if (this.objects.has(key)) throw new KubernetesApiError(`${key} already exists`, 409, 'AlreadyExists');
+    const created = withVersionAfter(object, undefined);
+    created.metadata = { ...created.metadata, uid: key };
+    if (CLUSTER_WIDE.includes(gvkOf(object).kind)) delete created.metadata.namespace;
+    this.objects.set(key, created);
+    return cloneJson(created);
+  }
+
   async replace(object: KubernetesObject, options: { dryRun: DryRun; force: boolean }): Promise<string> {
     return this.#write('replace', object, options.dryRun, `force=${options.force}`);
   }
 
-  async migrateFieldManager(object: KubernetesObject): Promise<void> {
+  async migrateFieldManager(object: KubernetesObject, from: string): Promise<void> {
     // The original's client reads the object first.
     const current = await this.get(gvkOf(object), nameOf(object), namespaceOf(object)).catch(
       (error: Error) => {
         throw failure(`failed to get fresh object for CSA migration: ${error.message}`);
       },
     );
-    if (!current.metadata?.managedFields?.some(({ operation }) => operation === 'Update')) return;
+    const { managedFields = [] } = current.metadata ?? {};
+    if (!managedFields.some(({ operation, manager }) => operation === 'Update' && manager === from)) return;
     const key = this.#key(object);
     this.log.push(`migrate ${key}`);
     if (rule(current, 'migrate') === 'fail') throw failure(`migration of ${key} failed`);
@@ -192,6 +217,7 @@ export class SimulatedCluster implements SyncCluster {
     if (outcome === 'invalid' || (outcome === 'fail' && dryRun === 'none'))
       throw failure(`${verb} of ${key} failed`);
     if (dryRun !== 'none') return `${key} dry run`;
+    if (API_ERRORS[outcome]) throw failure(API_ERRORS[outcome]);
     const { group, kind } = gvkOf(object);
     if (this.isNamespaced(group, kind) === undefined) throw failure(`no matches for kind ${kind}`);
 

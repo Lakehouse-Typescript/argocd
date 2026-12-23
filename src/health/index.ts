@@ -15,7 +15,8 @@ import { HOOK_FINALIZER, IGNORE_RESTART_POLICY_ANNOTATION, isHook } from '../syn
 
 /** Health of a resource with an explanation. */
 export interface HealthStatus {
-  status: HealthStatusCode;
+  /** Empty when a custom check returned nothing usable, as in the original. */
+  status: HealthStatusCode | '';
   /** Empty when there is nothing to explain. */
   message: string;
   /** Set by custom checks that want to say themselves what a resource under deletion waits for. */
@@ -80,7 +81,7 @@ function pendingDeletionHealth(
   if (getString(object, 'metadata', 'deletionTimestamp') === '' || finalizers.includes(HOOK_FINALIZER)) {
     return undefined;
   }
-  if (health?.deletionMessage) return status(health.status, health.deletionMessage);
+  if (health?.deletionMessage) return { status: health.status, message: health.deletionMessage };
   const blockers = finalizers.length > 0 ? `; blocked by finalizers: ${finalizers.join(', ')}` : '';
   return status('Progressing', `Pending deletion${blockers}`);
 }

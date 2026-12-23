@@ -4,7 +4,7 @@
  * The engine keeps no state between steps other than the results of the resources, which the caller stores. Each
  * {@link SyncOperation.step} looks at the cluster state it was given, does what can be done now and returns.
  */
-import type { OperationPhase, ResultCode, SyncPhase } from '../api/types.ts';
+import type { HealthStatusCode, OperationPhase, ResultCode, SyncPhase } from '../api/types.ts';
 import { mapConcurrent, retry, sleep } from '../async.ts';
 import { ArgoError, errorMessage, isArgoError, wrapError } from '../errors.ts';
 import { type HealthOverride, type HealthStatus, resourceHealth } from '../health/index.ts';
@@ -708,7 +708,7 @@ export class SyncOperation {
     } catch (error) {
       return { state: '', message: `failed to get resource health: ${errorMessage(error)}`, failed: true };
     }
-    if (health === undefined || health.status === 'Missing') {
+    if (!health?.status || health.status === 'Missing') {
       return { state: 'Succeeded', message: `${nameOf(live)} created`, failed: false };
     }
     const state = HOOK_STATES[health.status];
@@ -893,7 +893,7 @@ const STATE_AFTER: Record<ResultCode, OperationPhase> = {
   PruneSkipped: 'Succeeded',
 };
 
-const HOOK_STATES: Record<Exclude<HealthStatus['status'], 'Missing'>, OperationPhase> = {
+const HOOK_STATES: Record<Exclude<HealthStatusCode, 'Missing'>, OperationPhase> = {
   Unknown: 'Failed',
   Degraded: 'Failed',
   Progressing: 'Running',

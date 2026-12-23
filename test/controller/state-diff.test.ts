@@ -2,13 +2,11 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { ResourceIgnoreDifferences, ResourceOverride } from '../../src/api/types.ts';
 import { type ObjectPair, type StateDiffOptions, stateDiffs } from '../../src/controller/state-diff.ts';
-import { LAST_APPLIED_ANNOTATION } from '../../src/diff/index.ts';
-import { cloneJson, equalJson, type JsonObject, parseJson, stringifyJson } from '../../src/json/index.ts';
+import { cloneJson, equalJson, parseJson } from '../../src/json/index.ts';
 import type { KubernetesObject } from '../../src/kube/types.ts';
 import { originalAnswers, Random, SEED } from '../support/conformance.ts';
 import { differences } from '../support/differences.ts';
-import { randomJq, randomPointer } from '../support/ignore-generator.ts';
-import { mutate, randomObject } from '../support/kube-generator.ts';
+import { LABEL_KEY, randomPair } from '../support/pair-generator.ts';
 
 const random = new Random(SEED);
 
@@ -21,73 +19,10 @@ type Case = {
   trackingmethod: string;
 };
 
-const LABEL_KEY = 'app.kubernetes.io/instance';
-
-/** Adds tracking data that is right, wrong, missing or not valid. */
-function track(object: JsonObject, kind: string): void {
-  const metadata = object.metadata as JsonObject;
-  if (random.chance(0.6))
-    metadata.labels = { ...labelsOf(metadata.labels), [LABEL_KEY]: random.pick(['web', 'other']) };
-  if (random.chance(0.5)) {
-    const id = `${random.pick(['web', 'web', 'other'])}:apps/${kind}:x/test`;
-    metadata.annotations = { ...labelsOf(metadata.annotations), 'argocd.argoproj.io/tracking-id': id };
-  }
-  if (random.chance(0.03)) metadata.annotations = random.pick([{ a: 1 }, 'x', null]);
-}
-const labelsOf = (value: unknown): JsonObject =>
-  typeof value === 'object' && value !== null ? { ...value } : {};
-
-function randomPair(ignores: ResourceIgnoreDifferences[]): ObjectPair {
-  const [apiVersion, kind] = random.pick([
-    ['apps/v1', 'Deployment'],
-    ['v1', 'Service'],
-    ['v1', 'ConfigMap'],
-    ['example.com/v1', 'Widget'],
-    ['apiextensions.k8s.io/v1', 'CustomResourceDefinition'],
-    ['rbac.authorization.k8s.io/v1', 'ClusterRole'],
-  ] as const);
-  const create = (): JsonObject => ({
-    ...(kind === 'Widget' || kind === 'CustomResourceDefinition'
-      ? randomObject(random, 'apps/v1', 'Deployment')
-      : randomObject(random, apiVersion, kind)),
-    apiVersion,
-    kind,
-  });
-  const target = create();
-  const live = mutate(random, target, create());
-  Object.assign(live, { apiVersion, kind, metadata: { ...labelsOf(live.metadata), name: 'test' } });
-  if (random.chance(0.4)) {
-    const annotations = labelsOf((live.metadata as JsonObject).annotations);
-    annotations[LAST_APPLIED_ANNOTATION] = stringifyJson(mutate(random, target, live));
-    (live.metadata as JsonObject).annotations = annotations;
-  }
-  track(target, kind);
-  track(live, kind);
-  if (random.chance(0.15)) {
-    const annotations = labelsOf((target.metadata as JsonObject).annotations);
-    annotations['argocd.argoproj.io/ignore-differences'] =
-      `jsonPointers: [${JSON.stringify(randomPointer(random, live))}]`;
-    (target.metadata as JsonObject).annotations = annotations;
-  }
-  if (random.chance(0.4)) {
-    ignores.push({
-      group: apiVersion.includes('/') ? apiVersion.split('/')[0]! : '',
-      kind,
-      jsonPointers: [randomPointer(random, live)],
-      ...(random.chance(0.4) ? { jqPathExpressions: [randomJq(random, live)] } : {}),
-    });
-  }
-  const side = random.next();
-  return {
-    ...(side > 0.1 ? { target: target as unknown as KubernetesObject } : {}),
-    ...(side < 0.1 || side > 0.2 ? { live: live as unknown as KubernetesObject } : {}),
-  };
-}
-
 const cases: Case[] = Array.from({ length: 600 }, () => {
   const ignores: ResourceIgnoreDifferences[] = [];
   return {
-    pairs: Array.from({ length: 1 + random.int(4) }, () => randomPair(ignores)),
+    pairs: Array.from({ length: 1 + random.int(4) }, () => randomPair(random, ignores)),
     ignores,
     overrides: {},
     aggregated: random.chance(0.5),
@@ -102,7 +37,6 @@ const optionsOf = (entry: Case): StateDiffOptions => ({
   ignoreAggregatedRoles: entry.aggregated,
   appLabelKey: entry.labelkey,
   trackingMethod: entry.trackingmethod,
-  normalizeManagedFields: (live, target) => ({ live, target }),
 });
 
 describe('state diffs', () => {

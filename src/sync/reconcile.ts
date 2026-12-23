@@ -1,5 +1,5 @@
 /** Pairs the objects an application wants with the objects that are live. */
-import { getString } from '../json/index.ts';
+import { compareStrings, getString } from '../json/index.ts';
 import { gvkOf, type KubernetesObject, keyText, nameOf, namespaceOf } from '../kube/types.ts';
 import { isHook, isIgnored } from './annotations.ts';
 
@@ -52,7 +52,9 @@ export function reconcile(
     remaining.delete(key);
     return { target, live: found };
   });
-  for (const orphan of remaining.values()) resources.push({ live: orphan });
+  // The cluster cache has no fixed order, but messages that name some of the resources must not change all the time.
+  for (const [, orphan] of [...remaining].sort(([a], [b]) => compareStrings(a, b)))
+    resources.push({ live: orphan });
   return { resources, hooks: wanted.filter(isHook) };
 }
 
@@ -72,7 +74,7 @@ function withoutDuplicates(
   }
   for (const keys of copies.values()) {
     let left = keys.length;
-    for (const key of keys) {
+    for (const key of keys.sort(compareStrings)) {
       if (left <= 1) break;
       if (wanted.has(key)) continue;
       result.delete(key);
