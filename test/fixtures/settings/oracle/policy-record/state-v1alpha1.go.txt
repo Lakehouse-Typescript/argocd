@@ -1,0 +1,34 @@
+package main
+
+import "encoding/json"
+
+// recordState shows what JSON leaves out: lists that are empty but not nil, and the clusters a lookup finds.
+func recordState(v any) (any, bool) {
+	switch t := v.(type) {
+	case func(string) ([]*Cluster, error):
+		if t == nil {
+			return nil, true
+		}
+		clusters, err := t("")
+		if err != nil {
+			return map[string]string{"error": err.Error()}, true
+		}
+		return clusters, true
+	case AppProject:
+		return recordState(&t)
+	case *AppProject:
+		if t == nil {
+			return nil, true
+		}
+		b, err := json.Marshal(t)
+		var proj map[string]any
+		if err != nil || json.Unmarshal(b, &proj) != nil {
+			return nil, false
+		}
+		if list := t.Spec.NamespaceResourceWhitelist; list != nil && len(list) == 0 {
+			proj["spec"].(map[string]any)["namespaceResourceWhitelist"] = []any{}
+		}
+		return proj, true
+	}
+	return nil, false
+}
