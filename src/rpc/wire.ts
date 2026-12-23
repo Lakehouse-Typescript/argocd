@@ -25,7 +25,11 @@ export class WireReader {
   /** The upper half of the number that {@link varint} has read last. */
   #high = 0;
 
-  constructor(bytes: Uint8Array) {
+  readonly #isExact: boolean;
+
+  /** @param isExact Return 64-bit integers that are too long for a number as `bigint` rather than rounded. */
+  constructor(bytes: Uint8Array, isExact = true) {
+    this.#isExact = isExact;
     this.#buffer = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     this.position = 0;
     this.end = bytes.byteLength;
@@ -75,14 +79,14 @@ export class WireReader {
     const low = this.varint();
     const high = this.#high | 0;
     const value = high * TWO_32 + low;
-    return Number.isSafeInteger(value) ? value : (BigInt(high) << 32n) | BigInt(low);
+    return Number.isSafeInteger(value) || !this.#isExact ? value : (BigInt(high) << 32n) | BigInt(low);
   }
 
   /** Reads a uint64; a `bigint` when a number would not be exact. */
   uint64(): number | bigint {
     const low = this.varint();
     const value = this.#high * TWO_32 + low;
-    return Number.isSafeInteger(value) ? value : (BigInt(this.#high) << 32n) | BigInt(low);
+    return Number.isSafeInteger(value) || !this.#isExact ? value : (BigInt(this.#high) << 32n) | BigInt(low);
   }
 
   /** Reads a length and returns where the content ends. */

@@ -42,7 +42,7 @@ export async function extensionScript(directory: string): Promise<string> {
   return script;
 }
 
-/** Makes the handler of `/extensions.js`. A missing directory is one without extensions. */
+/** Makes the handler of `/extensions.js`. A missing directory is one without extensions, and so is an empty name. */
 export function createExtensionScriptHandler(
   directory: string,
   { gzip, logger }: { readonly gzip: boolean; readonly logger: Logger },
@@ -50,7 +50,7 @@ export function createExtensionScriptHandler(
   return async (request, response) => {
     let script = '';
     try {
-      script = await extensionScript(directory);
+      if (directory !== '') script = await extensionScript(directory);
     } catch (error) {
       if (fileErrorCode(error) !== 'ENOENT') {
         logger.error(`Failed to walk extensions directory: ${errorMessage(error)}`);

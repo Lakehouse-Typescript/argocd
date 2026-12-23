@@ -139,9 +139,9 @@ export interface ApiServerOptions {
   readonly contentSecurityPolicy?: string;
   /** The directory with the user interface. */
   readonly uiAssets?: string;
-  /** A directory with files that the user interface does not have; `/shared/app` by default. */
+  /** A directory with files that the user interface does not have; `/shared/app` by default, and none if empty. */
   readonly staticAssets?: string;
-  /** Where the scripts of extensions are; `/tmp/extensions` by default. */
+  /** Where the scripts of extensions are; `/tmp/extensions` by default, and none if empty. */
   readonly extensionsDirectory?: string;
   /** The command line program for downloads. */
   readonly cliPath?: string;
@@ -435,7 +435,7 @@ export class ApiServer implements AsyncDisposable {
   async #createHandlers(context: ServerContext, sso: SingleSignOn): Promise<Record<string, HttpHandler>> {
     const options = this.#options;
     const { baseHref, rootPath, staticAssets, extensionsDirectory, cliPath, logger } = options;
-    if (!(await exists(staticAssets)))
+    if (staticAssets !== '' && !(await exists(staticAssets)))
       logger.warn(`Static assets directory "${staticAssets}" does not exist, using only embedded assets`);
     const files = createStaticFilesHandler({ ...options, uiAssets: options.uiAssets });
     return {

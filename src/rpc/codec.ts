@@ -81,10 +81,14 @@ const wireTypeOf = (type: TypeRef): number => {
  */
 type Slots = unknown[];
 
-/** Decodes a message. Unknown fields are ignored. Throws INVALID_ARGUMENT. */
-export function decode(type: MessageType, bytes: Uint8Array): JsonObject {
+/**
+ * Decodes a message. Unknown fields are ignored. Throws INVALID_ARGUMENT.
+ *
+ * @param isExact Return integers that are too long for a number as `bigint` rather than rounded.
+ */
+export function decode(type: MessageType, bytes: Uint8Array, isExact = true): JsonObject {
   const slots: Slots = [];
-  readMessage(new WireReader(bytes), type, slots);
+  readMessage(new WireReader(bytes, isExact), type, slots);
   return build(type, slots, {});
 }
 
