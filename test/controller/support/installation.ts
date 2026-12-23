@@ -72,6 +72,7 @@ export class Installation {
       ...BUILT_IN_RESOURCES,
       argoKind('applications', 'Application'),
       argoKind('appprojects', 'AppProject'),
+      argoKind('applicationsets', 'ApplicationSet'),
     ]);
     const cache = await openCache({
       keyPrefix: '',

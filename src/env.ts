@@ -1,6 +1,8 @@
 /** Settings from environment variables, read like the original reads them. */
+
 import { formatDuration, parseDuration } from './duration.ts';
 import { ArgoError } from './errors.ts';
+import { parseFloat64 } from './gotemplate/strconv.ts';
 import { type Logger, silentLogger } from './log.ts';
 
 /** The environment that settings are read from. */
@@ -20,6 +22,11 @@ export class EnvironmentReader {
 
   text(name: string, fallback = ''): string {
     return this.#env[name] || fallback;
+  }
+
+  /** Like {@link text}, but a variable that is set to an empty text does not stand for the fallback. */
+  textOrEmpty(name: string, fallback: string): string {
+    return this.#env[name] ?? fallback;
   }
 
   /** The parts of a text with commas, or another separator, between them. */
@@ -67,8 +74,8 @@ export class EnvironmentReader {
 
   number(name: string, fallback: number, minimum = 0, maximum = Number.POSITIVE_INFINITY): number {
     return this.#read(name, fallback, [minimum, maximum], 'number', (text) => {
-      const value = Number(text);
-      return text.trim() === '' || Number.isNaN(value) ? undefined : value;
+      const { value, error } = parseFloat64(text);
+      return error === undefined && !Number.isNaN(value) ? value : undefined;
     });
   }
 

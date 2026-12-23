@@ -1,7 +1,7 @@
 /** A small client for Redis: what Argo CD needs, with TLS, Sentinel, pipelining and reconnection. */
 import { createSecureContext, type SecureContext } from 'node:tls';
 import { orAborted, retry, sleep, throwIfAborted } from '../async.ts';
-import { ArgoError, errorMessage } from '../errors.ts';
+import { ArgoError, errorMessage, isArgoError } from '../errors.ts';
 import { type Logger, silentLogger } from '../log.ts';
 import {
   type ConnectionSettings,
@@ -68,6 +68,8 @@ const MAX_BACKOFF_MS = 1_000;
 /** Attempts to connect for each attempt of a command. */
 const CONNECT_ATTEMPTS = 5;
 const CONNECT_PAUSE_MS = 100;
+/** Pause between attempts to connect while the server is known to be gone. */
+const PROBE_PAUSE_MS = 1_000;
 const MASTER_CHANGED = 'the master has changed';
 const SCAN_COUNT = 10_000;
 /** Enough for a billion keys. */
@@ -84,6 +86,9 @@ const isTransient = (error: unknown): boolean =>
 /**
  * A client for one Redis. All commands share a connection, which is made when the first one comes; commands that are
  * issued without waiting for each other travel together. After a problem they are tried again over a new connection.
+ *
+ * Once a command has failed in all its attempts because there is no connection, the others do not wait for theirs: they
+ * fail at once until the server is back, which is looked at every second.
  */
 export class RedisClient implements PubSub, AsyncDisposable {
   readonly #settings: ConnectionSettings;
@@ -95,6 +100,10 @@ export class RedisClient implements PubSub, AsyncDisposable {
   readonly #closed = new AbortController();
   #connection: RedisConnection | undefined;
   #connecting: Promise<RedisConnection> | undefined;
+  /** The reason of the last failure to connect. */
+  #connectError: unknown;
+  /** Why there is no connection, while the server is known to be gone. */
+  #outage: unknown;
 
   /** Throws CONFIG_INVALID for addresses and certificates that cannot be right. Does not connect yet. */
   constructor(options: RedisClientOptions = {}) {
@@ -220,11 +229,17 @@ export class RedisClient implements PubSub, AsyncDisposable {
     for (let attempt = 0; ; attempt++) {
       throwIfAborted(signal);
       if (this.#closed.signal.aborted) throw closedError();
+      if (this.#outage !== undefined) throw this.#outage;
       try {
         return await this.#exchange(command, signal);
       } catch (error) {
         if (this.#closed.signal.aborted) throw closedError();
-        if (attempt >= this.#maxRetries || !isTransient(error)) throw error;
+        if (!isTransient(error)) throw error;
+        if (attempt >= this.#maxRetries) {
+          const isGone = error === this.#connectError || isArgoError(error, 'TIMEOUT');
+          if (isGone && !this.#connection?.isOpen) this.#waitForServer(error);
+          throw error;
+        }
       }
       await sleep(backoffMs(attempt), signal);
     }
@@ -254,13 +269,43 @@ export class RedisClient implements PubSub, AsyncDisposable {
 
   async #keepConnection(): Promise<RedisConnection> {
     const { signal } = this.#closed;
-    this.#connection = await retry(() => this.#open(signal), {
-      attempts: CONNECT_ATTEMPTS,
-      delayMs: CONNECT_PAUSE_MS,
-      isRetryable: (error) => isConnectionError(error) && !signal.aborted,
-      signal,
-    });
-    return this.#connection;
+    try {
+      this.#connection = await retry(() => this.#open(signal), {
+        attempts: CONNECT_ATTEMPTS,
+        delayMs: CONNECT_PAUSE_MS,
+        isRetryable: (error) => isConnectionError(error) && !signal.aborted,
+        signal,
+      });
+      return this.#connection;
+    } catch (error) {
+      this.#connectError = error;
+      throw error;
+    }
+  }
+
+  /** Tries to connect until it succeeds. Meanwhile all commands fail. */
+  #waitForServer(error: unknown): void {
+    if (this.#outage !== undefined) return;
+    this.#outage = error;
+    const { signal } = this.#closed;
+    const probe = async (): Promise<void> => {
+      while (this.#outage !== undefined) {
+        await sleep(PROBE_PAUSE_MS, signal);
+        try {
+          const connection = await this.#open(signal);
+          await connection.send(['PING']).catch((error: unknown) => {
+            // A server that refuses the command is there, too.
+            if (!(error instanceof RedisReplyError)) throw error;
+          });
+          this.#connection = connection;
+          this.#outage = undefined;
+        } catch (cause) {
+          this.#outage = cause;
+        }
+      }
+    };
+    // It only ends early when the client is closed.
+    probe().catch(() => undefined);
   }
 
   async #open(signal: AbortSignal): Promise<RedisConnection> {

@@ -238,6 +238,50 @@ test('a server that cannot be reached', async (t) => {
     });
 });
 
+test(
+  'while the server is gone commands fail at once, and work again when it is back',
+  needsRedis,
+  async (t) => {
+    const server = await startRedis(t);
+    const client = connect(t, { address: server.address, maxRetries: 1 });
+    await client.set('key', 'x', 60_000);
+    await server.stop();
+    // The first failure takes its time, since the server may only be starting again.
+    await rejects(client.get('key'), { code: 'UNAVAILABLE' });
+    const start = performance.now();
+    for (let i = 0; i < 100; i++) await rejects(client.get('key'), { code: 'UNAVAILABLE' });
+    ok(performance.now() - start < 300);
+    await server.start();
+    await until(async () =>
+      client.get('key').then(
+        () => true,
+        () => false,
+      ),
+    );
+    await client.set('key', 'y', 60_000);
+    equal(String(await client.get('key')), 'y');
+  },
+);
+
+test('commands do not wait for a server that does not answer', async (t) => {
+  let isSilent = true;
+  const server = await startFake(t, (socket) => {
+    if (!isSilent) socket.write('$1\r\nx\r\n');
+  });
+  const client = connect(t, { address: server.address, timeoutMs: 50, maxRetries: 0 });
+  await rejects(client.get('key'), { code: 'TIMEOUT' });
+  const start = performance.now();
+  for (let i = 0; i < 100; i++) await rejects(client.get('key'), { code: 'TIMEOUT' });
+  ok(performance.now() - start < 45);
+  isSilent = false;
+  await until(async () =>
+    client.get('key').then(
+      () => true,
+      () => false,
+    ),
+  );
+});
+
 test('hostile answers end the connection and nothing else', async (t) => {
   const answers = [
     '$-1\r\n$5\r\nextra\r\n',
