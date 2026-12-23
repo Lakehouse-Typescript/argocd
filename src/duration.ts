@@ -1,4 +1,4 @@
-/** Durations in the notation of Go, such as `1h30m`, as milliseconds. */
+/** Durations in the notation of Go, such as `1h30m`, as milliseconds, and times. */
 import { ArgoError } from './errors.ts';
 import { durationToString, parseDuration as parseNanoseconds, TimeError } from './gotemplate/time.ts';
 
@@ -20,3 +20,7 @@ function exactDuration(text: string): bigint {
 /** Writes milliseconds as Go does: `90000` is `1m30s`. */
 export const formatDuration = (milliseconds: number): string =>
   durationToString(BigInt(Math.round(milliseconds * 1e6)));
+
+/** A time as the API server stores it: RFC 3339 with whole seconds, in UTC. */
+export const timestamp = (time: Date | number = Date.now()): string =>
+  `${new Date(time).toISOString().slice(0, 19)}Z`;

@@ -59,3 +59,12 @@ export function wrapError(context: string, cause: unknown): ArgoError {
   const code = cause instanceof ArgoError ? cause.code : 'INTERNAL';
   return new ArgoError(code, `${context}: ${errorMessage(cause)}`, { cause });
 }
+
+/** Waits for some work and puts `context: ` before the message of its error. */
+export async function withContext<T>(context: string, work: Promise<T>): Promise<T> {
+  try {
+    return await work;
+  } catch (error) {
+    throw wrapError(context, error);
+  }
+}

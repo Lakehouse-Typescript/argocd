@@ -258,3 +258,9 @@ export function equalJson(a: unknown, b: unknown): boolean {
   for (const key of Object.keys(b)) if ((b as JsonObject)[key] !== undefined) size--;
   return size === 0;
 }
+
+/** A copy without the fields that Go leaves out with `omitempty`: false, 0, empty texts and lists, and missing ones. */
+export function withoutEmpty<T extends object>(object: { [K in keyof T]?: T[K] | undefined }): Partial<T> {
+  const isEmpty = (value: unknown): boolean => !value || (Array.isArray(value) && value.length === 0);
+  return Object.fromEntries(Object.entries(object).filter(([, value]) => !isEmpty(value))) as Partial<T>;
+}

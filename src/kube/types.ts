@@ -138,6 +138,12 @@ export const withAnnotation = <T extends object>(object: T, name: string, value:
 export const withLabel = <T extends object>(object: T, name: string, value: string | undefined): T =>
   withMetadataEntry(object, 'labels', name, value);
 
+/** Returns a copy in another namespace; an empty one takes the namespace out. */
+export function withNamespace(object: KubernetesObject, namespace: string): KubernetesObject {
+  const { namespace: _, ...metadata } = object.metadata ?? {};
+  return { ...object, metadata: namespace === '' ? metadata : { ...metadata, namespace } };
+}
+
 /** True for custom resource definitions. */
 export function isCrd(object: unknown): boolean {
   const { group, kind } = gvkOf(object);

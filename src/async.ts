@@ -10,8 +10,30 @@ function abortedError(signal: AbortSignal): ArgoError {
   return new ArgoError('ABORTED', 'operation was aborted', { cause: signal.reason });
 }
 
+/** Longest time that a timer of Node.js can wait; longer ones would not wait at all. */
+const MAX_TIMER_MS = 2 ** 31 - 1;
+
 /** Waits; rejects with an `ABORTED` error as soon as the signal is aborted. */
-export function sleep(milliseconds: number, signal?: AbortSignal): Promise<void> {
+export async function sleep(milliseconds: number, signal?: AbortSignal): Promise<void> {
+  let left = milliseconds;
+  for (; left > MAX_TIMER_MS; left -= MAX_TIMER_MS) await sleepOnce(MAX_TIMER_MS, signal);
+  await sleepOnce(left, signal);
+}
+
+/** Waits before each call of `work`, and returns once the signal is aborted. `work` must not fail. */
+export async function repeat(
+  milliseconds: number,
+  work: () => Promise<void> | void,
+  signal: AbortSignal,
+): Promise<void> {
+  while (true) {
+    await sleep(milliseconds, signal).catch(() => undefined);
+    if (signal.aborted) return;
+    await work();
+  }
+}
+
+function sleepOnce(milliseconds: number, signal: AbortSignal | undefined): Promise<void> {
   return new Promise((resolve, reject) => {
     if (signal?.aborted) {
       reject(abortedError(signal));

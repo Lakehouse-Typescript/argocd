@@ -10,6 +10,10 @@ Files copied, generated or ported from works under the Apache License 2.0
 - src/api/types.ts: generated from the API types of Argo CD v3.6.7, Copyright The Argo Authors
 - assets/kubernetes-types.json and assets/kubernetes-smd-schema.json.gz: generated from the API types of Kubernetes
   v1.37, Copyright The Kubernetes Authors
+- src/rbac/builtin-policy.ts and the test data and recorded answers in test/fixtures: from Argo CD v3.6.7, Copyright The
+  Argo Authors
+- parts of src/cluster (merging of managed fields and roles, texts of kubectl): ported from client-go and kubectl,
+  Copyright The Kubernetes Authors
 - src/smd: ported from sigs.k8s.io/structured-merge-diff, Copyright The Kubernetes Authors
 - src/yaml and test/fixtures/yaml/go-yaml-tables.json: ported from go-yaml v2, Copyright 2011-2016 Canonical Ltd., and
   from sigs.k8s.io/yaml, Copyright The Kubernetes Authors
@@ -19,7 +23,8 @@ Files ported from the Go standard library
 ------------------------------------------------------------------------------------------------------------------
 
 src/kube/go-sort.ts, src/lua/go-sort.ts, src/jsonnet/sort.ts (package sort), src/jsonnet/gomath.ts, src/jq/math.ts
-(package math), src/jq/civil-time.ts, src/expr/time.ts, src/expr/time-format.ts (package time) and parts of
+(package math), src/jq/civil-time.ts, src/expr/time.ts, src/expr/time-format.ts (package time), src/glob/path-match.ts
+(package path/filepath), src/git/mail-address.ts (package net/mail), src/rbac/csv.ts (package encoding/csv) and parts of
 src/gotemplate (packages text/template, fmt, strconv and time):
 
   Copyright 2009 The Go Authors.
