@@ -131,7 +131,9 @@ export class GrpcServer {
     const destroy = (): void => {
       for (const session of sessions) session.destroy(undefined, constants.NGHTTP2_CANCEL);
     };
-    const closed = sessions.map((session) => new Promise<void>((resolve) => session.close(resolve)));
+    // `close` ignores its callback when the session has been destroyed but not yet told that it is closed.
+    const closed = sessions.map((session) => new Promise<void>((resolve) => session.once('close', resolve)));
+    for (const session of sessions) session.close();
     if (signal.aborted) destroy();
     else signal.addEventListener('abort', destroy, { once: true });
     await Promise.all(closed);

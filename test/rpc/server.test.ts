@@ -408,6 +408,17 @@ test('requests that are not valid gRPC', async (t) => {
   assert.deepEqual((await ask({}, Buffer.alloc(0))).slice(0, 2), [200, Internal]);
 });
 
+test('closing does not wait for a client that leaves at the same moment', async (t) => {
+  for (let delay = 0; delay < 10; delay++) {
+    const { address, server } = await startServer(t, { [VERSION]: { version: async () => ({}) } });
+    const client = startClient(t, address);
+    await client.service(VERSION).version();
+    const left = client.close();
+    for (let i = 0; i < delay; i++) await new Promise((resolve) => setImmediate(resolve));
+    await Promise.all([left, server.close(0)]);
+  }
+});
+
 test('closing waits for the running calls', async (t) => {
   let release = (): void => {};
   const released = new Promise<void>((resolve) => {
