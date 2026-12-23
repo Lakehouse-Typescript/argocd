@@ -96,7 +96,7 @@ test('users log in with the first password', async (t) => {
   await assert.rejects(client.login('admin', 'wrong'), { code: 'UNAUTHENTICATED' });
   await client.login('admin', password ?? '');
   assert.deepEqual(
-    (await client.projects.list({})).items?.map(({ metadata }) => metadata.name),
+    (await client.projects.list({})).items.map(({ metadata }) => metadata.name),
     ['default'],
   );
   client.logout();
@@ -110,7 +110,8 @@ test('without logins', async (t) => {
   const argocd = await startArgoCd(t, await startCluster(t), { controller: false, disableAuth: true });
   const client = new ArgoCdClient({ server: argocd.url });
   t.after(() => client.close());
-  assert.equal((await client.projects.list({})).items?.length, 1);
+  assert.equal((await client.projects.list({})).items.length, 1);
+  assert.deepEqual((await client.applicationSets.list({})).items, []);
 });
 
 test('an ApplicationSet, a webhook and TLS', async (t) => {
@@ -219,7 +220,7 @@ test('ends at once and only once, and a signal does not matter after the start',
   const argocd = await startArgoCd(t, api, { logger, signal: stop.signal });
   stop.abort();
   const client = argocd.client();
-  assert.equal((await client.projects.list({})).items?.length, 1);
+  assert.equal((await client.projects.list({})).items.length, 1);
   const start = performance.now();
   await Promise.all([argocd.close(), argocd.close()]);
   await argocd[Symbol.asyncDispose]();

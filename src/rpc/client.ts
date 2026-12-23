@@ -50,6 +50,8 @@ export interface ClientOptions {
    * Return integers beyond 2^53 as `bigint`, which `JSON.stringify` cannot write, rather than rounded; true by default.
    */
   exactIntegers?: boolean;
+  /** Return `items: []` for a list without entries, rather than `null` like the original; false by default. */
+  emptyItems?: boolean;
   /** Opens the connection in another way, e.g. through a port forward. */
   connect?: (signal: AbortSignal) => Promise<Socket>;
 }
@@ -64,6 +66,7 @@ export class RpcClient implements AsyncDisposable {
   readonly #attempts: number;
   readonly #timeoutMs: number | undefined;
   readonly #exactIntegers: boolean;
+  readonly #emptyItems: boolean;
 
   constructor(options: ClientOptions) {
     const { address, tls = {}, rootPath = '', maxMessageSize = MAX_MESSAGE_SIZE } = options;
@@ -85,6 +88,7 @@ export class RpcClient implements AsyncDisposable {
     this.#attempts = options.attempts ?? 1;
     this.#timeoutMs = options.timeoutMs;
     this.#exactIntegers = options.exactIntegers ?? true;
+    this.#emptyItems = options.emptyItems ?? false;
   }
 
   /** The methods of a service. They throw {@link RpcError}; calls that stream responses start with the first read. */
@@ -109,8 +113,11 @@ export class RpcClient implements AsyncDisposable {
   }
 
   #method({ path, request, response, isClientStream, isServerStream, hasRequest }: MethodType) {
-    const read = (bytes: Buffer): JsonObject => 
-      decodeMessage(() => decode(response, bytes, this.#exactIntegers));
+    const read = (bytes: Buffer): JsonObject => {
+      const message = decodeMessage(() => decode(response, bytes, this.#exactIntegers));
+      if (this.#emptyItems && message['items'] === null) message['items'] = [];
+      return message;
+    };
     const write = (message: object): Uint8Array => encodeMessage(() => encode(request, message));
     return (...args: unknown[]): unknown => {
       const [message = {}, options = {}] = hasRequest ? args : [{}, args[0]];

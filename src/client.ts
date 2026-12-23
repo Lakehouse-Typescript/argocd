@@ -82,7 +82,18 @@ const SERVICES = {
   version: 'version.VersionService',
 } as const;
 
-type Service<K extends keyof typeof SERVICES> = Services<ClientExtra>[(typeof SERVICES)[K]];
+/** An answer. A list always has `items`, also when there are none. */
+type Answer<Message> = Message extends { items: (infer Item)[] | null }
+  ? Omit<Message, 'items'> & { items: Item[] }
+  : Message;
+
+type Methods<Type> = {
+  readonly [Name in keyof Type]: Type[Name] extends (...args: infer Args) => Promise<infer Message>
+    ? (...args: Args) => Promise<Answer<Message>>
+    : Type[Name];
+};
+
+type Service<K extends keyof typeof SERVICES> = Methods<Services<ClientExtra>[(typeof SERVICES)[K]]>;
 
 const WAIT_TIMEOUT_MS = 5 * 60_000;
 const RETRY_DELAY_MS = 1000;
@@ -150,10 +161,11 @@ export class ArgoCdClient implements AsyncDisposable {
       attempts,
       // Only checksums are that long, and nobody calculates with them.
       exactIntegers: false,
+      emptyItems: true,
       ...(timeoutMs !== undefined && { timeoutMs }),
     });
     const service = <K extends keyof typeof SERVICES>(name: K): Service<K> =>
-      this.#rpc.service(SERVICES[name]);
+      this.#rpc.service(SERVICES[name]) as unknown as Service<K>;
     this.accounts = service('accounts');
     this.applications = service('applications');
     this.applicationSets = service('applicationSets');
