@@ -1,0 +1,8 @@
+argocd-typescript
+
+This product is an independent TypeScript implementation of Argo CD (https://github.com/argoproj/argo-cd),
+which is licensed under the Apache License 2.0.
+
+The following files are copied from Argo CD v3.6.7, Copyright The Argo Authors, Apache License 2.0:
+
+- assets/resource_customizations: Lua health checks and resource actions
