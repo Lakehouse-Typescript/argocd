@@ -53,3 +53,9 @@ export function isArgoError(value: unknown, ...codes: ArgoErrorCode[]): value is
 export function errorMessage(value: unknown): string {
   return value instanceof Error ? value.message : String(value);
 }
+
+/** An error with `context: ` put before the message of `cause`. Keeps the code of the cause. */
+export function wrapError(context: string, cause: unknown): ArgoError {
+  const code = cause instanceof ArgoError ? cause.code : 'INTERNAL';
+  return new ArgoError(code, `${context}: ${errorMessage(cause)}`, { cause });
+}

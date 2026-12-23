@@ -20,13 +20,13 @@ type Recording = { callsSha256: string; answers: OracleAnswer[] };
 /** Seed for generated cases. */
 export const SEED = Number(process.env.SEED ?? 42);
 
-/** Returns the original's answer to every call, in order. */
-export function originalAnswers(name: string, calls: readonly OracleCall[]): OracleAnswer[] {
-  if (process.env.SEED) return askOracle(calls);
+/** Returns the original's answer to every call, in order. `binary` selects another oracle than the default one. */
+export function originalAnswers(name: string, calls: readonly OracleCall[], binary?: string): OracleAnswer[] {
+  if (process.env.SEED) return askOracle(calls, binary);
   const file = join(FIXTURES, `${name}.json.gz`);
   const callsSha256 = createHash('sha256').update(stringifyJson(calls)).digest('hex');
   if (process.env.RECORD) {
-    const answers = askOracle(calls);
+    const answers = askOracle(calls, binary);
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, gzipSync(stringifyJson({ callsSha256, answers }), { level: 9 }));
     return answers;
