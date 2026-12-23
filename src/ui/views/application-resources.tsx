@@ -110,6 +110,7 @@ export function ResourcesTab({
             <ResourceGraph
               application={application}
               roots={shown}
+              isComplete={tree !== undefined}
               isFiltered={isFiltered(filter)}
               selected={key}
               onSelect={openResource}

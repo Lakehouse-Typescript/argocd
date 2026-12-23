@@ -151,17 +151,19 @@
 }
 .box-fold {
   position: absolute;
-  top: 14px;
-  right: -12px;
-  min-width: 24px;
-  height: 24px;
+  top: 13px;
+  right: -13px;
+  min-width: 26px;
+  height: 26px;
   padding: 0 4px;
   border: 1px solid var(--border-strong);
-  border-radius: 12px;
+  border-radius: 13px;
   background: var(--surface);
   color: var(--muted);
   font: 600 11px / 1 var(--font);
   cursor: pointer;
+  /* Stays large enough to be hit in a small tree. */
+  transform: scale(var(--fold-scale));
 }
 .box-fold:hover {
   background: var(--accent-surface);

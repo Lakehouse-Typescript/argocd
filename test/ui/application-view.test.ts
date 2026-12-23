@@ -54,6 +54,27 @@ describe('view of an application in a browser', needsBrowser, () => {
       await appears(page.getByRole('row', { name: /guestbook-web/ }));
     });
 
+    it('starts with a tree that fits, if it stays readable', async () => {
+      const page = await harness.open(GUESTBOOK);
+      const measure = async (width: number): Promise<{ zoom: number; hidden: number }> => {
+        await page.setViewportSize({ width, height: 850 });
+        await page.goto(page.url());
+        await appears(box(page, 'Pod, guestbook-web'));
+        return JSON.parse(
+          await page.evaluate<string>(`(() => {
+            const { scrollWidth, clientWidth } = document.querySelector('.graph-scroller');
+            const zoom = Number.parseInt(document.querySelector('.zoom-level').textContent, 10);
+            return JSON.stringify({ zoom, hidden: scrollWidth - clientWidth });
+          })()`),
+        );
+      };
+      assert.deepEqual(await measure(1900), { zoom: 100, hidden: 0 });
+      const { zoom, hidden } = await measure(1360);
+      assert.ok(zoom > 75 && zoom < 100, `${zoom} %`);
+      assert.ok(hidden <= 1, `${hidden} pixels are hidden`);
+      assert.equal((await measure(1000)).zoom, 75);
+    });
+
     it('opens a resource, by mouse, keyboard and address', async () => {
       const page = await harness.open(GUESTBOOK);
       await box(page, 'ConfigMap, guestbook-settings').click();

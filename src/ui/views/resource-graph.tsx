@@ -23,6 +23,8 @@ import { HealthMark, SyncMark } from '../parts/status.tsx';
 const MARGIN = 20;
 const MIN_ZOOM = 0.2;
 const MAX_ZOOM = 1.6;
+/** A tree that is too wide starts smaller, but not so small that it is hard to read. */
+const MIN_FIRST_ZOOM = 0.75;
 /** Smaller drawings are rendered as a whole. */
 const VIRTUAL_FROM = 150;
 
@@ -67,12 +69,15 @@ function useView(ref: RefObject<HTMLElement | null>): View {
 export function ResourceGraph({
   application,
   roots,
+  isComplete,
   isFiltered,
   selected,
   onSelect,
 }: {
   application: Application;
   roots: readonly Resource[];
+  /** False while only the resources of the application itself are known, without what belongs to them. */
+  isComplete: boolean;
   isFiltered: boolean;
   selected: string | undefined;
   onSelect: (key: string) => void;
@@ -170,6 +175,15 @@ export function ResourceGraph({
     if (next !== undefined) focusBox(next);
   };
 
+  const isSized = useRef(false);
+  useLayoutEffect(() => {
+    const available = scroller.current?.clientWidth ?? 0;
+    if (isSized.current || !isComplete || available === 0) return;
+    isSized.current = true;
+    if (selected === undefined)
+      setZoom(Math.min(1, Math.max(MIN_FIRST_ZOOM, available / (width + 2 * MARGIN))));
+  }, [isComplete]);
+
   // A link to a resource leads to its box.
   const isPlaced = useRef(false);
   useEffect(() => {
@@ -200,7 +214,10 @@ export function ResourceGraph({
         >
           <div
             class="graph-canvas"
-            style={{ transform: `scale(${zoom}) translate(${px(MARGIN)}, ${px(MARGIN)})` }}
+            style={{
+              transform: `scale(${zoom}) translate(${px(MARGIN)}, ${px(MARGIN)})`,
+              '--fold-scale': Math.min(1 / MIN_FIRST_ZOOM, Math.max(1, 1 / zoom)),
+            }}
           >
             <svg class="graph-lines" width={width} height={height} aria-hidden="true">
               {boxes.map((box) => {
