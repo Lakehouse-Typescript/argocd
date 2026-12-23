@@ -1,4 +1,5 @@
 /** All programs of Argo CD. One file can be started under any of their names, as in the image of the original. */
+import { ARGO_CD_VERSION, VERSION } from '../version.ts';
 import type { ProgramRunner } from './program.ts';
 
 export type { ProgramRunner } from './program.ts';
@@ -49,7 +50,7 @@ const isHelp = (args: readonly string[]): boolean =>
 
 /**
  * Loads the program with a name. Every other name stands for the client `argocd`. Unless it is that very name, the first
- * argument can be the name of another program, or `serve` for all of them in one process.
+ * argument can be the name of another program, or `serve` for all of them in one process. It then also knows `--version`.
  */
 export async function loadProgram(name: string): Promise<ProgramRunner> {
   if (Object.hasOwn(PROGRAMS, name)) {
@@ -62,6 +63,10 @@ export async function loadProgram(name: string): Promise<ProgramRunner> {
     const [first = '', ...rest] = args;
     if (first === 'serve') return (await import('./serve.ts')).serveProgram(rest, io);
     if (Object.hasOwn(PROGRAMS, first)) return (await loadProgram(first))(rest, io);
+    if (args.length === 1 && first === '--version') {
+      io.stdout.write(`argocd-typescript ${VERSION} (Argo CD ${ARGO_CD_VERSION})\n`);
+      return 0;
+    }
     if (isHelp(args)) io.stdout.write(INTRODUCTION);
     return runCli(args, io);
   };

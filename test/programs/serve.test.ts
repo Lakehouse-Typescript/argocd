@@ -1,9 +1,9 @@
 /** Programs that are chosen by the first argument, and the one that has all of Argo CD in one process. */
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it, type TestContext } from 'node:test';
-import { ArgoCdClient } from '../../src/index.ts';
+import { ArgoCdClient, VERSION } from '../../src/index.ts';
 import { programNames } from '../../src/programs/index.ts';
 import { Installation, NAMESPACE } from '../controller/support/installation.ts';
 import { until } from '../rpc/support.ts';
@@ -50,6 +50,16 @@ describe('argocd-typescript', () => {
     }
     const { stdout } = await runProgram(NAME, ['app', '--help'], HOME);
     assert.match(stdout, /^Manage applications/);
+  });
+
+  it('tells its version, and that of the original', async () => {
+    const { status, stdout } = await runProgram(NAME, ['--version'], HOME);
+    assert.deepEqual(
+      { status, stdout },
+      { status: 0, stdout: `argocd-typescript ${VERSION} (Argo CD 3.6.7)\n` },
+    );
+    const file = readFileSync(join(import.meta.dirname, '../../package.json'), 'utf8');
+    assert.equal(VERSION, JSON.parse(file).version);
   });
 
   it('knows no other commands than the original under its name', async () => {
