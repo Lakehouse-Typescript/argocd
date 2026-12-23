@@ -42,8 +42,11 @@ export interface RedisTls {
 
 /** Options of {@link RedisClient}. */
 export interface RedisClientOptions extends RedisCredentials {
-  /** `host:port` or the path of a Unix socket; `localhost:6379` by default. Not used with Sentinels. */
-  readonly address?: string;
+  /**
+   * `host:port` or the path of a Unix socket; `localhost:6379` by default. A function is asked before every connection.
+   * Not used with Sentinels.
+   */
+  readonly address?: string | (() => Promise<string>);
   /** Finds the server by asking Sentinels. */
   readonly sentinel?: RedisCredentials & {
     /** `host:port` of at least one Sentinel; it knows the others. */
@@ -94,7 +97,7 @@ export class RedisClient implements PubSub, AsyncDisposable {
   readonly #settings: ConnectionSettings;
   readonly #maxRetries: number;
   readonly #metrics: RedisMetrics | undefined;
-  readonly #endpoint: Endpoint;
+  readonly #endpoint: () => Endpoint | Promise<Endpoint>;
   readonly #sentinels: SentinelLocator | undefined;
   readonly #subscriber: Subscriber;
   readonly #closed = new AbortController();
@@ -120,7 +123,10 @@ export class RedisClient implements PubSub, AsyncDisposable {
     this.#settings = { ...shared, username, password, database };
     this.#maxRetries = options.maxRetries ?? 3;
     this.#metrics = options.metrics;
-    this.#endpoint = parseEndpoint(address);
+    if (typeof address === 'string') {
+      const endpoint = parseEndpoint(address);
+      this.#endpoint = () => endpoint;
+    } else this.#endpoint = async () => parseEndpoint(await address());
     this.#sentinels =
       sentinel &&
       new SentinelLocator({
@@ -309,7 +315,7 @@ export class RedisClient implements PubSub, AsyncDisposable {
   }
 
   async #open(signal: AbortSignal): Promise<RedisConnection> {
-    const endpoint = (await this.#sentinels?.locate()) ?? this.#endpoint;
+    const endpoint = (await this.#sentinels?.locate()) ?? (await this.#endpoint());
     const connection = await RedisConnection.open(endpoint, this.#settings, signal);
     if (this.#sentinels?.isMaster(endpoint) === false) {
       connection.close(MASTER_CHANGED);

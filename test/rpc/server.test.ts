@@ -5,6 +5,7 @@ import { connect as connectHttp2, constants } from 'node:http2';
 import { connect, type Socket } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { text } from 'node:stream/consumers';
 import { test } from 'node:test';
 import { connect as connectTls, TLSSocket } from 'node:tls';
 import { gzipSync } from 'node:zlib';
@@ -517,4 +518,50 @@ test('closing waits for the running calls', async (t) => {
   await sleep(100);
   await Promise.all([second.server.close(100), assert.rejects(logs)]);
   await until(() => isAborted, 'the service has noticed');
+});
+
+test('unfinished requests and handshakes do not delay closing', async (t) => {
+  const tls = createCertificate('localhost');
+  let release = (): void => {};
+  let wait: Promise<void> | undefined;
+  const http: HttpHandler = async (request, response) => {
+    if (request.url === '/slow') await wait;
+    respondText(response, 200, 'hello');
+  };
+  for (const options of [{ http }, { http, tls }]) {
+    wait = new Promise((resolve) => {
+      release = resolve;
+    });
+    const { server, port } = await startServer(t, services, options);
+    const open = async (...chunks: string[]): Promise<Socket> => {
+      const socket = 'tls' in options ? connectTls({ port, rejectUnauthorized: false }) : connect(port);
+      socket.on('error', () => {});
+      await once(socket, 'tls' in options ? 'secureConnect' : 'connect');
+      for (const chunk of chunks) {
+        socket.write(chunk);
+        await sleep(50);
+      }
+      return socket;
+    };
+    const raw = connect(port);
+    raw.on('error', () => {});
+    raw.write('\x16\x03\x01');
+    const next = 'GET / HTTP/1.1\r\n';
+    const sockets = [await open(next), await open(next, 'Host: a\r\n\r\n', next)];
+    const busy = await open('GET /slow HTTP/1.1\r\nHost: a\r\n\r\n');
+    const answer = text(busy);
+
+    const start = performance.now();
+    const closing = server.close(8000);
+    const others = [raw, ...sockets].map(
+      async (socket) => socket.destroyed || once(socket.resume(), 'close'),
+    );
+    await Promise.all(others);
+    const passed = performance.now() - start;
+    assert.ok(passed < 3000, `closed after ${passed} ms`);
+    assert.equal(busy.destroyed, false);
+    release();
+    assert.match(await answer, /^HTTP\/1.1 200 OK[\s\S]*hello\n$/);
+    await closing;
+  }
 });

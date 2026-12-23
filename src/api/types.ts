@@ -198,7 +198,7 @@ export interface Cluster {
   /** Annotations for cluster secret metadata */
   annotations?: Record<string, string>;
   /** ConfigHash is an opaque value which tracks changes to the desired configuration of a Cluster */
-  configHash?: number;
+  configHash?: number | bigint;
 }
 
 /** ClusterList is a collection of Clusters. */

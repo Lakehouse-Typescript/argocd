@@ -36,6 +36,9 @@ const HANDSHAKE_TIMEOUT = 30_000;
 /** How long an unused HTTP/1 connection stays open. Proxies expect more than the 5 seconds of Node. */
 const KEEP_ALIVE_TIMEOUT = 120_000;
 
+/** How long a server that closes waits for the rest of a handshake or of a request head. */
+const UNFINISHED_GRACE = 1000;
+
 /** Longest request head, as in Go. Tokens in cookies can be long. */
 const MAX_REQUEST_HEAD = 1024 * 1024;
 
@@ -48,8 +51,12 @@ export class RpcServer {
   readonly #tls: TlsServer | undefined;
   readonly #logger: Logger;
   readonly #sockets = new Set<Socket>();
-  /** Connections that have not yet sent anything. */
+  /** Connections that have not yet said which protocol they speak. */
   readonly #silent = new Set<Socket>();
+  /** TLS handshakes that are not finished, by the address of the client. */
+  readonly #handshakes = new Map<string, Socket>();
+  /** HTTP/1 connections and how many of their requests are being answered. */
+  readonly #running = new Map<Socket, number>();
   /** Node's own handling of HTTP/1 connections. */
   readonly #serveHttp: (socket: Socket) => void;
   #isClosing = false;
@@ -75,6 +82,8 @@ export class RpcServer {
     // gets only those that turn out to be HTTP/1.
     const listeners = this.#http.listeners('connection');
     this.#serveHttp = (socket) => {
+      this.#running.set(socket, 0);
+      socket.on('close', () => this.#running.delete(socket));
       for (const listener of listeners) Reflect.apply(listener, this.#http, [socket]);
     };
     this.#http.removeAllListeners('connection');
@@ -113,8 +122,16 @@ export class RpcServer {
     const closed = new Promise<void>((resolve) => this.#http.close(() => resolve()));
     this.#tls?.close();
     for (const socket of this.#silent) socket.destroy();
+    const unfinished = setTimeout(() => this.#destroyUnfinished(), UNFINISHED_GRACE);
     await Promise.all([closed, this.#grpc.close(grace.signal)]);
     clearTimeout(timer);
+    clearTimeout(unfinished);
+  }
+
+  /** Ends the connections whose clients have started a handshake or a request, but have not sent all of it. */
+  #destroyUnfinished(): void {
+    for (const socket of this.#handshakes.values()) socket.destroy();
+    for (const [socket, count] of this.#running) if (count === 0) socket.destroy();
   }
 
   [Symbol.asyncDispose](): Promise<void> {
@@ -126,6 +143,7 @@ export class RpcServer {
     const ALPNProtocols = this.#handler === undefined ? ['h2'] : ['http/1.1', 'h2'];
     const protocols = { ALPNProtocols, handshakeTimeout: HANDSHAKE_TIMEOUT };
     const server = createTlsServer({ ...protocols, ...options }, (socket) => {
+      this.#handshakes.delete(clientOf(socket));
       socket.on('error', () => socket.destroy());
       this.#sniff(socket, (protocol) => {
         if (protocol === 'http2') this.#grpc.accept(socket);
@@ -151,6 +169,11 @@ export class RpcServer {
       if (protocol === 'tls' && tls !== undefined) {
         // Closes connections that the client ends during the handshake.
         socket.allowHalfOpen = false;
+        const client = clientOf(socket);
+        this.#handshakes.set(client, socket);
+        socket.on('close', () => {
+          if (this.#handshakes.get(client) === socket) this.#handshakes.delete(client);
+        });
         tls.emit('connection', socket);
       } else if (protocol === 'http2' && tls === undefined) this.#grpc.accept(socket);
       else if (protocol === 'http1' && http !== undefined) this.#serveHttp(socket);
@@ -189,10 +212,13 @@ export class RpcServer {
   }
 
   #answer(request: IncomingMessage, response: ServerResponse): void {
+    const { socket } = request;
     request.on('error', () => {});
     response.on('error', () => {});
+    this.#count(socket, 1);
     response.once('close', () => {
-      if (this.#isClosing) request.socket.destroySoon();
+      this.#count(socket, -1);
+      if (this.#isClosing) socket.destroySoon();
     });
     this.#handle(request, response).catch((error: unknown) => {
       this.#logger.error(`cannot answer ${request.method} ${rawPath(request)}: ${errorMessage(error)}`, {
@@ -201,6 +227,11 @@ export class RpcServer {
       if (response.headersSent) response.destroy();
       else respondText(response, 500, 'Internal Server Error');
     });
+  }
+
+  #count(socket: Socket, change: number): void {
+    const count = this.#running.get(socket);
+    if (count !== undefined) this.#running.set(socket, count + change);
   }
 
   async #handle(request: IncomingMessage, response: ServerResponse): Promise<void> {
@@ -221,6 +252,8 @@ export class RpcServer {
     this.#answer(request, response);
   }
 }
+
+const clientOf = ({ remoteAddress, remotePort }: Socket): string => `${remoteAddress} ${remotePort}`;
 
 type Protocol = 'tls' | 'http1' | 'http2';
 

@@ -46,6 +46,9 @@ const AGGREGATED = ['v2', 'v2beta1']
 const MAX_AGE = 10_000;
 const PARALLEL_REQUESTS = 10;
 
+/** What the clients of Kubernetes ask for in these requests. */
+const TIMEOUT = { timeout: '32s' };
+
 /** Discovers what one API server serves. */
 export class Discovery {
   readonly #client: KubeClient;
@@ -62,7 +65,7 @@ export class Discovery {
 
   /** The version of the server. */
   async serverVersion(signal?: AbortSignal): Promise<ServerVersion> {
-    const answer = await this.#client.requestJson({ path: '/version', signal });
+    const answer = await this.#client.requestJson({ path: '/version', query: TIMEOUT, signal });
     const text = (field: string): string => getString(answer, field);
     return {
       major: text('major'),
@@ -122,7 +125,12 @@ export class Discovery {
   ): Promise<{ aggregated: boolean; entries: GroupVersionResources[] }> {
     let answer: unknown;
     try {
-      answer = await this.#client.requestJson({ path, headers: { Accept: AGGREGATED }, signal });
+      answer = await this.#client.requestJson({
+        path,
+        query: TIMEOUT,
+        headers: { Accept: AGGREGATED },
+        signal,
+      });
     } catch (error) {
       // An extension API server may have no core group.
       if (error instanceof KubernetesApiError && error.statusCode === 404)
@@ -151,7 +159,11 @@ export class Discovery {
     const root = group === '' ? '/api' : `/apis/${encodeURIComponent(group)}`;
     let answer: unknown;
     try {
-      answer = await this.#client.requestJson({ path: `${root}/${encodeURIComponent(version)}`, signal });
+      answer = await this.#client.requestJson({
+        path: `${root}/${encodeURIComponent(version)}`,
+        query: TIMEOUT,
+        signal,
+      });
     } catch (error) {
       const isMissing = error instanceof KubernetesApiError && error.statusCode === 404;
       if (isMissing && group === '' && version === 'v1') return [];

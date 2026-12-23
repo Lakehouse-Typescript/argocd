@@ -304,7 +304,8 @@ export class GoTime extends GoObject {
   }
 
   /** The zero `time.Time`. */
-  static readonly zero = new GoTime(ZERO_TIME, 0, Location.utc);
+  // Not `new GoTime`: TypeScript compiles the name to a variable that is not set yet at this point.
+  static readonly zero = new this(ZERO_TIME, 0, Location.utc);
 
   /** The current time. */
   static now(context: CallContext): GoTime {

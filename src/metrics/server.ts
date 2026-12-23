@@ -8,6 +8,8 @@ import type { MetricsRegistry } from './registry.ts';
 /** Longest time for a health check, in milliseconds. */
 const HEALTH_TIMEOUT_MS = 10_000;
 
+const CONTENT_TYPE = 'text/plain; version=0.0.4; charset=utf-8; escaping=underscores';
+
 /** What a {@link MetricsServer} serves. */
 export interface MetricsServerOptions {
   /** What `/metrics` shows; without it, there is only the health check. */
@@ -36,12 +38,12 @@ export class MetricsServer {
     const { checkHealth = () => undefined } = options;
     const server = createServer((request, response) => {
       const [pathname, query] = (request.url ?? '').split('?', 2);
-      const answer = (status: number, text: string): void => {
-        response.writeHead(status, { 'Content-Type': 'text/plain; version=0.0.4; charset=utf-8' });
+      const answer = (status: number, text: string, contentType = 'text/plain; charset=utf-8'): void => {
+        response.writeHead(status, { 'Content-Type': contentType });
         response.end(text);
       };
       if (pathname === '/metrics' && registry !== undefined) {
-        answer(200, registry.render());
+        answer(200, registry.render(), CONTENT_TYPE);
         return;
       }
       const checks = pathname === '/readyz' ? checkReady : pathname === '/healthz' ? checkHealth : undefined;

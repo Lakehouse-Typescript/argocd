@@ -34,7 +34,8 @@ function readMessage(type: MessageType, text: string, node: JsonNode): JsonObjec
 export function fieldFromJson(field: FieldType, owner: MessageType, text: string): unknown {
   const node = readJsonText(text);
   if (node === undefined) return undefined;
-  const reader = new Reader(text, field.type.message);
+  // Go only knows the name of the type when the field is not a pointer.
+  const reader = new Reader(text, field.type.isPointer ? undefined : field.type.message);
   const value = reader.value(field.type, owner, node, [], undefined);
   if (reader.error !== undefined) throw reader.error;
   return value;

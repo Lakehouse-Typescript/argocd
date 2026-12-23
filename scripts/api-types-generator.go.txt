@@ -64,7 +64,8 @@ func typ(e ast.Expr) string {
 		switch t.Name {
 		case "string": return "string"
 		case "bool": return "boolean"
-		case "int", "int32", "int64", "uint", "uint32", "uint64", "float64", "float32", "uint8", "uint16", "int16": return "number"
+		case "uint64": return "number | bigint"
+		case "int", "int32", "int64", "uint", "uint32", "float64", "float32", "uint8", "uint16", "int16": return "number"
 		case "any": return "unknown"
 		}
 		used[t.Name] = true

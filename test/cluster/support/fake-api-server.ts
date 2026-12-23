@@ -95,6 +95,26 @@ interface Call extends RecordedRequest {
 type Change = { status: number; object: KubernetesObject };
 
 /** An error answered as a `Status` object. */
+/** The object of a PUT request. The path says where it is, and the object must not say something else. */
+function replacement({ body, resource, namespace, name }: Call): KubernetesObject {
+  const sent = parseObject(body);
+  const { namespace: own = '', name: ownName = '' } = sent.metadata ?? {};
+  if (ownName !== name)
+    throw new StatusError(
+      400,
+      'BadRequest',
+      `the name of the object (${ownName}) does not match the name on the URL (${name})`,
+    );
+  if (!resource.namespaced) return sent;
+  if (own !== '' && own !== namespace)
+    throw new StatusError(
+      400,
+      'BadRequest',
+      'the namespace of the provided object does not match the namespace sent on the request',
+    );
+  return { ...sent, metadata: { ...sent.metadata, namespace } };
+}
+
 class StatusError extends Error {
   readonly status: JsonObject;
 
@@ -535,7 +555,7 @@ export class FakeApiServer implements AsyncDisposable {
 
     const metadata: ObjectMeta = resource.namespaced ? { name, namespace } : { name };
     const base = existing ?? { apiVersion: apiVersionOf(resource), kind: resource.kind, metadata };
-    const sent = method === 'PUT' ? parseObject(call.body) : patched(call, asVersion(base, resource));
+    const sent = method === 'PUT' ? replacement(call) : patched(call, asVersion(base, resource));
     const object = recordChange(call, existing, normalized(existing ? merged(call, existing, sent) : sent));
     if (existing && equalJson(withoutTimes(existing), withoutTimes(object)))
       return { status: 200, object: existing };

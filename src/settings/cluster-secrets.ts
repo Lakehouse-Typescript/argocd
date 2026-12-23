@@ -1,7 +1,7 @@
 /** Clusters as Argo CD stores them: one secret for each. */
 import type { AWSAuthConfig, Cluster, ClusterConfig, ExecProviderConfig } from '../api/types.ts';
 import { ArgoError, errorMessage } from '../errors.ts';
-import { sortedKeys, withoutEmpty } from '../json/index.ts';
+import { sortedKeys, toExactNumber, withoutEmpty } from '../json/index.ts';
 import { annotationsOf, type KubernetesObject, labelsOf, nameOf } from '../kube/types.ts';
 import type { Logger } from '../log.ts';
 import { trimSlashes } from '../project/destinations.ts';
@@ -149,8 +149,7 @@ export function clusterIdentityHash({ server, name, config }: Cluster): bigint {
 /** A cluster with the hash of its configuration. */
 export const withConfigHash = (cluster: Cluster): Cluster => ({
   ...cluster,
-  // JavaScript rounds it, which does no harm: the number only shows that something has changed.
-  configHash: Number(clusterIdentityHash(cluster)),
+  configHash: toExactNumber(clusterIdentityHash(cluster)),
 });
 
 /** Reads the secret of a cluster. Throws CONFIG_INVALID when its credentials cannot be read. */
