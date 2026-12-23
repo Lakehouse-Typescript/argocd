@@ -50,6 +50,8 @@ export interface ManifestQuery {
   noCache?: boolean;
   /** Resolves branches and tags again. */
   noRevisionCache?: boolean;
+  /** Tells the tools which versions the cluster has; `true` by default. Without it, the cluster is not asked. */
+  sendRuntimeState?: boolean;
   signal?: AbortSignal | undefined;
 }
 
@@ -189,10 +191,13 @@ export class ManifestLoader {
       'failed to get destination cluster',
       database.getDestinationCluster(spec.destination),
     );
-    const live = await withContext(
-      `failed to get cluster version for cluster "${cluster.server}"`,
-      liveState.getCluster(cluster, signal),
-    );
+    const { kubeVersion, apiVersions } =
+      query.sendRuntimeState === false
+        ? { kubeVersion: '', apiVersions: [] }
+        : await withContext(
+            `failed to get cluster version for cluster "${cluster.server}"`,
+            liveState.getCluster(cluster, signal),
+          );
     const refSources = await withContext(
       'failed to get ref sources',
       getRefSources(sources, spec.project ?? '', (url, name) => database.getRepository(url, name), revisions),
@@ -205,8 +210,8 @@ export class ManifestLoader {
         namespace: spec.destination.namespace ?? '',
         trackingMethod: settings.getTrackingMethod(),
         installationID: settings.getInstallationId(),
-        kubeVersion: live.kubeVersion,
-        apiVersions: [...live.apiVersions],
+        kubeVersion,
+        apiVersions: [...apiVersions],
         hasMultipleSources: hasMultipleSources(spec),
       },
       sourceIntegrity: effectiveSourceIntegrity(project, this.#logger),

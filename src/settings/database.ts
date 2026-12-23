@@ -77,6 +77,11 @@ export class Database {
     return this.repositories.get(url, project);
   }
 
+  /** The repository with the credentials to push to it. */
+  async getWriteRepository(url: string, project: string): Promise<Repository> {
+    return this.writeRepositories.get(url, project);
+  }
+
   /** See {@link Repositories.ofProject}. */
   getProjectRepositories(project: string): Repository[] {
     return this.repositories.ofProject(project);

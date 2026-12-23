@@ -10,8 +10,10 @@ import type { WriteGate } from '../cluster/apply.ts';
 import type { ClusterCacheSettings } from '../cluster/cache-settings.ts';
 import type { KubeClient, KubeClientOptions } from '../cluster/client.ts';
 import { ClusterLiveState } from '../cluster/live-state.ts';
+import type { CommitService } from '../commit/index.ts';
 import { errorMessage, isArgoError } from '../errors.ts';
 import { customHealthChecks } from '../health/custom.ts';
+import { Hydrator, hydrationProcessors } from '../hydrator/index.ts';
 import { type Logger, silentLogger } from '../log.ts';
 import { MetricsServer } from '../metrics/server.ts';
 import { type AuditEvent, AuditLogger } from '../project/audit-log.ts';
@@ -83,6 +85,8 @@ export interface ControllerTuning {
   statusWorkers?: number;
   /** Applications to sync at the same time. */
   operationWorkers?: number;
+  /** Groups of applications to hydrate at the same time. */
+  hydrationWorkers?: number;
   /** Writes to all clusters at the same time; 0 for no limit. */
   maxWrites?: number;
   /** Lets the API servers find the differences, for applications without a setting of their own. */
@@ -105,6 +109,8 @@ export interface ApplicationControllerOptions {
   settings: SettingsManager;
   database: Database;
   repoService: RepoService;
+  /** Commits rendered manifests. With it, the controller hydrates applications that have a `sourceHydrator`. */
+  commitService?: CommitService | undefined;
   cache: ControllerCache;
   /** Namespaces with applications besides that of Argo CD; patterns are allowed. */
   applicationNamespaces?: readonly string[];
@@ -128,6 +134,7 @@ type TuningDefaults = Required<
     | 'syncTimeoutMs'
     | 'statusWorkers'
     | 'operationWorkers'
+    | 'hydrationWorkers'
     | 'maxWrites'
     | 'clusterInfoMs'
   >
@@ -141,6 +148,7 @@ const DEFAULTS: TuningDefaults = {
   syncTimeoutMs: 0,
   statusWorkers: 20,
   operationWorkers: 10,
+  hydrationWorkers: 5,
   maxWrites: 20,
   clusterInfoMs: 10_000,
 };
@@ -171,6 +179,7 @@ export class ApplicationController implements AsyncDisposable {
   readonly #liveState: ClusterLiveState;
   readonly #triggers: ControllerTriggers;
   readonly #reconciler: ApplicationReconciler;
+  readonly #hydrator: Hydrator | undefined;
 
   readonly #abort = new AbortController();
   /** Everything that runs until the controller is closed. */
@@ -260,6 +269,7 @@ export class ApplicationController implements AsyncDisposable {
       logger,
     });
     this.#triggers = triggers;
+    const manifests = new ManifestLoader(common);
     const refresher = new ApplicationRefresher({
       ...common,
       client,
@@ -292,7 +302,7 @@ export class ApplicationController implements AsyncDisposable {
         },
         logger,
       }),
-      deleter: new ApplicationDeleter({ ...common, client, manifests: new ManifestLoader(common) }),
+      deleter: new ApplicationDeleter({ ...common, client, manifests }),
       scheduler: this.#queues,
       timeouts: { refreshMs: resyncMs, hardRefreshMs: tuning.hardResyncMs },
       namespace,
@@ -300,6 +310,19 @@ export class ApplicationController implements AsyncDisposable {
       metrics: this.#metrics,
       logger,
     });
+    if (options.commitService)
+      this.#hydrator = new Hydrator({
+        applications: () => this.#processed(),
+        projects: projectSource,
+        manifests,
+        repositories: database,
+        settings,
+        repoService,
+        commitService: options.commitService,
+        writer,
+        refreshTimeoutMs: resyncMs,
+        logger,
+      });
   }
 
   /** Starts a controller. It has read all applications and projects when this returns. */
@@ -366,6 +389,7 @@ export class ApplicationController implements AsyncDisposable {
       projects.run(1, (key, stop) => this.#reconciler.finalizeProject(key, stop), signal),
       comparisons.run(1, async (key) => this.#queues.startComparison(key), signal),
     );
+    if (this.#hydrator) this.#startHydrator(this.#hydrator);
 
     const clusterInfo = this.#clusterInfoUpdater();
     this.#running.push(
@@ -379,6 +403,21 @@ export class ApplicationController implements AsyncDisposable {
     const heartbeatMs = this.#options.sharding?.dynamic?.heartbeatMs;
     if (this.#keeper && heartbeatMs !== undefined)
       this.#running.push(repeat(heartbeatMs, () => this.#renewShard(), signal));
+  }
+
+  #startHydrator(hydrator: Hydrator): void {
+    const { signal } = this.#abort;
+    const { hydrationChecks, hydrations } = this.#queues;
+    const workers = hydrationProcessors(this.#tuning.hydrationWorkers, this.#logger);
+    const check = async (key: string, stop: AbortSignal): Promise<void> => {
+      const application = this.#applications.get(key);
+      const group = application && (await hydrator.evaluate(application, stop));
+      if (group !== undefined) hydrations.addRateLimited(group);
+    };
+    this.#running.push(
+      hydrationChecks.run(1, check, signal),
+      hydrations.run(workers, (group, stop) => hydrator.hydrate(group, stop), signal),
+    );
   }
 
   /** Keeps a store up to date. Returns when it has all objects. */
@@ -397,6 +436,8 @@ export class ApplicationController implements AsyncDisposable {
   #onApplicationChange(change: StoreChange<Application>): void {
     this.#triggers.onApplicationChange(change);
     if (change.before && !change.after) this.#forget(change.before);
+    if (this.#hydrator && change.after && this.#triggers.canProcess(change.after))
+      this.#queues.hydrationChecks.addRateLimited(storeKey(change.after));
   }
 
   /** Drops what is only kept for applications that exist. */
