@@ -4,7 +4,7 @@
 // none of their own. A case has these fields; all but "t" are optional:
 //
 //	t  template text
-//	d  data; {"$int": 1}, {"$strings": [...]}, {"$labels": {...}}, {"$time": "..."} make other Go types
+//	d  data; {"$int": 1}, {"$strings": [...]}, {"$labels": {...}}, {"$bytes": "..."}, {"$time": "..."} make other Go types
 //	n  template name (default "t")
 //	f  function library: "sprig" (default), "appset", "notify" (sprig, with the helpers in the data) or "none"
 //	o  options, for example ["missingkey=error"]
@@ -113,6 +113,8 @@ func convert(value any) any {
 						out[k] = item.(string)
 					}
 					return out
+				case "$bytes":
+					return []byte(inner.(string))
 				case "$time":
 					t, err := time.Parse(time.RFC3339Nano, inner.(string))
 					if err != nil {

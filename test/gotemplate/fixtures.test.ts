@@ -5,6 +5,8 @@ import { ArgoError } from '../../src/errors.ts';
 import {
   applicationSetFunctions,
   type FunctionMap,
+  GoInt,
+  GoSlice,
   goInt,
   goInt64,
   goTime,
@@ -50,6 +52,11 @@ const TAGS: Readonly<Record<string, (value: never) => unknown>> = {
   $int64: goInt64,
   $strings: stringSlice,
   $labels: (labels: Record<string, string>) => stringMap(Object.entries(labels)),
+  $bytes: (text: string) =>
+    new GoSlice(
+      'uint8',
+      [...Buffer.from(text)].map((byte) => new GoInt('uint8', byte)),
+    ),
   $time: (text: string) => parseTime('2006-01-02T15:04:05Z07:00', text, Location.utc),
 };
 

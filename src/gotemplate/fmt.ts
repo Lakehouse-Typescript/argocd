@@ -2,7 +2,7 @@
 
 import type { Budget } from './context.ts';
 import { canBackquote, formatFloat, quote, quoteRune } from './strconv.ts';
-import { isPrint, RUNE_ERROR, runeCount, runeToString, toBytes } from './text.ts';
+import { fromBytes, isPrint, RUNE_ERROR, runeCount, runeToString, toBytes } from './text.ts';
 import { intToString } from './time.ts';
 import {
   GoComplex,
@@ -367,8 +367,10 @@ class Printer {
         this.#element(value.get(keys[i]!)!, value.elem, verb, depth + 1);
       });
       this.write(sharpV ? '}' : ']');
+    } else if (value instanceof GoSlice && value.elem === 'uint8' && !'vd'.includes(verb)) {
+      this.#bytes(value, verb);
     } else if (value instanceof GoSlice) {
-      if (sharpV) this.write(value.type);
+      if (sharpV) this.write(value.type === '[]uint8' && depth === 0 ? '[]byte' : value.type);
       if (sharpV && value.isNil) {
         this.write('(nil)');
         return;
@@ -393,6 +395,18 @@ class Printer {
     } else {
       this.#pointer(value, verb);
     }
+  }
+
+  /** A byte slice is a text for the verbs that texts have. */
+  #bytes(value: GoSlice, verb: string): void {
+    if (!'sqxX'.includes(verb)) {
+      this.write('[');
+      this.#sequence(value.length, (i) => this.#value(value.at(i) as GoInt, verb, 1));
+      this.write(']');
+      return;
+    }
+    const bytes = value.toArray().map((byte) => Number((byte as GoInt).value));
+    this.#string(fromBytes(Uint8Array.from(bytes)), verb);
   }
 
   /** `Printf`. */

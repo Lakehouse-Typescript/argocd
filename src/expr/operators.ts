@@ -230,9 +230,13 @@ function elementAt(map: GoMap | Record<string, unknown>, key: unknown): unknown 
     const name = mapKey(key);
     return Object.hasOwn(map, name) ? map[name] : null;
   }
-  // What `groupBy` returns has empty groups for keys without one.
-  const missing = map.type.endsWith('[]interface {}') ? new GoSlice('[]interface {}', [], true) : null;
-  return map.has(key) ? map.get(key) : missing;
+  return map.has(key) ? map.get(key) : zeroElement(map.type);
+}
+
+/** What a Go map has for a missing key. The values are anything, but for the results of `groupBy` and for texts. */
+function zeroElement(type: string): unknown {
+  if (type.endsWith('[]interface {}')) return new GoSlice('[]interface {}', [], true);
+  return type.endsWith(']string') ? '' : null;
 }
 
 /** Turns an index, which may count from the end, into a position; `undefined` when it is outside. */
