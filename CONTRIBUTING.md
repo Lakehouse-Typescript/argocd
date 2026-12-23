@@ -37,7 +37,7 @@ were produced by the original or by the Go library it uses; the README there say
 | For | Set | Takes |
 | --- | --- | --- |
 | tests on a real cluster, which create and delete namespaces of their own | `KUBECONFIG_TEST=<kubeconfig>` | 5 minutes |
-| `test/e2e`, which compares 116 deployments and needs the cluster for itself | also `TESTDATA=<argo-cd>/test/e2e/testdata` | 11 minutes |
+| `test/e2e`, which compares 112 deployments and needs the cluster for itself | also `TESTDATA=<argo-cd>/test/e2e/testdata` | 11 minutes |
 | other random cases than the recorded ones | `SEED=<number>`, and the oracles | |
 
 `KUBECONFIG_TEST=<kubeconfig> node test/e2e/benchmark.ts ours 500` measures how long many applications take; with

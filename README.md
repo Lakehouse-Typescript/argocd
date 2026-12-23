@@ -101,7 +101,8 @@ repo server with the original controller, or the original client with our server
 
 The original is the measure for the tests, not our own output. Recorded answers and side by side runs compare:
 
-- the results of 116 deployments on a real cluster, for both controllers and both repo servers together;
+- the results of 112 deployments on a real cluster, for both controllers and both repo servers together (four more are
+  played but not compared, because two runs of the original already differ in them);
 - comparison, sync, health, RBAC, ApplicationSets, notifications, hydration and the API, method by method;
 - every command of the client, with its output and its exit status;
 - the languages inside: Lua, jq, Jsonnet, Go templates, expr and the YAML of Go.
