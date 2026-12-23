@@ -5,7 +5,7 @@ import { retry } from '../async.ts';
 import type { RespectRbac } from '../cluster/cache.ts';
 import type { ResourceOverrides } from '../diff/ignore.ts';
 import { ArgoError, errorMessage, isArgoError } from '../errors.ts';
-import { isLabelKey } from '../kube/selector.ts';
+import { isLabelKey } from '../kube/labels.ts';
 import { type KubernetesObject, labelsOf, nameOf } from '../kube/types.ts';
 import { type Logger, silentLogger } from '../log.ts';
 import type { GlobalProjectSettings } from '../project/app-project.ts';

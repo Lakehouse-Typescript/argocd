@@ -8,8 +8,7 @@ import type {
 } from '../../api/types.ts';
 import { ArgoError, wrapError } from '../../errors.ts';
 import { stringifyJson } from '../../json/index.ts';
-import type { Selector } from '../../kube/selector.ts';
-import { labelSelector } from '../label-selector.ts';
+import { type Selector, selectorOf } from '../../kube/selector.ts';
 import { flattenParams, type Params } from '../params.ts';
 import { Renderer, renderGenerator } from '../render.ts';
 import { decode, encode, fillEmpty } from '../schema.ts';
@@ -155,7 +154,7 @@ const complete = (generator: ApplicationSetGenerator): ApplicationSetGenerator =
 function postSelector(generator: ApplicationSetGenerator): Selector | undefined {
   if (!generator.selector) return undefined;
   try {
-    return labelSelector(generator.selector, { anyValue: true });
+    return selectorOf(generator.selector, { anyValue: true });
   } catch (error) {
     throw wrapError('error parsing label selector', error);
   }

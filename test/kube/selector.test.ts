@@ -71,7 +71,10 @@ test('selectors parse, print and match like in Kubernetes', () => {
       };
     } catch (error) {
       assert.ok(isArgoError(error, 'INVALID_ARGUMENT'), String(error));
-      assert.ok(answers[i]?.error, `the original accepts ${context}: ${error.message}`);
+      const expected = answers[i]?.error;
+      assert.ok(expected, `the original accepts ${context}: ${error.message}`);
+      // The original looks at the labels of an object in random order.
+      if (Object.keys(object?.matchLabels ?? {}).length < 2) assert.equal(error.message, expected, context);
       failures++;
       continue;
     }

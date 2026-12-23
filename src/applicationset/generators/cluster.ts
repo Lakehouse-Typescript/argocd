@@ -4,10 +4,10 @@ import { withContext, wrapError } from '../../errors.ts';
 import { sanitizeName, stringMap } from '../../gotemplate/index.ts';
 import { GoSlice } from '../../gotemplate/values.ts';
 import { compareStrings, setOwn } from '../../json/index.ts';
+import { type Selector, selectorOf } from '../../kube/selector.ts';
 import { annotationsOf, type KubernetesObject, labelsOf } from '../../kube/types.ts';
 import { IN_CLUSTER_NAME, IN_CLUSTER_SERVER } from '../../settings/clusters.ts';
 import { secretData } from '../../settings/objects.ts';
-import { labelSelector } from '../label-selector.ts';
 import type { Params } from '../params.ts';
 import { addValues, type GeneratorContext, type GeneratorType } from './types.ts';
 
@@ -54,9 +54,9 @@ async function selectSecrets(
   selector: LabelSelector,
   { database }: GeneratorContext,
 ): Promise<KubernetesObject[]> {
-  let selected: ReturnType<typeof labelSelector>;
+  let selected: Selector;
   try {
-    selected = labelSelector(selector);
+    selected = selectorOf(selector);
   } catch (error) {
     throw wrapError('error converting label selector', error);
   }

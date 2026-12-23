@@ -3,10 +3,10 @@ import type { DuckTypeGenerator, LabelSelector } from '../../api/types.ts';
 import { ArgoError, withContext } from '../../errors.ts';
 import { goInt64, stringMap } from '../../gotemplate/index.ts';
 import { getArray, getObject, isObject, type JsonObject, own, setOwn } from '../../json/index.ts';
+import { selectorOf } from '../../kube/selector.ts';
 import { type KubernetesObject, nameOf } from '../../kube/types.ts';
 import { configMapData } from '../../settings/objects.ts';
 import { listClusterNames, RESOURCES } from '../kubernetes.ts';
-import { labelSelector } from '../label-selector.ts';
 import { type Params, printParam } from '../params.ts';
 import type { GeneratorContext, GeneratorType } from './types.ts';
 
@@ -78,7 +78,7 @@ async function readObjects(
 
 function formatSelector(selector: LabelSelector): string {
   try {
-    return labelSelector(selector).toString();
+    return selectorOf(selector).toString();
   } catch {
     // The API server refuses this and says so.
     return '<error>';
