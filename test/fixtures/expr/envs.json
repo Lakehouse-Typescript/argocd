@@ -1,0 +1,68 @@
+{
+  "gen": {
+    "functions": true,
+    "ok": true, "i": 1, "str": "str", "f64": 0.5, "f32": 0.5, "i32": 1, "i64": 1,
+    "array": [1, 2, 3, 4, 5],
+    "foo": {"Bar": "foo"},
+    "list": [{"Bar": "bar"}, {"Bar": "baz"}]
+  },
+  "mock": {
+    "functions": true,
+    "Bool": true, "Int": 0, "One": 1, "Two": 2, "Int64": 0, "Int32": 0, "Uint32": 0, "Uint64": 0,
+    "Float": 0.5, "Float32": 0.5, "Float64": 0.5, "String": "string", "Any": "any", "Ambiguous": "",
+    "Foo": {"Value": "foo", "Bar": {"Baz": "baz"}},
+    "ArrayOfAny": [1, 1.5, "2", true, null, [3], {"a": 4}],
+    "ArrayOfInt": [1, 2, 3, 4, 5],
+    "ArrayOfString": ["foo", "bar", "baz"],
+    "ArrayOfFoo": [{"Value": "foo", "Bar": {"Baz": "a"}}, {"Value": "bar", "Bar": {"Baz": "b"}}],
+    "MapOfFoo": {"foo": {"Value": "foo", "Bar": {"Baz": "baz"}}},
+    "MapOfAny": {"foo": "bar", "n": 1, "list": [1, 2, 3], "nested": {"a": {"b": "c"}}},
+    "NilAny": null, "NilInt": null, "NilStruct": null, "NilSlice": null,
+    "Duration": 0,
+    "foo": {"bar": {"baz": [1, 2, 3], "qux": "quux"}, "fields": ["a", "b"], "id": 7, "name": "John", "age": 30},
+    "bar": {"b": 1}, "baz": "baz", "a": 1, "b": 2, "c": 3, "x": 4, "y": 5, "n": 6, "s": "some text",
+    "arr": [3, 1, 2], "array": [1, 2, 3, 4, 5], "list": ["a", "b", "c"], "map": {"a": 1, "b": 2},
+    "value": 42, "name": "World", "word": "word", "age": 30, "num": 10, "str": "hello world", "text": "some text",
+    "user": {"Name": "John", "Age": 30, "name": "John", "age": 30, "group": "admin"},
+    "users": [{"Name": "John", "Age": 30, "name": "john", "age": 30}, {"Name": "Mary", "Age": 17, "name": "mary", "age": 17}],
+    "tweets": [{"Text": "Oh My God!", "Size": 10}, {"Text": "How you doing?", "Size": 14}],
+    "posts": [{"title": "Post 1", "tags": ["a"]}, {"title": "Post 2", "tags": []}],
+    "Tweets": [{"Text": "Oh My God!"}], "Name": "Name", "Title": "Title", "Segments": [], "Passengers": {"Adults": 2}
+  },
+  "values": {
+    "functions": true,
+    "none": null, "yes": true, "no": false,
+    "zero": 0, "one": 1, "seven": 7, "neg": -3, "big": 9223372036854775807, "small": -9223372036854775808,
+    "half": 0.5, "pi": 3.14159, "negf": -2.75, "huge": 1e300, "tiny": 1e-7, "large": 123456789012345678901234.0,
+    "empty": "", "word": "word", "digits": "42", "uni": "héllo wörld 世界", "upper": "ÀB ß Σας",
+    "lines": "a\nb\r\n\tc", "json": "{\"a\": [1, 2.5, \"x\"], \"b\": null}", "when": "2024-02-29T13:45:30Z",
+    "ints": [5, 3, 9, 1, 3], "floats": [1.5, -0.5, 2.25], "words": ["b", "a", "c", "a"], "mixed": [1, "a", null, 2.5, [1], {"k": 1}],
+    "nothing": [], "nested": [1, [2, [3, [4, []]]]], "items": [{"n": 2, "s": "b"}, {"n": 1, "s": "a"}, {"n": 2, "s": "c"}],
+    "object": {"a": 1, "b": "two", "c": null, "": "blank", "not": 5, "d e": 6}, "hollow": {}
+  },
+  "argo": {
+    "functions": true,
+    "app": {
+      "apiVersion": "argoproj.io/v1alpha1", "kind": "Application",
+      "metadata": {"name": "guestbook", "namespace": "argocd", "labels": {"team": "web", "tier": "1"},
+        "annotations": {"notifications.argoproj.io/subscribe.on-sync-succeeded.slack": "my-channel"},
+        "creationTimestamp": "2024-01-05T08:00:00Z", "generation": 12},
+      "spec": {"project": "default", "source": {"repoURL": "https://github.com/argoproj/argocd-example-apps.git", "path": "guestbook", "targetRevision": "HEAD"},
+        "destination": {"server": "https://kubernetes.default.svc", "namespace": "guestbook"},
+        "syncPolicy": {"automated": {"prune": true}, "retry": {"limit": 5}}},
+      "status": {
+        "health": {"status": "Healthy"},
+        "history": [{"id": 0, "revision": "aaa111", "deployedAt": "2024-02-01T10:00:00Z"}, {"id": 1, "revision": "bbb222", "deployedAt": "2024-03-01T10:00:00Z"}],
+        "operationState": {"phase": "Succeeded", "message": "successfully synced (all tasks run)", "startedAt": "2024-03-10T12:20:00Z", "finishedAt": "2024-03-10T12:21:30Z",
+          "syncResult": {"revision": "bbb222", "resources": [{"kind": "Service", "name": "guestbook-ui", "status": "Synced"}, {"kind": "Deployment", "name": "guestbook-ui", "status": "Synced"}]}},
+        "sync": {"status": "Synced", "revision": "bbb222"},
+        "conditions": [{"type": "OrphanedResourceWarning", "message": "2 orphaned resources", "lastTransitionTime": "2024-03-01T00:00:00Z"}],
+        "resources": [{"kind": "Service", "name": "guestbook-ui", "health": {"status": "Healthy"}}, {"kind": "Deployment", "name": "guestbook-ui", "health": {"status": "Progressing"}, "requiresPruning": true}],
+        "summary": {"images": ["gcr.io/heptio-images/ks-guestbook-demo:0.2"], "externalURLs": ["http://guestbook.example.com"]}
+      }
+    },
+    "resource": {"kind": "Pod", "metadata": {"name": "p", "labels": {"env": "prod"}}, "status": {"phase": "Running"}},
+    "cluster": {"name": "in-cluster", "server": "https://kubernetes.default.svc"}, "project": {"metadata": {"name": "default"}},
+    "secrets": {}, "context": {"argocdUrl": "https://argocd.example.com"}
+  }
+}

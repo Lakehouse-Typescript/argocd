@@ -1,0 +1,1688 @@
+[".",["null"]]
+[". # comment",["null"]]
+["# comment\n1,\n# comment \\\n  comment \\ 0 \\\n  comment\n2,\n# comment \\\n  comment \\\\\n3, #      \\\n  comment \\\\\\\n  comment \\\\\n4 #\n",["1","2","3","4"]]
+["1, # \r\n2, # \\\r\ncomment\\\\\r\n3",["1","2","3"]]
+["1, # \r2, # \\\rcomment\\\\\r3",["1","2","3"]]
+{"i": 128}
+[".",["128"]]
+{"i": 3.14}
+[".",["3.14"]]
+{"i": 10.0}
+[".",["10"]]
+{"i": 6.02e23}
+[".",["6.02e+23"]]
+{"i": 5e1000}
+[".",["1.7976931348623157e+308"]]
+{"i": 0}
+["0, 128, 01000, 3.14, 1.2e3, 1E+3, 1E-9",["0","128","1000","3.14","1200","1000","1e-9"]]
+["0..[empty]",[],"parse","invalid token \"0..\""]
+{"i": "Hello, world! \r\n\t\f\b\"\\/＆"}
+[".",["\"Hello, world! \\r\\n\\t\\f\\b\\\"\\\\/＆\""]]
+{"i": null}
+["\" Hello, world! \\r\\n\\t\\f\\b\\\"\\\\\\/\\uff10 \"",["\" Hello, world! \\r\\n\\t\\f\\b\\\"\\\\/０ \""]]
+["\"a\n\\(\"\nb\nc\n\")\nd\n\"",["\"a\\n\\nb\\nc\\n\\nd\\n\""]]
+["\"\u0001\u0007\u000f\\n\", \"\\n\"",["\"\\u0001\\u0007\\u000f\\n\"","\"\\u007f\\n\""]]
+["\"\\ud83d\\ude04\" | length, utf8bytelength, explode[]",["1","4","128516"]]
+[". + \"foo",[],"parse","unterminated string literal"]
+["\"foo\\,bar\"",[],"parse","invalid escape sequence \"\\,\" in string literal"]
+["\"\\u\"",[],"parse","invalid escape sequence \"\\u\" in string literal"]
+["\"\n\\u\n\"",[],"parse","invalid escape sequence \"\\u\" in string literal"]
+["\"\\u",[],"parse","invalid escape sequence \"\\u\" in string literal"]
+["\"\\",[],"parse","unterminated string literal"]
+["\"\\\"",[],"parse","unterminated string literal"]
+["\"\\u````\"",[],"parse","invalid escape sequence \"\\u\" in string literal"]
+["\"\\uAA\\uAA\"",[],"parse","invalid escape sequence \"\\uAA\" in string literal"]
+["\"\\uAA@AA\"",[],"parse","invalid escape sequence \"\\uAA\" in string literal"]
+["\"\\uAAGA\"",[],"parse","invalid escape sequence \"\\uAA\" in string literal"]
+["\"\\ufffg\"",[],"parse","invalid escape sequence \"\\ufff\" in string literal"]
+["\"0\\u00:00\"",[],"parse","invalid escape sequence \"\\u00\" in string literal"]
+["\"0\\u0000\\u000/0\"",[],"parse","invalid escape sequence \"\\u000\" in string literal"]
+["\"\\(1) \\x \"",[],"parse","invalid escape sequence \"\\x\" in string literal"]
+["\"\\a\"",[],"parse","invalid escape sequence \"\\a\" in string literal"]
+["\"\\u\\(",[],"parse","invalid escape sequence \"\\u\" in string literal"]
+{"i": {"foo":128}}
+[".",["{\"foo\":128}"]]
+{"i": {"foo\\u0000\\t\\n\\r\\u001f !\"#$/09:;<>?@AZ[\\\\]^_`az{|}~\\u007f":"<\\t\\n\\r>"}}
+[".",["{\"foo\\\\u0000\\\\t\\\\n\\\\r\\\\u001f !\\\"#$/09:;<>?@AZ[\\\\\\\\]^_`az{|}~\\\\u007f\":\"<\\\\t\\\\n\\\\r>\"}"]]
+{"i": {"foo":128}}
+[".foo",["128"]]
+{"i": {"foo":4722366482869645213696}}
+[".foo",["4722366482869645213696"]]
+{"i": {"foo":100.000}}
+[".foo",["100"]]
+{"i": {"and":1,"or":2,"try":3}}
+[".and,.or,.try",["1","2","3"]]
+{"i": {"foo":128}}
+[".[\"foo\"]",["128"]]
+{"i": {"foo":[1,2],"213":3,"223":6}}
+[".\"foo\", .\"2\\(.foo[])3\"",["[1,2]","3","6"]]
+{"i": {"a":"b","b":"c","c":{"bc":128}}}
+[".c[.a + .b]",["128"]]
+{"i": {"a":"b","b":"c","c":"d","d":{"b":{"c":{"d":128}}}}}
+[".d[.a][.b][.c]",["128"]]
+{"i": {"a":["a","b"],"b":["c","d"],"c":[{"ac":1,"bc":2,"ad":3,"bd":4},{"ac":5,"bc":6,"ad":7,"bd":8}]}}
+[".c[][.a[] + .b[]]",["1","5","2","6","3","7","4","8"]]
+{"i": {"a":[0,1],"b":[0,2],"c":[{"0":1,"1":2},{"0":3,"1":4}]}}
+[".c[].\"\\(.a[])\"",["1","3","2","4"]]
+{"i": [{"message":"Hello, world"}]}
+["{ message: .[].message }",["{\"message\":\"Hello, world\"}"]]
+{"i": {"a":10,"b":20}}
+[".[.a + .b]",[],"run","expected an array but got: object ({\"a\":10,\"b\":20})"]
+{"i": []}
+[".[\"foo\"]",[],"run","expected an object but got: array ([])"]
+{"i": {}}
+[".[null]",[],"run","expected a string for object key but got: null"]
+[". a",[],"parse","unexpected token \"a\""]
+{"i": {"foo":128}}
+[".foo.bar",[],"run","expected an object but got: number (128)"]
+{"i": 0}
+["\"a\"+\"☆\"*100 | .foo",[],"run","expected an object but got: string (\"a☆☆☆☆☆☆☆ ...\")"]
+{"i": {"foo":128}}
+[".foo|.bar",[],"run","expected an object but got: number (128)"]
+{"i": [128]}
+[".[]|.foo|.bar",[],"run","expected an object but got: number (128)"]
+{"i": null}
+[".foo.bar.baz",["null"]]
+{"i": {"foo":128}}
+[".foo?.bar?.baz?",[]]
+[".foo.bar.baz?",[],"run","expected an object but got: number (128)"]
+{"i": 128}
+[".[].foo?",[],"run","cannot iterate over: number (128)"]
+{"i": 0}
+[".foo??, .",["0"]]
+{"i": null}
+["1? | .foo",[],"run","expected an object but got: number (1)"]
+["(1,2)? | .foo",[],"run","expected an object but got: number (1)"]
+{"i": [0,1,2]}
+[".[-4,-3,-2,-1,0,1,2,3,nan]",["null","0","1","2","0","1","2","null","null"]]
+["[.[-4,-3,-2,-1,0,1,2,3:]], [.[:-4,-3,-2,-1,0,1,2,3]], [.[-1,0,1,2,3:-1,0,1,2,3]]",["[[0,1,2],[0,1,2],[1,2],[2],[0,1,2],[1,2],[2],[]]","[[],[],[0],[0,1],[],[0],[0,1],[0,1,2]]","[[],[],[],[],[2],[0,1],[],[0],[0,1],[0,1,2],[1],[],[],[1],[1,2],[],[],[],[],[2],[],[],[],[],[]]"]]
+["[.[-2.8,-1.2,0.3,1.7,2.2]], [.[0.3,1.7:]], [.[:0.3,1.7]], [.[0.3,1.7,2.2:0.3,1.7,2.2]]",["[1,2,0,1,2]","[[0,1,2],[1,2]]","[[0],[0,1]]","[[0],[0,1],[0,1,2],[],[1],[1,2],[],[],[2]]"]]
+[".[1e300,-1e300], .[-1e300,1e300:], .[:-1e300,1e300], .[-1e300:1e300], .[1e300:-1e300]",["null","null","[0,1,2]","[]","[]","[0,1,2]","[0,1,2]","[]"]]
+[". as $x | 4722366482869645213696 as $y | $x[$y,-$y], $x[-$y,$y:], $x[:-$y,$y], $x[-$y:$y], $x[$y-$y], $x[$y/$y]",["null","null","[0,1,2]","[]","[]","[0,1,2]","[0,1,2]","0","1"]]
+[".[infinite,-infinite], .[-infinite,infinite:], .[:-infinite,infinite], .[-infinite:infinite], .[infinite:-infinite]",["null","null","[0,1,2]","[]","[]","[0,1,2]","[0,1,2]","[]"]]
+["[.[{\"start\": (null,range(-3;4)), \"end\": (null,range(-3;4))}]]",["[[0,1,2],[],[0],[0,1],[],[0],[0,1],[0,1,2],[0,1,2],[],[0],[0,1],[],[0],[0,1],[0,1,2],[1,2],[],[],[1],[],[],[1],[1,2],[2],[],[],[],[],[],[],[2],[0,1,2],[],[0],[0,1],[],[0],[0,1],[0,1,2],[1,2],[],[],[1],[],[],[1],[1,2],[2],[],[],[],[],[],[],[2],[],[],[],[],[],[],[],[]]"]]
+{"i": "abcde"}
+["[.[{\"start\": (null,range(-3;4)), \"end\": (null,range(-3;4))}]]",["[\"abcde\",\"ab\",\"abc\",\"abcd\",\"\",\"a\",\"ab\",\"abc\",\"cde\",\"\",\"c\",\"cd\",\"\",\"\",\"\",\"c\",\"de\",\"\",\"\",\"d\",\"\",\"\",\"\",\"\",\"e\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"abcde\",\"ab\",\"abc\",\"abcd\",\"\",\"a\",\"ab\",\"abc\",\"bcde\",\"b\",\"bc\",\"bcd\",\"\",\"\",\"b\",\"bc\",\"cde\",\"\",\"c\",\"cd\",\"\",\"\",\"\",\"c\",\"de\",\"\",\"\",\"d\",\"\",\"\",\"\",\"\"]"]]
+{"i": null}
+[".[{\"start\": 1, \"end\": 2}]",["null"]]
+{"i": []}
+[".[{\"start\": 1}]",[],"run","expected \"start\" and \"end\" for slicing but got: object ({\"start\":1})"]
+{"i": [0,1,2]}
+["[.[.[]],.[.[]:],.[:.[]],.[.[]:.[]],.[-.[]],.[--.[]]]",["[0,1,2,[0,1,2],[1,2],[2],[],[0],[0,1],[],[0],[0,1],[],[],[1],[],[],[],0,2,1,0,1,2]"]]
+{"i": {"a":[0,1],"b":[0,2],"c":[[1,2,3,4],[5,6,7,8]]}}
+[".c[][.a[] + .b[]]",["1","5","2","6","3","7","4","8"]]
+[".c[][.a[] : .b[]]",["[]","[]","[1,2]","[5,6]","[]","[]","[2]","[6]"]]
+{"i": {"foo":128}}
+[".[0:1]",[],"run","expected an array but got: object ({\"foo\":128})"]
+{"i": null}
+[".[0]",["null"]]
+[".[0:1]",["null"]]
+{"i": [1,3,5,7,9,8,6,5,4,3,2,1]}
+[".[[1],[5,7,9],[],5,[3]]",["[0,11]","[2]","[]","8","[1,9]"]]
+{"i": []}
+[".[true]",[],"run","expected a number for indexing an array but got: boolean (true)"]
+[".[[]:0]",[],"run","expected a number for indexing an array but got: array ([])"]
+[".[0:{}]",[],"run","expected a number for indexing an array but got: object ({})"]
+{"i": "１２３４５"}
+[".[-5,-1,0,3,4,6]",["\"１\"","\"５\"","\"１\"","\"４\"","\"５\"","null"]]
+[".[3:], .[:3], .[2:4], .[-4:-2], .[1.5:3.5]",["\"４５\"","\"１２３\"","\"３４\"","\"２３\"","\"２３４\""]]
+{"i": ""}
+[".[null]",[],"run","expected a number for indexing a string but got: null"]
+[".[[]:]",[],"run","expected a number for indexing a string but got: array ([])"]
+[".[:{}]",[],"run","expected a number for indexing a string but got: object ({})"]
+{"i": null}
+[".,[3,[[2]]],[1],[[.],3]|[.,.]",["[null,null]","[[3,[[2]]],[3,[[2]]]]","[[1],[1]]","[[[null],3],[[null],3]]"]]
+{"i": {"foo":[1,2,{"bar":[]},[3,4,5]]}}
+[".foo | .[] | .",["1","2","{\"bar\":[]}","[3,4,5]"]]
+{"i": 0}
+[".[]?",[]]
+[".x[]?",[],"run","expected an object but got: number (0)"]
+{"i": [[10]]}
+[".[][]",["10"]]
+{"i": [10]}
+[".[][]",[],"run","cannot iterate over: number (10)"]
+[".[][]?",[]]
+{"i": {"foo":128}}
+[".[]",["128"]]
+{"i": [1,{"name":2},3,{"name":4}]}
+["[.[].name?]",["[2,4]"]]
+{"i": {"foo":{"bar":{"baz":128}}}}
+[".foo | .bar",["{\"baz\":128}"]]
+{"i": ["a",1,[],{}]}
+[".[] | null",["null","null","null","null"]]
+{"i": ["a",1]}
+[".[] | true, false",["true","false","true","false"]]
+{"i": [0,1]}
+[".[] | empty, empty, . + [empty,.][], [empty,.][] / 1, empty < ., . and empty, empty or .",["0","0","2","1"]]
+{"i": null}
+["[empty], [0, empty, 1]",["[]","[0,1]"]]
+{"i": [0,1]}
+["def f: 1,empty,empty,2; f,f",["1","2","1","2"]]
+{"i": [[1,2,3,4722366482869645213696]]}
+["map(-.[]), map(+.[])",["[-1,-2,-3,-4722366482869645213696]","[1,2,3,4722366482869645213696]"]]
+{"i": "abcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcde"}
+["(-.)",[],"run","cannot negate: string (\"abcdeabcdeabcdeabcdeabcd ...\")"]
+{"i": null}
+["[-1 as $x | 1, $x]",["[1,-1]"]]
+{"i": -100}
+["., -. | type",["\"number\"","\"number\""]]
+{"i": null}
+["1 + 2 as $x | -$x",["-3"]]
+["true // 1 as $x | [$x]",["[true]"]]
+{"i": {"foo":{"bar":["a","b"]}}}
+["{ foo: .foo.bar, \"bar\": .foo, \"\": false }",["{\"\":false,\"bar\":{\"bar\":[\"a\",\"b\"]},\"foo\":[\"a\",\"b\"]}"]]
+{"i": {"foo":1,"bar":2,"baz":3}}
+["{foo,\"bar\",qux,quxx:.foo}",["{\"bar\":2,\"foo\":1,\"qux\":null,\"quxx\":1}"]]
+["{foo,bar,}",["{\"bar\":2,\"foo\":1}"]]
+{"i": {"and":1,"as":2,"module":3,"null":4}}
+["{as, and, null, module}",["{\"and\":1,\"as\":2,\"module\":3,\"null\":4}"]]
+{"i": {"foo":1,"bar":2,"baz":3}}
+["{foo: 1, foo: 2, bar: 3}, {foo, bar, foo: length}",["{\"bar\":3,\"foo\":2}","{\"bar\":2,\"foo\":3}"]]
+{"i": {"foo":100}}
+["{\"bar\": {\"baz\":.} | select(.baz)}",["{\"bar\":{\"baz\":{\"foo\":100}}}"]]
+{"i": 1}
+["{x:-1}, {x:-.}, {x:-.|abs}",["{\"x\":-1}","{\"x\":-1}","{\"x\":1}"]]
+{"i": null}
+["{x: 1 + 2, y: false or true, z: null // 3}",["{\"x\":3,\"y\":true,\"z\":3}"]]
+{"i": 1}
+["{x: if true then -. end}",["{\"x\":-1}"]]
+{"i": {"foo":{"bar":["a","b"]}}}
+["{}",["{}"]]
+{"i": 0}
+["{ x: -128, y: +128 }",["{\"x\":-128,\"y\":128}"]]
+{"i": {"foo":[1,2],"bar":["a","b"]}}
+["{ foo: .foo[], bar: .bar[] }",["{\"bar\":\"a\",\"foo\":1}","{\"bar\":\"b\",\"foo\":1}","{\"bar\":\"a\",\"foo\":2}","{\"bar\":\"b\",\"foo\":2}"]]
+{"i": ["a","b"]}
+["{ (.[]): .. }",["{\"a\":[\"a\",\"b\"]}","{\"a\":\"a\"}","{\"a\":\"b\"}","{\"b\":[\"a\",\"b\"]}","{\"b\":\"a\"}","{\"b\":\"b\"}"]]
+{"i": ["foo","bar"]}
+["{ (.[] + .[]): (.[] + .[]) }",["{\"foofoo\":\"foofoo\"}","{\"foofoo\":\"barfoo\"}","{\"foofoo\":\"foobar\"}","{\"foofoo\":\"barbar\"}","{\"barfoo\":\"foofoo\"}","{\"barfoo\":\"barfoo\"}","{\"barfoo\":\"foobar\"}","{\"barfoo\":\"barbar\"}","{\"foobar\":\"foofoo\"}","{\"foobar\":\"barfoo\"}","{\"foobar\":\"foobar\"}","{\"foobar\":\"barbar\"}","{\"barbar\":\"foofoo\"}","{\"barbar\":\"barfoo\"}","{\"barbar\":\"foobar\"}","{\"barbar\":\"barbar\"}"]]
+{"i": ["a",1]}
+["{ (.[]): .. }",["{\"a\":[\"a\",1]}","{\"a\":\"a\"}","{\"a\":1}"],"run","expected a string for object key but got: number (1)"]
+{"i": [{"a":{"b":10},"k":"a"},{"a":10,"k":"b"}]}
+[".[] | { (.k): .a.b }",["{\"a\":10}"],"run","expected an object but got: number (10)"]
+{"i": ["a","b","c"]}
+[". as [$x, $y, $z] | {$x: 1, $y: 2, $z: 3}",["{\"a\":1,\"b\":2,\"c\":3}"]]
+{"i": {"foo":{"bar":"baz"}}}
+["{ (.foo|.bar): .foo.bar }",["{\"baz\":\"baz\"}"]]
+{"i": {"foo":10}}
+["{ (.foo): .foo }",[],"run","expected a string for object key but got: number (10)"]
+{"i": {}}
+["{ (.foo): .foo }",[],"run","expected a string for object key but got: null"]
+{"i": null}
+["{if:0,and:1,or:2,then:3,else:4,elif:5,end:6,as:7,def:8,reduce:9,foreach:10,try:11,catch:12,label:13,import:14,include:15,module:16}",["{\"and\":1,\"as\":7,\"catch\":12,\"def\":8,\"elif\":5,\"else\":4,\"end\":6,\"foreach\":10,\"if\":0,\"import\":14,\"include\":15,\"label\":13,\"module\":16,\"or\":2,\"reduce\":9,\"then\":3,\"try\":11}"]]
+{"i": {"foo":{"bar":128}}}
+["[.foo, ., false]",["[{\"bar\":128},{\"foo\":{\"bar\":128}},false]"]]
+["[]",["[]"]]
+["[.foo|.bar]",["[128]"]]
+{"i": {"foo":{"bar":[[1],[2],[3]]}}}
+["[.foo|.bar[][]]",["[1,2,3]"]]
+{"i": [[1,2,3],4,5]}
+["[ .[] | .foo ]",[],"run","expected an object but got: array ([1,2,3])"]
+{"i": [1,2,3]}
+[".[] | .foo | null",[],"run","expected an object but got: number (1)"]
+["[.[],..,.[]]",["[1,2,3,[1,2,3],1,2,3,1,2,3]"]]
+{"i": {"foo":{"bar":["a","b"]}}}
+["..",["{\"foo\":{\"bar\":[\"a\",\"b\"]}}","{\"bar\":[\"a\",\"b\"]}","[\"a\",\"b\"]","\"a\"","\"b\""]]
+{"i": {"foo":[{"bar":128}]}}
+[".[] | ..",["[{\"bar\":128}]","{\"bar\":128}","128"]]
+{"i": {"foo":{"bar":["a","b"]}}}
+[".. | .foo?",["{\"bar\":[\"a\",\"b\"]}","null"]]
+{"i": {"foo":[1,2,3]}}
+["{ foo: .. }",["{\"foo\":{\"foo\":[1,2,3]}}","{\"foo\":[1,2,3]}","{\"foo\":1}","{\"foo\":2}","{\"foo\":3}"]]
+{"i": 0}
+["abs",["0"]]
+{"i": 42}
+["abs",["42"]]
+{"i": -42}
+["abs",["42"]]
+{"i": 0.0}
+["abs",["0"]]
+{"i": 3.14}
+["abs",["3.14"]]
+{"i": -3.14}
+["abs",["3.14"]]
+{"i": 4722366482869645213696}
+["abs",["4722366482869645213696"]]
+{"i": -4722366482869645213696}
+["abs",["4722366482869645213696"]]
+{"i": null}
+["(-9223372036854775807 - 1) | abs",["9223372036854775808"]]
+{"i": 42}
+["length",["42"]]
+{"i": -42}
+["length",["42"]]
+{"i": {"a":1,"b":2}}
+["length",["2"]]
+{"i": [3,4,5]}
+["length",["3"]]
+{"i": "Hello, world"}
+["length",["12"]]
+{"i": "１２３４５"}
+["length",["5"]]
+{"i": null}
+["length",["0"]]
+{"i": -4722366482869645213696}
+["length",["4722366482869645213696"]]
+{"i": null}
+["(-9223372036854775807 - 1) | length",["9223372036854775808"]]
+{"i": false}
+["length",[],"run","length cannot be applied to: boolean (false)"]
+{"i": {"a":1,"b":2}}
+["keys",["[\"a\",\"b\"]"]]
+{"i": [3,4,5]}
+["keys",["[0,1,2]"]]
+{"i": ""}
+["utf8bytelength",["0"]]
+{"i": "☆１２３４５☆"}
+["utf8bytelength",["21"]]
+{"i": {"a":{"b":1},"c":["a","b"]}}
+["has(.c[])",["true","false"]]
+{"i": {"c":["b","c"]}}
+["has(.c[])",["false","true"]]
+{"i": [1,2,3]}
+["has(2, nan, infinite, -infinite)",["true","false","false","false"]]
+{"i": [1,3]}
+["has(2, nan, infinite, -infinite)",["false","false","false","false"]]
+{"i": null}
+["has(2, nan, infinite, -infinite)",["false","false","false","false"]]
+{"i": [0]}
+["has",[],"compile","function not defined: has/0"]
+["has(1; 2)",[],"compile","function not defined: has/2"]
+{"i": {}}
+["has(0)",[],"run","has(0) cannot be applied to: object ({})"]
+{"i": "foo"}
+["in({\"foo\": 42})",["true"]]
+{"i": "bar"}
+["in({\"foo\": 42})",["false"]]
+{"i": -1}
+["in([3, 4])",["false"]]
+{"i": 0}
+["in([3, 4])",["true"]]
+{"i": 1}
+["in([3, 4])",["true"]]
+{"i": 2}
+["in([3, 4])",["false"]]
+{"i": 0}
+["in(null)",["false"]]
+{"i": "x"}
+["in([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0])",[],"run","has(\"x\") cannot be applied to: array ([0,0,0,0,0,0,0,0,0,0,0,0, ...])"]
+{"i": [{"a":{"b":1}},[2,3,4]]}
+["map(..)",["[{\"a\":{\"b\":1}},{\"b\":1},1,[2,3,4],2,3,4]"]]
+{"i": [10,20]}
+["to_entries",["[{\"key\":0,\"value\":10},{\"key\":1,\"value\":20}]"]]
+{"i": {"a":10,"b":[]}}
+["to_entries",["[{\"key\":\"a\",\"value\":10},{\"key\":\"b\",\"value\":[]}]"]]
+{"i": []}
+["from_entries",["{}"]]
+{"i": [{"key":"a","Key":"b","value":1},{"Key":"b","Value":2},{"key":null,"name":"c","Name":"d","value":3},{"name":false,"Name":"d","value":null,"Value":4},{"key":"e"}]}
+["from_entries",["{\"a\":1,\"b\":2,\"c\":3,\"d\":null,\"e\":null}"]]
+{"i": [{"value":1}]}
+["from_entries",[],"run","expected a string for object key but got: null"]
+{"i": [{"key":{},"value":1}]}
+["from_entries",[],"run","expected a string for object key but got: object ({})"]
+{"i": {"a":1,"b":2}}
+["with_entries(.key |= \"x\" + . | .value += 1)",["{\"xa\":2,\"xb\":3}"]]
+{"i": []}
+["add",["null"]]
+{"i": [1,2,3]}
+["add",["6"]]
+{"i": ["a","b","c"]}
+["add",["\"abc\""]]
+{"i": [[3],[4,5],[6]]}
+["add",["[3,4,5,6]"]]
+{"i": [{"a":1},{"b":2},{"a":3}]}
+["add",["{\"a\":3,\"b\":2}"]]
+{"i": {}}
+["add",["null"]]
+{"i": {"a":1,"b":9}}
+["add",["10"]]
+{"i": {"a":"a","b":"b","c":"c"}}
+["add",["\"abc\""]]
+{"i": {"a":[1],"b":[2],"c":[3],"d":[4]}}
+["add",["[1,2,3,4]"]]
+{"i": {"x":0}}
+[". as $x | [$x, {y:1}] | add, $x",["{\"x\":0,\"y\":1}","{\"x\":0}"]]
+{"i": [1,2,3]}
+["[.[:2], [0], .[1:]] | add",["[1,2,0,2,3]"]]
+{"i": [{},[],{}]}
+["add",[],"run","cannot add: object ({}) and array ([])"]
+{"i": ["x",null,"y",{},"z"]}
+["add",[],"run","cannot add: string (\"xy\") and object ({})"]
+{"i": null}
+["add(.), add(empty), add(1,2,3), add(range(10))",["null","null","6","45"]]
+{"i": [1,2,3]}
+["add(.[])",["6"]]
+{"i": ["a","b","c"]}
+["add(.[])",["\"abc\""]]
+{"i": {"x":[1,2,3]}}
+[".y = add(.x[])",["{\"x\":[1,2,3],\"y\":6}"]]
+{"i": {"x":["a","b","c"]}}
+[".y = add(.x[])",["{\"x\":[\"a\",\"b\",\"c\"],\"y\":\"abc\"}"]]
+{"i": []}
+["flatten",["[]"]]
+{"i": [0,[[[[[1]]]]]]}
+["flatten",["[0,1]"]]
+{"i": [0,[1,[2]],[1,[[3],2]]]}
+["flatten",["[0,1,2,1,3,2]"]]
+{"i": {"x":[1],"y":[[2]],"z":[[[3]]]}}
+["flatten",["[1,2,3]"]]
+{"i": 0}
+["flatten, flatten(\"\")",[],"run","flatten cannot be applied to: number (0)"]
+{"i": [[]]}
+["flatten, flatten(\"\")",["[]"],"run","flatten cannot be applied to: string (\"\")"]
+{"i": []}
+["flatten(0, 1.5, 2)",["[]","[]","[]"]]
+{"i": [0,[[[[[1]]]]]]}
+["flatten(0, 1.5, 2)",["[0,[[[[[1]]]]]]","[0,1]","[0,[[[1]]]]"]]
+{"i": [0,[1,[2]],[1,[[3],2]]]}
+["flatten(0, 1.5, 2)",["[0,[1,[2]],[1,[[3],2]]]","[0,1,2,1,3,2]","[0,1,2,1,[3],2]"]]
+{"i": {"x":[1],"y":[[2]],"z":[[[3]]]}}
+["flatten(0, 1.5, 2)",["[[1],[[2]],[[[3]]]]","[1,2,3]","[1,2,[3]]"]]
+{"i": []}
+["flatten(-1)",[],"run","flatten depth should not be negative: -1"]
+["flatten(nan)",[],"run","flatten depth should not be negative: null"]
+["[min, min_by(.[1]), min_by(.[2]), max, max_by(.[1]), max_by(.[2])]",["[null,null,null,null,null,null]"]]
+{"i": [[4,2,"a"],[3,1,"a"],[2,4,"a"],[1,3,"a"]]}
+["[min, min_by(.[1]), min_by(.[2]), max, max_by(.[1]), max_by(.[2])]",["[[1,3,\"a\"],[3,1,\"a\"],[4,2,\"a\"],[4,2,\"a\"],[2,4,\"a\"],[1,3,\"a\"]]"]]
+{"i": [{"a":1,"b":4,"c":5},{"a":4,"b":1,"c":2},{"a":1,"b":4,"c":3},{"a":3,"b":2,"c":1}]}
+["sort, sort_by(.a), sort_by(.b), sort_by(.b, .c), group_by(.b), group_by(.c, .a), group_by(.a + .b - .c == 2)",["[{\"a\":1,\"b\":4,\"c\":3},{\"a\":1,\"b\":4,\"c\":5},{\"a\":3,\"b\":2,\"c\":1},{\"a\":4,\"b\":1,\"c\":2}]","[{\"a\":1,\"b\":4,\"c\":5},{\"a\":1,\"b\":4,\"c\":3},{\"a\":3,\"b\":2,\"c\":1},{\"a\":4,\"b\":1,\"c\":2}]","[{\"a\":4,\"b\":1,\"c\":2},{\"a\":3,\"b\":2,\"c\":1},{\"a\":1,\"b\":4,\"c\":5},{\"a\":1,\"b\":4,\"c\":3}]","[{\"a\":4,\"b\":1,\"c\":2},{\"a\":3,\"b\":2,\"c\":1},{\"a\":1,\"b\":4,\"c\":3},{\"a\":1,\"b\":4,\"c\":5}]","[[{\"a\":4,\"b\":1,\"c\":2}],[{\"a\":3,\"b\":2,\"c\":1}],[{\"a\":1,\"b\":4,\"c\":5},{\"a\":1,\"b\":4,\"c\":3}]]","[[{\"a\":3,\"b\":2,\"c\":1}],[{\"a\":4,\"b\":1,\"c\":2}],[{\"a\":1,\"b\":4,\"c\":3}],[{\"a\":1,\"b\":4,\"c\":5}]]","[[{\"a\":1,\"b\":4,\"c\":5},{\"a\":4,\"b\":1,\"c\":2},{\"a\":3,\"b\":2,\"c\":1}],[{\"a\":1,\"b\":4,\"c\":3}]]"]]
+{"i": [7,3,5,1,4,2,5,3,6,1,7,4,3]}
+["unique, unique_by(length)",["[1,2,3,4,5,6,7]","[1,2,3,4,5,6,7]"]]
+{"i": ["cat","dog","hello","world","banana","apple"]}
+["unique, unique_by(length)",["[\"apple\",\"banana\",\"cat\",\"dog\",\"hello\",\"world\"]","[\"cat\",\"hello\",\"banana\"]"]]
+{"i": 0}
+["try min catch ., try max catch ., try sort catch ., try unique catch .",["\"min cannot be applied to: number (0)\"","\"max cannot be applied to: number (0)\"","\"sort cannot be applied to: number (0)\"","\"unique cannot be applied to: number (0)\""]]
+{"i": [null,true,false,0,1,"","foo",[],[2,[]],{},{"foo":[]},4722366482869645213696]}
+["map(arrays), map(objects), map(iterables), map(booleans), map(numbers), map(strings), map(nulls), map(values), map(scalars)",["[[],[2,[]]]","[{},{\"foo\":[]}]","[[],[2,[]],{},{\"foo\":[]}]","[true,false]","[0,1,4722366482869645213696]","[\"\",\"foo\"]","[null]","[true,false,0,1,\"\",\"foo\",[],[2,[]],{},{\"foo\":[]},4722366482869645213696]","[null,true,false,0,1,\"\",\"foo\",4722366482869645213696]"]]
+{"i": {"a":{"b":[1]}}}
+["recurse",["{\"a\":{\"b\":[1]}}","{\"b\":[1]}","[1]","1"]]
+{"i": {"a":[{"a":[]},{"a":[{"a":[]}]}]}}
+["recurse(.a[])",["{\"a\":[{\"a\":[]},{\"a\":[{\"a\":[]}]}]}","{\"a\":[]}","{\"a\":[{\"a\":[]}]}","{\"a\":[]}"]]
+{"i": 1}
+["[recurse(. + .; . < 1000)]",["[1,2,4,8,16,32,64,128,256,512]"]]
+{"i": [0,1]}
+["[while(.[0]<100; [.[1], .[0]+.[1]]) | .[0]]",["[0,1,1,2,3,5,8,13,21,34,55,89]"]]
+{"i": 20}
+["[.,1] | until(.[0]==0; [.[0]-1, .[0]*.[1]]) | .[1]",["2432902008176640000"]]
+{"i": 10}
+["[limit(.; repeat(1,2,3))]",["[1,2,3,1,2,3,1,2,3,1]"]]
+{"i": 5}
+["[range(.)], [range(range(.))], [range(3.5)], [range(3; 5)], [range(1.5; 4)], [range(-5; -1.5)], [range(3.5; 5.5)], [range(-5.5; -3.5)], [range(0; 10; 3)], [range(0; 10; -1)], [range(5; -5; -3)], [range(0.25; 9.5; 2.25)], [range(-5; -9.5; -1)]",["[0,1,2,3,4]","[0,0,1,0,1,2,0,1,2,3]","[0,1,2,3]","[3,4]","[1.5,2.5,3.5]","[-5,-4,-3,-2]","[3.5,4.5]","[-5.5,-4.5]","[0,3,6,9]","[]","[5,2,-1,-4]","[0.25,2.5,4.75,7,9.25]","[-5,-6,-7,-8,-9]"]]
+{"i": null}
+["range(9223372036854775700; 9223372036854775805; 10)",["9223372036854775700","9223372036854775710","9223372036854775720","9223372036854775730","9223372036854775740","9223372036854775750","9223372036854775760","9223372036854775770","9223372036854775780","9223372036854775790","9223372036854775800"]]
+["range(0; 20000000000000000000; 2000000000000000000)",["0","2000000000000000000","4000000000000000000","6000000000000000000","8000000000000000000","10000000000000000000","12000000000000000000","14000000000000000000","16000000000000000000","18000000000000000000"]]
+{"i": 3}
+["[range(-.; .+1)] | [range(.[]; .[]; .[])] | recurse(.[26:];.[0])[:26] | map(.+3)",["[0,0,0,0,1,0,0,0,1,2,0,2,0,0,1,2,3,0,2,0,3,0,1,2,3,4]","[0,2,4,0,3,0,1,2,3,4,5,0,2,4,0,3,1,1,1,1,1,1,1,2,1,1]","[1,2,3,1,3,1,1,2,3,4,1,3,1,4,1,2,3,4,5,1,3,5,1,4,2,2]","[2,1,2,2,2,2,2,2,2,3,2,2,2,3,4,2,4,2,2,3,4,5,2,4,2,5]","[3,3,1,3,2,1,3,3,3,2,3,3,3,3,3,3,3,4,3,3,3,4,5,3,5,3]","[4,1,4,2,4,3,2,1,4,4,2,4,3,2,4,4,4,3,4,4,4,4,4,4,4,5]","[4,4,5,2,5,3,1,5,4,3,2,1,5,2,5,3,5,4,3,2,5,5,3,5,4,3]","[5,5,5,4,5,5,5,5,5,5,6,3,6,4,2,6,5,4,3,2,1,6,3,6,4,2]","[6,5,4,3,2,6,3,6,4,6,5,4,3,6,6,4,6,5,4,6,6,6,5,6,6,6]"]]
+{"i": null}
+["(null, \"\", [], {} | try range(.) catch .), try range(\"\"; 0) catch ., try range(0; 1; []) catch .",["\"range cannot be applied to: null\"","\"range cannot be applied to: string (\\\"\\\")\"","\"range cannot be applied to: array ([])\"","\"range cannot be applied to: object ({})\"","\"range cannot be applied to: string (\\\"\\\")\"","\"range cannot be applied to: array ([])\""]]
+{"i": "true"}
+["toboolean",["true"]]
+{"i": "false"}
+["toboolean",["false"]]
+{"i": true}
+["toboolean",["true"]]
+{"i": false}
+["toboolean",["false"]]
+{"i": null}
+["try toboolean catch .",["\"toboolean cannot be applied to: null\""]]
+{"i": ""}
+["try toboolean catch .",["\"toboolean cannot be applied to \\\"\\\": invalid boolean\""]]
+{"i": " true "}
+["try toboolean catch .",["\"toboolean cannot be applied to \\\" true \\\": invalid boolean\""]]
+{"i": "FALSE"}
+["try toboolean catch .",["\"toboolean cannot be applied to \\\"FALSE\\\": invalid boolean\""]]
+{"i": []}
+["try toboolean catch .",["\"toboolean cannot be applied to: array ([])\""]]
+{"i": {}}
+["try toboolean catch .",["\"toboolean cannot be applied to: object ({})\""]]
+{"i": "0"}
+["tonumber",["0"]]
+{"i": "12345"}
+["tonumber",["12345"]]
+{"i": "-43210"}
+["tonumber",["-43210"]]
+{"i": "10000000000000000000"}
+["tonumber",["10000000000000000000"]]
+{"i": "-10000000000000000000"}
+["tonumber",["-10000000000000000000"]]
+{"i": "+4.2"}
+["tonumber",["4.2"]]
+{"i": "05"}
+["tonumber",["5"]]
+{"i": "9."}
+["tonumber",["9"]]
+{"i": "+.123"}
+["tonumber",["0.123"]]
+{"i": "-.1"}
+["tonumber",["-0.1"]]
+{"i": "1e-2"}
+["tonumber",["0.01"]]
+{"i": "2.e-2"}
+["tonumber",["0.02"]]
+{"i": "1e300"}
+["tonumber",["1e+300"]]
+{"i": "-1e300"}
+["tonumber",["-1e+300"]]
+{"i": "1e1000"}
+["tonumber",["1.7976931348623157e+308"]]
+{"i": "-1e1000"}
+["tonumber",["-1.7976931348623157e+308"]]
+{"i": 3.14}
+["tonumber",["3.14"]]
+{"i": ""}
+["try tonumber catch .",["\"tonumber cannot be applied to \\\"\\\": invalid number\""]]
+{"i": "."}
+["try tonumber catch .",["\"tonumber cannot be applied to \\\".\\\": invalid number\""]]
+{"i": " "}
+["try tonumber catch .",["\"tonumber cannot be applied to \\\" \\\": invalid number\""]]
+{"i": "1a"}
+["try tonumber catch .",["\"tonumber cannot be applied to \\\"1a\\\": invalid number\""]]
+{"i": ".e1"}
+["try tonumber catch .",["\"tonumber cannot be applied to \\\".e1\\\": invalid number\""]]
+{"i": "-.e"}
+["try tonumber catch .",["\"tonumber cannot be applied to \\\"-.e\\\": invalid number\""]]
+{"i": null}
+["tostring",["\"null\""]]
+{"i": false}
+["tostring",["\"false\""]]
+{"i": true}
+["tostring",["\"true\""]]
+{"i": 3.14}
+["tostring",["\"3.14\""]]
+{"i": "foo bar"}
+["tostring",["\"foo bar\""]]
+{"i": {"foo":"-43210"}}
+["tostring",["\"{\\\"foo\\\":\\\"-43210\\\"}\""]]
+{"i": [1,2,3]}
+["tostring",["\"[1,2,3]\""]]
+{"i": ["<&><>"]}
+["tostring",["\"[\\\"<&><>\\\"]\""]]
+{"i": null}
+["type",["\"null\""]]
+{"i": false}
+["type",["\"boolean\""]]
+{"i": true}
+["type",["\"boolean\""]]
+{"i": 0}
+["type",["\"number\""]]
+{"i": 3.14}
+["type",["\"number\""]]
+{"i": 4722366482869645213696}
+["type",["\"number\""]]
+{"i": "foo"}
+["type",["\"string\""]]
+{"i": []}
+["type",["\"array\""]]
+{"i": {}}
+["type",["\"object\""]]
+{"i": [0,1,2,3,4]}
+["reverse",["[4,3,2,1,0]"]]
+{"i": [null,false,true,[],[1,2,3],"","hello",{"a":3,"b":[4,5,6]}]}
+[".[] as $x | (null,false,true,[],[3,4],[3,1],\"foo\",\"ll\",{},{\"a\":1},{\"a\":\"\"},{\"b\":[5]},{\"a\":3,\"b\":[5]}) as $y | $x | [$x,$y,contains($y)]?",["[null,null,true]","[false,false,true]","[true,true,true]","[[],[],true]","[[],[3,4],false]","[[],[3,1],false]","[[1,2,3],[],true]","[[1,2,3],[3,4],false]","[[1,2,3],[3,1],true]","[\"\",\"foo\",false]","[\"\",\"ll\",false]","[\"hello\",\"foo\",false]","[\"hello\",\"ll\",true]","[{\"a\":3,\"b\":[4,5,6]},{},true]","[{\"a\":3,\"b\":[4,5,6]},{\"a\":1},false]","[{\"a\":3,\"b\":[4,5,6]},{\"a\":\"\"},false]","[{\"a\":3,\"b\":[4,5,6]},{\"b\":[5]},true]","[{\"a\":3,\"b\":[4,5,6]},{\"a\":3,\"b\":[5]},true]"]]
+{"i": "ab\u0000cd"}
+[". as $x | (\"@\", \"\\u0000@\", \"\\u0000dc\", \"b\\u0000c\", \"b\\u0000cd\", \"b\\u0000cd\") as $y | $x | [$x,$y,contains($y)]",["[\"ab\\u0000cd\",\"@\",false]","[\"ab\\u0000cd\",\"\\u0000@\",false]","[\"ab\\u0000cd\",\"\\u0000dc\",false]","[\"ab\\u0000cd\",\"b\\u0000c\",true]","[\"ab\\u0000cd\",\"b\\u0000cd\",true]","[\"ab\\u0000cd\",\"b\\u0000cd\",true]"]]
+{"i": 0}
+["nan | contains([nan])",[],"run","contains([null]) cannot be applied to: number (null)"]
+{"i": null}
+["indices(0), index(0), rindex(0)",["null","null","null"]]
+{"i": []}
+["[indices(0, 1, [1, 2, 1])], [index(0, 1, [1, 2])], [rindex(0, 1, [1, 2])]",["[[],[],[]]","[null,null,null]","[null,null,null]"]]
+{"i": [0]}
+["[indices(0, 1, [1, 2, 1])], [index(0, 1, [1, 2])], [rindex(0, 1, [1, 2])]",["[[0],[],[]]","[0,null,null]","[0,null,null]"]]
+{"i": [0,1,2,1,2,1,0,1,0]}
+["[indices(0, 1, [1, 2, 1])], [index(0, 1, [1, 2])], [rindex(0, 1, [1, 2])]",["[[0,6,8],[1,3,5,7],[1,3]]","[0,1,1]","[8,7,3]"]]
+{"i": "a,bc,def,ghij,klmno"}
+["[indices(\"\", \",\", \"x\")], [index(\"\", \",\", \"x\")], [rindex(\"\", \",\", \"x\")]",["[[],[1,4,8,13],[]]","[null,1,null]","[null,13,null]"]]
+{"i": "０１２３４０"}
+["[indices(\"０\", \"１\", \"３４\")], [index(\"０\", \"１\", \"３４\")], [rindex(\"０\", \"１\", \"３４\")]",["[[0,5],[1],[3]]","[0,1,3]","[5,1,3]"]]
+{"i": {}}
+["(try indices([]) catch .), (try index([]) catch .), (try rindex([]) catch .)",["\"indices([]) cannot be applied to: object ({})\"","\"index([]) cannot be applied to: object ({})\"","\"rindex([]) cannot be applied to: object ({})\""]]
+{"i": ["a",["bar","baz"],{"a":10,"b":20}]}
+[".[] as $x | (false,\"abc\",[],[\"foobaz\",\"foobar\"],{},{\"a\":10,\"b\":20,\"c\":30}) as $y | $x | [$x,$y,inside($y)]?",["[\"a\",\"abc\",true]","[[\"bar\",\"baz\"],[],false]","[[\"bar\",\"baz\"],[\"foobaz\",\"foobar\"],true]","[{\"a\":10,\"b\":20},{},false]","[{\"a\":10,\"b\":20},{\"a\":10,\"b\":20,\"c\":30},true]"]]
+{"i": ""}
+["startswith(\"foo\")",["false"]]
+{"i": "fo"}
+["startswith(\"foo\")",["false"]]
+{"i": "foo"}
+["startswith(\"foo\")",["true"]]
+{"i": "fooo"}
+["startswith(\"foo\")",["true"]]
+{"i": "barfoo"}
+["startswith(\"foo\")",["false"]]
+{"i": 0}
+["(\"x\" | try startswith({}) catch .), (10 | try startswith(\"x\") catch .)",["\"startswith({}) cannot be applied to: string (\\\"x\\\")\"","\"startswith(\\\"x\\\") cannot be applied to: number (10)\""]]
+{"i": ""}
+["endswith(\"foo\")",["false"]]
+{"i": "fo"}
+["endswith(\"foo\")",["false"]]
+{"i": "foo"}
+["endswith(\"foo\")",["true"]]
+{"i": "fooo"}
+["endswith(\"foo\")",["false"]]
+{"i": "barfoo"}
+["endswith(\"foo\")",["true"]]
+{"i": 0}
+["(\"x\" | try endswith({}) catch .), (10 | try endswith(\"x\") catch .)",["\"endswith({}) cannot be applied to: string (\\\"x\\\")\"","\"endswith(\\\"x\\\") cannot be applied to: number (10)\""]]
+{"i": []}
+["[combinations]",["[[]]"]]
+{"i": [[0]]}
+["[combinations]",["[[0]]"]]
+{"i": [[1,2,3],[4,5,6]]}
+["[combinations]",["[[1,4],[1,5],[1,6],[2,4],[2,5],[2,6],[3,4],[3,5],[3,6]]"]]
+{"i": []}
+["[combinations(3)]",["[]"]]
+{"i": [0]}
+["[combinations(3)]",["[[0,0,0]]"]]
+{"i": [1,2]}
+["[combinations(3)]",["[[1,1,1],[1,1,2],[1,2,1],[1,2,2],[2,1,1],[2,1,2],[2,2,1],[2,2,2]]"]]
+{"i": ""}
+["ltrimstr(\"foo\")",["\"\""]]
+{"i": "fo"}
+["ltrimstr(\"foo\")",["\"fo\""]]
+{"i": "foo"}
+["ltrimstr(\"foo\")",["\"\""]]
+{"i": "fooo"}
+["ltrimstr(\"foo\")",["\"o\""]]
+{"i": "barfoo"}
+["ltrimstr(\"foo\")",["\"barfoo\""]]
+{"i": 0}
+["(\"x\" | try ltrimstr({}) catch .), (10 | try ltrimstr(\"x\") catch .)",["\"ltrimstr({}) cannot be applied to: string (\\\"x\\\")\"","\"ltrimstr(\\\"x\\\") cannot be applied to: number (10)\""]]
+{"i": ""}
+["rtrimstr(\"foo\")",["\"\""]]
+{"i": "fo"}
+["rtrimstr(\"foo\")",["\"fo\""]]
+{"i": "foo"}
+["rtrimstr(\"foo\")",["\"\""]]
+{"i": "fooo"}
+["rtrimstr(\"foo\")",["\"fooo\""]]
+{"i": "barfoo"}
+["rtrimstr(\"foo\")",["\"bar\""]]
+{"i": 0}
+["(\"x\" | try rtrimstr({}) catch .), (10 | try rtrimstr(\"x\") catch .)",["\"rtrimstr({}) cannot be applied to: string (\\\"x\\\")\"","\"rtrimstr(\\\"x\\\") cannot be applied to: number (10)\""]]
+{"i": ""}
+["trimstr(\"foo\")",["\"\""]]
+{"i": "fo"}
+["trimstr(\"foo\")",["\"fo\""]]
+{"i": "foo"}
+["trimstr(\"foo\")",["\"\""]]
+{"i": "fofoo"}
+["trimstr(\"foo\")",["\"fo\""]]
+{"i": "foobarfoo"}
+["trimstr(\"foo\")",["\"bar\""]]
+{"i": "foofoofoo"}
+["trimstr(\"foo\")",["\"foo\""]]
+{"i": 0}
+["(\"x\" | try trimstr({}) catch .), (10 | try trimstr(\"x\") catch .)",["\"trimstr({}) cannot be applied to: string (\\\"x\\\")\"","\"trimstr(\\\"x\\\") cannot be applied to: number (10)\""]]
+{"i": ""}
+["ltrim",["\"\""]]
+{"i": "  \tfoo\n  "}
+["ltrim",["\"foo\\n  \""]]
+{"i": "\t\u000b\f f\ro\no   　"}
+["ltrim",["\"f\\ro\\no   　\""]]
+{"i": 0}
+["try ltrim catch .",["\"ltrim cannot be applied to: number (0)\""]]
+{"i": []}
+["try ltrim catch .",["\"ltrim cannot be applied to: array ([])\""]]
+{"i": {}}
+["try ltrim catch .",["\"ltrim cannot be applied to: object ({})\""]]
+{"i": ""}
+["rtrim",["\"\""]]
+{"i": "  \tfoo\n  "}
+["rtrim",["\"  \\tfoo\""]]
+{"i": "\t\u000b\f f\ro\no   　"}
+["rtrim",["\"\\t\\u000b\\f f\\ro\\no\""]]
+{"i": 0}
+["try rtrim catch .",["\"rtrim cannot be applied to: number (0)\""]]
+{"i": []}
+["try rtrim catch .",["\"rtrim cannot be applied to: array ([])\""]]
+{"i": {}}
+["try rtrim catch .",["\"rtrim cannot be applied to: object ({})\""]]
+{"i": ""}
+["trim",["\"\""]]
+{"i": "  \tfoo\n  "}
+["trim",["\"foo\""]]
+{"i": "\t\u000b\f f\ro\no   　"}
+["trim",["\"f\\ro\\no\""]]
+{"i": 0}
+["try trim catch .",["\"trim cannot be applied to: number (0)\""]]
+{"i": []}
+["try trim catch .",["\"trim cannot be applied to: array ([])\""]]
+{"i": {}}
+["try trim catch .",["\"trim cannot be applied to: object ({})\""]]
+{"i": ""}
+["explode",["[]"]]
+{"i": "foo bar"}
+["explode",["[102,111,111,32,98,97,114]"]]
+{"i": "１２３４５"}
+["explode",["[65297,65298,65299,65300,65301]"]]
+{"i": "\n\t"}
+["explode",["[10,9]"]]
+{"i": []}
+["implode",["\"\""]]
+{"i": [102,111,111,32,98,97,114]}
+["implode",["\"foo bar\""]]
+{"i": [65297,65298,65299,65300,65301]}
+["implode",["\"１２３４５\""]]
+{"i": [10,9]}
+["implode",["\"\\n\\t\""]]
+{"i": [-1,0,1114111,1114112]}
+["implode",["\"�\\u0000􏿿�\""]]
+{"i": [[]]}
+["try implode catch .",["\"implode cannot be applied to: array ([[]])\""]]
+{"i": [{}]}
+["try implode catch .",["\"implode cannot be applied to: array ([{}])\""]]
+{"i": "a,b, c, d, e,f"}
+["split(\", \",\"\") | join(\"/\")",["\"a,b/c/d/e,f\"","\"a/,/b/,/ /c/,/ /d/,/ /e/,/f\""]]
+{"i": ", a,b, c, d, e,f, "}
+["split(\", \",\"\") | join(\"/\")",["\"/a,b/c/d/e,f/\"","\",/ /a/,/b/,/ /c/,/ /d/,/ /e/,/f/,/ \""]]
+{"i": [null,false,true,0,1,"","a","b","abc"]}
+["join(\",\")",["\",false,true,0,1,,a,b,abc\""]]
+{"i": "abcde"}
+[". / \"\" | join(.[])",["\"aabacadae\"","\"abbbcbdbe\"","\"acbcccdce\"","\"adbdcddde\"","\"aebecedee\""]]
+{"i": {"a":null,"b":false,"c":true,"d":0,"e":1,"f":"","g":"a","h":"b","i":"abc"}}
+["join(\",\")",["\",false,true,0,1,,a,b,abc\""]]
+{"i": ["1","2",[3,4,5]]}
+["try join(\",\") catch .",["\"cannot add: string (\\\"1,2,\\\") and array ([3,4,5])\""]]
+{"i": [[]]}
+["try join(\",\") catch .",["\"cannot add: string (\\\"\\\") and array ([])\""]]
+{"i": [{}]}
+["try join(\",\") catch .",["\"cannot add: string (\\\"\\\") and object ({})\""]]
+{"i": [null,false,true,1,"a"]}
+[".[] | try join(\",\") catch .",["\"join(\\\",\\\") cannot be applied to: null\"","\"join(\\\",\\\") cannot be applied to: boolean (false)\"","\"join(\\\",\\\") cannot be applied to: boolean (true)\"","\"join(\\\",\\\") cannot be applied to: number (1)\"","\"join(\\\",\\\") cannot be applied to: string (\\\"a\\\")\""]]
+{"i": []}
+["join(null)",["\"\""]]
+{"i": ["a"]}
+["join(null)",["\"a\""]]
+{"i": ["a","b","c"]}
+["join(null)",["\"abc\""]]
+{"i": ["a",null,"b"]}
+["join(null)",["\"ab\""]]
+{"i": [null,null,null]}
+["join(null)",["\"\""]]
+{"i": [null]}
+["join(null)",["\"\""]]
+["join(\",\")",["\"\""]]
+{"i": [null,null,null]}
+["join(\",\")",["\",,\""]]
+{"i": ["a",null,"b"]}
+["join(\",\")",["\"a,,b\""]]
+{"i": [[],[1],[1,2]]}
+[".[] | try join(1) catch .",["\"\"","\"1\"","\"cannot add: string (\\\"1\\\") and number (1)\""]]
+{"i": "@ABC XYZ[] `abc xyz{} Αα"}
+["ascii_downcase",["\"@abc xyz[] `abc xyz{} Αα\""]]
+["ascii_upcase",["\"@ABC XYZ[] `ABC XYZ{} Αα\""]]
+{"i": [1,["a",{"b":[]}],{"c":[null,false,true]}]}
+["walk(if type == \"boolean\" then not else . + . end) | .[]",["2","[\"aa\",{\"b\":[]},\"aa\",{\"b\":[]}]","{\"c\":[null,true,false,null,true,false]}","2","[\"aa\",{\"b\":[]},\"aa\",{\"b\":[]}]","{\"c\":[null,true,false,null,true,false]}"]]
+{"i": [1,2,3]}
+["walk(.,0)",["[1,0,2,0,3,0]","0"]]
+{"i": {"x":1,"y":2,"z":3}}
+["walk(.,0)",["{\"x\":1,\"y\":2,\"z\":3}","0"]]
+{"i": []}
+["transpose",["[]"]]
+{"i": [[1,2,3,[]],[4,"foo",{}],[5,6]]}
+["transpose",["[[1,4,5],[2,\"foo\",6],[3,{},null],[[],null,null]]"]]
+{"i": {}}
+["abc",[],"compile","function not defined: abc/0"]
+["$abc",[],"compile","variable not defined: $abc"]
+["map(.;.)",[],"compile","function not defined: map/2"]
+{"i": [0,1]}
+["def f(g): g | g; f(..)",["[0,1]","0","1","0","1"]]
+["def f: def g: .; g; f",["[0,1]"]]
+["def f: .,.; def g: [f,f]; f,g",["[0,1]","[0,1]","[[0,1],[0,1],[0,1],[0,1]]"]]
+{"i": {"x":1}}
+["def f: def f($x): .; f(.x) | .x; f += f",["{\"x\":2}"]]
+{"i": [[[1,2]]]}
+["def f(g): if type == \"array\" then map(f(g * 2)) else g end; f(.)",["[[[8,16]]]"]]
+{"i": 1}
+["def f(g): if . < 1000 then .,(g|f(g|g)) else g end; f(.*2)",["1","2","8","128","2147483648"]]
+{"i": 0}
+["def f: . as $x | $x, ($x + 1 | f); last(limit(100000; f))",["99999"]]
+["def f: . as $x | $x, (if $x < 3 then $x + 1 | f else empty end), $x; f",["0","1","2","3","3","2","1","0"]]
+["def f: ., if . < 2 then . + (1,2) | f else empty end; f",["0","1","2","3","2"]]
+["100000 as $x | def f: if . == $x then . else . + 1 | f end; f",["100000"]]
+["def f: if .a then .a | f end; {}, {a:{}} | f | .,0",["{}","0","{}","0"]]
+{"i": 1}
+["def f(g): def f: def g: 3; g * 2; g * f; def f: . * 5; f(f)",["30"]]
+{"i": 0}
+["(def f(g): def g: 1; g; f(2)), (def g: 3; def f(g): g; f(4))",["1","4"]]
+{"i": null}
+["def f(g;g): g; f(1;2)",["2"]]
+["def f($g;$g): $g; f(1;2,3)",["2","3"]]
+["def empty: . % 2; range(5) | select(empty > 0)",["1","3"]]
+["def select(f): f; null, 0 | numbers, select(.)",["null","0","0"]]
+["def update: .[1:]; [range(3)] | while(length>0; update)",["[0,1,2]","[1,2]","[2]"]]
+["def f($keys): with_entries(.key *= $keys); {x: 1} | f(3)",["{\"xxx\":1}"]]
+{"i": [1,2]}
+["def f0( a; b; c):  a*100 +  b*10 +  c; def f1( a;$b; c):  a*100 + $b*10 +  c; def f2($a; b;$c): $a*100 +  b*10 + $c; def f3($a;$b;$c): $a*100 + $b*10 + $c; [f0(.[];.[];.[])], [f1(.[];.[];.[])], [f2(.[];.[];.[])], [f3(.[];.[];.[])]",["[111,211,121,221,112,212,122,222]","[111,211,112,212,121,221,122,222]","[111,121,112,122,211,221,212,222]","[111,112,121,122,211,212,221,222]"]]
+{"i": null}
+["def f($x; $y): [$x, x, $y, y]; f(1,2; 3,4)",["[1,1,2,3,3,4]","[1,1,2,4,3,4]","[2,1,2,3,3,4]","[2,1,2,4,3,4]"]]
+["[0, def f: 1, def g: 2; g, 3 as $x | def h: $x + 1; h * g; f, f + 1, 5]",["[0,1,2,8,2,3,9,5]"]]
+{"i": {}}
+["def f(g): g | g; f",[],"compile","function not defined: f/0"]
+{"i": null}
+["def $f: .; $f",[],"parse","unexpected token \"$f\""]
+{"i": [-1,5,16]}
+["[.[] + .[]], [.[] - .[]], [.[] * .[]], [.[] / .[]], [.[] % .[]]",["[-2,4,15,4,10,21,15,21,32]","[0,6,17,-6,0,11,-17,-11,0]","[1,-5,-16,-5,25,80,-16,80,256]","[1,-5,-16,-0.2,1,3.2,-0.0625,0.3125,1]","[0,0,0,-1,0,1,-1,5,0]"]]
+{"i": [-1,47,9223372036854775807,557702036893939360447070208]}
+["[.[] + .[]], [.[] - .[]], [.[] * .[]], [.[] / .[]], [.[]  % .[]]",["[-2,46,9223372036854775806,557702036893939360447070207,46,94,9223372036854775854,557702036893939360447070255,9223372036854775806,9223372036854775854,18446744073709551614,557702046117311397301846015,557702036893939360447070207,557702036893939360447070255,557702046117311397301846015,1115404073787878720894140416]","[0,48,9223372036854775808,557702036893939360447070209,-48,0,9223372036854775760,557702036893939360447070161,-9223372036854775808,-9223372036854775760,0,557702027670567323592294401,-557702036893939360447070209,-557702036893939360447070161,-557702027670567323592294401,0]","[1,-47,-9223372036854775807,-557702036893939360447070208,-47,2209,433498485732174462929,26211995734015149941012299776,-9223372036854775807,433498485732174462929,85070591730234615847396907784232501249,5143893371984510803678792604831111805828857856,-557702036893939360447070208,26211995734015149941012299776,5143893371984510803678792604831111805828857856,311031561955648899562865430629603887429045530881163264]","[1,-47,-9223372036854775807,-557702036893939360447070208,-0.02127659574468085,1,196241958230952670,1.1866000784977433e+25,-1.0842021724855044e-19,5.095750210681871e-18,1,60466176,-1.7930721672981344e-27,8.427439186301232e-26,1.65381716879202e-8,1]","[0,0,0,0,-1,0,35,37,-1,47,0,60466176,-1,47,9223372036854775807,0]"]]
+{"i": [3,7]}
+["[.[] + .[] % .[] * .[] - .[] / .[] % .[] + .[]] | while(length>0; .[32:])[:32]",["[5,9,8,12,14,18,5,9,5,9,12,16,26,30,5,9,4,8,7,11,13,17,4,8,4,8,11,15,25,29,4,8]","[6,10,9,13,15,19,6,10,6,10,13,17,27,31,6,10,5,9,8,12,14,18,5,9,5,9,12,16,26,30,5,9]","[5,9,8,12,14,18,5,9,5,9,12,16,26,30,5,9,4,8,7,11,13,17,4,8,4,8,11,15,25,29,4,8]","[6,10,9,13,15,19,6,10,6,10,13,17,27,31,6,10,5,9,8,12,14,18,5,9,5,9,12,16,26,30,5,9]","[9,13,12,16,18,22,9,13,9,13,16,20,30,34,9,13,8,12,11,15,17,21,8,12,8,12,15,19,29,33,8,12]","[10,14,13,17,19,23,10,14,10,14,17,21,31,35,10,14,9,13,12,16,18,22,9,13,9,13,16,20,30,34,9,13]","[9,13,12,16,18,22,9,13,9,13,16,20,30,34,9,13,8,12,11,15,17,21,8,12,8,12,15,19,29,33,8,12]","[10,14,13,17,19,23,10,14,10,14,17,21,31,35,10,14,9,13,12,16,18,22,9,13,9,13,16,20,30,34,9,13]"]]
+{"i": null}
+["(-9223372036854775807-1) | -., .*-1, -1*., ./-1, .%-1",["9223372036854775808","9223372036854775808","9223372036854775808","9223372036854775808","0"]]
+{"i": 0}
+["72 / (1, -2, 3, -4, 6, -8) * 100000000000000000000",["7200000000000000000000","-3600000000000000000000","2400000000000000000000","-1800000000000000000000","1200000000000000000000","-900000000000000000000"]]
+["1?/1",["1"]]
+[".?/",[],"parse","unexpected EOF"]
+{"i": null}
+["def fact($n): if $n < 1 then 1 else $n * fact($n - 1) end; (range(30;51) | \"\\(.)! = \\(fact(.))\"), fact(50) / fact(30), fact(50) % (fact(30) + 1), fact(100), fact(1000)*1.0, 1/fact(1000), -1/fact(1000), 1.0/fact(1000)",["\"30! = 265252859812191058636308480000000\"","\"31! = 8222838654177922817725562880000000\"","\"32! = 263130836933693530167218012160000000\"","\"33! = 8683317618811886495518194401280000000\"","\"34! = 295232799039604140847618609643520000000\"","\"35! = 10333147966386144929666651337523200000000\"","\"36! = 371993326789901217467999448150835200000000\"","\"37! = 13763753091226345046315979581580902400000000\"","\"38! = 523022617466601111760007224100074291200000000\"","\"39! = 20397882081197443358640281739902897356800000000\"","\"40! = 815915283247897734345611269596115894272000000000\"","\"41! = 33452526613163807108170062053440751665152000000000\"","\"42! = 1405006117752879898543142606244511569936384000000000\"","\"43! = 60415263063373835637355132068513997507264512000000000\"","\"44! = 2658271574788448768043625811014615890319638528000000000\"","\"45! = 119622220865480194561963161495657715064383733760000000000\"","\"46! = 5502622159812088949850305428800254892961651752960000000000\"","\"47! = 258623241511168180642964355153611979969197632389120000000000\"","\"48! = 12413915592536072670862289047373375038521486354677760000000000\"","\"49! = 608281864034267560872252163321295376887552831379210240000000000\"","\"50! = 30414093201713378043612608166064768844377641568960512000000000000\"","114660755112113373922453094400000","150592104700077684713855385600001","93326215443944152681699238856266700490715968264381621468592963895217599993229915608941463976156518286253697920827223758251185210916864000000000000000000000000","1.7976931348623157e+308","0","-0","0"]]
+["def f($n): if $n < 1 then 1 else (-$n) * (-f($n - 1)) end; -f(range(30;40))",["-265252859812191058636308480000000","-8222838654177922817725562880000000","-263130836933693530167218012160000000","-8683317618811886495518194401280000000","-295232799039604140847618609643520000000","-10333147966386144929666651337523200000000","-371993326789901217467999448150835200000000","-13763753091226345046315979581580902400000000","-523022617466601111760007224100074291200000000","-20397882081197443358640281739902897356800000000"]]
+["100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,\n-100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,\n100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0,\n-100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0,\n10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,\n-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,\n10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0,\n-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0\n",["100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","-100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","1e+308","-1e+308","10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","1.7976931348623157e+308","-1.7976931348623157e+308"]]
+{"i": [1,0]}
+[".[] as $x | .[] as $y | [$x, $y, try ($x / $y) catch .]",["[1,1,1]","[1,0,\"cannot divide number (1) by: number (0)\"]","[0,1,0]","[0,0,\"cannot divide number (0) by: number (0)\"]"]]
+[".[] as $x | .[] as $y | [$x, $y, try ($x % $y) catch .]",["[1,1,0]","[1,0,\"cannot modulo number (1) by: number (0)\"]","[0,1,0]","[0,0,\"cannot modulo number (0) by: number (0)\"]"]]
+{"i": null}
+["1 % 0.9",[],"run","cannot modulo number (1) by: number (0.9)"]
+["(1, nan) % (1, nan) | isnan",["false","true","true","true"]]
+{"i": [1267650600228229401496703205376,0]}
+["[try (.[] / .[]) catch .], [try (.[] % .[]) catch .]",["[1,0,\"cannot divide number (12676506002282294014967032 ...) by: number (0)\"]","[0,0,\"cannot modulo number (12676506002282294014967032 ...) by: number (0)\"]"]]
+{"i": ["a","b"]}
+[".[] + .[] + \"c\"",["\"aac\"","\"bac\"","\"abc\"","\"bbc\""]]
+{"i": [1,2.5,"abc"]}
+["3 * .[], 2.5 * .[], .054e2 * .[]",["3","7.5","\"abcabcabc\"","2.5","6.25","\"abcabc\"","5.4","13.5","\"abcabcabcabcabc\""]]
+{"i": null}
+["(-1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 3.7, 10, nan) * \"abc\"",["null","null","\"\"","\"\"","\"abc\"","\"abc\"","\"abcabcabc\"","\"abcabcabcabcabcabcabcabcabcabc\"","null"]]
+["(infinite, 1e300, 720000000) as $n | try ($n * \"abc\") catch .",["\"repeat string result too large: \\\"abc\\\" * 1.7976931348623157e+308\"","\"repeat string result too large: \\\"abc\\\" * 1e+300\"","\"repeat string result too large: \\\"abc\\\" * 720000000\""]]
+["(-9223372036854775808, -1, 0, 0.001, 0.999, 1, 7, 9223372036854775807, 1e300) * \"\"",["null","null","\"\"","\"\"","\"\"","\"\"","\"\"","\"\"","\"\""]]
+{"i": [{"a":1},{"b":2},{"a":3}]}
+[".[0] + .[]",["{\"a\":1}","{\"a\":1,\"b\":2}","{\"a\":3}"]]
+{"i": [{"foo":10,"bar":{"qux":20}},{"foo":20,"bar":{"baz":"quux"}}]}
+[".[] * .[]",["{\"bar\":{\"qux\":20},\"foo\":10}","{\"bar\":{\"baz\":\"quux\",\"qux\":20},\"foo\":10}","{\"bar\":{\"baz\":\"quux\",\"qux\":20},\"foo\":20}","{\"bar\":{\"baz\":\"quux\"},\"foo\":20}"]]
+{"i": ["abc","a","b",""]}
+[".[] / .[]",["[\"\",\"\"]","[\"a\"]","[\"b\"]","[]","[\"\",\"bc\"]","[\"\",\"\"]","[\"b\"]","[]","[\"a\",\"c\"]","[\"a\"]","[\"\",\"\"]","[]","[\"a\",\"b\",\"c\"]","[\"a\"]","[\"b\"]","[]"]]
+{"i": [[1,2],[3,4]]}
+[".[] + .[] - .[]",["[]","[3,4]","[3,4]","[3,4,3,4]","[1,2,1,2]","[1,2]","[1,2]","[]"]]
+{"i": [1,2,3,4,5]}
+[". as $v | .[:0] + [6, 7, 8] | ., $v",["[6,7,8]","[1,2,3,4,5]"]]
+[". as $v | . - [2, 3] | ., $v",["[1,4,5]","[1,2,3,4,5]"]]
+{"i": 1}
+["[1,2,3,4,1,4722366482869645213696] - [.,3,4722366482869645213696]",["[2,4]"]]
+{"i": 10000000000000}
+[". as $x | [$x-$x] - [0]",["[]"]]
+{"i": 1}
+["[nan,{x:nan}] - [nan,{x:nan}]",["[null,{\"x\":null}]"]]
+{"i": [{"a":1},{"b":2}]}
+[".[] + .[]",["{\"a\":1}","{\"a\":1,\"b\":2}","{\"a\":1,\"b\":2}","{\"b\":2}"]]
+{"i": [1,2,null]}
+[".[] + .[]",["2","3","1","3","4","2","1","2","null"]]
+[".[] - .[]",["0","1"],"run","cannot subtract: null and number (1)"]
+{"i": [{"a":1},{"b":2}]}
+[".[] - .[]",[],"run","cannot subtract: object ({\"a\":1}) and object ({\"a\":1})"]
+{"i": [null,false,true,0,1,"","a","b","abc",[],[1],[2],[3,4],["a","b"],[[]],[[],[]],[{}],{},{"a":""},{"a":[1]},{"b":[1]},{"b":[]},{"b":[[]]},{"a":0,"b":1}]}
+["[.[] > .[], .[] < .[], .[] >= .[], .[] <= .[], .[] == .[], .[] != .[]] | while(length>0; .[120:]) | .[:120] | map(if . then 1 else 0 end) | join(\"\")",["\"011111111111111111111111001111111111111111111111000111111111111111111111000011111111111111111111000001111111111111111111\"","\"000000111111111111111111000000011111111111111111000000000111111111111111000000010111111111111111000000000011111111111111\"","\"000000000001111111111111000000000000111111111111000000000000011111111111000000000000001111111111000000000000000111111111\"","\"000000000000000011111111000000000000000001111111000000000000000000111111000000000000000000011111000000000000000000001111\"","\"000000000000000000000010000000000000000000001010000000000000000000000000000000000000000000001110000000000000000000000000\"","\"100000000000000000000000110000000000000000000000111000000000000000000000111100000000000000000000111110000000000000000000\"","\"111111000000000000000000111111101000000000000000111111100000000000000000111111111000000000000000111111111100000000000000\"","\"111111111110000000000000111111111111000000000000111111111111100000000000111111111111110000000000111111111111111000000000\"","\"111111111111111100000000111111111111111110000000111111111111111111000000111111111111111111100000111111111111111111110101\"","\"111111111111111111110001111111111111111111111101111111111111111111110000111111111111111111111111011111111111111111111111\"","\"001111111111111111111111000111111111111111111111000011111111111111111111000001111111111111111111000000111111111111111111\"","\"000000010111111111111111000000011111111111111111000000000111111111111111000000000011111111111111000000000001111111111111\"","\"000000000000111111111111000000000000011111111111000000000000001111111111000000000000000111111111000000000000000011111111\"","\"000000000000000001111111000000000000000000111111000000000000000000011111000000000000000000001010000000000000000000001110\"","\"000000000000000000000010000000000000000000001111100000000000000000000000110000000000000000000000111000000000000000000000\"","\"111100000000000000000000111110000000000000000000111111000000000000000000111111100000000000000000111111111000000000000000\"","\"111111101000000000000000111111111100000000000000111111111110000000000000111111111111000000000000111111111111100000000000\"","\"111111111111110000000000111111111111111000000000111111111111111100000000111111111111111110000000111111111111111111000000\"","\"111111111111111111100000111111111111111111110000111111111111111111111101111111111111111111110101111111111111111111111111\"","\"111111111111111111110001100000000000000000000000010000000000000000000000001000000000000000000000000100000000000000000000\"","\"000010000000000000000000000001000000000000000000000000100000000000000000000000010000000000000000000000001000000000000000\"","\"000000000100000000000000000000000010000000000000000000000001000000000000000000000000100000000000000000000000010000000000\"","\"000000000000001000000000000000000000000100000000000000000000000010000000000000000000000001000000000000000000000000100000\"","\"000000000000000000010000000000000000000000001000000000000000000000000100000000000000000000000010000000000000000000000001\"","\"011111111111111111111111101111111111111111111111110111111111111111111111111011111111111111111111111101111111111111111111\"","\"111110111111111111111111111111011111111111111111111111101111111111111111111111110111111111111111111111111011111111111111\"","\"111111111101111111111111111111111110111111111111111111111111011111111111111111111111101111111111111111111111110111111111\"","\"111111111111111011111111111111111111111101111111111111111111111110111111111111111111111111011111111111111111111111101111\"","\"111111111111111111110111111111111111111111111011111111111111111111111101111111111111111111111110\""]]
+{"i": [1,2,3]}
+["[.[] + .[] > .[] - .[], .[] * .[] < .[] / .[] + .[] / .[], .[] == .[] * .[]] | while(length>0; .[120:]) | .[:120] | map(if . then 1 else 0 end) | join(\"\")",["\"111111111111111111011111111111111111111111111111111111111111111111111111111111111100000000110100000111100100100000000100\"","\"000000110100000100000000100000000100000000110100000111100100111110100110100000110100000111100100110100000110100000110100\"","\"000111100100111110100111110100111100100111100100111110100111100100111100100111100100100000000110100000111100100000000000\"","\"100000000100000000000000000100000000100000000100000000110100000111100100100000000100000000110100000100000000100000000100\"","\"000000110100000111100100111110100100000000110100000110100000100000000110100000110100000100000000110100000111100100000000\"","\"000100000000100000000000000000000000000100000000100000000110100000111100100100000000100000000110100000000000000100000000\"","\"100000000100000000110100000111100100100000000100000000110100000100000000100000000100000000100010001010000000001000000\""]]
+{"i": [-9999999999999999999999999999999999,-4722366482869645213697,-2,0,47,4722366482869645213696,4722366482869645213697,99999999999999999999999999999999999]}
+["[.[] > .[], .[] < .[], .[] >= .[], .[] <= .[], .[] == .[], .[] != .[]] | while(length>0; .[120:]) | .[:120] | map(if . then 1 else 0 end) | join(\"\")",["\"011111110011111100011111000011110000011100000011000000010000000000000000100000001100000011100000111100001111100011111100\"","\"111111101111111101111111001111110001111100001111000001110000001100000001100000001100000011100000111100001111100011111100\"","\"111111101111111110000000010000000010000000010000000010000000010000000010000000010111111110111111110111111110111111110111\"","\"111110111111110111111110\""]]
+{"i": 1}
+[". == . == .",[],"parse","unexpected token \"==\""]
+{"i": [null,false,true,0,"",[],{}]}
+["[.[] > .[] and .[] or .[] < .[]] | while(length>0; .[120:]) | .[:120] | map(if . then 1 else 0 end) | join(\"\")",["\"000000010000001100000111000011110001111100111111000000001000000110000011100001111000111110011111100000000100000011000001\"","\"110000111100011111001111110111110000000100000011000001110000111100011111001111110000000010000001100000111000011110001111\"","\"100111111011111000000010000001100000111000011110001111100111111000000001000000110000011100001111000111110011111101111100\"","\"000001000000110000011100001111000111110011111100000000100000011000001110000111100011111001111110111110000000100000011000\"","\"001110000111100011111001111110000000010000001100000111000011110001111100111111011111000000010000001100000111000011110001\"","\"111100111111000000001000000110000011100001111000111110011111101111100000001000000110000011100001111000111110011111100000\"","\"000100000011000001110000111100011111001111110000000010000001100000111000011110001111100111111000000001000000110000011100\"","\"001111000111110011111101111100000001000000110000011100001111000111110011111100000000100000011000001110000111100011111001\"","\"111110111110000000100000011000001110000111100011111001111110000000010000001100000111000011110001111100111111011111000000\"","\"010000001100000111000011110001111100111111000000001000000110000011100001111000111110011111101111100000001000000110000011\"","\"100001111000111110011111100000000100000011000001110000111100011111001111110111110000000100000011000001110000111100011111\"","\"001111110000000010000001100000111000011110001111100111111000000001000000110000011100001111000111110011111100000000100000\"","\"011000001110000111100011111001111110000000010000001100000111000011110001111100111111011111000000010000001100000111000011\"","\"110001111100111111000000001000000110000011100001111000111110011111101111100000001000000110000011100001111000111110011111\"","\"100000000100000011000001110000111100011111001111110111110000000100000011000001110000111100011111001111110000000010000001\"","\"100000111000011110001111100111111011111000000010000001100000111000011110001111100111111000000001000000110000011100001111\"","\"000111110011111100000000100000011000001110000111100011111001111110000000010000001100000111000011110001111100111111000000\"","\"001000000110000011100001111000111110011111100000000100000011000001110000111100011111001111110111110000000100000011000001\"","\"110000111100011111001111110000000010000001100000111000011110001111100111111011111000000010000001100000111000011110001111\"","\"100111111000000001000000110000011100001111000111110011111101111100000001000000110000011100001111000111110011111100000000\"","\"100000011000001110000111100011111001111110000000010000001100000111000011110001111100111111000000001000000110000011100001\"","\"111000111110011111100000000100000011000001110000111100011111001111110000000010000001100000111000011110001111100111111000\"","\"000001000000110000011100001111000111110011111101111100000001000000110000011100001111000111110011111100000000100000011000\"","\"001110000111100011111001111110111110000000100000011000001110000111100011111001111110000000010000001100000111000011110001\"","\"111100111111000000001000000110000011100001111000111110011111100000000100000011000001110000111100011111001111110000000010\"","\"000001100000111000011110001111100111111000000001000000110000011100001111000111110011111100000000100000011000001110000111\"","\"100011111001111110000000010000001100000111000011110001111100111111011111000000010000001100000111000011110001111100111111\"","\"000000001000000110000011100001111000111110011111100000000100000011000001110000111100011111001111110000000010000001100000\"","\"111000011110001111100111111000000001000000110000011100001111000111110011111100000000100000011000001110000111100011111001\"","\"1111100000000100000011000001110000111100011111001111110\""]]
+{"i": {"a":5,"b":false,"c":[null,false],"d":[false,3],"e":null}}
+["[.a // .b, .b // null // .a, .c[] // .d[], .d[] // .c, .c // .a, .e.a // .c[]]",["[5,5,false,3,3,[null,false],null,false]"]]
+{"i": null}
+["if . then . else [.] end",["[null]"]]
+{"i": false}
+["if . then . else [.] end",["[false]"]]
+{"i": true}
+["if . then . else [.] end",["true"]]
+{"i": 0}
+["if . then . else [.] end",["0"]]
+{"i": null}
+["if . == null then . elif not then [.] elif . == true then [[.]] else [[[.]]] end",["null"]]
+{"i": false}
+["if . == null then . elif not then [.] elif . == true then [[.]] else [[[.]]] end",["[false]"]]
+{"i": true}
+["if . == null then . elif not then [.] elif . == true then [[.]] else [[[.]]] end",["[[true]]"]]
+{"i": 0}
+["if . == null then . elif not then [.] elif . == true then [[.]] else [[[.]]] end",["[[[0]]]"]]
+{"i": [1,2,3,4,5]}
+["map(if . > 2 then . / 2 end)",["[1,2,1.5,2,2.5]"]]
+{"i": 1}
+[". + if 1 then 2 else 3 end + 4",["7"]]
+["[-if true then -. end]",["[1]"]]
+["if . then tonumber end ?",["1"]]
+{"i": null}
+["if 0 then . else 0|0 end",["null"]]
+["if 0 then 0|0 else . end",["0"]]
+{"i": 1}
+["if true then [.] end []",["1"]]
+{"i": true}
+["not",["false"]]
+{"i": false}
+["not",["true"]]
+{"i": {"foo":false}}
+["if .. then [] else {} end",["[]","{}"]]
+{"i": [[],{},[1,2],"hello",55,true,false]}
+["map(try utf8bytelength)",["[5]"]]
+["map(try utf8bytelength catch .)",["[\"utf8bytelength cannot be applied to: array ([])\",\"utf8bytelength cannot be applied to: object ({})\",\"utf8bytelength cannot be applied to: array ([1,2])\",5,\"utf8bytelength cannot be applied to: number (55)\",\"utf8bytelength cannot be applied to: boolean (true)\",\"utf8bytelength cannot be applied to: boolean (false)\"]"]]
+{"i": null}
+["def f: fromjson; try ({} | f) catch ., 1",["\"fromjson cannot be applied to: object ({})\"","1"]]
+["1, try error(2), 3",["1","3"]]
+["try error(0) // 1",["1"]]
+["try error(0) = 1",["null"]]
+["try 0 * error(0)",[],"run","error: 0"]
+["try 0 .[error(0)]",[]]
+["1 + try 2 catch 3 + 4",["7"]]
+{"i": 1}
+["[-try .]",["[-1]"]]
+{"i": 10}
+["[range(.)] | reduce .[] as $i (0; . + $i)",["45"]]
+{"i": [[1,2,10],[3,4,10]]}
+["reduce .[] as [$i,$j] (0; . + $i * $j)",["14"]]
+{"i": [{"i":2,"j":1},{"i":5,"j":3},{"i":6,"j":4}]}
+["reduce .[] as {$i, j:$j} (0; . + $i - $j)",["5"]]
+{"i": null}
+["reduce . as $n (.; .)",["null"]]
+{"i": [1]}
+[". + reduce . as $n (. + [2]; [.]) + .",["[1,[1,2],1]"]]
+{"i": [1,2,3]}
+["[-reduce -.[] as $i (0; . + $i)]",["[6]"]]
+{"i": [1,2]}
+["reduce .[] / .[] as $i (0; . + $i)",["4.5"]]
+{"i": null}
+["reduce range(5) as $x (0; . + $x | select($x != 2))",["8"]]
+["reduce range(5) as $x (range(3); . + $x)",["10","11","12"]]
+{"i": [1,2,3]}
+["reduce .[] as $x (0; . + $x) as $x | $x",["6"]]
+{"i": [1]}
+[". as $x | reduce .[] as $x (.; . + .) | [., $x]",["[[1,1],[1]]"]]
+{"i": null}
+["foreach range(5) as $item (0; $item)",["0","1","2","3","4"]]
+{"i": [[2,1],[5,3],[6,4]]}
+["foreach .[] as [$i, $j] (0; . + $i - $j)",["1","3","5"]]
+{"i": [{"a":1},{"b":2},{"a":3,"b":4}]}
+["foreach .[] as {a:$a} (0; . + $a; -.)",["-1","-1","-4"]]
+{"i": [1,2,3]}
+["foreach .[] as $i (1; ., . + $i, range(.))",["1","2","0","0","2","2","5","0","1"]]
+{"i": null}
+["foreach range(5) as $i (0; . + $i | select($i != 2); [$i, .])",["[0,0]","[1,1]","[3,4]","[4,8]"]]
+["foreach range(3) as $i (range(3); . + $i; [$i, .])",["[0,0]","[1,1]","[2,3]","[0,1]","[1,2]","[2,4]","[0,2]","[1,3]","[2,5]"]]
+{"i": [1,2,3]}
+["[-foreach -.[] as $i (0; . + $i)]",["[1,3,6]"]]
+{"i": [1,2]}
+["[foreach .[] / .[] as $i (0; . + $i)]",["[1,3,3.5,4.5]"]]
+{"i": [1,2,3]}
+["[foreach .[] as $x (0; . + $x) as $x | $x]",["[1,3,6]"]]
+{"i": [1]}
+[". as $x | foreach .[] as $x (.; . + .) | [., $x]",["[[1,1],[1]]"]]
+{"i": [1,2,3,2,1]}
+["[(label $x | .[] | if . > 2 then break $x else . end), 0]",["[1,2,0]"]]
+{"i": 10}
+["[range(.)] | label $x | foreach .[] as $i (0; if . > 5 then break $x else . + $i end)",["0","1","3","6"]]
+["label $x | (label $y | try break $y catch .), .",["10"]]
+{"i": 3}
+["range(.) | label $out | limit(3; 1, if . > 1 then break $out end, 2)",["1","0","2","1","1","2","1"]]
+{"i": 0}
+["label $out | last(foreach range(0; 10) as $i ({x: 1}; if .x > 10 then break $out else .x += 1 end))",["{\"x\":11}"]]
+["def f: label $x | if . < 5 then ., (. + 1 | f, break $x, .) else . end; f",["0","1","2","3","4","5"]]
+{"i": 1}
+["label $x | (label $x | break $x), .",["1"]]
+["label foo | .",[],"parse","unexpected token \"foo\""]
+["break $test",[],"compile","label not defined: $test"]
+["(label $x | 1) | break $x",[],"compile","label not defined: $x"]
+["label $x | break x",[],"parse","unexpected token \"x\""]
+{"i": 0}
+["label $x | break",[],"parse","unexpected EOF"]
+[". as $x | (label $x | break $x), $x",["0"]]
+{"i": {"foo":[0,1],"bar":["x","y"],"baz":[{"a":1},[1],null]}}
+["[\"\\(.foo[])_\\(.bar[])_\\(.baz[])\"]",["[\"0_x_{\\\"a\\\":1}\",\"1_x_{\\\"a\\\":1}\",\"0_y_{\\\"a\\\":1}\",\"1_y_{\\\"a\\\":1}\",\"0_x_[1]\",\"1_x_[1]\",\"0_y_[1]\",\"1_y_[1]\",\"0_x_null\",\"1_x_null\",\"0_y_null\",\"1_y_null\"]"]]
+{"i": {"foo":[0,1],"bar":["x","y"],"x":10,"y":20}}
+["[{a:\"\\(.foo[])\"}, {\"\\(.foo[])\": 1}, {\"\\(.bar[])\"}]",["[{\"a\":\"0\"},{\"a\":\"1\"},{\"0\":1},{\"1\":1},{\"x\":10},{\"y\":20}]"]]
+{"i": 0}
+["\" \\(\"(\") \\(\"x\" + \"\\(1 + 2)\") \\(\"\\\\\") \\(\"\\(\"\\\\\")\") \\(\")\") \"",["\" ( x3 \\\\ \\\\ ) \""]]
+["\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(\"\\(1+2)\")\")\")\")\")\")\")\")\")\")\")\")\")\")\")\")\")\")\")\")\")\")\")\"",["\"3\""]]
+["\"\\( # \"\n  \"\\(\n    \"\\(2 * (4 # \"\n        +#\n        6))\"\n  )\"  # \"\n  # \"\n  + (def f: \"\\(\"\\(\"(\" + \"\\\\\\((1 + 2) * 3)\\\"\" + \")\")\")\"; f)\n  # \"\n  #  \"\n  #   \"\n)\"\n",["\"20(\\\\9\\\")\""]]
+["\"\\(1 +)\"",[],"parse","unexpected token \")\""]
+{"i": null}
+["tojson",["\"null\""]]
+{"i": false}
+["tojson",["\"false\""]]
+{"i": true}
+["tojson",["\"true\""]]
+{"i": 4722366482869645213696}
+["tojson",["\"4722366482869645213696\""]]
+{"i": "foo"}
+["tojson",["\"\\\"foo\\\"\""]]
+{"i": ["foo"]}
+["tojson",["\"[\\\"foo\\\"]\""]]
+{"i": {"a":[1,2,3]}}
+["tojson",["\"{\\\"a\\\":[1,2,3]}\""]]
+{"i": "null"}
+["fromjson",["null"]]
+{"i": "false"}
+["fromjson",["false"]]
+{"i": "true"}
+["fromjson",["true"]]
+{"i": "4722366482869645213696"}
+["fromjson",["4722366482869645213696"]]
+{"i": "\"foo\""}
+["fromjson",["\"foo\""]]
+{"i": "[\"foo\"]"}
+["fromjson",["[\"foo\"]"]]
+{"i": "{\"a\":[1,2,3]}"}
+["fromjson",["{\"a\":[1,2,3]}"]]
+{"i": "[0"}
+["fromjson",[],"run","fromjson cannot be applied to \"[0\": unexpected EOF"]
+{"i": {"foo":{"bar":10}}}
+[".foo.bar as $foo | .foo.bar as $bar | {$foo} + {bar: ($bar / 2)} * { baz: 20 }",["{\"bar\":5,\"baz\":20,\"foo\":10}"]]
+{"i": {"xs":[{"a":"a0","b":"b0"},{"a":"a1","b":"b1"}],"ys":{"b0":"bb0","b1":"bb1"}}}
+[".ys as $ys | .xs[] | {a, b: $ys[.b]}",["{\"a\":\"a0\",\"b\":\"bb0\"}","{\"a\":\"a1\",\"b\":\"bb1\"}"]]
+{"i": null}
+[".foo as foo | {$bar}",[],"parse","unexpected token \"foo\""]
+{"i": {"foo":10}}
+[".foo as $foo | {$bar}",[],"compile","variable not defined: $bar"]
+{"i": []}
+[". as [$i, $j] | [$j, $i]",["[null,null]"]]
+{"i": [10]}
+[". as [$i, $j] | [$j, $i]",["[null,10]"]]
+{"i": [20,30]}
+[". as [$i, $j] | [$j, $i]",["[30,20]"]]
+{"i": []}
+[". as [$i, [$j], [[$k]]] | [$i, $j, $k]",["[null,null,null]"]]
+{"i": [10]}
+[". as [$i, [$j], [[$k]]] | [$i, $j, $k]",["[10,null,null]"]]
+{"i": [20,[30],[[40]]]}
+[". as [$i, [$j], [[$k]]] | [$i, $j, $k]",["[20,30,40]"]]
+{"i": {"foo":10}}
+[". as [$i, $j] | [$j, $i]",[],"run","expected an array but got: object ({\"foo\":10})"]
+{"i": {}}
+[". as {$foo, bar: $bar} | {$bar, $foo}",["{\"bar\":null,\"foo\":null}"]]
+{"i": {"foo":10}}
+[". as {$foo, bar: $bar} | {$bar, $foo}",["{\"bar\":null,\"foo\":10}"]]
+{"i": {"foo":20,"bar":30}}
+[". as {$foo, bar: $bar} | {$bar, $foo}",["{\"bar\":30,\"foo\":20}"]]
+{"i": {}}
+[". as {$foo, bar: {\"baz\": {$qux}, \"\": $quy}} | {$foo, $qux, $quy}",["{\"foo\":null,\"qux\":null,\"quy\":null}"]]
+{"i": {"foo":10}}
+[". as {$foo, bar: {\"baz\": {$qux}, \"\": $quy}} | {$foo, $qux, $quy}",["{\"foo\":10,\"qux\":null,\"quy\":null}"]]
+{"i": {"foo":20,"bar":{"baz":{"qux":30},"":-1}}}
+[". as {$foo, bar: {\"baz\": {$qux}, \"\": $quy}} | {$foo, $qux, $quy}",["{\"foo\":20,\"qux\":30,\"quy\":-1}"]]
+{"i": {"as":1,"exp":2,"foo":"bar","bar":3,"qux":"quux","quux":4}}
+[". as {as: $foo, (\"e\"+\"x\"+\"p\"): $bar, (.foo): $baz, \"\\(.qux)\": $qux} | [$foo, $bar, $baz, $qux]",["[1,2,3,4]"]]
+{"i": [10]}
+[". as {$i} | [$i]",[],"run","expected an object but got: array ([10])"]
+{"i": {"a":1,"b":[2,{"d":3}]}}
+[". as {$a, $b: [$c, $d]} | [$a, $b, $c, $d]",["[1,[2,{\"d\":3}],2,{\"d\":3}]"]]
+{"i": {"foo":42}}
+[". as $x | (.foo as $x | [$x]) | .+[$x]",["[42,{\"foo\":42}]"]]
+[". as $x | [.foo as $x | $x] | $x",["{\"foo\":42}"]]
+{"i": {"foo":"bar"}}
+[". as $x | {bar: (.foo as $x | $x)} | $x",["{\"foo\":\"bar\"}"]]
+[". as $x | {(.foo as $x | $x): $x}",["{\"bar\":{\"foo\":\"bar\"}}"]]
+[". as $x | if (.foo,.bar) as $x | $x then 1 as $x | $x else 2 as $x | $x end | [., $x]",["[1,{\"foo\":\"bar\"}]","[2,{\"foo\":\"bar\"}]"]]
+{"i": 10}
+["[range(.)] | 3 as $x | reduce .[] as $i (.[5] as $x | $x; . + $x + $i)",["80"]]
+{"i": 5}
+["[2 as $x | foreach range(.) as $item (. as $x | $x; . + $item * $x; . + $x)]",["[7,9,13,19,27]"]]
+{"i": 0}
+["(. as $i | $i) | $i",[],"compile","variable not defined: $i"]
+["[. as $i | $i] | $i",[],"compile","variable not defined: $i"]
+["{x: (. as $i | $i)} | $i",[],"compile","variable not defined: $i"]
+{"i": "x"}
+["{(. as $i | $i): $i}",[],"compile","variable not defined: $i"]
+{"i": null}
+["\"x\" as $v | def f: $v; \"y\" as $v | [., f, $v]",["[null,\"x\",\"y\"]"]]
+{"i": 0}
+["def f: 1; . | (def f: 2; f) | f, .",["1","2"]]
+["def f: 1; . | [def f: 2; f] | f, .",["1","[2]"]]
+{"i": {"foo":"bar"}}
+["def f: 1; . | {bar: (def f: .foo; f)} | f, .",["1","{\"bar\":\"bar\"}"]]
+{"i": 0}
+["def f: 1; . | {(def f: \"foo\"; f): f}",["{\"foo\":1}"]]
+["(def f: 1; f) | f",[],"compile","function not defined: f/0"]
+["[def f: 1; f] | f",[],"compile","function not defined: f/0"]
+["{x: (def f: 1; f)} | f",[],"compile","function not defined: f/0"]
+{"i": "x"}
+["{(def f: 1; f): f}",[],"compile","function not defined: f/0"]
+{"i": [1,2,3,4,5]}
+["[first, last, nth(-6,-5,-1,0,2,5)]",["[1,5,null,1,5,1,3,null]"]]
+["[first(.[]), last(.[]), nth(0,3,5;.[]), nth(9;range(infinite))]",["[1,5,1,4,9]"]]
+{"i": []}
+["[first(.[]), last(.[]), nth(0;.[])]",["[]"]]
+{"i": null}
+["first(.), first(.?), first(.,.), first(.?,.), first(.,.?), first(.?,.?)",["null","null","null","null","null","null"]]
+["first((null, null) | first(null))",["null"]]
+{"i": []}
+["nth(-1;.[])",[],"run","error: nth doesn't support negative index"]
+{"i": null}
+["nth(range(3); range(infinite))",["0","1","2"]]
+["nth(1; 0,1,error)",["1"]]
+["first(range(1; 200) | . as $x | select(all(range(1; 7); $x % . == 0)))",["60"]]
+["[limit(0,3,13; range(infinite))]",["[0,1,2,0,1,2,3,4,5,6,7,8,9,10,11,12]"]]
+["limit(-1; range(3))",[],"run","error: limit doesn't support negative count"]
+["[skip(0,3,5,7; range(5))]",["[0,1,2,3,4,3,4]"]]
+["skip(-1; range(3))",[],"run","error: skip doesn't support negative count"]
+{"i": []}
+["[all, any]",["[true,false]"]]
+{"i": [false,false]}
+["[all, any]",["[false,false]"]]
+{"i": [false,true]}
+["[all, any]",["[false,true]"]]
+{"i": [true,true]}
+["[all, any]",["[true,true]"]]
+{"i": []}
+["[all(not), any(not)]",["[true,false]"]]
+{"i": [false,false]}
+["[all(not), any(not)]",["[true,true]"]]
+{"i": [false,true]}
+["[all(not), any(not)]",["[false,true]"]]
+{"i": [true,true]}
+["[all(not), any(not)]",["[false,false]"]]
+{"i": 0}
+["[all(range(.); not), any(range(.); not)]",["[true,false]"]]
+{"i": 1}
+["[all(range(.); not), any(range(.); not)]",["[false,false]"]]
+{"i": null}
+["[isempty(empty), isempty(range(infinite)), isempty(1,error(\"foo\"))]",["[true,false,false]"]]
+["isempty(isempty(empty))",["false"]]
+["isempty(first(null))",["false"]]
+{"i": [0,1,2]}
+["map(sin), map(cos), map(tan) | map(. * 1000000000 | floor / 1000000000)",["[0,0.841470984,0.909297426]","[1,0.540302305,-0.416146837]","[0,1.557407724,-2.185039864]"]]
+["map(asin), map(acos), map(atan) | map(. * 1000000000 | floor / 1000000000)",["[0,1.570796326,null]","[1.570796326,0,null]","[0,0.785398163,1.107148717]"]]
+["map(sinh), map(cosh), map(tanh) | map(. * 1000000000 | floor / 1000000000)",["[0,1.175201193,3.626860407]","[1,1.543080634,3.762195691]","[0,0.761594155,0.96402758]"]]
+["map(asinh), map(acosh), map(atanh) | map(. * 1000000000 | floor / 1000000000)",["[0,0.881373587,1.443635475]","[null,0,1.316957896]","[0,1.7976931348623157e+308,null]"]]
+{"i": [-3.7,-3.3,-2.5,-1.7,-1.0,-0.7,-0.3,0.0,0.3,0.5,0.7,1.0,1.7,2.5,3.3,3.7]}
+["map(floor), map(ceil), map(trunc), map(fabs)",["[-4,-4,-3,-2,-1,-1,-1,0,0,0,0,1,1,2,3,3]","[-3,-3,-2,-1,-1,-0,-0,0,1,1,1,1,2,3,4,4]","[-3,-3,-2,-1,-1,-0,-0,0,0,0,0,1,1,2,3,3]","[3.7,3.3,2.5,1.7,1,0.7,0.3,0,0.3,0.5,0.7,1,1.7,2.5,3.3,3.7]"]]
+{"i": [-2.5,-1.7,-1.5,-1.2,-0.7,-0.5,-0.3,0.0,0.3,0.5,0.7,1.2,1.5,1.7,2.5]}
+["map(round), map(nearbyint), map(rint)",["[-3,-2,-2,-1,-1,-1,-0,0,0,1,1,1,2,2,3]","[-2,-2,-2,-1,-1,-0,-0,0,0,0,1,1,2,2,2]","[-2,-2,-2,-1,-1,-0,-0,0,0,0,1,1,2,2,2]"]]
+{"i": [-8,-3.375,0,0.125,1,4,8,9,16.777216]}
+["map(sqrt), map(cbrt) | map(. * 1000000000 | floor / 1000000000)",["[null,null,0,0.35355339,1,2,2.828427124,3,4.096]","[-2,-1.5,0,0.5,1,1.587401051,2,2.080083823,2.56]"]]
+{"i": [0,-0.5,1,-1.5,2,10,64,100,5e-324,-5e-324]}
+["map(significand)",["[0,-1,1,-1.5,1,1.25,1,1.5625,1,-1]"]]
+{"i": [0,-0.5,1,-1.5,2,10,20]}
+["map(exp), map(exp10), map(exp2), map(expm1) | map(. * 1000000000 | floor / 1000000000)",["[1,0.606530659,2.718281828,0.22313016,7.389056098,22026.465794806,485165195.4097903]","[1,0.316227766,10,0.031622776,100,10000000000,99999999999999980000]","[1,0.707106781,2,0.35355339,4,1024,1048576]","[0,-0.393469341,1.718281828,-0.77686984,6.389056098,22025.465794806,485165194.4097903]"]]
+{"i": [0,0.25,-0.5,1,-1.5,2,3.125]}
+["map(frexp), map(modf)",["[[0,0],[0.5,-1],[-0.5,0],[0.5,1],[-0.75,1],[0.5,2],[0.78125,2]]","[[0,0],[0.25,0],[-0.5,-0],[0,1],[-0.5,-1],[0,2],[0.125,3]]"]]
+{"i": null}
+["infinite, -infinite | modf",["[0,1.7976931348623157e+308]","[-0,-1.7976931348623157e+308]"]]
+{"i": [0,-0.5,1,1.5,2,10,64,100]}
+["map(log), map(log10), map(log1p), map(log2), map(logb) | map(. * 1000000000 | floor / 1000000000)",["[-1.7976931348623157e+308,null,0,0.405465108,0.69314718,2.302585092,4.158883083,4.605170185]","[-1.7976931348623157e+308,null,0,0.176091259,0.301029995,1,1.806179973,2]","[0,-0.693147181,0.69314718,0.916290731,1.098612288,2.397895272,4.174387269,4.615120516]","[-1.7976931348623157e+308,null,0,0.5849625,1,3.321928094,6,6.643856189]","[-1.7976931348623157e+308,-1,0,0,1,3,6,6]"]]
+{"i": [0,-0.5,1,-1.5,2,10]}
+["map(gamma), map(tgamma), map(lgamma) | map(. * 1000000000 | floor / 1000000000)",["[1.7976931348623157e+308,-3.544907702,1,2.363271801,1,362880]","[1.7976931348623157e+308,-3.544907702,1,2.363271801,1,362880]","[1.7976931348623157e+308,1.265512123,0,0.860047015,0,12.80182748]"]]
+["map(erf), map(erfc), map(j0), map(j1), map(y0), map(y1) | map(. * 1000000000 | floor / 1000000000)",["[0,-0.520499878,0.842700792,-0.966105147,0.995322265,1]","[1,1.520499877,0.157299207,1.966105146,0.004677734,0]","[1,0.938469807,0.765197686,0.511827671,0.223890779,-0.245935765]","[0,-0.242268458,0.440050585,-0.557936508,0.576724807,0.043472746]","[-1.7976931348623157e+308,null,0.088256964,null,0.510375672,0.055671167]","[-1.7976931348623157e+308,null,-0.781212822,null,-0.107032432,0.249015424]"]]
+{"i": null}
+["[fdim(0.25,0.625; 0.125,0.375)], [fmax(0.1,0.3; 0.2,0.4)], [fmin(0.1,0.3; 0.2,0.4)]",["[0.125,0.5,0,0.25]","[0.2,0.3,0.4,0.4]","[0.1,0.2,0.1,0.3]"]]
+["[fdim(1,nan; 1,nan)], [fmax(1,nan; 1,nan)], [fmin(1,nan; 1,nan)]",["[0,null,null,null]","[1,1,1,null]","[1,1,1,null]"]]
+["[copysign(0,0.5,-1.5; 0,1,-3.5)], [drem(0.5,-0.75,1.125; 0.5,-0.25)], [fmod(0.5,-0.75,1.125; 0.5,-0.25)], [remainder(0.5,-0.75,1.125; 0.5,-0.25)]",["[0,0.5,1.5,0,0.5,1.5,-0,-0.5,-1.5]","[0,0.25,0.125,0,-0,0.125]","[0,-0.25,0.125,0,-0,0.125]","[0,0.25,0.125,0,-0,0.125]"]]
+["[nextafter(0,0.5,-0.75; 0.5,-0.25)], [nexttoward(0,0.5,-0.75; 0.5,-0.25)]",["[5e-324,0.5,-0.7499999999999999,-5e-324,0.49999999999999994,-0.7499999999999999]","[5e-324,0.5,-0.7499999999999999,-5e-324,0.49999999999999994,-0.7499999999999999]"]]
+["[atan2(0,1; 0,1,-3)], [hypot(0,-3.75,12; 0,5,-16)] | map(. * 1000000000 | floor / 1000000000)",["[0,1.570796326,0,0.785398163,3.141592653,2.819842099]","[0,3.75,12,5,6.25,13,16,16.433578429,20]"]]
+["[ldexp(0,0.5,2; 0,0.5,-2,3,10)], [scalb(0,0.5,2; 0,0.5,-2,3,10)], [scalbln(0,0.5,2; 0,0.5,-2,3,10)]",["[0,0.5,2,0,0.5,2,0,0.125,0.5,0,4,16,0,512,2048]","[0,0.5,2,0,0.5,2,0,0.125,0.5,0,4,16,0,512,2048]","[0,0.5,2,0,0.5,2,0,0.125,0.5,0,4,16,0,512,2048]"]]
+["[jn(0,0.5,2; 0,0.5,-2,3,10)], [pow(0,0.5,2; 0,0.5,-2,3,10)], [yn(0,0.5,2; 0.5,-2,3,10)] | map(. * 1000000000 | floor / 1000000000)",["[1,1,0,0.938469807,0.938469807,0.030604023,0.223890779,0.223890779,0.352834028,-0.260051955,-0.260051955,0.48609126,-0.245935765,-0.245935765,0.254630313]","[1,1,1,0,0.707106781,1.414213562,1.7976931348623157e+308,4,0.25,0,0.125,8,0,0.000976562,1024]","[-0.444518734,-0.444518734,-5.441370838,null,null,null,0.37685001,0.37685001,-0.160400394,0.055671167,0.055671167,-0.005868083]"]]
+["[fma(1.5,2.5; 3.5,4.5; 5.25,6.75)]",["[10.5,14,12,16.5,12,15.5,13.5,18]"]]
+["[infinite, -infinite] | (.[], .[]+.[], .[]-.[], .[]*.[], .[]/.[], .[]%.[]%256, 1/.[], -1/.[], .[]-1e300, .[]+1e300) | [., . == infinite, . == -infinite, contains(infinite)]",["[1.7976931348623157e+308,true,false,true]","[-1.7976931348623157e+308,false,true,false]","[1.7976931348623157e+308,true,false,true]","[null,false,false,false]","[null,false,false,false]","[-1.7976931348623157e+308,false,true,false]","[null,false,false,false]","[-1.7976931348623157e+308,false,true,false]","[1.7976931348623157e+308,true,false,true]","[null,false,false,false]","[1.7976931348623157e+308,true,false,true]","[-1.7976931348623157e+308,false,true,false]","[-1.7976931348623157e+308,false,true,false]","[1.7976931348623157e+308,true,false,true]","[null,false,false,false]","[null,false,false,false]","[null,false,false,false]","[null,false,false,false]","[0,false,false,false]","[-1,false,false,false]","[255,false,false,false]","[0,false,false,false]","[0,false,false,false]","[-0,false,false,false]","[-0,false,false,false]","[0,false,false,false]","[1.7976931348623157e+308,true,false,true]","[-1.7976931348623157e+308,false,true,false]","[1.7976931348623157e+308,true,false,true]","[-1.7976931348623157e+308,false,true,false]"]]
+["infinite | ., -., 1/., 1/(-.), nan, null, \"\", {}, [] | [., isfinite, isinfinite]",["[1.7976931348623157e+308,false,true]","[-1.7976931348623157e+308,false,true]","[0,true,false]","[-0,true,false]","[null,true,false]","[null,false,false]","[\"\",false,false]","[{},false,false]","[[],false,false]"]]
+["nan, infinite, -infinite | ., -., 1/. | finites",["null","null","null","0","-0"]]
+["nan, infinite-infinite, infinite/infinite, 0, null | [., .+1, isnan]",["[null,null,true]","[null,null,true]","[null,null,true]","[0,1,false]","[null,1,false]"]]
+["nan | [.<., .>., .<0, .>0, .==., .!=.], ([., 1, ., 2, .] | [min, max], sort, group_by(.))",["[true,false,true,false,false,true]","[null,2]","[null,null,null,1,2]","[[null],[null],[null],[1],[2]]"]]
+["0, 2.2250738585072011e-308, 2.2250738585072014e-308, 1, 1.7976931348623157e+308, nan, infinite, \"\", [], {} | isnormal",["false","false","true","true","true","false","false","false","false","false"]]
+["0, 2.2250738585072011e-308, 2.2250738585072014e-308, 1, 1.7976931348623157e+308, nan, infinite | ., -. | normals",["2.2250738585072014e-308","-2.2250738585072014e-308","1","-1","1.7976931348623157e+308","-1.7976931348623157e+308"]]
+["0, 2.2250738585072014e-308, 1.7976931348623157e+308, nan, infinite | nextafter(.; 0, infinite) | normals",["2.225073858507202e-308","1.7976931348623155e+308","1.7976931348623157e+308"]]
+["nan, infinite, -infinite | [., tostring]",["[null,\"null\"]","[1.7976931348623157e+308,\"1.7976931348623157e+308\"]","[-1.7976931348623157e+308,\"-1.7976931348623157e+308\"]"]]
+{"i": 0}
+["[truncate_stream([[0],1],[[1,0],2],[[1,0]],[[1]])]",["[[[0],1],[[1,0],2],[[1,0]],[[1]]]"]]
+{"i": 1}
+["[truncate_stream([[0],1],[[1,0],2],[[1,0]],[[1]])]",["[[[0],2],[[0]]]"]]
+{"i": 2}
+["[truncate_stream([[0],1],[[1,0],2],[[1,0]],[[1]])]",["[]"]]
+{"i": null}
+["fromstream(range(5) | truncate_stream({x:[1,{y:[2]},3],z:[4]} | tostream))",["{\"x\":[1,{\"y\":[2]},3],\"z\":[4]}","[1,{\"y\":[2]},3]","[4]","{\"y\":[2]}","[2]"]]
+{"i": [0,[1,{"a":1},{"b":2}]]}
+["tostream",["[[0],0]","[[1,0],1]","[[1,1,\"a\"],1]","[[1,1,\"a\"]]","[[1,2,\"b\"],2]","[[1,2,\"b\"]]","[[1,2]]","[[1]]"]]
+{"i": null}
+["setpath([[\"a\",\"b\",0,1,2],[1,2,\"a\",\"b\"]][]; 1,2)",["{\"a\":{\"b\":[[null,[null,null,1]]]}}","[null,[null,null,{\"a\":{\"b\":1}}]]","{\"a\":{\"b\":[[null,[null,null,2]]]}}","[null,[null,null,{\"a\":{\"b\":2}}]]"]]
+{"i": {"a":{"b":[]}}}
+["setpath([\"a\",\"b\",0,1]; 1,2)",["{\"a\":{\"b\":[[null,1]]}}","{\"a\":{\"b\":[[null,2]]}}"]]
+{"i": [1,2,3]}
+["setpath(-2,0,2 | [.]; 4,5)",["[1,4,3]","[4,2,3]","[1,2,4]","[1,5,3]","[5,2,3]","[1,2,5]"]]
+{"i": null}
+["setpath([]; 10)",["10"]]
+{"i": []}
+["setpath([-1]; 10)",[],"run","setpath([-1]; 10) cannot be applied to []: array index should not be negative: -1"]
+{"i": {"a":{"b":[]}}}
+["setpath([\"a\",\"b\",\"c\"]; 10)",[],"run","setpath([\"a\",\"b\",\"c\"]; 10) cannot be applied to {\"a\":{\"b\":[]}}: expected an object but got: array ([])"]
+["setpath([\"a\",1]; 10)",[],"run","setpath([\"a\",1]; 10) cannot be applied to {\"a\":{\"b\":[]}}: expected an array but got: object ({\"b\":[]})"]
+{"i": null}
+["setpath([{}]; 10)",[],"run","setpath([{}]; 10) cannot be applied to null: expected \"start\" and \"end\" for slicing but got: object ({})"]
+["setpath([{start:0}]; 10)",[],"run","setpath([{\"start\":0}]; 10) cannot be applied to null: expected \"start\" and \"end\" for slicing but got: object ({\"start\":0})"]
+{"i": []}
+["setpath([[]]; 10)",[],"run","setpath([[]]; 10) cannot be applied to []: expected a number for indexing an array but got: array ([])"]
+["setpath([{start:0,end:1}]; 10)",[],"run","setpath([{\"end\":1,\"start\":0}]; 10) cannot be applied to []: expected an array but got: number (10)"]
+{"i": [1,2,3]}
+["setpath([{start:\"x\",end:2}]; [9])",[],"run","setpath([{\"end\":2,\"start\":\"x\"}]; [9]) cannot be applied to [1,2,3]: expected a number for indexing an array but got: string (\"x\")"]
+{"i": {"a":[{},{"b":[1,2,3]}]}}
+["delpaths([[\"a\",1,\"b\",1]])",["{\"a\":[{},{\"b\":[1,3]}]}"]]
+{"i": [1,2,3,4,5]}
+["delpaths([[2],[6],[4]])",["[1,2,4]"]]
+{"i": {}}
+["delpaths([[\"a\",\"b\",\"c\"]])",["{}"]]
+{"i": [1,2,3,4,5]}
+["delpaths([[2],[-10],[10],[-3]])",["[1,2,4,5]"]]
+{"i": {"x":[{"y":0}]}}
+["delpaths([[\"x\"],[\"x\",0,\"y\"]], [[\"x\",0],[\"x\",0,\"y\"]], [[\"x\"],[\"x\",{\"start\":0}]])",["{}","{\"x\":[]}","{}"]]
+{"i": null}
+["delpaths([[\"a\"]]), delpaths([[\"a\",\"b\"]]), delpaths([[0]]), delpaths([[-1]]), delpaths([[{start:1,end:2}]])",["null","null","null","null","null"]]
+{"i": []}
+["delpaths([{}])",[],"run","delpaths([{}]) cannot be applied to []: expected an array but got: object ({})"]
+["delpaths([[\"x\"]])",[],"run","delpaths([[\"x\"]]) cannot be applied to []: expected an object but got: array ([])"]
+{"i": [1,2,3]}
+["delpaths([[{\"start\":1,\"end\":{}}]])",[],"run","delpaths([[{\"end\":{},\"start\":1}]]) cannot be applied to [1,2,3]: expected a number for indexing an array but got: object ({})"]
+{"i": {"a":[{},{"b":[1,2,3]}]}}
+["getpath([\"a\",1,\"b\",2])",["3"]]
+["getpath([])",["{\"a\":[{},{\"b\":[1,2,3]}]}"]]
+{"i": {"a":[{},{"b":[1,2,3,4,5,6,7]}]}}
+["getpath([\"a\",1,\"b\",\"c\"])",[],"run","getpath([\"a\",1,\"b\",\"c\"]) cannot be applied to {\"a\":[{},{\"b\":[1,2,3,4,5, ...}: expected an object but got: array ([1,2,3,4,5,6,7])"]
+{"i": {"foo":[0,1]}}
+["[\"foo\",1] as $p | getpath($p), setpath($p; 2), delpaths([$p]), .",["1","{\"foo\":[0,2]}","{\"foo\":[0]}","{\"foo\":[0,1]}"]]
+{"i": {"bar":false}}
+["[\"foo\",1] as $p | getpath($p), setpath($p; 2), delpaths([$p]), .",["null","{\"bar\":false,\"foo\":[null,2]}","{\"bar\":false}","{\"bar\":false}"]]
+{"i": [null,{"b":0},{"a":0},{"a":null},{"a":[0,1]},{"a":{"b":1}},{"a":[{}]},{"a":[{"c":3}]}]}
+[".[] | try (getpath([\"a\",0,\"b\"]) |= 5) catch .",["{\"a\":[{\"b\":5}]}","{\"a\":[{\"b\":5}],\"b\":0}","\"getpath([\\\"a\\\",0,\\\"b\\\"]) cannot be applied to: object ({\\\"a\\\":0})\"","{\"a\":[{\"b\":5}]}","\"getpath([\\\"a\\\",0,\\\"b\\\"]) cannot be applied to: object ({\\\"a\\\":[0,1]})\"","\"getpath([\\\"a\\\",0,\\\"b\\\"]) cannot be applied to {\\\"a\\\":{\\\"b\\\":1}}: expected an array but got: object ({\\\"b\\\":1})\"","{\"a\":[{\"b\":5}]}","{\"a\":[{\"b\":5,\"c\":3}]}"]]
+{"i": {"x":1,"y":[1,2,3]}}
+["pick(.x, .y[2], .y[0], .z)",["{\"x\":1,\"y\":[1,null,3],\"z\":null}"]]
+{"i": [1,2,3]}
+["map_values(.*2)",["[2,4,6]"]]
+{"i": {"x":"1","y":"1.5","z":"z"}}
+["map_values(tonumber? // .)",["{\"x\":1,\"y\":1.5,\"z\":\"z\"}"]]
+{"i": {"foo":[0,1,2,3,4],"bar":[0,1]}}
+["del(.), del(empty), del((.foo,.bar,.baz) | .[2,3,0]), del(.foo[0], .bar[0], .foo, .baz.bar[0].x), del(.foo[1:][:3][1:], .bar[:2][1:])",["null","{\"bar\":[0,1],\"foo\":[0,1,2,3,4]}","{\"bar\":[1],\"foo\":[1,4]}","{\"bar\":[1]}","{\"bar\":[0],\"foo\":[0,1,4]}"]]
+{"i": [0,1,2,3,4,5,6,7,8,9]}
+["del(.[1], .[-6], .[2], .[-3:9])",["[0,3,5,6,9]"]]
+{"i": 50000}
+["[range(.)] | (5,7) as $x | del(.[] | select(. % $x == 0)) | add",["1000000000","1071421429"]]
+["[range(.)] | del(.[range(length) | {start:.,end:(.+1)}])",["[]"]]
+{"i": null}
+["del(.a), del(.a.b), del(.[0]), del(.[-1]), del(.[1:2])",["null","null","null","null","null"]]
+[".foo.bar = 1",["{\"foo\":{\"bar\":1}}"]]
+{"i": [0,1,2]}
+[".[-1,0] = 3",["[3,1,3]"]]
+{"i": 0}
+[". = 1",["1"]]
+[".foo = 1",[],"run","setpath([\"foo\"]; 1) cannot be applied to 0: expected an object but got: number (0)"]
+{"i": null}
+["(.foo,.bar,.baz) = 1",["{\"bar\":1,\"baz\":1,\"foo\":1}"]]
+{"i": [1,2,3,4,5]}
+[".[2:4] = ([], [0], [4,3,2]), .[1:-1] = [3,2], .[2:0] = [.[]], .[10:] = [1], .[-20:-10] = [1], .[0:5] = [9], .[1:][1:] = [9], .[1:][:3] = [6,7,8], .[:4][1:][:3] = [9], .[1:][1:-2] = [9], .[:4][-3:][:5] = [9], (null | .[:1][2:] = [9])",["[1,2,5]","[1,2,0,5]","[1,2,4,3,2,5]","[1,3,2,5]","[1,2,1,2,3,4,5,3,4,5]","[1,2,3,4,5,1]","[1,1,2,3,4,5]","[9]","[1,2,9]","[1,6,7,8,5]","[1,9,5]","[1,2,9,4,5]","[1,9,5]","[9]"]]
+{"i": null}
+[".foo.[0].bar.[1] = 1",["{\"foo\":[{\"bar\":[null,1]}]}"]]
+{"i": [1]}
+[".[2][2] = 1",["[1,null,[null,null,1]]"]]
+[".[2].foo = 1",["[1,null,{\"foo\":1}]"]]
+{"i": {"foo":[1],"bar":3}}
+[".foo[2].bar = 2",["{\"bar\":3,\"foo\":[1,null,{\"bar\":2}]}"]]
+{"i": null}
+["(.foo).bar = 1",["{\"foo\":{\"bar\":1}}"]]
+{"i": {"foo":[null,null]}}
+[".foo[].bar = 1",["{\"foo\":[{\"bar\":1},{\"bar\":1}]}"]]
+{"i": null}
+["[(.x,.x.y,.x.y.z) = {}, (.x.y.z,.x.y,.x) = {}]",["[{\"x\":{\"y\":{\"z\":{}}}},{\"x\":{}}]"]]
+{"i": {"bar":42}}
+[".foo = .bar",["{\"bar\":42,\"foo\":42}"]]
+{"i": {"bar":[0,1,2]}}
+["(.foo,.bar,.baz) = .bar[]",["{\"bar\":0,\"baz\":0,\"foo\":0}","{\"bar\":1,\"baz\":1,\"foo\":1}","{\"bar\":2,\"baz\":2,\"foo\":2}"]]
+{"i": {"x":{"y":{}}}}
+[".. = ..",["{\"x\":{\"x\":{\"y\":{}},\"y\":{\"x\":{\"y\":{}}}}}","{\"x\":{\"y\":{\"y\":{}}},\"y\":{}}","{\"x\":{\"y\":{}}}"]]
+{"i": [[[]]]}
+[".. = ..",["[[[[[]]]]]","[[[[]]]]","[[[]]]"]]
+["..[:0] = ..",["[[[[[]],[]],[]],[[]]]","[[[[]]],[[]]]","[[[]]]"]]
+{"i": []}
+[".[-1,0] = 1",[],"run","setpath([-1]; 1) cannot be applied to []: array index should not be negative: -1"]
+[".[999999999] = 1",[],"run","setpath([999999999]; 1) cannot be applied to []: array index too large: 999999999"]
+{"i": [{"k":"a","v":1},{"k":"b","v":2},{"k":"c","v":3}]}
+["(.[] | select(.k == \"b\") | .v) = 0",["[{\"k\":\"a\",\"v\":1},{\"k\":\"b\",\"v\":0},{\"k\":\"c\",\"v\":3}]"]]
+{"i": null}
+["[range(3)] | .[] = 0 | [.[] = 1, .[] = 2]",["[[1,1,1],[2,2,2]]"]]
+{"i": 50000}
+["[range(.)] | .[] = 1 | add",["50000"]]
+["[range(.)] | (.[] | select(. % 2 > 0)) = 1 | add",["625000000"]]
+["[range(.)] | .[range(length)] = 1 | add",["50000"]]
+["[range(.)] | .[range(length) | {start:.,end:(.+1)}] = [1] | add",["50000"]]
+["[{key:range(.)|tostring}] | from_entries | .[] = 1 | add",["50000"]]
+{"i": null}
+[".[range(50000)] = 1 | add",["50000"]]
+{"i": {"foo":1}}
+[".foo |= .+1",["{\"foo\":2}"]]
+{"i": [{"a":1,"b":2}]}
+[".[0].a |= {\"old\":., \"new\":(.+1)}",["[{\"a\":{\"new\":2,\"old\":1},\"b\":2}]"]]
+{"i": [{"a":1,"b":2},{"a":2,"b":4},{"a":7,"b":8}]}
+["def inc(x): x |= .+1; inc(.[].a)",["[{\"a\":2,\"b\":2},{\"a\":3,\"b\":4},{\"a\":8,\"b\":8}]"]]
+{"i": {"foo":42,"bar":48}}
+[".foo |= empty",["{\"bar\":48}"]]
+[".foo |= repeat(.)",["{\"bar\":48,\"foo\":42}"]]
+{"i": {"foo":0}}
+["(.foo,.foo,.foo) |= .+1",["{\"foo\":3}"]]
+{"i": [1,2,3,4,5]}
+["(.[] | select(. % 2 > 0)) |= empty",["[2,4]"]]
+{"i": 10}
+["[range(.)] | .[] |= if . % 2 == 0 then empty else [., -.] end",["[[1,-1],[3,-3],[5,-5],[7,-7],[9,-9]]"]]
+{"i": null}
+["[range(3)] | .[] |= 0 | [.[] |= 1, .[] |= 2]",["[[1,1,1],[2,2,2]]"]]
+{"i": 50000}
+["[range(.)] | .[] |= . * 2 | add",["2499950000"]]
+["[range(.)] | (.[] | select(. % 2 > 0)) |= (. * 2) | add",["1874975000"]]
+["[range(.) | {key:tostring,value:.}] | from_entries | .[] |= . * 2 | add",["2499950000"]]
+{"i": [1,2,3,4,5]}
+["(.[1:3][],.[2:4][],.[2]) |= .+1",["[1,3,6,5,5]"]]
+{"i": {"foo":42}}
+[".foo |= .?",["{\"foo\":42}"]]
+{"i": 5}
+["[range(.)] | .[] |= range(infinite)",["[0,0,0,0,0]"]]
+{"i": 1}
+[". |= try . catch .",["1"]]
+{"i": {"foo":42}}
+[".foo |= (fromjson? // \"x\")",["{\"foo\":\"x\"}"]]
+{"i": {"foo":"42"}}
+[".foo |= (fromjson? // \"x\")",["{\"foo\":42}"]]
+{"i": {"foo":"a"}}
+[".foo |= (fromjson? // \"x\")",["{\"foo\":\"x\"}"]]
+{"i": {"foo":"0 a"}}
+[".foo |= (fromjson? // \"x\")",["{\"foo\":\"x\"}"]]
+{"i": {"foo":"true"}}
+[".foo |= (fromjson? // \"x\")",["{\"foo\":true}"]]
+{"i": {"foo":"[{}]"}}
+[".foo |= (fromjson? // \"x\")",["{\"foo\":[{}]}"]]
+{"i": {"foo":"[][]"}}
+[".foo |= (fromjson? // \"x\")",["{\"foo\":\"x\"}"]]
+{"i": [1,2,3]}
+[".[] += 2, .[] -= 2, .[] *= 2, .[] /= 2, .[] %= 2",["[3,4,5]","[-1,0,1]","[2,4,6]","[0.5,1,1.5]","[1,0,1]"]]
+{"i": {"foo":2}}
+[".foo += .foo, .bar //= .foo, .[] /= .foo, .[] = .foo",["{\"foo\":4}","{\"bar\":2,\"foo\":2}","{\"foo\":1}","{\"foo\":2}"]]
+{"i": 1}
+[". += 1 -= 2",[],"parse","unexpected token \"-=\""]
+{"i": {"foo":["error message","bar"]}}
+[".foo[] | error",[],"run","error: error message"]
+{"i": null}
+["error",[],"run","error: null"]
+{"i": "foo"}
+["try error catch .",["\"foo\""]]
+{"i": 0}
+["null,1,[],{x:42} | try error catch .",["null","1","[]","{\"x\":42}"]]
+{"i": {"foo":1}}
+[".foo | error(\"error message\")",[],"run","error: error message"]
+{"i": 0}
+["try error({ x: 42 }) catch .",["{\"x\":42}"]]
+{"i": 1}
+["error(null)",[],"run","error: null"]
+{"i": {}}
+["path(.)",["[]"]]
+["path(.a|.[1,2:3,4].b[5,6])",["[\"a\",{\"end\":3,\"start\":1},\"b\",5]","[\"a\",{\"end\":4,\"start\":1},\"b\",5]","[\"a\",{\"end\":3,\"start\":2},\"b\",5]","[\"a\",{\"end\":4,\"start\":2},\"b\",5]","[\"a\",{\"end\":3,\"start\":1},\"b\",6]","[\"a\",{\"end\":4,\"start\":1},\"b\",6]","[\"a\",{\"end\":3,\"start\":2},\"b\",6]","[\"a\",{\"end\":4,\"start\":2},\"b\",6]"]]
+{"i": [1,3,5,7,3,8,9,1]}
+["[path(.[] | select(. > 3))]",["[[2],[3],[5],[6]]"]]
+{"i": {"a":{"b":[0,1,2]},"c":[3,4]}}
+["[path(..)]",["[[],[\"a\"],[\"a\",\"b\"],[\"a\",\"b\",0],[\"a\",\"b\",1],[\"a\",\"b\",2],[\"c\"],[\"c\",0],[\"c\",1]]"]]
+{"i": {"a":null,"b":null}}
+["(.a as $x | (.b,.c)) = \"b\"",["{\"a\":null,\"b\":\"b\",\"c\":\"b\"}"]]
+{"i": {"a":{"b":0}}}
+[".a[path(.b)[0]]",["0"]]
+{"i": [{"id":"xy"},{"id":"yx"}]}
+["path(.[] | select(.id | startswith(\"x\")) | .id)",["[0,\"id\"]"]]
+{"i": null}
+["[path(getpath([[0]] | .[0],.[]))]",["[[0],[0]]"]]
+["[nan,{x:nan}] | path(.[1].x)",["[1,\"x\"]"]]
+{"i": {"a":{"b":0}}}
+["path(.a[path(.b[.a:.b])[0]])",["[\"a\",\"b\"]"]]
+{"i": null}
+["path(. + 1)",[],"run","invalid path against: number (1)"]
+{"i": {}}
+["path({}.x)",[],"run","invalid path against: object ({})"]
+{"i": [0]}
+["path([0][0 + 0])",[],"run","invalid path against: array ([0])"]
+["path([0][0:1])",[],"run","invalid path against: array ([0])"]
+{"i": {}}
+["path({} | getpath([]))",[],"run","invalid path against: object ({})"]
+{"i": [0]}
+[".[:1] as $x | path($x.[0])",["[0]"]]
+[".[:0] as $x | path($x.[0])",[],"run","invalid path against: array ([])"]
+{"i": null}
+["def f($x): .y; path(f(.x))",["[\"y\"]"]]
+["path(. = .x)",["[]"]]
+{"i": [{"a":0}]}
+["[.[]][].a = 1",[],"run","invalid path on iterating against: array ([{\"a\":0}])"]
+{"i": {}}
+["{}[] = 10",[],"run","invalid path on iterating against: object ({})"]
+{"i": [1,[[1,{"a":2},3],{"a":[2]}]]}
+["paths",["[0]","[1]","[1,0]","[1,0,0]","[1,0,1]","[1,0,1,\"a\"]","[1,0,2]","[1,1]","[1,1,\"a\"]","[1,1,\"a\",0]"]]
+["paths(. > 2)",["[1]","[1,0]","[1,0,1]","[1,0,2]","[1,1]","[1,1,\"a\"]"]]
+{"i": [1,3,5]}
+["bsearch(0,1,2,3,4,5,6)",["-1","0","-2","1","-3","2","-4"]]
+{"i": 3}
+["[{x:range(.),y:range(.)}] | bsearch({x:1,y:1})",["4"]]
+{"i": 1500000000}
+["gmtime, localtime | map(. * 1000000 | floor / 1000000)",["[2017,6,14,2,40,0,5,194]","[2017,6,14,2,40,0,5,194]"]]
+{"i": 1567890123.456}
+["gmtime, localtime | map(. * 1000000 | floor / 1000000)",["[2019,8,7,21,2,3.456,6,249]","[2019,8,7,21,2,3.456,6,249]"]]
+{"i": 1600000000.111}
+["gmtime, localtime | map(. * 1000000 | floor / 1000000)",["[2020,8,13,12,26,40.111,0,256]","[2020,8,13,12,26,40.111,0,256]"]]
+{"i": [2017,6,14,2,40,0,5,194]}
+["(.,mktime | .,strftime(\"%Y-%m-%dT%H:%M:%SZ\"),strflocaltime(\"%Y-%m-%dT%H:%M:%S%z\")), todate",["[2017,6,14,2,40,0,5,194]","\"2017-07-14T02:40:00Z\"","\"2017-07-14T02:40:00+0000\"","1500000000","\"2017-07-14T02:40:00Z\"","\"2017-07-14T02:40:00+0000\"","\"2017-07-14T02:40:00Z\""]]
+{"i": [2019,8,7,21,2,3.456,6,249]}
+["(.,mktime | .,strftime(\"%Y-%m-%dT%H:%M:%SZ\"),strflocaltime(\"%Y-%m-%dT%H:%M:%S%z\")), todate",["[2019,8,7,21,2,3.456,6,249]","\"2019-09-07T21:02:03Z\"","\"2019-09-07T21:02:03+0000\"","1567890123.456","\"2019-09-07T21:02:03Z\"","\"2019-09-07T21:02:03+0000\"","\"2019-09-07T21:02:03Z\""]]
+{"i": [2020,8,13,12,26,40.111,0,256]}
+["(.,mktime | .,strftime(\"%Y-%m-%dT%H:%M:%SZ\"),strflocaltime(\"%Y-%m-%dT%H:%M:%S%z\")), todate",["[2020,8,13,12,26,40.111,0,256]","\"2020-09-13T12:26:40Z\"","\"2020-09-13T12:26:40+0000\"","1600000000.111","\"2020-09-13T12:26:40Z\"","\"2020-09-13T12:26:40+0000\"","\"2020-09-13T12:26:40Z\""]]
+{"i": [2024,7,20]}
+["(.,mktime | .,strftime(\"%Y-%m-%dT%H:%M:%SZ\"),strflocaltime(\"%Y-%m-%dT%H:%M:%S%z\")), todate",["[2024,7,20]","\"2024-08-20T00:00:00Z\"","\"2024-08-20T00:00:00+0000\"","1724112000","\"2024-08-20T00:00:00Z\"","\"2024-08-20T00:00:00+0000\"","\"2024-08-20T00:00:00Z\""]]
+{"i": [2025]}
+["(.,mktime | .,strftime(\"%Y-%m-%dT%H:%M:%SZ\"),strflocaltime(\"%Y-%m-%dT%H:%M:%S%z\")), todate",["[2025]","\"2024-12-31T00:00:00Z\"","\"2024-12-31T00:00:00+0000\"","1735603200","\"2024-12-31T00:00:00Z\"","\"2024-12-31T00:00:00+0000\"","\"2024-12-31T00:00:00Z\""]]
+{"i": "2017-07-14T02:40:00Z"}
+["strptime(\"%Y-%m-%dT%H:%M:%S%z\"), fromdate",["[2017,6,14,2,40,0,5,194]","1500000000"]]
+{"i": "2019-09-08T06:02:03+0900"}
+["strptime(\"%Y-%m-%dT%H:%M:%S%z\"), fromdate",["[2019,8,7,21,2,3,6,249]","1567890123"]]
+{"i": "2020-09-13T07:26:40-05:00"}
+["strptime(\"%Y-%m-%dT%H:%M:%S%z\"), fromdate",["[2020,8,13,12,26,40,0,256]","1600000000"]]
+{"i": "Thu Jul 23 20:41:06 2020"}
+["strptime(\"%c\") | strftime(\"%c\")",["\"Thu Jul 23 20:41:06 2020\""]]
+{"i": null}
+["now | type",["\"number\""]]
+{"i": [{}]}
+["recurse(debug|.[]?)",[],"compile","function not defined: debug/0"]
+{"i": [1,{"a":[2,"b"]}]}
+["recurse(debug|.[]?)",[],"compile","function not defined: debug/0"]
+{"i": null}
+["debug(\"value: \\(.)\", [.,.])",[],"compile","function not defined: debug/1"]
+{"i": false}
+["debug(\"value: \\(.)\", [.,.])",[],"compile","function not defined: debug/1"]
+{"i": "test"}
+["debug(\"value: \\(.)\", [.,.])",[],"compile","function not defined: debug/1"]
+{"i": []}
+["debug(\"value: \\(.)\", [.,.])",[],"compile","function not defined: debug/1"]
+{"i": {}}
+["debug(\"value: \\(.)\", [.,.])",[],"compile","function not defined: debug/1"]
+{"i": [{}]}
+["recurse(stderr|.[]?)",[],"compile","function not defined: stderr/0"]
+{"i": [1,{"a":[2,"b"]}]}
+["recurse(stderr|.[]?)",[],"compile","function not defined: stderr/0"]
+{"i": "DEBUG:"}
+["recurse(stderr|.[]?)",[],"compile","function not defined: stderr/0"]
+{"i": null}
+["builtins | sort[] | select(test(\"debug|stderr\"))",["\"debug/1\""]]
+{"i": 0}
+["input_filename",[],"compile","function not defined: input_filename/0"]
+{"i": 1}
+["input_filename",[],"compile","function not defined: input_filename/0"]
+{"i": 2}
+["input_filename",[],"compile","function not defined: input_filename/0"]
+{"i": null}
+["input_filename",[],"compile","function not defined: input_filename/0"]
+{"i": "1"}
+["input_filename",[],"compile","function not defined: input_filename/0"]
+{"i": "2"}
+["input_filename",[],"compile","function not defined: input_filename/0"]
+{"i": "3"}
+["input_filename",[],"compile","function not defined: input_filename/0"]
+{"i": [1,2,3]}
+["input_filename",[],"compile","function not defined: input_filename/0"]
+{"i": "1\n2\n3\n"}
+["input_filename",[],"compile","function not defined: input_filename/0"]
+{"i": null}
+["builtins[] | select(test(\"input_filename\"))",[]]
+{"i": 3}
+["def f($n): if $n > 0 then $n, f($n - 1) else halt end; f(.), .",["3","2","1"],"halt","halt error: null"]
+{"i": "foo"}
+["., halt, .",["\"foo\""],"halt","halt error: null"]
+{"i": "bar"}
+["., halt, .",["\"bar\""],"halt","halt error: null"]
+{"i": "baz"}
+["., halt, .",["\"baz\""],"halt","halt error: null"]
+{"i": 1}
+["halt_error",[],"halt","halt error: 1"]
+{"i": null}
+["nan | halt_error",[],"halt","halt error: null"]
+{"i": "foo\nbar\nbaz\n"}
+["halt_error",[],"halt","halt error: foo\nbar\nbaz\n"]
+{"i": null}
+["range(5) | try halt_error catch .",[],"halt","halt error: 0"]
+["try halt_error catch .",[],"halt","halt error: null"]
+{"i": 2}
+["halt_error",[],"halt","halt error: 2"]
+{"i": 3}
+["halt_error",[],"halt","halt error: 3"]
+{"i": "foo"}
+["halt_error",[],"halt","halt error: foo"]
+{"i": "bar"}
+["halt_error",[],"halt","halt error: bar"]
+{"i": "baz"}
+["halt_error",[],"halt","halt error: baz"]
+{"i": null}
+["halt_error(42)",[],"halt","halt error: null"]
+{"i": "foo\nbar\nbaz\n"}
+["halt_error(42)",[],"halt","halt error: foo\nbar\nbaz\n"]
+{"i": 1}
+["halt_error(.)",[],"halt","halt error: 1"]
+{"i": 2}
+["halt_error(.)",[],"halt","halt error: 2"]
+{"i": 3}
+["halt_error(.)",[],"halt","halt error: 3"]
+{"i": null}
+["builtins | length > 100",["true"]]
+["env|length > 0",["false"]]
+["def f: env; f|length > 0",["false"]]
+["builtins[] | select(test(\"env\"))",["\"env/0\""]]
+["[$ENV|length > 0, 1 as $ENV | $ENV]",["[false,1]"]]
+["env(0)",[],"compile","function not defined: env/1"]
+["input, input",[],"compile","input(s)/0 is not allowed"]
+["input + input[0]",[],"compile","input(s)/0 is not allowed"]
+["def f: [def f: input; range(3) | f]; f",[],"compile","input(s)/0 is not allowed"]
+{"i": 1}
+[". + input",[],"compile","input(s)/0 is not allowed"]
+{"i": 2}
+[". + input",[],"compile","input(s)/0 is not allowed"]
+{"i": null}
+["reduce inputs as $x (0; . + $x)",[],"compile","input(s)/0 is not allowed"]
+["inputs",[],"compile","input(s)/0 is not allowed"]
+{"i": "abcde☆★abcde☆★ABCDE☆ABC\nD\nE"}
+["[match(\"bcd\")], [match(\"☆★\"; \"g\")], ((\"\",\"g\",\"i\",\"ig\") as $flag | [match(\"bcd\"; $flag)]), [match(\"ABC.?D.?E\"; \"mg\")], [match(\"A(?<bar>B(C)(.?D))(?<foo>.?E)\")], [match(\"b(?<foo>c)(d)\"; \"igm\")], [match(\"bc(c(.*))?d\")]",["[{\"captures\":[],\"length\":3,\"offset\":1,\"string\":\"bcd\"}]","[{\"captures\":[],\"length\":2,\"offset\":5,\"string\":\"☆★\"},{\"captures\":[],\"length\":2,\"offset\":12,\"string\":\"☆★\"}]","[{\"captures\":[],\"length\":3,\"offset\":1,\"string\":\"bcd\"}]","[{\"captures\":[],\"length\":3,\"offset\":1,\"string\":\"bcd\"},{\"captures\":[],\"length\":3,\"offset\":8,\"string\":\"bcd\"}]","[{\"captures\":[],\"length\":3,\"offset\":1,\"string\":\"bcd\"}]","[{\"captures\":[],\"length\":3,\"offset\":1,\"string\":\"bcd\"},{\"captures\":[],\"length\":3,\"offset\":8,\"string\":\"bcd\"},{\"captures\":[],\"length\":3,\"offset\":15,\"string\":\"BCD\"}]","[{\"captures\":[],\"length\":5,\"offset\":14,\"string\":\"ABCDE\"},{\"captures\":[],\"length\":7,\"offset\":20,\"string\":\"ABC\\nD\\nE\"}]","[{\"captures\":[{\"length\":3,\"name\":\"bar\",\"offset\":15,\"string\":\"BCD\"},{\"length\":1,\"name\":null,\"offset\":16,\"string\":\"C\"},{\"length\":1,\"name\":null,\"offset\":17,\"string\":\"D\"},{\"length\":1,\"name\":\"foo\",\"offset\":18,\"string\":\"E\"}],\"length\":5,\"offset\":14,\"string\":\"ABCDE\"}]","[{\"captures\":[{\"length\":1,\"name\":\"foo\",\"offset\":2,\"string\":\"c\"},{\"length\":1,\"name\":null,\"offset\":3,\"string\":\"d\"}],\"length\":3,\"offset\":1,\"string\":\"bcd\"},{\"captures\":[{\"length\":1,\"name\":\"foo\",\"offset\":9,\"string\":\"c\"},{\"length\":1,\"name\":null,\"offset\":10,\"string\":\"d\"}],\"length\":3,\"offset\":8,\"string\":\"bcd\"},{\"captures\":[{\"length\":1,\"name\":\"foo\",\"offset\":16,\"string\":\"C\"},{\"length\":1,\"name\":null,\"offset\":17,\"string\":\"D\"}],\"length\":3,\"offset\":15,\"string\":\"BCD\"}]","[{\"captures\":[{\"length\":0,\"name\":null,\"offset\":-1,\"string\":null},{\"length\":0,\"name\":null,\"offset\":-1,\"string\":null}],\"length\":3,\"offset\":1,\"string\":\"bcd\"}]"]]
+{"i": {}}
+["match(\"x\"; \"g\")",[],"run","match(\"x\"; \"g\") cannot be applied to: object ({})"]
+{"i": ""}
+["match(\"x\"; \"a\")",[],"run","unsupported regular expression flag: \"a\""]
+["match(\"[\"; \"g\")",[],"run","invalid regular expression \"[\": error parsing regexp: missing closing ]: `[`"]
+{"i": "abcde☆★abcde☆★ABCDEFG"}
+["[test(\"xyz\"), test(\"bcd\"), test(\"efg\"), test(\"efg\"; \"i\"), test(\"☆★\")]",["[false,true,false,true,true]"]]
+{"i": "abcdeABCDEabcde"}
+["capture(\"bcd\"), capture(\"b(?<foo>c.?(?<bar>d..))\"), [capture(\"(?<a>b(?<foo>c).?(?<bar>d..))\"; \"gmi\")]",["{}","{\"bar\":\"deA\",\"foo\":\"cdeA\"}","[{\"a\":\"bcdeA\",\"bar\":\"deA\",\"foo\":\"c\"},{\"a\":\"BCDEa\",\"bar\":\"DEa\",\"foo\":\"C\"}]"]]
+{"i": "abcdeABCCDDEabcce"}
+["scan(\"abc\"), scan(\"abc\"; \"i\"), scan(\"(b(c*)(d*))\"), scan(\"(b(c*)(d*))\"; \"i\")",["\"abc\"","\"abc\"","\"abc\"","\"ABC\"","\"abc\"","[\"bcd\",\"c\",\"d\"]","[\"bcc\",\"cc\",\"\"]","[\"bcd\",\"c\",\"d\"]","[\"BCCDD\",\"CC\",\"DD\"]","[\"bcc\",\"cc\",\"\"]"]]
+{"i": "abaacaAad"}
+["split(\"a\"), split(\"a+\"), split(\"a+\"; \"\"), split(\"a+\"; \"i\"), split(\"\"; \"\")",["[\"\",\"b\",\"\",\"c\",\"A\",\"d\"]","[\"abaacaAad\"]","[\"\",\"b\",\"c\",\"A\",\"d\"]","[\"\",\"b\",\"c\",\"d\"]","[\"\",\"a\",\"b\",\"a\",\"a\",\"c\",\"a\",\"A\",\"a\",\"d\",\"\"]"]]
+["[splits(\"a\")], [splits(\"a+\")], [splits(\"a+\"; \"\")], [splits(\"a+\"; \"i\")], [splits(\"\"; \"\")]",["[\"\",\"b\",\"\",\"c\",\"A\",\"d\"]","[\"\",\"b\",\"c\",\"A\",\"d\"]","[\"\",\"b\",\"c\",\"A\",\"d\"]","[\"\",\"b\",\"c\",\"d\"]","[\"\",\"a\",\"b\",\"a\",\"a\",\"c\",\"a\",\"A\",\"a\",\"d\",\"\"]"]]
+{"i": "abc☆★☆ABC"}
+["sub(\"a\"; \"b\"), sub(\"aaa\"; \"b\"), sub(\"a\"; \"b\",\"c\"), sub(\"a(?<a>.)\"; \"\\(.a)b\\(.a)\"; \"ig\"), sub(\"(?<foo>★)\"; \"\\(.foo)☆\\(.foo)\"), sub(\"^\"; \"b\"), sub(\"a\"; empty)",["\"bbc☆★☆ABC\"","\"abc☆★☆ABC\"","\"bbc☆★☆ABC\"","\"cbc☆★☆ABC\"","\"bbbc☆★☆BbBC\"","\"abc☆★☆★☆ABC\"","\"babc☆★☆ABC\"","\"abc☆★☆ABC\""]]
+{"i": "abcABC☆★☆ABCabc"}
+["gsub(\"a\"; \"b\"), gsub(\"a.c\"; \"b\"), gsub(\"a\"; \"b\",\"c\"), gsub(\"a(?<a>..)\"; \"\\(.a+.a)\"; \"i\"), gsub(\"(?<foo>★)\"; \"\\(.foo)☆\\(.foo)\"), gsub(\"^\"; \"a\"), gsub(\"a\"; empty)",["\"bbcABC☆★☆ABCbbc\"","\"bABC☆★☆ABCb\"","\"bbcABC☆★☆ABCbbc\"","\"cbcABC☆★☆ABCcbc\"","\"bcbcBCBC☆★☆BCBCbcbc\"","\"abcABC☆★☆★☆ABCabc\"","\"aabcABC☆★☆ABCabc\"","\"abcABC☆★☆ABCabc\""]]
+{"i": null}
+["INDEX(range(5); .*2)",["{\"0\":0,\"2\":1,\"4\":2,\"6\":3,\"8\":4}"]]
+["[range(5)] | JOIN(map(.*3); .*2)",["[[0,0],[1,6],[2,12],[3,null],[4,null]]"]]
+["[range(5; 13)|IN(range(0; 10; 3))]",["[false,true,false,false,true,false,false,false]"]]
+{"i": [1,2,3]}
+["format(\"html\",\"uri\",\"csv\",\"tsv\",\"sh\",\"base64\")",["\"[1,2,3]\"","\"%5B1%2C2%2C3%5D\"","\"1,2,3\"","\"1\\t2\\t3\"","\"1 2 3\"","\"WzEsMiwzXQ==\""]]
+{"i": null}
+["format(\"t\")",[],"run","format not defined: @t"]
+["@text",["\"null\""]]
+{"i": {"a":42}}
+["@json",["\"{\\\"a\\\":42}\""]]
+{"i": [1]}
+["@json \"0\\(.)1\\(. + .)2\\([2])3\"",["\"0[1]1[1,1]2[2]3\""]]
+{"i": {"foo":"<div>&'\"</div>"}}
+["@html",["\"{&quot;foo&quot;:&quot;&lt;div&gt;&amp;&apos;\\\\&quot;&lt;/div&gt;&quot;}\""]]
+{"i": ["<>"]}
+["@html \"x\\(.)x\\(.+.)x\\(\"<>\")x\"",["\"x[&quot;&lt;&gt;&quot;]x[&quot;&lt;&gt;&quot;,&quot;&lt;&gt;&quot;]x&lt;&gt;x\""]]
+{"i": [1,{"foo":"<div>&'\"()+</div>"}]}
+["@uri",["\"%5B1%2C%7B%22foo%22%3A%22%3Cdiv%3E%26%27%5C%22%28%29%2B%3C%2Fdiv%3E%22%7D%5D\""]]
+{"i": ["<>","{&}"]}
+["@uri \"q=\\(.)&q=\\(. + .)\"",["\"q=%5B%22%3C%3E%22%2C%22%7B%26%7D%22%5D&q=%5B%22%3C%3E%22%2C%22%7B%26%7D%22%2C%22%3C%3E%22%2C%22%7B%26%7D%22%5D\""]]
+{"i": "%5B1%2C%7B%22foo%22%3A%22%3Cdiv%3E%26%27%5C%22%28%29%2B%3C%2Fdiv%3E%22%7D%5D"}
+["@urid",["\"[1,{\\\"foo\\\":\\\"<div>&'\\\\\\\"()+</div>\\\"}]\""]]
+{"i": "%5B1%2C%"}
+["@urid",[],"run","@urid cannot be applied to \"%5B1%2C%\": invalid URL escape \"%\""]
+{"i": [1,"foo",null,"foo,\n\"bar\"\tbaz\u0000\\0"]}
+["@csv",["\"1,\\\"foo\\\",,\\\"foo,\\n\\\"\\\"bar\\\"\\\"\\tbaz\\\\0\\\\0\\\"\""]]
+{"i": [1,"foo",null,2]}
+["@csv \"\\(.),\\(. + .),\\([nan])\"",["\"1,\\\"foo\\\",,2,1,\\\"foo\\\",,2,1,\\\"foo\\\",,2,\""]]
+{"i": null}
+["@csv",[],"run","@csv cannot be applied to: null"]
+{"i": [1,"foo",null,{"foo":1}]}
+["@csv",[],"run","@csv cannot format an array including: object ({\"foo\":1})"]
+{"i": [1,"foo",null,"foo,\n\"bar\"\tbaz\u0000\\0"]}
+["@tsv",["\"1\\tfoo\\t\\tfoo,\\\\n\\\"bar\\\"\\\\tbaz\\\\0\\\\\\\\0\""]]
+{"i": [1,"foo",null,2]}
+["@tsv \"\\(.),\\(. + .),\\([nan])\"",["\"1\\tfoo\\t\\t2,1\\tfoo\\t\\t2\\t1\\tfoo\\t\\t2,\""]]
+{"i": 0}
+["@tsv",[],"run","@tsv cannot be applied to: number (0)"]
+{"i": [1,"foo",null,["foo"]]}
+["@tsv",[],"run","@tsv cannot format an array including: array ([\"foo\"])"]
+{"i": null}
+["@sh",["\"null\""]]
+{"i": true}
+["@sh",["\"true\""]]
+{"i": [1,"f'o'o\u0000\\0",null,false]}
+["@sh",["\"1 'f'\\\\''o'\\\\''o\\\\0\\\\0' null false\""]]
+{"i": [{"foo":"<>"}]}
+["@sh",[],"run","@sh cannot format an array including: object ({\"foo\":\"<>\"})"]
+{"i": {"foo":"bar"}}
+["@base64",["\"eyJmb28iOiJiYXIifQ==\""]]
+{"i": [1,2]}
+["@base64 \"\\(.),\\(. + .),\\(. + . + .)\"",["\"WzEsMl0=,WzEsMiwxLDJd,WzEsMiwxLDIsMSwyXQ==\""]]
+{"i": "eyJmb28iOiJiYXIifQ=="}
+["@base64d",["\"{\\\"foo\\\":\\\"bar\\\"}\""]]
+{"i": "eyJmb28iOiJiYXIifQ"}
+["@base64d",["\"{\\\"foo\\\":\\\"bar\\\"}\""]]
+{"i": "eyJmb28iOiJiYXIifQ=x=y"}
+["@base64d",["\"{\\\"foo\\\":\\\"bar\\\"}\""]]
+{"i": ":"}
+["@base64d",[],"run","@base64d cannot be applied to \":\": illegal base64 data at input byte 0"]
+{"i": null}
+["@foo",[],"run","format not defined: @foo"]
+["@0",[],"run","format not defined: @0"]
+["@foo?, @bar\"\\(0|debug)\"?, 1",[],"compile","function not defined: debug/0"]
+{"i": [1]}
+[". as {$a} ?// [$a] ?// $a | $a",["1"]]
+{"i": [2]}
+[". as {$a} ?// [$a] ?// $a | $a",["2"]]
+{"i": {"a":3}}
+[". as {$a} ?// [$a] ?// $a | $a",["3"]]
+{"i": 4}
+[". as {$a} ?// [$a] ?// $a | $a",["4"]]
+{"i": [1]}
+[". as {$a} ?// [$a] ?// $a | if 1 < $a and $a < 4 then $a|error else $a end",["1"]]
+{"i": [2]}
+[". as {$a} ?// [$a] ?// $a | if 1 < $a and $a < 4 then $a|error else $a end",["[2]"]]
+{"i": {"a":3}}
+[". as {$a} ?// [$a] ?// $a | if 1 < $a and $a < 4 then $a|error else $a end",["{\"a\":3}"]]
+{"i": 4}
+[". as {$a} ?// [$a] ?// $a | if 1 < $a and $a < 4 then $a|error else $a end",["4"]]
+{"i": {"a":1,"b":[2,{"d":3}]}}
+[". as {$a, b: [$c, {$d}]} ?// [$a, {$b}, $e] ?// $f | [$a, $b, $c, $d, $e, $f]",["[1,null,2,3,null,null]"]]
+{"i": [4,{"b":5,"c":6},7,8,9]}
+[". as {$a, b: [$c, {$d}]} ?// [$a, {$b}, $e] ?// $f | [$a, $b, $c, $d, $e, $f]",["[4,5,null,null,7,null]"]]
+{"i": "foo"}
+[". as {$a, b: [$c, {$d}]} ?// [$a, {$b}, $e] ?// $f | [$a, $b, $c, $d, $e, $f]",["[null,null,null,null,null,\"foo\"]"]]
+{"i": null}
+[". as [$a] ?// $a | $a",["null"]]
+{"i": ""}
+[". as [$a] ?// $a | $a",["\"\""]]
+{"i": "abc"}
+[". as [$a] ?// $a | $a",["\"abc\""]]
+{"i": []}
+[". as [$a] ?// $a | $a",["null"]]
+{"i": ["abc"]}
+[". as [$a] ?// $a | $a",["\"abc\""]]
+{"i": {"foo":["hello","world"]}}
+[".",["{\"foo\":[\"hello\",\"world\"]}"]]
+{"i": {"foo":["hello","world","multiple\nline"]}}
+[".foo[]",["\"hello\"","\"world\"","\"multiple\\nline\""]]
+{"i": {"foo":"multiple\nline"}}
+[".",["{\"foo\":\"multiple\\nline\"}"]]
+{"i": ["foo",[{},{}],1,[2,3]]}
+[".[]",["\"foo\"","[{},{}]","1","[2,3]"]]
+{"i": null}
+["\"foo\",\"bar\",\"b\\u0000a\\u0000z\",\"qux\"",["\"foo\"","\"bar\"","\"b\\u0000a\\u0000z\"","\"qux\""]]
+{"i": ["foo",1,2,3]}
+[".[]",["\"foo\"","1","2","3"]]
+{"i": {"x":"foo","y":128,"z":[null,false,true,3.14,"foo",{}]}}
+["., null, nan, infinite",["{\"x\":\"foo\",\"y\":128,\"z\":[null,false,true,3.14,\"foo\",{}]}","null","null","1.7976931348623157e+308"]]
+{"i": {"foo":[null,false,true,3.14,"bar"]}}
+[".",["{\"foo\":[null,false,true,3.14,\"bar\"]}"]]
+{"i": 0}
+[".",["0"]]
+{"i": {"foo":42}}
+[".",["{\"foo\":42}"]]
+{"i": {"x":42,"y":3.14,"z":[10000000000000000000]}}
+[".",["{\"x\":42,\"y\":3.14,\"z\":[10000000000000000000]}"]]
+{"i": {"foo":["hello",["world",[[[[[[[[[]]]]]]]]]]]}}
+[".",["{\"foo\":[\"hello\",[\"world\",[[[[[[[[[]]]]]]]]]]]}"]]
+{"i": {"foo":{"baz":["hello","world"]}}}
+[".",["{\"foo\":{\"baz\":[\"hello\",\"world\"]}}"]]
+{"i": {"foo":{"baz":["hello",["world",[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]}}}
+[".",["{\"foo\":{\"baz\":[\"hello\",[\"world\",[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]}}"]]
+{"i": "null"}
+[".",["\"null\""]]
+{"i": "false"}
+[".",["\"false\""]]
+{"i": "foo"}
+[".",["\"foo\""]]
+{"i": "bar"}
+[".",["\"bar\""]]
+{"i": "{"}
+[". / 2",[],"run","cannot divide: string (\"{\") and number (2)"]
+{"i": "  \"foo\": \"bar\""}
+[". / 2",[],"run","cannot divide: string (\"  \\\"foo\\\": \\\"bar\\\"\") and number (2)"]
+{"i": "}"}
+[". / 2",[],"run","cannot divide: string (\"}\") and number (2)"]
+{"i": null}
+["[.]",["[null]"]]
+["[.,.]",["[null,null]"]]
+{"i": [null,false,[],{"foo":"bar"}]}
+[".",["[null,false,[],{\"foo\":\"bar\"}]"]]
+{"i": [null,false]}
+[".",["[null,false]"]]
+{"i": "null\nfalse\r\nfoo\nbar"}
+[".",["\"null\\nfalse\\r\\nfoo\\nbar\""]]
+{"i": {}}
+[">abc",[],"parse","unexpected token \">\""]
+[".abc[",[],"parse","unexpected EOF"]
+["[ .[] | { .id } ]",[],"parse","unexpected token \".id\""]
+["if 0then. else. end",[],"parse","invalid token \"0t\""]
+[".foo & .bar",[],"parse","unexpected token \"&\""]
+["foo☆",[],"parse","unexpected token \"☆\""]
+["\\/",[],"parse","unexpected token \"\\\\\""]
+["{\n[]}",[],"parse","unexpected token \"[\""]
+["[\n  .[]\n  | { id } }\n]\n",[],"parse","unexpected token \"}\""]
+[".",["{}"]]
+{"i": []}
+[".",["[]"]]
+{"i": {"foo":10}}
+[".",["{\"foo\":10}"]]
+{"i": {"bar":[]}}
+[".",["{\"bar\":[]}"]]
+{"i": 0}
+["include \"m\"; f",[],"compile","cannot load module: \"m\""]
+["include \"m2\" { search: \"testdata/m2\" }; g",[],"compile","cannot load module: \"m2\""]
+{"i": null}
+["module {}; .",["null"]]
+{"i": 123}
+["\"value 1\" as $foo | \"42\" as $bar | { $foo, $bar }",["{\"bar\":\"42\",\"foo\":\"value 1\"}"]]
+{"i": null}
+["\"bar\" as $foo | def f: $foo; \"baz\" as $foo | ., f, $foo",["null","\"bar\"","\"baz\""]]
+{"i": 123}
+["{ \"foo\": 42 } as $foo | 10 as $bar | { $foo, $bar }",["{\"bar\":10,\"foo\":{\"foo\":42}}"]]
+{"i": 0}
+["10000000000000000000000000000000 as $foo | $foo * 2",["20000000000000000000000000000000"]]
+["\"1\" as $x | 1 as $x | 2 as $y | \"2\" as $y | { $x, $y }",["{\"x\":1,\"y\":\"2\"}"]]
+{"i": null}
+["empty",[]]
+{"i": false}
+[".",["false"]]
+["1,not,2",["1","true","2"]]
+["error",[],"run","error: false"]
+["halt",[],"halt","halt error: null"]
+{"i": null}
+["halt_error(0)",[],"halt","halt error: null"]

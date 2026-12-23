@@ -1,0 +1,858 @@
+# argo Conditions of the notification catalog, of its documentation, and of deep links; then variations of them.
+true
+"true"
+app.metadata.deletionTimestamp != nil
+app.status.health.status == 'Degraded'
+app.status.health.status == 'Degraded' or app.status.operationState.phase in ['Error', 'Failed'] or app.status.sync.status == 'Unknown'
+app.status.operationState != nil and app.status.operationState.phase in ['Error', 'Failed']
+app.status.operationState != nil and app.status.operationState.phase in ['Running']
+app.status.operationState != nil and app.status.operationState.phase in ['Succeeded']
+app.status.operationState.phase in ['Succeeded'] and app.status.health.status == 'Healthy'
+app.status.operationState != nil and app.status.operationState.phase in ['Succeeded'] and app.status.health.status == 'Healthy' and (!time.Parse(app.status.conditions[0].lastTransitionTime).Add(1 * time.Minute).Before(time.Parse(app.status.operationState.finishedAt)) or time.Parse(app.status.conditions[0].lastTransitionTime).Before(time.Parse(app.status.operationState.startedAt)))
+app.status.sync.status == 'Unknown'
+app.status.sync.status == 'Unknown'     # trigger condition
+app.status?.operationState.phase in ['Error', 'Failed']
+app.status?.operationState.phase in ['Succeeded'] and app.status.health.status == 'Healthy'
+time.Now().Sub(time.Parse(app.status?.operationState.startedAt)).Minutes() >= 5
+time.Now().Sub(time.Parse(app.status.operationState.startedAt)).Minutes()
+time.Parse(app.status.operationState.finishedAt).Sub(time.Parse(app.status.operationState.startedAt)).String()
+time.Parse(app.status.nothing)
+time.Parse("yesterday")
+app.metadata.annotations["example.com/version"]
+app.metadata.annotations["notifications.argoproj.io/subscribe.on-sync-succeeded.slack"]
+app.metadata.name
+app.status.operationState?.syncResult?.revision
+app.status.sync.revision
+app.metadata.annotations.splunkhost
+app.metadata.annotations.splunkhost != ""
+app.spec.project == "default"
+kind == "Pod" || kind == "Deployment"
+project.metadata.annotations.splunkhost
+project.metadata.name == "default"
+resource.kind == "Pod" || resource.kind == "Deployment"
+resource.metadata.labels["some.specific.kubernetes.like/tag"] != nil && resource.metadata.labels["some.specific.kubernetes.like/tag"] != ""
+resource.metadata.labels.env in ["prod", "staging"]
+any(app.status.conditions, {.type == 'OrphanedResourceWarning' && .message contains 'orphaned'})
+any(app.status.conditions, .type matches '(?i)^orphaned')
+none(app.status.conditions, {.type == 'SyncError'})
+all(app.status.resources, {.health.status == 'Healthy'})
+app.status.resources | filter(.health.status != 'Healthy') | map(.kind + '/' + .name) | join(', ')
+app.status.resources | filter(.requiresPruning) | len()
+app.status.resources | filter(.requiresPruning ?? false) | len()
+count(app.status.resources, .kind == 'Service')
+len(app.status.history) > 1 and app.status.history[-1].revision != app.status.history[-2].revision
+last(app.status.history).revision
+app.status.history | sortBy(.id, 'desc') | first() | get('revision')
+app.status.history | map(time.Parse(.deployedAt)) | sortBy(#.Unix()) | last()
+app.status.history | map(.id) | max()
+app.status.summary.images | any(# startsWith 'gcr.io/')
+split(app.status.summary.images[0], ':')[1]
+app.spec.source.repoURL matches 'github\\.com/argoproj/'
+app.spec.source.repoURL | replace('.git', '') | split('/') | last()
+app.spec.source.targetRevision not in ['HEAD', 'main']
+app.spec.syncPolicy?.automated?.prune
+app.spec.syncPolicy.automated.selfHeal
+app.spec.syncPolicy.automated.selfHeal == true
+app.spec.syncPolicy.automated.selfHeal ? 'on' : 'off'
+app.spec.syncPolicy.retry.limit * 2 + 1
+app.spec.syncPolicy.retry.limit / 2
+app.spec.syncPolicy.retry.limit % 2 == 1
+app.metadata.generation
+app.metadata.generation > 10.5
+string(app.metadata.generation) + '-' + app.metadata.name
+"team" in app.metadata.labels
+"team" in keys(app.metadata.labels)
+app.metadata.labels.tier == 1
+int(app.metadata.labels.tier) == 1
+app.metadata.labels.tier in ["1"]
+app.metadata.labels.tier in [1, 2, 3]
+app.metadata.labels.tier in 1..3
+app.metadata.labels.nothing in ['a']
+app.metadata.labels.nothing in ['']
+app.metadata.labels.nothing in ['', 'a']
+app.metadata.labels.nothing contains 'a'
+app.metadata.labels.nothing.more
+app.metadata.labels.nothing?.more
+app.metadata.labels?.nothing.more
+app.metadata.labels.nothing + 'a'
+app.metadata.labels.nothing > 1
+not app.metadata.labels.nothing
+app.metadata.labels.nothing and true
+app.metadata.labels.team and true
+app?.status?.operationState?.syncResult?.resources?.[0]?.kind
+app.nothing?.[0]
+app.status.resources[5].kind
+app.status.resources["kind"]
+app.metadata["name"]
+app["metadata"]["name"]
+app[0]
+app.metadata.name()
+app.metadata()
+unknown
+unknown()
+unknown.name
+let state = app.status.operationState; state.phase == 'Succeeded' and state.message contains 'success'
+let age = time.Now() - time.Parse(app.metadata.creationTimestamp); age.Hours() > 24 * 30
+let app = 1; app
+let len = 1; len
+let x = 1; let x = 2; x
+let $env = 1; 1
+if app.status.health.status == 'Healthy' { 'ok' } else if app.status.health.status == 'Degraded' { 'bad' } else { 'unknown' }
+fail()
+fail(1) or true
+app.constructor
+app.__proto__
+app["__proto__"]
+app.toString()
+app.hasOwnProperty("status")
+constructor
+__proto__
+"constructor" in app
+app.status.summary.images.length
+app.status.summary.images.push
+"a".length
+cluster.name | upper()
+secrets
+secrets == {}
+toJSON(app.metadata.labels)
+toJSON(app.status.resources[1])
+fromJSON('{"a": [1, 2.5]}').a[0] + 1
+app.metadata.labels == {"team": "web", "tier": "1"}
+{"env": cluster.name, "n": len(app.status.resources)}
+map(app.status.resources, {{"k": .kind, "i": #index}})
+groupBy(app.status.resources, .health.status)
+reduce(app.status.resources, #acc + ' ' + .name, '')
+app.status.operationState.phase == 'Succeeded' && !(app.status.health.status == 'Progressing') || false
+app.status.operationState.phase = 'Succeeded'
+app.status.operationState.phase in 'Succeeded'
+app.status.operationState.phase in ['Succeeded'
+app.status.operationState.phase in ['Succeeded']]
+app.status.operationState.phase and
+app.status..phase
+app.status.health.status == "Healthy
+# values Lexer and parser
+1.
+1..2
+1...2
+.5
+5.e1
+1e
+1e+
+1e400
+0x
+0x1g
+0xFF + 0b101 + 0o17
+0b2
+0o8
+017
+1__0
+1_
+9223372036854775807
+9223372036854775808
+-9223372036854775808
+0xffffffffffffffff
+'a\'b' + "c\"d" + `e``f`
+"\x41\u0042\U00000043\101\a\b\f\n\r\t\v\\"
+"\q"
+"\u12"
+"\ud800"
+"\400"
+"a⏎b"
+`a⏎b\n`
+`a
+b"\xff\u00e9"
+b'a' == "a"
+b"a" + b"b"
+// a comment⏎1 // another
+/* a⏎b */ 1
+/* a
+1 # comment
+#
+#index
+#foo
+map(ints, #foo)
+map(ints, #acc)
+filter(ints, #index > 1)
+@
+1 @ 2
+a.$b
+$
+$env
+$env["one"]
+$foo
+a b
+1 2
+(1
+1)
+[1, 2,]
+[,]
+{a: 1,}
+{,}
+{a}
+{1: 2}
+{"a": 1, "a": 2}
+{(1): 2}
+{("a" + "b"): 2}
+{a: 1}.a
+{nil: 1, true: 2, in: 3}
+object.not
+object.in
+object.nil
+object?.not
+object.1
+object."a"
+object.d e
+object["d e"]
+object[""]
+object[]
+object[nil]
+object?.
+object?.[nil]
+object?["a"]
+ints?.[0]
+ints?[0]
+ints?0:1
+yes?ints[0]:1
+yes ? .5 : 1
+yes ?: 5
+no ?: 5
+not yes
+not not yes
+!yes == no
+not (1 in ints)
+1 not in ints
+1 not ints
+not 1 in ints
+- 1
+--1
+-1 ** 2
+(-1) ** 2
+2 ** 3 ** 2
+2 ** -1
+-2 ** 2
+2 ^ 3
+1 + 2 * 3 - 4 / 2 % 3
+1 < 2 < 3
+1 < 2 < 3 < 1
+3 > 2 >= 2
+1 == 1 == true
+1 < 2 == true
+true or false and false
+true and false or true
+true || false && false
+true or false || true
+true && false or true
+nil ?? 1 or true
+nil ?? nil ?? 1
+(nil ?? false) or true
+1 ?? 2 + 3
+yes ? 1 : no ? 2 : 3
+yes ? no ? 1 : 2 : 3
+if yes { 1 }
+if yes { 1 } else { 2 } + 1
+if yes { 1 } else if no { 2 }
+if yes { let a = 1; a } else { 2 }
+if yes { 1; 2 } else { 3 }
+if yes 1 else 2
+let a = 1
+let a = 1;
+let a = 1; let b = a + 1; a + b
+let a = 1; map(ints, # + a)
+let 1 = 2; 3
+let a 1; 2
+map(ints, let q = # * 2; q)
+map(ints, {let q = # * 2; q})
+map(ints, {let q = #; map(ints, {# + q})})
+1; 2; 3
+;1
+1;
+(1; 2)
+[1; 2]
+ints | map(#)
+ints | map(# + 1) | filter(# > 3) | len()
+ints | len
+ints | len() + 1
+1 + ints | len()
+ints | foo()
+ints | add(1)
+ints | time.Now()
+5 | max(3)
+word | upper | lower
+nil | string()
+len()
+len(1, 2)
+len(ints ints)
+all(ints)
+all(ints, )
+all(ints, #, #)
+map(ints)
+map()
+filter(ints, {# > 1)
+filter(ints, # > 1})
+foo.bar.baz
+.a
+.a.b
+# values Types that the checker finds
+1 + "a"
+1 + nil
+1 + word
+1 + true
+"a" - "b"
+"a" * 2
+"a" + 1
+[1] + [2]
+{a: 1} + 1
+!1
+!"a"
+-"a"
+-true
+-[1]
+1 and true
+true and 1
+"a" or true
+1 ? 2 : 3
+nil ? 1 : 2
+"a" ? 1 : 2
+1 == "a"
+1 == nil
+"a" == nil
+1 == 1.0
+[1] == [1.0]
+[1, 2] == [1, 2]
+[1, "a"] == [1, "a"]
+{a: 1} == {a: 1}
+{a: 1} == {a: 1.0}
+{} == {}
+[] == []
+[] == nil
+nil == nil
+1 < "a"
+"a" < "b"
+"a" < nil
+[1] < [2]
+true < false
+1 in "abc"
+"a" in "abc"
+"a" in {a: 1}
+1 in {a: 1}
+1 in [1, "a"]
+"a" in [1, 2]
+1.0 in [1, 2]
+1 in [1.0, 2.0]
+1 in [1.5, 2]
+1 in 1..3
+1.5 in 1..3
+1.0 in 1..3
+one in 1..3
+half in 1..3
+word in 1..3
+nil in 1..3
+nil in [nil]
+nil in ["a", ""]
+nil in {a: 1}
+none in ["", "b"]
+none in [1, 2, 3]
+word in ["word"]
+word in ["word", "other"]
+word in ["word", 1]
+one in ["1", "2"]
+"a" matches 1
+"a" matches "["
+word matches "["
+word matches word
+word matches "^w" + "o"
+1 matches "a"
+one matches "1"
+nil matches "a"
+"a" matches nil
+"é" matches "^.$"
+"a⏎b" matches "a.b"
+"a⏎b" matches "(?s)a.b"
+"a" contains 1
+"a" contains nil
+none contains "a"
+one contains "a"
+1.."a"
+1.5..3
+3..1
+half..3
+1..3 == [1, 2, 3]
+1..1000001
+1..1000000
+len(1..999999)
+len(0..999999)
+"abc"[1]
+"abc"[1:]
+"abc"["a"]
+[1, 2, 3][1.5]
+[1, 2, 3]["a"]
+[1, 2, 3][1.0]
+[1, 2, 3][3]
+[1, 2, 3][-4]
+[1, 2, 3][1:][0]
+[1, 2, 3][2:1]
+[1, 2, 3][5:]
+[1, 2, 3][:-5]
+[1, 2, 3].a
+{a: 1}[1]
+{a: 1}[1:2]
+{a: 1}.b
+{a: 1}.b.c
+{a: {b: 1}}.a.b
+1.a
+"a".b
+1[0]
+1()
+"a"()
+nil.a
+nil[0]
+nil?.a
+nil?.a.b.c
+nil?.[0][1]
+(nil?.a).b
+object?.x.y
+object.x?.y.z
+object?.a.b
+add(1)(2)
+add?.(1)
+greet("a").b
+all([1, 2], # > "a")
+all(1, #)
+all("abc", #)
+all("abc", # > 1)
+map("abc", #)
+map({a: 1}, #)
+map(object, #)
+filter([1, 2], 1)
+filter([1, 2], #)
+count([true, false, true])
+count([1, 2])
+count(mixed)
+sum([1, 2.5])
+sum([1, "a"])
+sum(["a", "b"])
+sum([])
+sum([[1], [2]])
+sum(ints, # * 2)
+sum(words)
+sum([nil], #)
+find(ints, # > 100)
+find(ints, # > 5)
+findLast([1, 2, 3], # < 3)
+findLastIndex([1, 2, 3], # < 3)
+findIndex(ints, # > 100)
+filter(ints, # > 100)[0]
+filter(ints, # > 100)[-1]
+filter(ints, # > 3)[0]
+filter(ints, # > 3)[-1]
+filter(ints, # > 3)[1]
+first(filter(ints, # > 100))
+len(filter(ints, # > 3))
+len(filter(ints, # > 3)) > 1
+len(filter(ints, # > 3)) == 0
+map(filter(ints, # > 3), # * 2)
+map(filter(ints, # > 3), #index)
+filter(map(ints, # * 2), # > 3)
+all(ints, # > 0) and all(ints, # < 10)
+any(ints, # > 8) or any(ints, # < 0)
+all(ints, # > 0) && any(ints, # < 10)
+none(ints, # > 100) and none(ints, # < 0)
+count(ints, # > 1) > 1
+count(ints, # > 1) >= 4
+count(ints, # > 1) == 2
+count(ints, # > 1) < 2
+count(ints, # > 1) > 100
+sum(1..10)
+sum(1..10, # * 2)
+sum(1..10, 1)
+sum(map(ints, # * 2))
+sum(filter(ints, # > 2))
+reduce(1..10, # + #acc)
+reduce(1..10, # + #acc, 100)
+reduce([], # + #acc)
+reduce([], # + #acc, 5)
+reduce(ints, #acc + #index, 0)
+reduce(1..3, #acc * #)
+sortBy(items, .n)
+sortBy(items, .n, "desc")
+sortBy(items, .n, "up")
+sortBy(items, .n, 1)
+sortBy(items, .s) | map(.n)
+sortBy(mixed, #)
+sort(words)
+sort(words, "desc")
+sort(words, "up")
+sort(words, 1)
+sort(floats)
+sort(mixed)
+sort([3, 1.5, 2])
+sort(["a", 1])
+sort(1..15, "desc")
+sortBy(1..20, # % 5)
+sortBy(1..20, -(# % 3), "desc")
+groupBy(items, .n)
+groupBy(items, .n)[2]
+groupBy(items, .n)[3]
+groupBy(items, .n)["2"]
+groupBy(items, .s).a
+groupBy(mixed, type(#))
+groupBy([[1], [2]], #)
+keys(groupBy(["x"], #))
+uniq([1, 1.0, "1", 1])
+uniq([[1], [1], [2]])
+uniq([nil, nil])
+flatten([1, [2, [3]], []])
+concat([1], [2, 3], [])
+concat(1, [2])
+concat()
+reverse([1, 2, 3])
+reverse("abc")
+take([1, 2, 3], 2)
+take([1, 2, 3], 5)
+take([1, 2, 3], 1.5)
+take("abc", 1)
+get({a: 1}, "a")
+get([1, 2], 5)
+get([1, 2], -1)
+get(nil, "a")
+get("abc", 0)
+get(1, 0)
+first([])
+first({a: 1})
+first("abc")
+last([1, 2])
+last(nil)
+max([])
+max(1, 2.5, [3, 4])
+max("a")
+max(1, "a")
+max([1, "a"])
+min(1, 1.0)
+min(1.0, 1)
+max(1, nil)
+mean(1, 2, [3, 4])
+mean()
+mean([])
+median([3, 1, 2, 10])
+median()
+median([])
+# values Conversions
+int("42")
+int("4.2")
+int(" 42")
+int("0x10")
+int(4.9)
+int(-4.9)
+int(1e300)
+int(float("NaN"))
+int(nil)
+int(true)
+int([1])
+int("9223372036854775807")
+int("9223372036854775808")
+int("+5")
+float("1.5")
+float("1e3")
+float("0x1p-2")
+float("inf")
+float("-Infinity")
+float("nan")
+float("1_000")
+float("1e999")
+float("")
+float(nil)
+float(5)
+string(1)
+string(1.0)
+string(1.5)
+string(1e21)
+string(1e20)
+string(1e-5)
+string(123456789.0)
+string(nil)
+string([1, "a", nil, 1.5, {a: 1}])
+string({b: 1, a: [2]})
+string(1..3)
+string(["a b", ""])
+string(b"ab")
+type(1)
+type(1.0)
+type("a")
+type([])
+type({})
+type(nil)
+type(add)
+type(time.Now())
+type(duration("1s"))
+type(time.Now().Month())
+type(b"a")
+type(true)
+fromJSON("")
+fromJSON("[1,")
+fromJSON("[1,]")
+fromJSON("{\"a\"}")
+fromJSON("1 2")
+fromJSON("trux")
+fromJSON("\"a")
+fromJSON("\"\\x\"")
+fromJSON("\"\\u12g4\"")
+fromJSON("\"\\ud800\"")
+fromJSON("01")
+fromJSON("-")
+fromJSON("1e999")
+fromJSON("{\"a\":1,\"a\":2}")
+fromJSON("9007199254740993")
+fromJSON("NaN")
+fromJSON("{1:2}")
+fromJSON("-0")
+fromJSON(1)
+fromJSON(nil)
+fromJSON(json).a[1]
+toJSON(1e21)
+toJSON([1e-7, 1e20, 1.0])
+toJSON(float("NaN"))
+toJSON("<>&\u2028\u0001\b")
+toJSON(add)
+toJSON([])
+toJSON({})
+toJSON([[], {}, nil])
+toJSON({b: 1, a: [1, {c: 2}]})
+toJSON(concat([]))
+toJSON(groupBy([10, 9, 2], #))
+toJSON(groupBy(["b", "a", 2], #))
+toBase64("héllo")
+fromBase64("aMOpbGxv")
+fromBase64("aMOpbGx")
+fromBase64("a")
+fromBase64("a===")
+fromBase64("aa=a")
+fromBase64("aa==a")
+fromBase64("aa=")
+fromBase64("aa=⏎=")
+fromBase64("a⏎a==")
+fromBase64("a-==")
+fromBase64("")
+upper("straße ŉ İ ı ﬁ")
+lower("ÀΣ İ I ẞ")
+trim("  a b  ")
+trim("⏎\t\u00a0 a")
+trim("--a--", "-")
+trim("éaé", "é")
+trimPrefix("prefix", "pre")
+trimSuffix("suffix", "fix")
+trimPrefix(" a")
+trimSuffix("a ")
+split("a,b,c", ",")
+split("a,b,c", ",", 2)
+split("a,b,c", "")
+split("héé", "")
+split("", ",")
+split("", "")
+split("abc", ",", 0)
+splitAfter("a,b,c", ",")
+splitAfter("a,b,c", ",", 2)
+join(["a", "b"], "-")
+join(["a", "b"])
+join([1, 2], "-")
+join(["a", 1])
+join([], "-")
+replace("aaa", "a", "b", 2)
+replace("aaa", "", "-")
+replace("aaa", "a", "b", -1)
+repeat("ab", 3)
+repeat("ab", 0)
+repeat("ab", -1)
+repeat("a", 1000000)
+repeat("a", 1000001)
+indexOf("héllo", "l")
+indexOf("abc", "z")
+lastIndexOf("abcabc", "b")
+hasPrefix("abc", "ab")
+hasSuffix("abc", "bc")
+abs(-5)
+abs(-5.5)
+abs("a")
+ceil(1.5)
+ceil(1)
+floor(-1.5)
+round(2.5)
+round(-2.5)
+round(0.49999999999999994)
+round("a")
+1 / 0
+0 / 0
+-1 / 0
+1 % 0
+1 % 1.5
+7 % -3
+-7 % 3
+1.5 + 1
+0.1 + 0.2
+big + 1
+big * 2
+small - 1
+-small
+small / -1
+small % -1
+2 ** 63
+2 ** 0.5
+7 / 2
+6 / 2
+int(7 / 2)
+9007199254740993 + 0
+9007199254740993 * 1.0
+4611686018427387904 + 4611686018427387904
+3037000500 * 3037000500
+bitand(6, 3)
+bitor(6, 3)
+bitxor(6, 3)
+bitnand(6, 3)
+bitnot(5)
+bitshl(1, 62)
+bitshl(1, 63)
+bitshl(1, 64)
+bitshl(1, 100)
+bitshl(1, -1)
+bitshr(-8, 1)
+bitshr(-8, 100)
+bitushr(-8, 1)
+bitushr(-8, 64)
+bitand(1.5, 1)
+# values Times
+date("2024-02-29")
+date("2024-02-30")
+date("2024-02-29T10:11:12Z")
+date("2024-02-29T10:11:12.123+02:00")
+date("2024-02-29 10:11:12")
+date("10:11:12")
+date("29 Feb 24 10:11 UTC")
+date("29 Feb 24 10:11 CET")
+date("Thursday, 29-Feb-24 10:11:12 UTC")
+date("Thu, 29 Feb 2024 10:11:12 GMT")
+date("nonsense")
+date("29/02/2024", "02/01/2006")
+date("Feb 29, 2024 at 3:04pm", "Jan 2, 2006 at 3:04pm")
+date("2024-02-29", "2006-01-02T15:04")
+date("2024-02-29x", "2006-01-02")
+date("2024-13-01", "2006-01-02")
+date("2024-02-29 10:00", "2006-01-02 15:04", "Europe/Zurich")
+date("2024-07-29 10:00", "2006-01-02 15:04", "America/New_York")
+date("2024-02-29 10:00", "2006-01-02 15:04", "Nowhere/City")
+date("060", "002")
+date()
+date(1)
+date("2024-02-29").Year()
+date("2024-02-29").Month()
+date("2024-02-29").Month() == 2
+date("2024-02-29").Month() + 1
+date("2024-02-29").Month().String()
+date("2024-02-29").Weekday()
+date("2024-02-29").Weekday().String() == "Thursday"
+date("2024-02-29").YearDay()
+date("2024-12-30").ISOWeek()
+date("2024-02-29").Unix()
+date("2024-02-29").UnixNano()
+date("2024-02-29").AddDate(1, 0, 0)
+date("2024-02-29").AddDate(0, 1, -1)
+date("2024-02-29").Add(duration("36h"))
+date("2024-02-29").Add(5)
+date("2024-02-29").Add()
+date("2024-02-29").Add("1h")
+date("2024-02-29").Format("Mon Jan _2 15:04:05 2006")
+date("2024-02-29").Format("Monday, 02-Jan-06 .000 ,999 Z07:00 -0700 PM pm __2 002")
+date("2024-02-29").Format(time.RFC1123)
+date("2024-02-29").Format(1)
+date("2024-02-29").format("2006")
+date("2024-02-29").Foo()
+date("2024-02-29").wall
+date("2024-02-29") + duration("1h")
+date("2024-02-29") - duration("1h")
+date("2024-02-29") - date("2024-02-28")
+duration("1h") + date("2024-02-29")
+date("2024-02-29") + date("2024-02-29")
+date("2024-02-29") + 1
+date("2024-02-29") > date("2024-02-28")
+date("2024-02-29") == date("2024-02-29")
+date("2024-02-29T00:00:00Z") == date("2024-02-29T01:00:00+01:00")
+date("2024-02-29") == "2024-02-29"
+date("2024-02-29") < 5
+date("2024-02-29") in [date("2024-02-29")]
+time.Now().Unix() + 1
+time.Now().Unix() + 1.5
+time.Now().Unix() == 1710073845
+time.Now().Unix() / 60
+time.Now().Unix() in [1710073845]
+time.Now().UnixMilli() % 7
+bitand(date("2024-02-29").Unix(), 255)
+date("2024-02-29").AddDate(date("2024-02-29").Unix(), 1, 1)
+split("a,b", ",", date("2024-02-29").Unix())
+time.Now().In(timezone("Asia/Tokyo")).String()
+time.Now().In(timezone("Asia/Kolkata")).Format(time.RFC1123)
+time.Now().Truncate(time.Hour)
+time.Now().Round(time.Hour)
+time.Now().IsZero()
+string(time.Now())
+toJSON(time.Now())
+toJSON([date("2024-02-29"), duration("1s")])
+duration("1h30m")
+duration("1.5h")
+duration("-1h")
+duration("100ms")
+duration("1us")
+duration("1µs")
+duration("5ns")
+duration("0")
+duration("1")
+duration("1x")
+duration("")
+duration("h")
+duration("9999999h")
+duration("1h").Minutes()
+duration("90s").Minutes()
+duration("90s").String()
+duration("1h") > duration("59m")
+duration("1h") == duration("60m")
+duration("1h") * 2
+2 * duration("1h")
+1.5 * duration("1h")
+duration("1h") / 2
+duration("1h") / duration("1m")
+duration("1h") + 1
+duration("1h") > 5
+-duration("1h")
+time.Hour + time.Minute
+time.Hour * 2 > time.Minute
+sum([duration("1h"), duration("2h")])
+max(duration("1h"), duration("2h"))
+max([duration("1h"), duration("2h")])
+timezone("Nowhere/City")
+timezone("")
+timezone("UTC").String()
+sort([time.Now(), date("2024-02-29")])
+sortBy([time.Now(), date("2024-02-29")], #.Unix())
+any([time.Now(), date("2024-02-29")], .Year() == 2024)
+# values Functions from outside
+add(1, "a", nil, [1], {a: 1})
+add
+add == add
+add == nil
+add.b
+fail()
+fail
+greet(word, 1.5, true)
+greet(1..3)
+map(ints, add(#, 1))
+map(ints, add)
+ints | map(add(#))
+word | add(1)
+time.Now
+time.Now == nil
+(yes ? add : greet)(1)
+[add][0](1)
+{f: add}.f(1)
+{f: add}["f"](1)
+let f = add; f(1)
+nil()
+none()
+none?.x()
+word()

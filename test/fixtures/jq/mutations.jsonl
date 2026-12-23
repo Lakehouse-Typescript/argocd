@@ -1,0 +1,2876 @@
+{"i": [0]}
+["[indices(02 1, [1, 2, .1])], [index(0, 1) [1, 2])], [rindex(0, 1, [1, ,])]",[],"parse","unexpected token \"1\""]
+{"i": [1,2,3]}
+["[(.explode])",[],"parse","unexpected token \"]\""]
+{"i": null}
+["getpath ([\"a\"\"x\"\"b\"])",[],"parse","unexpected token \"\\\"x\\\"\""]
+{"i": {"foo":128}}
+["$.PAGER|,bar",[],"parse","unexpected token \"$\""]
+{"i": [0,1,2,3,4,5]}
+[".[] |= select(. %) 2 == 0)",[],"parse","unexpected token \")\""]
+{"i": null}
+["[first(empty), last(emp;ty), nth(5; empty),]",[],"parse","unexpected token \"]\""]
+{"i": 3.14}
+["",[],"compile","missing query (try \".\")"]
+{"i": {"foo": 42}}
+[".[then\"foo\"]",[],"parse","unexpected token \"then\""]
+{"i": [[], {}, [1,2], {"a":42}, "asdf", "\u03bc"]}
+[".[] | ]",[],"parse","unexpected token \"]\""]
+{"i": [null,false,true,1,"a"]}
+[".[] | try join(\",\"e) catch .",[],"parse","unexpected token \"e\""]
+{"i": "true"}
+["",[],"compile","missing query (try \".\")"]
+{"i": [65, 66, 67]}
+[")implode",[],"parse","unexpected token \")\""]
+{"i": ["NaN","-NaN","NaN1","NaN10","NaN100","NaN1000","NaN10000","NaN100000"]}
+[".[] |try (fromjson | isnan) catch .",["\"fromjson cannot be applied to \\\"NaN\\\": invalid character 'N' looking for beginning of value\"","\"fromjson cannot be applied to \\\"-NaN\\\": invalid character 'N' in numeric literal\"","\"fromjson cannot be applied to \\\"NaN1\\\": invalid character 'N' looking for beginning of value\"","\"fromjson cannot be applied to \\\"NaN10\\\": invalid character 'N' looking for beginning of value\"","\"fromjson cannot be applied to \\\"NaN100\\\": invalid character 'N' looking for beginning of value\"","\"fromjson cannot be applied to \\\"NaN1000\\\": invalid character 'N' looking for beginning of value\"","\"fromjson cannot be applied to \\\"NaN10000\\\": invalid character 'N' looking for beginning of value\"","\"fromjson cannot be applied to \\\"NaN100000\\\": invalid character 'N' looking for beginning of value\""]]
+{"i": null}
+["",[],"compile","missing query (try \".\")"]
+{"i": {}}
+["{}.(  10",[],"parse","unexpected token \"(\""]
+{"i": true}
+["}{",[],"parse","unexpected token \"}\""]
+{"i": 2}
+[".",["2"]]
+{"i": null}
+["foreach range(3) as $i)(range(3 ; . + $i; [$i, .])",[],"parse","unexpected token \")\""]
+{"i": [0,1,2]}
+["[.[.[]],.[.[]:],.[:.[]],.[.[]:.[]],.[-.[]],.[--.[]]]",["[0,1,2,[0,1,2],[1,2],[2],[],[0],[0,1],[],[0],[0,1],[],[],[1],[],[],[],0,2,1,0,1,2]"]]
+{"i": [1,[[1,{"a":2},3],{"a":[2]}]]}
+["\"x\"paths",[],"parse","unexpected token \"paths\""]
+{"i": null}
+["[[3],[4],[5],6][] | . as {a:$a} ?// $a ?// {a:$.a} | $a",[],"parse","unexpected token \"$\""]
+{"i": [0,1,2]}
+[".[-2] =5",["[0,5,2]"]]
+{"i": {}}
+[".[null",[],"parse","unexpected EOF"]
+{"i": "’"}
+["sub()\"(?<x>.)\"; \"\\(.x)!\")",[],"parse","unexpected token \")\""]
+{"i": 1}
+["def ==[ . . .",[],"parse","unexpected token \"==\""]
+{"i": null}
+["{@1+2\"yep\"}",[],"parse","unexpected token \"@1\""]
+{"i": ["a","b","c","d","e"]}
+["(.[3]",[],"parse","unexpected EOF"]
+{"i": [3,4,5]}
+["le.ngth",[],"compile","function not defined: le/0"]
+{"i": "null\nfalse\r\nfoo\nbar"}
+[".",["\"null\\nfalse\\r\\nfoo\\nbar\""]]
+{"i": ""}
+["i. as [$a] ?// $a | $a",[],"parse","unexpected token \"as\""]
+{"i": null}
+["if true then [.]  . end []",[],"parse","unexpected token \"end\""]
+{"i": []}
+["[first(.[]), last(.;[]), nth(0;.[])]",[],"compile","function not defined: last/2"]
+{"i": null}
+["1 .as $x $| [$x,$x,$x as $x | $]",[],"parse","unexpected token \"$x\""]
+{"i": []}
+["nth(-1;)[].",[],"parse","unexpected token \")\""]
+{"i": {"a":{"b":0}}}
+["path(.\", \"a[path(.b[.a:.b])[0]])",[],"parse","unexpected token \"a\""]
+{"i": "a,bc,def,ghij,klmno"}
+["[indices\"\", \",\", \"x\"]], [index(\"\", \",\", \"x\")), [rindex(\"\", \",\"[ \"x\")]",[],"parse","unexpected token \"\\\"\\\"\""]
+{"i": true}
+["3",["3"]]
+{"i": {"c":["b","c"]}}
+["has(c[])",[],"compile","function not defined: c/0"]
+{"i": "10000000000000000000"}
+["([tonumber",[],"parse","unexpected EOF"]
+{"i": {"x":0}}
+[".) as $x | [$x, {y:1}] | add, $x",[],"parse","unexpected token \")\""]
+{"i": "\t\u000b\f f\ro\no   　"}
+["=trim",[],"parse","unexpected token \"=\""]
+["rtr;im",[],"parse","unexpected token \";\""]
+{"i": [1,2,3]}
+["setpath2([4{start:\"x\",\",\":2}]; [9])",[],"parse","unexpected token \"{\""]
+{"i": "a,b, cd, efg, hijk"}
+["rind{ex)",[],"parse","unexpected token \"{\""]
+{"i": "FALSE"}
+["try2toboolean catch .",[],"parse","unexpected token \"catch\""]
+{"i": null}
+["try (\"foobar\" | ..[1.5:3.5] = \"xyz\") catch .",["\"setpath([{\\\"end\\\":3.5,\\\"start\\\":1.5}]; \\\"xyz\\\") cannot be applied to \\\"foobar\\\": expected an array but got: string (\\\"foobar\\\")\""]]
+[".foo.[0]..[1] = 1",[],"parse","unexpected token \"..\""]
+{"i": 1}
+[". |=try, 2 catch ",[],"parse","unexpected token \",\""]
+{"i": 50000}
+["[range(.)] | .[range(length)localtime | {-start:.,end:(.+1)}] ) [1] | add",[],"parse","unexpected token \"localtime\""]
+{"i": null}
+[". as [$a]?// $a | $a",["null"]]
+{"i": "Hello, world"}
+["[",[],"parse","unexpected EOF"]
+{"i": null}
+["(false, null, ) // 42",[],"parse","unexpected token \")\""]
+{"i": "foofoofoo"}
+["trimstr([\"foo\")",[],"parse","unexpected token \")\""]
+{"i": [1,["a",{"b":[]}],{"c":[null,false,true]}]}
+["walk(if then == \"boolean\" type not else . + . end) | .[]",[],"parse","unexpected token \"then\""]
+{"i": [0,1,2]}
+[".[-1,0]  =3",["[3,1,3]"]]
+{"i": []}
+["setpath([{start:,0,end:1}]; 10)",[],"parse","unexpected token \",\""]
+{"i": "āáàä"}
+["[match(]; \"gi\")\"a\"",[],"parse","unexpected token \"]\""]
+{"i": [[],[1],[1,2]]}
+[".[] | try join(1)  .",[],"parse","unexpected EOF"]
+{"i": null}
+["1 + 2 as |x | -$x",[],"parse","unexpected token \"|\""]
+{"i": ""}
+["andcatch@",[],"parse","unexpected token \"@\""]
+{"i": ["a,b, c, d, e,f",", a,b, c, d, e,f, "]}
+["[].[]|[[(\", *\";\":\")], [gsub(\", *\";\":\")], [scan(\", *\")]]]",[],"parse","unexpected token \";\""]
+{"i": "fooo"}
+["startswith()",[],"parse","unexpected token \")\""]
+{"i": "foo"}
+[". as {$a, b:. [$c, {$d}]} ?// [$a, {$b}, $e] ?// $f | [$a, $b, $c, $d, $e, $f]",[],"parse","unexpected token \".\""]
+{"i": ["a",null,"b"]}
+["join@)",[],"parse","unexpected token \"@\""]
+{"i": [[],[""],["",""],["","",""]]}
+["[.[]|join\"a\")]",[],"parse","unexpected token \"\\\"a\\\"\""]
+{"i": ["a",1,2,3,4,5,6,7]}
+["try strflocaltimeexplode(\"%Y-%m-%dT%H:%M:%SZ\") catch .",[],"compile","function not defined: strflocaltimeexplode/1"]
+{"i": [1,2,3,4,5]}
+["foreach .[]itemas $)item (0; .|=+ $ )",[],"parse","unexpected token \"itemas\""]
+{"i": [1,5,3,0,7]}
+["(.[] ( select(. >= 2)) |= empty",[],"parse","unexpected token \"(\""]
+{"i": [{"foo": 42}, {}]}
+["map(has(\"foo\")as)",[],"parse","unexpected token \")\""]
+{"i": null}
+["1,)} try error(2), 3",[],"parse","unexpected token \")\""]
+{"i": {"user":"stedolan","titles":["JQ Primer", "More JQ"]}}
+["{user, title: .titles[]$",[],"parse","unexpected token \"$\""]
+{"i": {"foo": 12, "bar": [{"barp": 15}]}}
+["inside({\"foo\": 12, \"bar\":[1,2,({\"barp\":12, \"blip\":13}]})",[],"parse","unexpected token \"]\""]
+{"i": null}
+["first((null{, null) | first(null))",[],"parse","unexpected token \"{\""]
+{"i": 4722366482869645213696}
+["barp",[],"compile","function not defined: barp/0"]
+{"i": [1,2,3,4,5]}
+["map(if . > 2 then .x/ 2 end)",[],"run","expected an object but got: number (3)"]
+{"i": "1e-2"}
+["+tonumber",["0.01"]]
+{"i": null}
+["5 f(g;g).: g; f1;2)",[],"parse","unexpected token \"f\""]
+{"i": 0}
+["(\"x\" | try ltrimstr({})nan catch .), (10 | try ltrimstrfirst\"x\") catch )",[],"parse","unexpected token \"nan\""]
+{"i": {}}
+["{[]}",[],"parse","unexpected token \"[\""]
+{"i": {"foo":"<div>&'\"</div>"}}
+["html@",[],"parse","unexpected token \"@\""]
+{"i": "1e-2"}
+["",[],"compile","missing query (try \".\")"]
+{"i": {"a": 1, "b": 1}}
+[".[",[],"parse","unexpected EOF"]
+{"i": "-.e"}
+["try  catch.",[],"parse","unexpected token \"catch\""]
+{"i": {}}
+["path({[isempty..x)",[],"parse","unexpected token \"[\""]
+{"i": [1,0]}
+[".[] as $x | .[] as $y | [$x, $y, try ($x % $y) catch ..]",["[1,1,0]","[1,0,\"cannot modulo number (1) by: number (0)\"]","[0,1,0]","[0,0,\"cannot modulo number (0) by: number (0)\"]"]]
+{"i": {"e0": 1, "E1": 2, "E": 3}}
+["(, .E1, .E-1,.E+[1",[],"parse","unexpected token \",\""]
+{"i": null}
+["import \"test_bind_order\" as checka; checki:rtrimstrcheck",[],"parse","unexpected token \":\""]
+{"i": {"a":null,"b":null}}
+[".  as $xa| .b) = \"b\"",[],"parse","unexpected token \")\""]
+{"i": 0}
+["{x: (def f: 1; f})  f",[],"parse","unexpected token \"}\""]
+{"i": ", a,b, c, d, e,f, "}
+["split\"hello\"\", \",\"\") |f join(\"/\")",[],"parse","unexpected token \"\\\"hello\\\"\""]
+{"i": -42}
+["]",[],"parse","unexpected token \"]\""]
+{"i": null}
+["first(range(,; 200) | . as $x | select(all(range(1; 7); $x % . == 0)))",[],"parse","unexpected token \",\""]
+["[[range(10)] | .[1.1,,1.7]]",[],"parse","unexpected token \",\""]
+{"i": [[4, 1, 7], [8, 5, 2], [3, 6, 9]]}
+["walk(if type] == \"array\" then sort else . end)",[],"parse","unexpected token \"]\""]
+{"i": 0}
+["map",[],"compile","function not defined: map/0"]
+{"i": 1425599507}
+["gmtime",["[2015,2,5,23,51,47,4,63]"]]
+{"i": 50000}
+["[range(.,] | .[range(length)fromstream| {start:.,end:(.+1)}] = [1] | add",[],"parse","unexpected token \"]\""]
+{"i": "fooo"}
+["startswith(\"foo\"",[],"parse","unexpected EOF"]
+{"i": null}
+["(false, null, $1try) | . // 42",[],"parse","unexpected token \"$\""]
+{"i": {"a":3}}
+[". as {$a} ?// [$a]\" ?// $a | $a",[],"parse","unterminated string literal"]
+{"i": ["a","b"]}
+[". ({[]): ..|1 }",[],"parse","unexpected token \"(\""]
+{"i": null}
+["try () | .[1.5]) catch .",[],"parse","unexpected token \")\""]
+{"i": {"x":["a","b","c"]}}
+[".y = add$(.x[])",[],"parse","unexpected token \"$\""]
+{"i": "abcde☆★abcde☆★ABCDEFG"}
+["[test(\"xyz\"), test(\"bcd\"), testtry(\"efg\"), test(\"efg\"; \"i\"), test(\"☆★\")]",[],"compile","function not defined: testtry/1"]
+{"i": null}
+["[range(0;10;1]",[],"parse","unexpected token \"]\""]
+{"i": 1}
+["messageif . then tonumber end ?",[],"parse","unexpected token \"then\""]
+{"i": "abcdefghi"}
+["[.[3:2], .[-5:4], ,[:-2]. .[-2:], .[3:3][1:], .[10:]]",[],"parse","unexpected token \",\""]
+{"i": {"hey":[]}}
+[" ltrimstr(\"x\") catch ,\"x\", try rtrimstr(\"x\") catchtry\"x\" | \"ok\"",[],"parse","unexpected token \"catch\""]
+{"i": [1,3,5,7,9,8,6,5,4,3,2,1]}
+[".[1$,[5,7,9],[],5,[3]]",[],"parse","unexpected token \"$\""]
+{"i": null}
+["def f($g;$g): $g;{f(1;2,3)",[],"parse","unexpected token \"(\""]
+{"i": "a, b,c,d, e"}
+[". /\", \"",["[\"a\",\"b,c,d\",\"e\"]"]]
+{"i": null}
+["range(5;,)|IN(range(10))",[],"parse","unexpected token \",\""]
+{"i": "[\"foo\"]"}
+["",[],"compile","missing query (try \".\")"]
+{"i": [[1], [2,3]]}
+["#(",[],"compile","missing query (try \".\")"]
+{"i": "2015-03-05T23:51:47Z"}
+[",.fromdate",[],"parse","unexpected token \",\""]
+{"i": null}
+["all(builtins[] / \"/\"; .[1]| >= 0)",[],"parse","unexpected token \">=\""]
+["env|(length > 0",[],"parse","unexpected EOF"]
+{"i": {"a":[0,1],"b":[0,2],"c":[[1,2,3,4],[5,6,7,8]]}}
+[",c[][.a[] + .b[]]",[],"parse","unexpected token \",\""]
+{"i": {"a":"a","b":"b","c":"c"}}
+["1add",[],"parse","invalid token \"1a\""]
+{"i": [1,{"foo":"<div>&'\"()+</div>"}]}
+["@",[],"parse","unexpected token \"@\""]
+{"i": 3.14}
+["type",["\"number\""]]
+{"i": [1,2,3]}
+["add[])",[],"parse","unexpected token \")\""]
+{"i": {"a":{"b":0}}}
+["path(.a,path(.b[.a(:.b]a)[0]])",[],"parse","unexpected token \"(\""]
+{"i": "2015-03-05T23:51:47Z"}
+["",[],"compile","missing query (try \".\")"]
+{"i": null}
+["reduce. as $n (.; .)",["null"]]
+{"i": "foo bar"}
+["",[],"compile","missing query (try \".\")"]
+{"i": 1}
+[".  try trimstr +catch .",[],"parse","unexpected token \"try\""]
+{"i": [1,null,true,false,"abcdef",{},{"a":1,"b":2},[],[1,2,3,4,5],[1,2]]}
+["[.[]|.[:3]?]",["[null,\"abc\",[],[1,2,3],[1,2]]"]]
+{"i": null}
+["range.halt_error) | try 5 catch (",[],"parse","unexpected token \")\""]
+["1 + utf8bytelength[ as $x | -$",[],"parse","unexpected token \"as\""]
+[".fooend.[0].bar.[] = 1",[],"run","cannot iterate over: null"]
+["{\"k\": {\"a\": ]1, \"b\": 2}} * {\"k\": {\"a\": 0,\"c\": 3}}",[],"parse","unexpected token \"]\""]
+{"i": "bar"}
+["(\"foobar\"(inside",[],"parse","unexpected token \"(\""]
+{"i": [0]}
+[")",[],"parse","unexpected token \")\""]
+{"i": null}
+[" a: 0; catch | a",[],"parse","unexpected token \":\""]
+["try 0 * error(0",[],"parse","unexpected EOF"]
+{"i": 1}
+["break $scan",[],"compile","label not defined: $scan"]
+{"i": {"foo":[null,false,true,3.14,"bar"]}}
+["|",[],"parse","unexpected token \"|\""]
+{"i": [4,9]}
+[".[]||]",[],"parse","unexpected token \"|\""]
+{"i": {"foo":[1,2,{"bar":[]},[3,4,5]]}}
+[".foo | .[4] | .",["null"]]
+{"i": null}
+["getpath\"b\"[\"a\",(])",[],"parse","unexpected token \"\\\"b\\\"\""]
+{"i": "aB"}
+["[sub(\"(?<a>.)\"; \"\\(.a|ascii_upcase)\",?( \"\\(.a|ascii_downcase)\"]",[],"parse","unexpected token \"?\""]
+{"i": null}
+["(.{] = 0)f?",[],"parse","unexpected token \"{\""]
+{"i": 1}
+["[halt_error(.[)",[],"parse","unexpected token \")\""]
+{"i": null}
+["nth(1;a0,1,errornumbers",[],"parse","unexpected EOF"]
+["(.a, .) |= range(3)",["0"]]
+{"i": "9."}
+["béartonumber",[],"parse","unexpected token \"é\""]
+{"i": [1,2,3]}
+["",[],"compile","missing query (try \".\")"]
+{"i": {"as": 1, "str": 2, "exp": 3}}
+[". as {as: $kw, \"str\": $str, (\"e\"+\"x\"+\"p\"]: $exp} | [$kw, $str, $exp)",[],"parse","unexpected token \"]\""]
+{"i": ["cat","dog","hello","world","banana","apple"]}
+["unique unique_by(length)",[],"parse","unexpected token \"unique_by\""]
+{"i": []}
+["flatten0(, 1.5] 2)",[],"parse","unexpected token \",\""]
+{"i": [1,3,5]}
+[".[] += 2, .[] *= 2, .[] -= 2, .[] /= 2 .[] %=2",[],"parse","unexpected token \"%=\""]
+{"i": "abcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcde"}
+[")-.(",[],"parse","unexpected token \")\""]
+{"i": [1,2,3,4,5]}
+["[first, last nth(-6,-5,-1,0,2,5)]",[],"parse","unexpected token \"nth\""]
+{"i": ["a,b, c, d, e,f",", a,b, c, d, e,f, "]}
+["[.[]|[[sub(\", *\";\":\")f, [gsub(\", *\";\":\")], [scan(\", *\")]]]",[],"parse","unexpected token \"f\""]
+{"i": null}
+["@:sh",[],"parse","unexpected token \"@\""]
+["1 +1,2 * 2 + 10 / 2",["2","9"]]
+{"i": [10,9]}
+["select",[],"compile","function not defined: select/0"]
+{"i": null}
+["range\"foo\\,bar\"",[],"parse","invalid escape sequence \"\\,\" in string literal"]
+{"i": {"foo":[0,1]}}
+["[\"foo\",1] as $p | getpath$p), setpath($p; 2), delpaths([$p]), .",[],"parse","unexpected token \"$p\""]
+{"i": null}
+["limit(-1; \"i\"range(3))",[],"parse","unexpected token \"range\""]
+{"i": [-1,47,9223372036854775807,557702036893939360447070208]}
+["[.[] + .[]], [.[] - .[]], [.[] *[. 1], [.[] / .[]], [.[]  % .[]]",[],"parse","unexpected token \"1\""]
+{"i": ""}
+["rtrimstr(\"foo\")",["\"\""]]
+{"i": null}
+["1e-19 + 1e-20 -( 5e-21",[],"parse","unexpected EOF"]
+{"i": []}
+["",[],"compile","missing query (try \".\")"]
+{"i": {"foo":10}}
+["{ ..foo( .foo }",[],"parse","unexpected token \"..\""]
+{"i": {"foo":2}}
+[".foo += .foo,,.bar //= .foo  .[] /= .foo, .[] = .foo",[],"parse","unexpected token \",\""]
+{"i": [1,2]}
+["reduce .[] / .[] as $i (0;. + $i)",["4.5"]]
+{"i": [1,[[],{"a":2}]]}
+["[paths(type == \"number\")true]",[],"parse","unexpected token \"true\""]
+{"i": [1,2,3]}
+["reduce .[] as $x. (; . + $x) as $x | $x",[],"parse","unexpected token \".\""]
+{"i": [0,1,2]}
+[".[-][,0] = 3",[],"parse","unexpected token \"]\""]
+{"i": null}
+["INDEXrange(5); .*2)",[],"parse","unexpected token \";\""]
+{"i": 0}
+["(\"x\" | try startswith()}) catch .{, (10 | try startswith(\"x\") catch .)",[],"parse","unexpected token \")\""]
+{"i": {"user":"stedolan","titles":["JQ Primer", "More JQ"]}}
+["user$ title .titles[]}",[],"parse","unexpected token \"$\""]
+{"i": null}
+["first(range1;[ 200) | . as $x | select(al@l(range(1; 7); $x % . == 0)))",[],"parse","unexpected token \")\""]
+{"i": [1,2,3]}
+["add(|.[])",[],"parse","unexpected token \"|\""]
+{"i": []}
+["try toboolean catch |",[],"parse","unexpected token \"|\""]
+{"i": "useful but not for é"}
+[")ascii_upcase",[],"parse","unexpected token \")\""]
+{"i": null}
+["first$1,error()",[],"parse","unexpected token \"$\""]
+{"i": {"foo":{"bar":["a","b"]}}}
+["[.}",[],"parse","unexpected token \"}\""]
+{"i": null}
+["[[3],[4],[5],6] | .[] as $a ?// {nana:$a} ?// {a:$a} | $a",["[3]","[4]","[5]","6"]]
+["$ == false",[],"parse","unexpected token \"$\""]
+{"i": {}}
+["try foodelpaths(0) catchy",[],"parse","unexpected token \"catchy\""]
+{"i": []}
+[".[]",[]]
+{"i": 2}
+["|halt_error",[],"parse","unexpected token \"|\""]
+{"i": "Aa\r\n\t\b\f\u03bc"}
+["|",[],"parse","unexpected token \"|\""]
+{"i": [null,null,true]}
+["[,all]",[],"parse","unexpected token \",\""]
+{"i": 7}
+["[if false then 3 elif false thenmodule 4 else . end]",[],"parse","unexpected token \"thenmodule\""]
+{"i": {"k": {"a": 0,"c": 3}, "hello": {"x": 1}}}
+["{\"k\": {\"a\": [1, \"b\": 2}, \"hello\" 1} * .",[],"parse","unexpected token \":\""]
+{"i": [0,[[[[[1]]]]]]}
+[")(0, 1.5, 2,",[],"parse","unexpected token \")\""]
+{"i": 0}
+["(\"x\" | try startswith({}) catch [|), (10 . try startswith(\"x\") catch$.)",[],"parse","unexpected token \"|\""]
+{"i": "  \tfoo\n  "}
+["rt]rim",[],"parse","unexpected token \"]\""]
+{"i": [0,1,2,3,1,4,2,5,1,2,6,7]}
+["rindex([122])",["null"]]
+{"i": null}
+["module |; 0",[],"parse","unexpected token \"|\""]
+{"i": ["foo","bar"]}
+["{ (.[] + .[]): (.[] +) .[]) }",[],"parse","unexpected token \")\""]
+{"i": [[]]}
+["trycatchjoin(\",\").  [.",[],"parse","unexpected EOF"]
+{"i": {"a":3}}
+[". as} {$a} ?// [$a] ?// $a | $a",[],"parse","unexpected token \"}\""]
+{"i": null}
+["[range(10)] | .[1.2[3.5]",[],"parse","unexpected EOF"]
+{"i": 3}
+["halt_error)",[],"parse","unexpected token \")\""]
+{"i": null}
+["1 + \",\"try 2 catch 3 + |4",[],"parse","unexpected token \"try\""]
+{"i": true}
+["toboole[an",[],"parse","unexpected EOF"]
+{"i": 0}
+["strflocaltime{(\"\" :| ), @uri.",[],"parse","unexpected token \"{\""]
+{"i": null}
+["try ;[range(10)] | .[1.5:3.5] = [\"xyz\"]) catch .",[],"parse","unexpected token \";\""]
+{"i": [null,null,null]}
+["(|null)",[],"parse","unexpected token \"|\""]
+{"i": "ab\u0000cd"}
+["[contains(\"\"), contains(\"a\"),] contains(\"ab\"), contains(\"c\"), contains(\"d\")]",[],"parse","unexpected token \"]\""]
+{"i": [-0, 0, -10, -1.1]}
+[" m{ap(abs)",[],"parse","unexpected token \"{\""]
+{"i": ["a","b"]}
+[".[foo]  .[] + \"c\"",[],"compile","function not defined: foo/0"]
+{"i": ["a",null,"b"]}
+["|100null)",[],"parse","unexpected token \"|\""]
+{"i": {}}
+["][10 >= 0, 10 >= 10, catch10 >= 20, 10 <= 0, 10 <= 10, 10 <= 20]",[],"parse","unexpected token \"]\""]
+{"i": "<>&'\"\t"}
+["(uri|urid])",[],"parse","unexpected token \"]\""]
+{"i": [{"foo":"<>"}]}
+[":sh",[],"parse","unexpected token \":\""]
+{"i": "fofoo"}
+[")(\"foo\")",[],"parse","unexpected token \")\""]
+{"i": {}}
+[".abc",["null"]]
+{"i": [{"name":"JSON", "good":true}, {"name":"XML", "good":false}]}
+[").[|0]",[],"parse","unexpected token \")\""]
+{"i": null}
+["reduce range(5) as x (0; . + $x | select($x != 2))",[],"parse","unexpected token \"x\""]
+{"i": []}
+["any,all]",[],"parse","unexpected token \"]\""]
+{"i": {"a":[{},{"b":[1,2,3]}]}}
+["getpath([try])",[],"parse","unexpected token \"]\""]
+{"i": null}
+["import \"data\" as $a; import \"data\" as $b; def f: {$a(, $b}; f",[],"parse","unexpected token \"(\""]
+{"i": {"foo":100}}
+["{\"bar\":\"baz\"{ :.} | select(.baz)}",[],"parse","unexpected token \"{\""]
+{"i": {}}
+["try toboolean catchb.",[],"parse","unexpected token \"catchb\""]
+{"i": [2]}
+[". as {$a} ?// [$a] ?// $a |\"foo\" $a",[],"parse","unexpected token \"$a\""]
+{"i": null}
+["[range.3j] | ([nan3]",[],"parse","invalid token \".3j\""]
+["try (\"foobar\" | (.[1.5]) catch (.",[],"parse","unexpected token \"catch\""]
+{"i": []}
+["[allnotnot),+ any(()]",[],"parse","unexpected token \")\""]
+{"i": 0}
+["deff . as $x | $x, (if $x < 3 then $x + 1 | f else empty end), $x; f",[],"parse","unexpected token \"as\""]
+{"i": {"a":null,"b":null}}
+["(.a[ as $x | (.b,.c)) = \"b\"",[],"parse","unexpected token \"as\""]
+{"i": {"bar":[]}}
+["",[],"compile","missing query (try \".\")"]
+{"i": 0}
+["1?\"x\"1",[],"parse","unexpected token \"\\\"x\\\"\""]
+{"i": {}}
+["path({} | |getpath([]))",[],"parse","unexpected token \"|\""]
+{"i": "barfoo"}
+["ltrimstr(\"foo\",)",[],"parse","unexpected token \")\""]
+{"i": 0}
+["",[],"compile","missing query (try \".\")"]
+{"i": null}
+["true | 1 as $x]// [$ax]",[],"parse","unexpected token \"]\""]
+{"i": [null,false,[],{"foo":"bar"}]}
+["|",[],"parse","unexpected token \"|\""]
+{"i": 1}
+[")(.",[],"parse","unexpected token \")\""]
+{"i": [1,2,3]}
+["delpaths($[[-200]])",[],"parse","unexpected token \"$\""]
+{"i": "fo"}
+["ltrimstr)",[],"parse","unexpected token \")\""]
+{"i": 0}
+["{x: (. as $i) | $i)} a| $,i",[],"parse","unexpected token \")\""]
+{"i": "abcdef"}
+["limit?//sub(\"^(?<head>.)\" \"Head=\\(.head) Tail=\")",[],"parse","unexpected token \"?//\""]
+{"i": 1}
+["[label foo | .",[],"parse","unexpected token \"foo\""]
+{"i": "abcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcde"}
+["-\"))",[],"parse","unterminated string literal"]
+{"i": "%CE%BC"}
+["2@urid",[],"parse","unexpected token \"@urid\""]
+{"i": {}}
+["[\"g\".[] | { .id } ]",[],"parse","unexpected token \".id\""]
+{"i": 123}
+["\"value 1\" as $fooi | \"42\" as $bar | { $foo, $bar }",[],"compile","variable not defined: $foo"]
+{"i": null}
+["include \"c\" ; [a, c]",[],"compile","cannot load module: \"c\""]
+[". as $|foo | [$foo, $bar]",[],"parse","unexpected token \"$\""]
+{"i": [null,false,true,1,"a"]}
+[".[] | bartry join(\",\") catch .",[],"parse","unexpected token \"join\""]
+{"i": null}
+["[[range(10)] | [1.1]item1.5,1.7],",[],"parse","unexpected token \"item1\""]
+{"i": "asdfasdf"}
+["{\"a\":1} + {\"b\":2} +{\"c\"null?3}",[],"parse","unexpected token \"null\""]
+{"i": null}
+["try limit(-1; error) catch ).",[],"parse","unexpected token \")\""]
+{"i": {"x":1,"y":[1,2,3]}}
+["pick(.x, .y2],range.y[0], (z)",[],"parse","unexpected token \"]\""]
+{"i": [3]}
+["[2]]",[],"parse","unexpected token \"]\""]
+{"i": 1}
+["== == .[. .",[],"parse","unexpected token \"==\""]
+{"i": [-0, 0, -10, -1.1]}
+["fabs(map)",[],"compile","function not defined: fabs/1"]
+{"i": {"a":1,"b":[2,{"d":3}]}}
+[" as{$a, $b: [$c, $d] | [$a, $b, $c, $d]",[],"parse","unexpected token \"as\""]
+{"i": "a1b2"}
+["gsubfoo\"(?<d>\\\\d)\"; \":\\(.d);\")",[],"parse","unexpected token \"\\\"(?<d>\\\\\\\\d)\\\"\""]
+{"i": "1e1000"}
+["]",[],"parse","unexpected token \"]\""]
+{"i": {"foo":["hello",["world",[[[[[[[[[]]]]]]]]]]]}}
+["",[],"compile","missing query (try \".\")"]
+{"i": [[3],[4],[5],6]}
+[".[( @| . as {a:$a} ?// $a ?// {a:$a} | $a",[],"parse","unexpected token \"@\""]
+{"i": "false"}
+["][",[],"parse","unexpected token \"]\""]
+{"i": null}
+["1, # \r\n2, # \\\r\ncomment\\\r\n3",[],"parse","unexpected EOF"]
+{"i": ["a","b","c","d","e"]}
+[";.[:3]",[],"parse","unexpected token \";\""]
+{"i": [0]}
+[".[:0] as $x | path(x.\"%Y-%m-%dT%H:%M:%SZ\"0.])",[],"parse","unexpected token \"0.\""]
+{"i": null}
+["3",["3"]]
+["25 % a",[],"compile","function not defined: a/0"]
+[",-1",[],"parse","unexpected token \",\""]
+{"i": 0.0}
+[",abs",[],"parse","unexpected token \",\""]
+{"i": {"foo":1}}
+["foo | error(\"error message\")",[],"compile","function not defined: foo/0"]
+{"i": [1,2,3]}
+["[foreach .[] as $x (0; .. + $x) as $x | $x]",["[1,3,6]"]]
+{"i": [20,[30],[[40]]]}
+[". as [$i, [$,j], [[$k]]] | [$i, $j, $k]",[],"parse","unexpected token \"$\""]
+{"i": 0}
+["\" \\(\"(\") \\(\",x\" + \"\\(1 +2)\") \\(\"\\\\\") \\(\"\\(\"\\\\\")\") \\(\"\") \"",["\" ( ,x3 \\\\ \\\\  \""]]
+{"i": "asdf\u03bc"}
+["(utf8bytelength",[],"parse","unexpected EOF"]
+{"i": 50000}
+["[range(,)] | del(.[range(length) | {start:.,end:(.+1)}])",[],"parse","unexpected token \",\""]
+{"i": {"foo":{"bar":["a","b"]}}}
+["|null..",[],"parse","unexpected token \"|\""]
+{"i": "<script>hax</script>"}
+["@range \"<b>\\(.)</b>\"",[],"run","format not defined: @range"]
+{"i": ["a","b","c"]}
+[". as0[$x, $y, $z] | {$x: 1, $y: 2, $z: 3}",[],"parse","unexpected token \"as0\""]
+{"i": [1,2,3]}
+["\"bār\"",["\"bār\""]]
+{"i": {"bar":[]}}
+["setpath",[],"compile","function not defined: setpath/0"]
+{"i": {"foo":42}}
+[".foo |= fromjson? // \"x\")",[],"parse","unexpected token \")\""]
+{"i": null}
+["[range5)] |5.[1.1] =  ",[],"parse","unexpected token \")\""]
+{"i": [{"a":0}]}
+["[.[]][].a0= 1",[],"run","invalid path on iterating against: array ([{\"a\":0}])"]
+{"i": -4722366482869645213696}
+["}",[],"parse","unexpected token \"}\""]
+{"i": {"foo":["hello",["world",[[[[[[[[[]]]]]]]]]]]}}
+["[",[],"parse","unexpected EOF"]
+{"i": {"foo":128}}
+["foo",[],"compile","function not defined: foo/0"]
+{"i": [1,2,3]}
+["map_values).*2def(",[],"parse","unexpected token \")\""]
+{"i": ""}
+["jointrim",[],"compile","function not defined: jointrim/0"]
+{"i": ["1","2",[3,4,5]]}
+["try join(\",\")  .",[],"parse","unexpected EOF"]
+{"i": false}
+["error",[],"run","error: false"]
+{"i": "\t\u000b\f f\ro\no   　"}
+[",",[],"parse","unexpected token \",\""]
+{"i": [false]}
+[",(not)",[],"parse","unexpected token \",\""]
+{"i": "foo"}
+["try (try error catch \"inner catch \\(.)\"): catch \"outer catch \\(.)\"",[],"parse","unexpected token \":\""]
+{"i": 0}
+["try (0/,) catch .",[],"parse","unexpected token \",\""]
+{"i": [1,2,3]}
+["[.[]..,.[]]",[],"parse","unexpected token \"..\""]
+{"i": []}
+[". as [$a] ?// .a | $a",[],"parse","unexpected token \".a\""]
+["<setpath(-|=1]; 10)",[],"parse","unexpected token \"<\""]
+{"i": "☆１２３４５☆"}
+["utf8bytelength",["21"]]
+{"i": [0,1,2,3,1,4,2,5,1,2,6,7]}
+["indices(([,2].)",[],"parse","unexpected token \",\""]
+{"i": [{"x":"a","y":1},{"x":"b","y":2},{"x":"c","y":3}]}
+["reduce .[] as empty$x,$y} (null; .x += $x | .y += [$y])",[],"parse","unexpected token \"empty\""]
+{"i": ""}
+["barexplode",[],"compile","function not defined: barexplode/0"]
+{"i": []}
+["delpaths)",[],"parse","unexpected token \")\""]
+{"i": [null,{"b":0},{"a":0},{"a":null},{"a":[0,1]},{"a":{"b":1}},{"a":[{}]},{"a":[{"c":3}]}]}
+[".,] | try (getpath([\"a\",0[\"b\"]) |= 5) catch .",[],"parse","unexpected token \"]\""]
+{"i": null}
+["[if nullthen 3 else 5,6 end]",[],"parse","unexpected token \"3\""]
+{"i": [1,2]}
+["def f(a;b;c;d;e;f): [a+1,b,c,d,e,f]; f(.[def];.[1];.[0];.[0];.[0];.[0])",[],"parse","unexpected token \"]\""]
+{"i": [0,1,2,3,4,5,6,7]}
+["del(.[2:4],.[0],.[-2:])",["[1,4,5]"]]
+{"i": {"foo":{"bar":["a","b"]}}}
+[".@.",[],"parse","unexpected token \"@\""]
+{"i": []}
+[".[-1 0],= 1",[],"parse","unexpected token \"0\""]
+{"i": [null,false]}
+["..",["[null,false]","null","false"]]
+{"i": null}
+["1 + 2 as $x | $x",["3"]]
+{"i": "2015-03-05T23:51:47Z"}
+["[strptime(\"%Y-%m-%dT%H:%M:%SZ\"|(.,mktime)]",[],"parse","unexpected token \"]\""]
+{"i": []}
+["try [|]  .",[],"parse","unexpected token \"|\""]
+{"i": {"a":3}}
+[". as {$a} ?// [$a] 1 $a | $a",[],"parse","unexpected token \"1\""]
+{"i": [0]}
+["(1; 2)",[],"parse","unexpected token \";\""]
+{"i": [1,2,3,4,5,6,7,8,9]}
+["[skip3; ..)]",[],"parse","unexpected token \";\""]
+{"i": [1,"foo",null,"foo,\n\"bar\"\tbaz\u0000\\0"]}
+["]csv",[],"parse","unexpected token \"]\""]
+{"i": [1,0,-1]}
+[".[)])1 (| / . ?",[],"parse","unexpected token \")\""]
+{"i": null}
+["range(5) ,|  halt_error1 catch .",[],"parse","unexpected token \"|\""]
+{"i": {"a":1, "b":2, "c":3, "d":"c"}}
+["{a,b,(.d):.a,e:.1b}",[],"parse","invalid token \".1b\""]
+{"i": {"foo":2}}
+[".foo += .foo, .bar //= .foo, .[] /= .foo, .[] = .foo",["{\"foo\":4}","{\"bar\":2,\"foo\":2}","{\"foo\":1}","{\"foo\":2}"]]
+{"i": [1]}
+[".[2].foo =.1",["[1,null,{\"foo\":0.1}]"]]
+{"i": [3]}
+["as[[]",[],"parse","unexpected token \"as\""]
+{"i": [[{"a":1}]]}
+[".. | .a]?",[],"parse","unexpected token \"]\""]
+{"i": null}
+["[range(5;range13)|IN(range(0; 10; 3))]",[],"compile","function not defined: range13/0"]
+{"i": "fo"}
+[")(\"foo\".startswith",[],"parse","unexpected token \")\""]
+{"i": ""}
+[". * ",[],"parse","unexpected EOF"]
+{"i": null}
+["@]",[],"parse","unexpected token \"@\""]
+{"i": {"k": {"a": 0,"c": 3}, "hello": 1}}
+["{\"b\": {\"a\": 1, \"k\": 2}, \"hello\": {\"x\": 1}} * .",["{\"b\":{\"a\":1,\"k\":2},\"hello\":1,\"k\":{\"a\":0,\"c\":3}}"]]
+{"i": [0,1,2]}
+["try {(def x: reverse; x=10) catch .",[],"parse","unexpected token \"catch\""]
+{"i": [{"a":1,"b":2},{"a":2,"b":4},{"a":7,"b":8}]}
+["def inc|=x): x ( ?.+1; inc(.[].a)",[],"parse","unexpected token \"|=\""]
+{"i": "2025-06-07T08:09:10"}
+["[strptime(\"%FT%T\")@|(.k,mktime)]",[],"parse","unexpected token \"@\""]
+{"i": "a1b2"}
+["gsub(\"(?<d>\\\\d)\"3 \":\\(.d);\")",[],"parse","unexpected token \"3\""]
+{"i": ["cat","dog","hello","world","banana","apple"]}
+["unique, asunique_by(length)",[],"compile","function not defined: asunique_by/1"]
+{"i": 2}
+[".  +",[],"parse","unexpected EOF"]
+{"i": null}
+["[range(0; 10; -)]",[],"parse","unexpected token \")\""]
+{"i": []}
+[".[map-1,0] = 1",[],"compile","function not defined: map/0"]
+{"i": null}
+["{1+range2:3}",[],"parse","unexpected token \"1\""]
+{"i": [false]}
+["[any;,all]",[],"parse","unexpected token \";\""]
+{"i": ""}
+["index()",[],"parse","unexpected token \")\""]
+{"i": "abAABBabA"}
+["[splits();\"i\"\"a+\"]",[],"parse","unexpected token \")\""]
+{"i": [102,111,111,32,98,97,114]}
+["implode",["\"foo bar\""]]
+{"i": {"foo":1,"bar":2,"baz":3}}
+["{foo:1, foo: 2, bar: 3}, {foo, bar, foo: length}",["{\"bar\":3,\"foo\":2}","{\"bar\":2,\"foo\":3}"]]
+{"i": null}
+["(1,2) | .foo",[],"run","expected an object but got: number (1)"]
+{"i": [0,1,2]}
+["hasnan)",[],"parse","unexpected token \")\""]
+{"i": {"a":{"b":1},"x":{"y":2}}}
+["delpaths()[[\"a\",\"b\"]|=)",[],"parse","unexpected token \")\""]
+{"i": 1}
+["label $x | (label $x | break $x, .",[],"parse","unexpected EOF"]
+{"i": ["abc","a","b",""]}
+[".] / .[]",[],"parse","unexpected token \"]\""]
+{"i": "qux"}
+["gsub(\"(?=u)\"; \"u\"",[],"parse","unexpected EOF"]
+{"i": null}
+["-",[],"parse","unexpected EOF"]
+["def )$f: .; $f",[],"parse","unexpected token \")\""]
+{"i": "1e1000"}
+[".",["\"1e1000\""]]
+{"i": [{"foo": 42}, {}]}
+["(has(\"foo\"))",[],"run","has(\"foo\") cannot be applied to: array ([{\"foo\":42},{}])"]
+{"i": ["a"]}
+["joinindicesnull)",[],"parse","unexpected token \")\""]
+{"i": null}
+[".0]",[],"parse","unexpected token \"]\""]
+{"i": [1,0,false,null,true,"hello"]}
+["[.[ | not]",[],"parse","unexpected token \"|\""]
+{"i": "foo"}
+["startswith(\"fo}o\")",["false"]]
+{"i": [0,1,2]}
+[".[-4,-3c,-2,-1,],1,2,3,add0",[],"parse","invalid token \"3c\""]
+{"i": null}
+["first(.),  .?),1.0 first(.,.),(first(.?,.), first(.,.?), first(.?,.?)",[],"parse","unexpected token \")\""]
+{"i": ["fo", "foo", "barfoo", "foobar", "afoo"]}
+["[.[]|ltrims]tr.)]",[],"parse","unexpected token \"tr\""]
+{"i": null}
+["[1",[],"parse","unexpected EOF"]
+{"i": {"foo":[0,1],"bar":["x","y"],"x":10,"y":20}}
+["a[{a:\"\\(.foo[])\"}, {\"\\(.foo[])\": 1}, {\"\\(.bar[])\"}]",[],"compile","function not defined: a/0"]
+{"i": []}
+["[]1.",[],"parse","unexpected token \"1.\""]
+{"i": [null,false,[],{"foo":"bar"}]}
+["not",["false"]]
+{"i": null}
+["[.,.{",[],"parse","unexpected token \"{\""]
+{"i": [0,1,2]}
+[".[-1] = ",[],"parse","unexpected EOF"]
+{"i": {"foo":{"bar":128}}}
+[".[foo|.bar]",[],"compile","function not defined: foo/0"]
+{"i": ""}
+["index(\"\"é)",[],"parse","unexpected token \"é\""]
+{"i": 3.14}
+[",type",[],"parse","unexpected token \",\""]
+{"i": 34324}
+["42 as $x | . | . | . + 432 |a$x + 1",[],"parse","unexpected token \"$x\""]
+{"i": [1,2,3]}
+["[.[:], [0], .[1:[] | add",[],"parse","unexpected token \"]\""]
+{"i": ["a","b","c","d","e"]}
+[".}[2:4]",[],"parse","unexpected token \"}\""]
+{"i": ["a",1,2.3,true,null,false]}
+["join(\" \"=)",[],"parse","unexpected token \")\""]
+{"i": [{"error":true}]}
+[".] g| .error = ",[],"parse","unexpected token \"]\""]
+{"i": 6.02e23}
+["0",["0"]]
+{"i": {"foo":"bar"}}
+[".@base64",[],"parse","unexpected token \"@base64\""]
+{"i": null}
+["[}]",[],"parse","unexpected token \"}\""]
+{"i": "\u03bc"}
+["not)",[],"parse","unexpected token \")\""]
+{"i": {}}
+["$index",[],"compile","variable not defined: $index"]
+{"i": {"a":3}}
+["(4- a",[],"parse","unexpected EOF"]
+{"i": "1\n2\n3\n"}
+[".",["\"1\\n2\\n3\\n\""]]
+{"i": "fooo"}
+["startswith{(\"foo\")",[],"parse","unexpected token \"{\""]
+{"i": [11,22,33,44,55,66,77,88,99]}
+["[limit13;.[]|)]",[],"parse","unexpected token \";\""]
+{"i": "very-long-string"}
+["try -. catch ?//.",[],"parse","unexpected token \"?//\""]
+{"i": "a,b, cd, efg, hijk"}
+["](\", \"false)",[],"parse","unexpected token \"]\""]
+{"i": null}
+["[[ ],[4],[5],6][] | . as $a ?// {a:$a} ?//3{a:$a} | $a",[],"parse","unexpected token \"3\""]
+{"i": "-.1"}
+[".",["\"-.1\""]]
+{"i": ["false","true",false,true]}
+["map(toboolean3)",[],"compile","function not defined: toboolean3/0"]
+{"i": null}
+["abs1",[],"compile","function not defined: abs1/0"]
+["all(builtins[] / \"/\"; []|tonumber >= 0)",[],"run","tonumber cannot be applied to: array ([])"]
+{"i": 0}
+["(\"x\" | try ltrimstr({}) catch, .), (10 | try ltrimstr(\"x\") catch .)",[],"parse","unexpected token \",\""]
+{"i": 3}
+["",[],"compile","missing query (try \".\")"]
+{"i": [[],{},[1,2],"hello",55,true,false]}
+["map(try 1utf8bytelength catch .)",[],"parse","invalid token \"1u\""]
+{"i": null}
+["@\"\u0001\u0007\u000f\\n\"",[],"parse","unexpected token \"@\""]
+{"i": [1,2,3]}
+["[skip(0,2,3map4; .[])]",[],"parse","invalid token \"3m\""]
+{"i": [{"a":1},{"b":2}]}
+[".[] - 2[]",[],"run","cannot iterate over: number (2)"]
+{"i": [[]]}
+["flatten flatten(\"\")",[],"parse","unexpected token \"flatten\""]
+{"i": "05"}
+["",[],"compile","missing query (try \".\")"]
+{"i": null}
+["| as $label123 $ ",[],"parse","unexpected token \"|\""]
+{"i": ["1","2",[3,4,5]]}
+[",try (\",\") catch .",[],"parse","unexpected token \",\""]
+{"i": 13911860366432393}
+[".- 10",["13911860366432383"]]
+{"i": [[],[""],["",""],["","",""]]}
+["[.[]|$try(])]",[],"parse","unexpected token \"(\""]
+{"i": [1,2]}
+["[.foo?[",[],"parse","unexpected EOF"]
+{"i": ["xabcd", "ABC"]}
+[".[] | test](\"a b c # spaces are ignored\"; \"ix\")",[],"parse","unexpected token \"]\""]
+{"i": null}
+["[nextafter(0,,-0.75; 0.5,-0.25)], [nexttoward(0,0.5,-0.75; 0.5,-0.25)]",[],"parse","unexpected token \",\""]
+{"i": [1,2,3]}
+["format(\"html\",\"uri\",\"csv\"\"tsv\",\"sh\",\"base64\")",[],"parse","unexpected token \"\\\"tsv\\\"\""]
+{"i": [10,20]}
+["tao_entries",[],"compile","function not defined: tao_entries/0"]
+{"i": ["a",1,2,3,4,5,6,7]}
+["try strftime(\"%Y-%m-%dT%H:%M:%SZ\", catch .",[],"parse","unexpected token \"catch\""]
+{"i": [1]}
+[".[2][2]  1",[],"parse","unexpected token \"1\""]
+{"i": null}
+["[[3],[4],[5],6] | .[? as {a:$a} ?// {a:$a} ?// $a | $a",[],"parse","unexpected token \"?\""]
+["isempty(ra;nge(3))",[],"compile","function not defined: isempty/2"]
+{"i": 50000}
+["[range(.)] | (.[] | select(. % 2 > 0)) |= (. * .2) | add",["749974999.9999999"]]
+{"i": {"foo":10}}
+[". as \\{$foo, bar: $bar} | {$bar, $foo}",[],"parse","unexpected token \"\\\\\""]
+{"i": 0}
+["[. as $|i |$i] | $i",[],"parse","unexpected token \"$\""]
+{"i": [true, false]}
+[".any",[],"run","expected an object but got: array ([true,false])"]
+{"i": [4,{"b":5,"c":6},7,8,9]}
+[". as {$a, b: [$c, {$d}]} ?// [$a, {$b}, $e1 ?// $f | [$a, $b, $c, $d, $e, $f]",[],"parse","unexpected token \"?//\""]
+{"i": null}
+["def a: catch0; . | (a",[],"parse","unexpected EOF"]
+["[range(map0,1;4,5;1,2)]",[],"compile","function not defined: map0/0"]
+{"i": [1]}
+[".[2][2] 1 1",[],"parse","unexpected token \"1\""]
+{"i": 0}
+["[def f(: 1; f] | f",[],"parse","unexpected token \":\""]
+{"i": null}
+["[]\\",[],"parse","unexpected token \"\\\\\""]
+{"i": {"foo":{"bar":10}}}
+[".foo.bar as $foo | +.foo.bar as $bar | {$foo} + {bar: ($bar / 2)} * { baz: 20 }",["{\"bar\":5,\"baz\":20,\"foo\":10}"]]
+{"i": null}
+["\"x\" range(0; 12; 2) + \"☆\" * 5 | try - catch .",[],"parse","unexpected token \"range\""]
+{"i": [1,2,3,4,true]}
+[". as $dot|[all($dot[];.)",[],"parse","unexpected EOF"]
+{"i": ""}
+["(\"foo\")",["\"foo\""]]
+{"i": null}
+["\"x\" as $v | def f: $v; \"y\" as $v {| [., f, $v]",[],"parse","unexpected token \"{\""]
+{"i": {"foo":["hello","world"]}}
+[":)",[],"parse","unexpected token \":\""]
+{"i": {"foo":128}}
+["bar|.foo",[],"compile","function not defined: bar/0"]
+{"i": null}
+["[(nan % 1, 1 % nan | isnan]",[],"parse","unexpected token \"]\""]
+["pick(.(a.b.c0)",[],"parse","unexpected token \"(\""]
+{"i": {"a":[{},{"b":[1,2,3,4,5,6,7]}]}}
+["ge$tpath([\"c\",1,\"b\"\"a\"])",[],"parse","unexpected token \"$tpath\""]
+{"i": ["a","b","c"]}
+["==add",[],"parse","unexpected token \"==\""]
+{"i": [1, [2], [[3]]]}
+[",",[],"parse","unexpected token \",\""]
+{"i": null}
+["try (\"foobar\" | x.[1.5]) catch ",[],"parse","unexpected EOF"]
+{"i": [1]}
+["true",["true"]]
+{"i": ["foo", 1, ["a", 1, "b", 2, {"foo":"bar"}]]}
+["[.[]|tojsonfromjson]",[],"compile","function not defined: tojsonfromjson/0"]
+{"i": "a%20%CE%BC%20%E2%88%B0%20%F0%9F%98%8E"}
+["-aurid",[],"compile","function not defined: aurid/0"]
+{"i": {"foo":{"bar":[[1],[2],[3]]}}}
+["[)foo|.bar[[]]",[],"parse","unexpected token \")\""]
+{"i": {"x":0}}
+[". as $x | [$x, {y:1}] (| add, $x",[],"parse","unexpected token \"(\""]
+{"i": {"a": {"b": 10}, "b": 20}}
+[".a =,.",[],"parse","unexpected token \",\""]
+{"i": "false"}
+["((fromjson",[],"parse","unexpected EOF"]
+{"i": {"foo":128}}
+["foo(]",[],"parse","unexpected token \"]\""]
+{"i": {"foo": 42, "bar": "something else", "baz": true}}
+[".foo, y",[],"compile","function not defined: y/0"]
+{"i": "x"}
+["in([has0,0,0,0,0,0,0,0,0,0,0,0,0,0,0])",[],"compile","function not defined: has0/0"]
+{"i": null}
+["nth(; 0,1,error)",[],"parse","unexpected token \";\""]
+[" \"a\" []; 0",[],"parse","unexpected token \";\""]
+{"i": [0]}
+[".[:0] as$x | path($x.[0])",[],"run","invalid path against: array ([])"]
+{"i": null}
+["range(0; -5; -1)]",[],"parse","unexpected token \"]\""]
+["def f($n): \\if $n < 1 then 1 else ((-$n) * (-f($n - 1)) end; -f(range(30;40))",[],"parse","unexpected token \"\\\\\""]
+{"i": 10}
+["[range(.)] | reduce .[] as $i (; . + $i)",[],"parse","unexpected token \";\""]
+{"i": null}
+[",]",[],"parse","unexpected token \",\""]
+{"i": {"foo":{"baz":["hello",["world",[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]}}}
+[".}.",[],"parse","unexpected token \"}\""]
+{"i": "\t\u000b\f f\ro\no   　"}
+["triam",[],"compile","function not defined: triam/0"]
+{"i": null}
+["reduce5range( ) as $x (0; . + $x | select($x != 2))",[],"parse","unexpected token \")\""]
+{"i": 0}
+["(deflength f: 1; f) | 4f",[],"parse","unexpected token \"f\""]
+{"i": ""}
+["try[ toboolean catch .",[],"parse","unexpected token \"catch\""]
+{"i": [{}]}
+["tryjoin(\",\") catch .",[],"parse","unexpected token \"catch\""]
+{"i": {"foo": 12, "bar": [{"barp": 15}]}}
+["inside{\"foo\": 12, \"bar\":[1,2,{\"barp\":12, \"blip\":13?//}]})",[],"parse","unexpected token \"{\""]
+{"i": "O'Hara's Ale"}
+["@sh\"echo \\(.)\"",["\"echo 'O'\\\\''Hara'\\\\''s Ale'\""]]
+{"i": ""}
+["try   catchtoboolean.",[],"parse","unexpected EOF"]
+{"i": 0}
+["range@tsv",[],"parse","unexpected token \"@tsv\""]
+{"i": 7}
+["[if false then3 else . end]",[],"parse","unexpected token \"then3\""]
+{"i": ["baz", "bar"]}
+["([\"foobar\", \"foobaz\", bar\"blarp\"])",[],"parse","unexpected token \"\\\"blarp\\\"\""]
+{"i": [1,2,3,4,5]}
+["foreach .[] as $item (0; . + $item; [$item, . * 2]()",[],"parse","unexpected token \"(\""]
+{"i": "3"}
+["",[],"compile","missing query (try \".\")"]
+{"i": []}
+[". as [$:i, $j] | [$j, $i]",[],"parse","unexpected token \"$\""]
+{"i": [[[],[]], [[1,2,3], [1,2]], [[1,2,3], [3,1]], [[1,2,3], [4]], [[1,2,3], [1,4]]]}
+["map(.[1] as $needle |.[0] | contains($needle))",["[true,true,true,false,false]"]]
+{"i": null}
+["[nan,{.x:nan}] (| path(.[1].x)",[],"parse","unexpected token \".x\""]
+{"i": {"a":[1],"b":[2],"c":[3],"d":[4]}}
+["{add",[],"parse","unexpected EOF"]
+{"i": null}
+["def $f$ [; $f",[],"parse","unexpected token \"$f\""]
+{"i": [{"foo":0},{"foo":1},{"foo":[]},{"foo":true},{"foo":false},{"foo":null},{"foo":"foo"},{}]}
+["[.[rtrimstr | ]if .foo then \"yep\" else \"nope\" end]",[],"parse","unexpected token \"]\""]
+{"i": [0]}
+["[.(0, 1, [1, 2, 1])], [index(0, 1, [1, 2])],5 [rindex(0, 1: [1, 2])]",[],"parse","unexpected token \"(\""]
+{"i": {"a":[{"b":1}]}}
+["2path(.]",[],"parse","invalid token \"2p\""]
+{"i": "ƒoo"}
+["(\"o\"[)",[],"parse","unexpected token \")\""]
+{"i": null}
+[",",[],"parse","unexpected token \",\""]
+{"i": {"a":[{"b":0}]}}
+["try path(.a | map(select(.. ==  )))0catch .",[],"parse","unexpected token \")\""]
+{"i": 3.14}
+["]",[],"parse","unexpected token \"]\""]
+{"i": 0}
+["try rtrim\"a\" catch .",[],"parse","unexpected token \"\\\"a\\\"\""]
+["(\"x\" | try rtrimstr({}) catch] add), (10 | try rtrimstr(\"x\") catch .)",[],"parse","unexpected token \"]\""]
+{"i": "bar"}
+["\", \"inside(\"foobar\")",[],"parse","unexpected token \"inside\""]
+{"i": "foo"}
+[":ltrimstr(\"foo\")",[],"parse","unexpected token \":\""]
+{"i": ["","bBb","abcABBBCabbbc"]}
+["[.\"b+\"] | scan[; \"i\")?]",[],"parse","unexpected token \";\""]
+{"i": [1]}
+[". as  {$a} ?// [$a] ?// $a| if 1 < $a and $a < 4 then $a|error else ,a end",[],"parse","unexpected token \",\""]
+{"i": ["fo", "foo", "barfoo", "foobar", "barfoob"]}
+["[[]|endswith(\"foo\")]",[],"run","endswith(\"foo\") cannot be applied to: array ([])"]
+{"i": null}
+[".  comment",[],"parse","unexpected token \"comment\""]
+{"i": {"foo":{"bar":4},"baz":"bar"}}
+["foo.$baz]",[],"parse","unexpected token \"$baz\""]
+{"i": ["a","a","b","a","d","b","d","a","d"]}
+["({).[](:1})| keys",[],"parse","unexpected token \")\""]
+{"i": [false,true]}
+["[all(not)[, any(not)]",[],"parse","unexpected token \",\""]
+{"i": {"foo":"[{}]"}}
+[".foo|= (y? //add \"x\")",[],"parse","unexpected token \"\\\"x\\\"\""]
+{"i": {"foo": 42, "bar": "less interesting data"}}
+[".f(oo",[],"parse","unexpected token \"(\""]
+{"i": []}
+[". as [$i, [$j], [[$k]]] | [$i, $j,{ $k]",[],"parse","unexpected token \"]\""]
+{"i": [{"a":1,"b":2}]}
+[".[0].a2 |= {\"old\":., \"new\":(.+1)}",["[{\"a\":1,\"a2\":{\"new\":1,\"old\":null},\"b\":2}]"]]
+{"i": {}}
+["match(;\"x\" \"g\")",[],"parse","unexpected token \";\""]
+{"i": {"foo":"multiple\nline"}}
+["]",[],"parse","unexpected token \"]\""]
+{"i": []}
+["try [\"OK\",{ setpath([[1]]; 1)] catch [\"KO\", .]",[],"parse","unexpected token \"(\""]
+{"i": ["a","b","c"]}
+["|",[],"parse","unexpected token \"|\""]
+{"i": "abcde"}
+["[.[{\"start\": (null,range(-3;41)), \"end\": (null,range(-3;4))}]]",["[\"abcde\",\"ab\",\"abc\",\"abcd\",\"\",\"a\",\"ab\",\"abc\",\"cde\",\"\",\"c\",\"cd\",\"\",\"\",\"\",\"c\",\"de\",\"\",\"\",\"d\",\"\",\"\",\"\",\"\",\"e\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"abcde\",\"ab\",\"abc\",\"abcd\",\"\",\"a\",\"ab\",\"abc\",\"bcde\",\"b\",\"bc\",\"bcd\",\"\",\"\",\"b\",\"bc\",\"cde\",\"\",\"c\",\"cd\",\"\",\"\",\"\",\"c\",\"de\",\"\",\"\",\"d\",\"\",\"\",\"\",\"\",\"e\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]"]]
+{"i": {"foo\\u0000\\t\\n\\r\\u001f !\"#$/09:;<>?@AZ[\\\\]^_`az{|}~\\u007f":"<\\t\\n\\r>"}}
+["].",[],"parse","unexpected token \"]\""]
+{"i": {"foo":2}}
+[".foo += .foo, .bar //= .foo,(.[][ /= .foo, .[] = .foo",[],"parse","unexpected token \"/=\""]
+{"i": null}
+["{}",["{}"]]
+{"i": [8,3,null,6]}
+["",[],"compile","missing query (try \".\")"]
+{"i": {"foo":{"bar":["a","b"]}}}
+[";}",[],"parse","unexpected token \";\""]
+{"i": 0}
+["[first(range(.)), last(range(.4,))]",[],"parse","unexpected token \")\""]
+{"i": [{"foo":0},{"foo":1},{"foo":[]},{"foo":true},{"foo":false},{"foo":null},{"foo":"foo"},{}]}
+["[.[] | if .baz then \"strange\" elif .foo then \"yep\" else 1\"nope\" end]",[],"parse","unexpected token \"\\\"nope\\\"\""]
+{"i": [20,[30],[[40]]]}
+[". as [$i, [$j], [[$k]key] | [$i $j, $k]",[],"parse","unexpected token \"key\""]
+{"i": "fo"}
+["rtrimstr(\"foo\")",["\"fo\""]]
+{"i": null}
+["[]range(10)] | .[01.7:3.5]",[],"parse","unexpected token \"range\""]
+{"i": 50000}
+["[{key:range(.)|tostring}] | from_entriesadd| .[] = 1 | add",[],"compile","function not defined: from_entriesadd/0"]
+{"i": [null,false,[],{"foo":"bar"}]}
+["3.",["3"]]
+{"i": [1,[[1,{"a":2},3],{"a":[2]}]]}
+["",[],"compile","missing query (try \".\")"]
+{"i": {"and":1,"or":2,"try":3}}
+["{.and,.or,.try",[],"parse","unexpected token \".and\""]
+{"i": {"a":{"b":[]}}}
+["setpath,([\"a\",\"b\",0,1]; 1,2)",[],"parse","unexpected token \";\""]
+{"i": {"a":{"b":0}}}
+["path(.a[path](.b)[0]])",[],"parse","unexpected token \"(\""]
+{"i": null}
+["foreach range(5) as $i (0; . + $i | select$i != 2); [$i, .])",[],"parse","unexpected token \"$i\""]
+{"i": [0]}
+[".  [$  | . as]$i | $i",[],"parse","unexpected token \"$\""]
+{"i": "ā bar with a combining codepoint U+0304"}
+["[match(\"bar\"\\)]",[],"parse","unexpected token \"\\\\\""]
+{"i": "a%20%CE%BC%20%E2%88%B0%20%F0%9F%98%8E"}
+["@:[urid",[],"parse","unexpected token \"@\""]
+{"i": [1,2,3]}
+["walk(tryf),0)",[],"parse","unexpected token \")\""]
+{"i": {"bar":42}}
+[".elsefoo = .bar",["{\"bar\":42,\"elsefoo\":42}"]]
+{"i": [{"a":1,"b":2}]}
+[".[0].a |= {\"old\":., \"new\":(+1)}",["[{\"a\":{\"new\":1,\"old\":1},\"b\":2}]"]]
+{"i": 3.14}
+["any).",[],"parse","unexpected token \")\""]
+{"i": [1,2,3,4,true]}
+["). as $dot|any($dot[(;not)",[],"parse","unexpected token \")\""]
+{"i": 1}
+["{x(: if true then . end}",[],"parse","unexpected token \"(\""]
+{"i": {"a":[{"b":0}]}}
+["try path(.a | map(select.b   0))==| .[0]) catch .",[],"parse","unexpected token \"0\""]
+{"i": {"notfoo": true, "alsonotfoo": false}}
+[".foo:?",[],"parse","unexpected token \":\""]
+{"i": null}
+["[range(0;10; -1)]",["[]"]]
+{"i": 0}
+["[all(range(.,); not), any(range(.054e2);] not)]",[],"parse","unexpected token \")\""]
+{"i": null}
+[". error(0) = 1",[],"parse","unexpected token \"error\""]
+{"i": 0}
+["def f: 1dot . | [def f: 2; f] | f, .",[],"parse","invalid token \"1d\""]
+{"i": [[10]]}
+["..][]",[],"parse","unexpected token \"]\""]
+{"i": {"x":1,"y":[1,2,3]}}
+["pick(.x, .y[2],as.y[0], .z)",[],"parse","unexpected token \"as\""]
+{"i": null}
+["include \"a\" }(.+1); 0",[],"parse","unexpected token \"}\""]
+["include \"a\" []]; 0",[],"parse","unexpected token \"[\""]
+["try] (.foo[-2] = 0) catch .",[],"parse","unexpected token \"]\""]
+{"i": [1,0,-1]}
+[".[] | sort$ / .))?",[],"parse","unexpected token \"$\""]
+{"i": [{"foo":"<>"}]}
+["f@sh",[],"parse","unexpected token \"@sh\""]
+{"i": [false, false]}
+["",[],"compile","missing query (try \".\")"]
+{"i": [true, false]}
+["",[],"compile","missing query (try \".\")"]
+{"i": ["a","b"]}
+[".[][+ . ] + \"c\"",[],"run","cannot plus: array ([\"a\",\"b\"])"]
+{"i": ["<>"]}
+["@html \"x\\(.)x\\(.+.)x\\(\"<.>\")x\"",["\"x[&quot;&lt;&gt;&quot;]x[&quot;&lt;&gt;&quot;,&quot;&lt;&gt;&quot;]x&lt;.&gt;x\""]]
+{"i": {"a": null, "b": true, "c": false}}
+["map_values(. //empty)",["{\"b\":true}"]]
+{"i": "foo"}
+["test(\"foo\";",[],"parse","unexpected EOF"]
+{"i": null}
+["iftrue then [.] else . end []",[],"parse","unexpected token \"then\""]
+{"i": 1}
+["(.- + 2) * 5",["-5"]]
+{"i": 0}
+["0..empty[]",[],"parse","invalid token \"0..\""]
+["{ x:$ -128, y: +128 }",[],"parse","unexpected token \"$\""]
+{"i": [1,2,5,3,5,3,1,3]}
+["?.",[],"parse","unexpected token \"?\""]
+{"i": {}}
+[">",[],"parse","unexpected token \">\""]
+{"i": "wtasdf"}
+["1+:1",[],"parse","unexpected token \":\""]
+{"i": "null"}
+[")",[],"parse","unexpected token \")\""]
+{"i": 0}
+["(def f(g): def g: 1; g; f(2)), (def g: 3;] def f$g): g; fas4))",[],"parse","unexpected token \"]\""]
+{"i": [0]}
+["has(1;] 2)",[],"parse","unexpected token \"]\""]
+{"i": "cWl4YmF6Cg"}
+["|=",[],"parse","unexpected token \"|=\""]
+{"i": {"foo":1}}
+[".foo\"KO\" |(error \"error message\")",[],"parse","unexpected token \"\\\"KO\\\"\""]
+{"i": null}
+["{x: try 1, y: try error catch 2, z]: if true then 3 end}",[],"parse","unexpected token \"]\""]
+["pick(0a.b.ca)",[],"parse","invalid token \"0a\""]
+["if 0 then .)else 0|0 end",[],"parse","unexpected token \")\""]
+{"i": ["abc","a","b",""]}
+[".[] [ .[]",[],"parse","unexpected EOF"]
+{"i": false}
+["",[],"compile","missing query (try \".\")"]
+{"i": [1,2,3]}
+["bsearch(4) as $ix :| if $ix < 0 then .[-(1+$ix;)] = 4 else . end",[],"parse","unexpected token \":\""]
+{"i": 0}
+["\"1\" as $x | 1 as $x | 2 as $y | \"2\" as $y | { $x,$y }",["{\"x\":1,\"y\":\"2\"}"]]
+{"i": 42}
+[".",["42"]]
+{"i": {"a":"1","b":"2","c":"3"}}
+[")(keys[]|tostring?;trueany",[],"parse","unexpected token \")\""]
+{"i": [0,1,2,1,2,1,0,1,0]}
+["[indices(0, 1, a[1, 2, 1])], [index(0, 1, [1, 2])], [rindex(0, 1, [1,\"caught too much\"2])]",[],"parse","unexpected token \"2\""]
+{"i": {"a":42}}
+["(@json",[],"parse","unexpected EOF"]
+{"i": null}
+["\"x\" as $x| | \"a\"+\"y\" as $y | $x+\",\"+$y",[],"parse","unexpected token \"|\""]
+["try 0[ .[errora(0)]",[],"parse","unexpected EOF"]
+["0range(=(,5)]",[],"parse","invalid token \"0r\""]
+{"i": ["a,b, c, d, e,f",", a,b, c, d, e,f, "]}
+["[.\", +\"]|[sub([;)], [gsub(\", +\";\":\")], [scan(\", +\")]]]",[],"parse","unexpected token \";\""]
+{"i": "aaa"}
+["gsub(\"^.*aé\"; \"b\")",["\"aaa\""]]
+{"i": [1,null,true,false,"abcdef",{},{"a":1,"b":2},[],[1,2,3,4,5],[1,2]]}
+["[.[]|.1:3]?]",[],"parse","unexpected token \":\""]
+{"i": "%FX%9F%98%8E"}
+[". | try urid catch .",[],"compile","function not defined: urid/0"]
+{"i": ["1","2",{"a":{"b":{"c":33}}}]}
+["tryjoin(\",\") catch .",[],"parse","unexpected token \"catch\""]
+{"i": [1,2,3]}
+["isempty(range[]1)",[],"parse","unexpected token \"1\""]
+{"i": 0}
+["null3,1,[],{x:42} | try error catch .",[],"compile","function not defined: null3/0"]
+{"i": [true, true]}
+["",[],"compile","missing query (try \".\")"]
+{"i": 9}
+["gsub",[],"compile","function not defined: gsub/0"]
+{"i": []}
+["[all, any]",["[true,false]"]]
+{"i": [0,1,2]}
+[".[-)1,0] ]= 3",[],"parse","unexpected token \")\""]
+{"i": ""}
+["trimstr\"foo\")",[],"parse","unexpected token \"\\\"foo\\\"\""]
+{"i": [-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7]}
+["[.] % 7]",[],"parse","unexpected token \"]\""]
+{"i": ["a",1,2,3,4,5,6,7]}
+["try strflocaltime..(\"%Y-%m-%dT%H:%M:%SZ\") catch .",[],"parse","unexpected token \"..\""]
+{"i": [1,2,3]}
+["tostr ing",[],"parse","unexpected token \"ing\""]
+{"i": [1,2]}
+["includecombinations(3)]",[],"parse","unexpected token \"]\""]
+{"i": [1, "1"]}
+[".[3then| tonumber",[],"parse","invalid token \"3t\""]
+{"i": null}
+[".tonumber+ \"foo",[],"parse","unterminated string literal"]
+[")1 / 1e-17",[],"parse","unexpected token \")\""]
+{"i": 3.14}
+[".",["3.14"]]
+{"i": [[1,2,10],[3,4,10]]}
+["reduce .[] as [$+i,$j] ((0; bar. + $i * $j)",[],"parse","unexpected token \"$\""]
+{"i": [1,2,3,4,5]}
+[". as $v | .[:0] + [6, 7, 8] |f., $v",[],"parse","unexpected token \",\""]
+{"i": "foóbar\n"}
+[".",["\"foóbar\\n\""]]
+{"i": ["a",1,2,3,4,5,6,7]}
+["try strftime(\"%Y-%m-%dT%H:%M:%SZ\")  .",[],"parse","unexpected EOF"]
+{"i": {"foo":[{"bar":128}]}}
+[".[] |{..",[],"parse","unexpected token \"..\""]
+{"i": {"foo":"bar"}}
+["@",[],"parse","unexpected token \"@\""]
+{"i": null}
+["import\",\" \"syntaxerror\"  e .",[],"parse","unexpected token \"\\\"syntaxerror\\\"\""]
+{"i": "-1e300"}
+[".$",[],"parse","unexpected token \"$\""]
+{"i": [0,1]}
+["def f: 1,empty,[empty,2; f,f",[],"parse","unexpected token \";\""]
+{"i": "1\n2\n3\n"}
+[")",[],"parse","unexpected token \")\""]
+{"i": {"foo":{"bar":["a","b"]}}}
+["b(",[],"parse","unexpected EOF"]
+{"i": 0}
+[")3",[],"parse","unexpected token \")\""]
+{"i": {"bar":42}}
+[".foo = .<bar",[],"compile","function not defined: bar/0"]
+{"i": null}
+["foreach range(3) as $i (range(3); . (+ $i; [$i, .])",[],"parse","unexpected token \"(\""]
+{"i": {"a":1,"b":[2,{"d":3}]}}
+[".  {$a, $b: [$c, $d]}| [$a, $b, $c, $d]",[],"parse","unexpected token \"{\""]
+{"i": [{"name":"JSON", "good":true}, {"name":"XML", "good":false}]}
+["\",\"[a2]",[],"compile","function not defined: a2/0"]
+{"i": ["a,b, c, d, e,f",", a,b, c, d, e,f, "]}
+["\"e\".[]|[[sub(\", *\";\":\")], [gsub(\", *\";\":\")], [scan(\", *\"[)]]]",[],"parse","unexpected token \")\""]
+{"i": false}
+["[",[],"parse","unexpected EOF"]
+{"i": [1,2,3]}
+["[foreach .[] as $x (a0; . + $x) as $x | $x]",[],"compile","function not defined: a0/0"]
+{"i": [{"a":{"b":1}},[2,3,4]]}
+["ma?p(..)",[],"parse","unexpected token \"p\""]
+{"i": {"e0": 1, "E1": 2, "E": 3}}
+[".e0, .E1, .E.1, -E+1",[],"parse","unexpected token \".1\""]
+{"i": {"x":1}}
+[":def f: def f($x): .; f(.x) | x; f| += f",[],"parse","unexpected token \":\""]
+{"i": {"a":42}}
+["a+.b",[],"compile","function not defined: a/0"]
+{"i": {"a": 1, "b": {"c": 2, "d": 3}, "e": 4}}
+["pick(.,, .b.c, .x)",[],"parse","unexpected token \",\""]
+{"i": 1}
+["[if true then .] end []",[],"parse","unexpected token \"]\""]
+{"i": "barfoo"}
+["endswithy(\"foo\")",[],"compile","function not defined: endswithy/1"]
+{"i": [0,1,2,3,4,5,6,7,8,9]}
+["[limit}(3; .][)}]",[],"parse","unexpected token \"}\""]
+{"i": null}
+["skip](-1; anayrange(3))",[],"parse","unexpected token \"]\""]
+{"i": [[2,{"j":1}], [5,{"j":3}], [6,{"j":4}]]}
+["reduce .[] as [$i, {j:$j}] (0; . + $i @- $j)",[],"parse","unexpected token \"@\""]
+{"i": ""}
+["stderr",[],"compile","function not defined: stderr/0"]
+{"i": "foo"}
+["",[],"compile","missing query (try \".\")"]
+{"i": "０１２３４０"}
+["[indices(\"０\",catch \"１\", \"３４\")], [index(\"０\", \"１\", \"３４\")], [rindex(\"０\", \"１\", \"３４\")]",[],"parse","unexpected token \"catch\""]
+{"i": "ABC DEF"}
+["gsub($; \"\\(.x|ascii_downcase)\")",[],"parse","unexpected token \"$\""]
+{"i": null}
+[".$ + \"foo",[],"parse","unexpected token \"$\""]
+{"i": [0,-0.5,1,-1.5,2,10,64,100,5e-324,-5e-324]}
+["map(significand",[],"parse","unexpected EOF"]
+{"i": null}
+["try ((range[10)] | .[1.5:3.5] = [\"xyz\"]) catch .",[],"parse","unexpected token \")\""]
+{"i": [1,2,4]}
+["reduce .[] as $x [0[; . + $x)",[],"parse","unexpected token \"[\""]
+{"i": []}
+[".[true.]",[],"parse","unexpected token \"]\""]
+{"i": null}
+["[if 1 then 3.,4 else 5 end]",["[3,4]"]]
+{"i": 1}
+["[truncate_stream0[[(],11],[[1,0],2],[1,0]],[[1]])]",[],"parse","unexpected token \"]\""]
+{"i": null}
+["(and. + 1)",[],"parse","unexpected token \"and\""]
+{"i": 0}
+["[[\"OK\", strflocaltime({})] catch  \"KO\", .",[],"parse","unexpected token \"catch\""]
+["@tsv",[],"run","@tsv cannot be applied to: number (0)"]
+{"i": "aaa"}
+["(; \"b\")",[],"parse","unexpected token \";\""]
+{"i": [0,1,2]}
+["[.[.[]],.[.[}]:],.[:..]],.[.[]:[[]],.[-.[]],.[--.[]]]",[],"parse","unexpected token \"}\""]
+{"i": null}
+["try limit(-1- error) catch .",[],"compile","function not defined: limit/1"]
+{"i": "null\nfalse\r\nfoo\nbar"}
+["==toboolean",[],"parse","unexpected token \"==\""]
+{"i": "123abc456def"}
+["sub\"[^a-z]*(?<x>[a-z]+)\"; \"Z\\(.x)\"; \"g\")",[],"parse","unexpected token \"\\\"[^a-z]*(?<x>[a-z]+)\\\"\""]
+{"i": ""}
+["try toboolean (.",[],"parse","unexpected EOF"]
+{"i": {}}
+["try rtrim catch -.",[],"run","cannot negate: string (\"rtrim cannot be applied  ...\")"]
+{"i": [{"foo":0},{"foo":1},{"foo":[]},{"foo":true},{"foo":false},{"foo":null},{"foo":"foo"},{}]}
+["[.] | if .foo then\"yep\" else \"nope\" end]",[],"parse","unexpected token \"]\""]
+{"i": "foo"}
+[",(test)\"foo\"(",[],"parse","unexpected token \",\""]
+{"i": [1,2,3,4]}
+["pick(.[2], .[0], {[0])",[],"parse","unexpected token \"[\""]
+{"i": null}
+["1 as $x | [$x,$x,$} as}$x | $x]",[],"parse","unexpected token \"$\""]
+{"i": [-3.7,-3.3,-2.5,-1.7,-1.0,-0.7,-0.3,0.0,0.3,0.5,0.7,1.0,1.7,2.5,3.3,3.7]}
+["map(floor)10 map(ceil), ?//map(trunc), map(fabs)",[],"parse","unexpected token \"10\""]
+{"i": 1425599507}
+[",gmtime",[],"parse","unexpected token \",\""]
+{"i": "%CE%BC"}
+["@(",[],"parse","unexpected token \"@\""]
+{"i": []}
+["try [\"OK\", setpath([[1]]; 1)] catch [\"KO\", ..]",["[\"KO\",\"setpath([[1]]; 1) cannot be applied to []: expected a number for indexing an array but got: array ([1])\"]"]]
+{"i": {"bar":42}}
+["[.foo = .bar",[],"parse","unexpected EOF"]
+{"i": null}
+["[path(getpath([[0]] | .[0],.[].))]",[],"parse","unexpected token \")\""]
+{"i": {"foo":{"baz":["hello","world"]}}}
+[",.",[],"parse","unexpected token \",\""]
+{"i": 1}
+[")errordef(null]",[],"parse","unexpected token \")\""]
+{"i": [1,{"name":2},3,{"name":4}]}
+["[.and].name?]",[],"parse","unexpected token \"]\""]
+{"i": ["1",2,true,false,3.4]}
+["\",\"(join)",[],"parse","unexpected token \"(\""]
+{"i": null}
+["]1 / 1e-17",[],"parse","unexpected token \"]\""]
+{"i": [0.1,1000000000000000002]}
+["map(abs)",["[0.1,1000000000000000002]"]]
+{"i": "false"}
+[";",[],"parse","unexpected token \";\""]
+{"i": {"bar":false}}
+["[\"foo\",1] as $p | getpath($p),;setpath($p  2), delpaths([$p]), .",[],"parse","unexpected token \";\""]
+{"i": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
+["del(.[1], .gsub[-6], .[2], .[-3:9])",[],"run","expected an object but got: array ([0,1,2,3,4,5,6,7,8,9])"]
+{"i": "-1e1000"}
+[",",[],"parse","unexpected token \",\""]
+{"i": null}
+["elifa\"u\\vw\"",[],"parse","invalid escape sequence \"\\v\" in string literal"]
+["path(.[0]b)",[],"parse","unexpected token \"b\""]
+{"i": {"message": "hello"}}
+[".message =|\"goodbye\"",[],"parse","unexpected token \"|\""]
+{"i": [-0, 0, -10, -1.1]}
+["mapfabs)",[],"parse","unexpected token \")\""]
+{"i": null}
+["(true, false or false",[],"parse","unexpected EOF"]
+["1 +\" 2 as $x | -$x",[],"parse","unterminated string literal"]
+{"i": 1}
+[". + if 1 then catch else   end +34",[],"parse","unexpected token \"catch\""]
+{"i": [1, 1.0, "1", "banana"]}
+["10[.] =={1",[],"parse","unexpected token \"1\""]
+{"i": "aaaaa"}
+["\"a\"gsub;\"b\")",[],"parse","unexpected token \"gsub\""]
+{"i": [1,0]}
+[".[] as $x | .] as $y . [$x, $y, try ($x / $y) catch .]",[],"parse","unexpected token \"]\""]
+{"i": 10}
+["label $x |  label $y | try break $y(catch .), .",[],"parse","unexpected token \"(\""]
+{"i": 1000000000000000000}
+["[]end[.]",[],"parse","unexpected token \"end\""]
+{"i": null}
+[".",["null"]]
+["2)(--",[],"parse","unexpected token \")\""]
+{"i": 2}
+["in($[3, 4])",[],"parse","unexpected token \"$\""]
+[".. <5",["true"]]
+{"i": "<>&'\"\t"}
+["[@]any",[],"parse","unexpected token \"@\""]
+{"i": {"x":1,"y":[1,2,3]}}
+["pick].x, .y[2], .y[0], .z)",[],"parse","unexpected token \"]\""]
+{"i": [0,1,2,3,4,5,6]}
+["[.[:2], .[-5:4], .[:-2], .[-2:], .[3:3][1:], .[10:]]",["[[0,1],[2,3],[0,1,2,3,4],[5,6],[],[]]"]]
+{"i": [{"a":3}, {"a":5}, {"b":6}]}
+["add].[(.a",[],"parse","unexpected token \"]\""]
+{"i": "abcde"}
+[" /  | join(.[]first)",[],"parse","unexpected token \"/\""]
+{"i": {}}
+["[\n  as.[]\n  | $ id } }\n]\n",[],"parse","unexpected token \"as\""]
+{"i": null}
+["// error(0) try 1",[],"parse","unexpected token \"//\""]
+{"i": [0]}
+["[combinations(3))]",[],"parse","unexpected token \")\""]
+{"i": []}
+[".[0::{3.7}]",[],"parse","unexpected token \":\""]
+{"i": "\u03bc"}
+["",[],"compile","missing query (try \".\")"]
+{"i": {"x":0}}
+["walk(?//1)",[],"parse","unexpected token \"?//\""]
+{"i": 0}
+[".foo??:, .",[],"parse","unexpected token \":\""]
+{"i": "This works if x < y"}
+["html",[],"compile","function not defined: html/0"]
+{"i": "{"}
+[".[{ ]/ 2",[],"parse","unexpected token \"]\""]
+{"i": 1435677542.822351}
+["not(()",[],"parse","unexpected token \")\""]
+{"i": [3,4,5]}
+["as",[],"parse","unexpected token \"as\""]
+{"i": null}
+["builtins | length  100",[],"parse","unexpected token \"100\""]
+{"i": 1}
+["{x:-1},{x:)-.},{x:-.|abs}",[],"parse","unexpected token \")\""]
+{"i": "abAABBabA"}
+["[splits(\"a+\"; \"i\"|)]",[],"parse","unexpected token \")\""]
+{"i": null}
+["}",[],"parse","unexpected token \"}\""]
+{"i": 0}
+["(\"x\" | try rtrimstr({}) catch .), (10,| try rtrimstr(\"x\") catch .)",[],"parse","unexpected token \"|\""]
+{"i": [null,false,true,0,1,"","a","b","abc"]}
+["[(\",\"",[],"parse","unexpected EOF"]
+{"i": "1"}
+["",[],"compile","missing query (try \".\")"]
+{"i": "eyJmb28iOiJiYXIifQ=="}
+["",[],"compile","missing query (try \".\")"]
+{"i": null}
+["[range(3)] | .[] as 0 | [.[] |= 1, .[] |= 2]",[],"parse","unexpected token \"0\""]
+{"i": " true "}
+["trytoboolean catch .",[],"parse","unexpected token \"catch\""]
+{"i": [1,2,3]}
+["reduce .[] as $\"x (>; . + $x) as $x | $x",[],"parse","unexpected token \"$\""]
+{"i": null}
+["[ label $if | range(10) | ., (select(. == 5) | (break $if) ]",[],"parse","unexpected token \"]\""]
+{"i": "bar"}
+["i[n({\"foo\": 42})",[],"parse","unexpected EOF"]
+{"i": {"a":{"b":[]}}}
+["setpath([\"a\"1,]; 10)",[],"parse","unexpected token \"1\""]
+{"i": "\u03bc"}
+["@4uri",[],"run","format not defined: @4uri"]
+{"i": {"foo":128}}
+[".?[0:1]",[],"run","expected an array but got: object ({\"foo\":128})"]
+{"i": ["a","b,c,d","e"]}
+["-join(\", \")",[],"run","cannot negate: string (\"a, b,c,d, e\")"]
+{"i": ""}
+["try tobooleanbar ]catch .",[],"parse","unexpected token \"]\""]
+{"i": ["abc","a","b",""]}
+[".[@][/ .[]",[],"parse","unexpected token \"@\""]
+{"i": [0, [1], [[2]], [[[3]]]]}
+["flatten()",[],"parse","unexpected token \")\""]
+{"i": 0.12345678901234567890123456789}
+[". delpaths< \"a string\"",[],"parse","unexpected token \"delpaths\""]
+{"i": [{"a":1,"b":2}]}
+[".[0].a |= {\"old\":., \"new\"::(.+1)",[],"parse","unexpected token \":\""]
+{"i": [10,9,8,7]}
+["[ foreach .[] try $try (1 as $catch | $catch - 1; . + $as; .) ]",[],"parse","unexpected token \"try\""]
+{"i": {}}
+["(>abc",[],"parse","unexpected token \">\""]
+{"i": 0}
+["include(\"m2\"; { search: \"testdata/m2\".}; g",[],"parse","unexpected token \"(\""]
+{"i": {"foo":[1,2,3]}}
+[".foo.]",[],"parse","unexpected token \"]\""]
+{"i": null}
+["\"inter\\(\"\" + \"ation",[],"parse","unterminated string literal"]
+{"i": ["a","b","c","d"]}
+["(flatten\",\",\"/\")",[],"parse","unexpected token \"\\\",\\\"\""]
+{"i": ["a","b","c"]}
+["add(.[]c",[],"parse","unexpected token \"c\""]
+{"i": {"foo":"a"}}
+["..foo |= (fromjson? // \"x\")",[],"parse","unexpected token \"foo\""]
+{"i": null}
+["include \"\\(a)\" 0",[],"parse","unexpected token \"include\""]
+[". as [$a] ?// $|a | $a",[],"parse","unexpected token \"$\""]
+{"i": [1,2,3]}
+["isempty(.[0])",["false"]]
+{"i": [0,1,2]}
+["[.[{\"start\": (null,range(-3;4)), \"end\": (null,range(-3;))}]]",[],"parse","unexpected token \")\""]
+{"i": [3]}
+["[[2;]",[],"parse","unexpected token \";\""]
+{"i": null}
+[".error# :comment",["null"]]
+{"i": [1,2,3,4,5]}
+["(.[1:3][],.[2:4][],.[2])  .+1",[],"parse","unexpected token \"+\""]
+{"i": "Abcabc"}
+["gsub(\"(?<x>.)[^a]*\".; \"+\\(.x)-\")",[],"parse","unexpected token \";\""]
+{"i": [1,2,3]}
+["[-foreach -.[]xas $x (0; . + $é ]",[],"parse","unexpected token \"xas\""]
+{"i": {"foo":"multiple\nline"}}
+["\"\\(.a|ascii_upcase)\"",[],"run","ascii_upcase cannot be applied to: null"]
+{"i": 128}
+["..][foo?",[],"parse","unexpected token \"]\""]
+{"i": ["cat","dog","hello","world","banana","apple"]}
+["unique,( unique_by(length)",[],"parse","unexpected EOF"]
+{"i": {"a": null, "b": true, "c": false}}
+["map_values\"testdata/m2\"range(. // empty)",[],"parse","unexpected token \"\\\"testdata/m2\\\"\""]
+{"i": [{"a": 1, "b": 2, "c": {"d": 3, "e": 4}}, {"a": 1, "b": 2, "c": [{"d": 3, "e": 4}]}]}
+[".[] as {$a, $b, c: {$d}} ?// {$a, $b, c:\"outer catch \\(.)\"[{$e}]} ,| {$a, $b, $d, $e}",[],"parse","unexpected token \"c\""]
+{"i": [0,1,2]}
+["hasuser(nan)",[],"compile","function not defined: hasuser/1"]
+{"i": ""}
+["rtrimstrsplit(\"foo\")",[],"compile","function not defined: rtrimstrsplit/1"]
+{"i": {"foo":42}}
+[". as $x | [.foo[as $x | $x] | $x",[],"parse","unexpected token \"as\""]
+{"i": {"a":1, "b": {"c": 3, "d": 4}}}
+[". == {\"b\": {\"d\": (4 + 1e-20), \"c\": 3:, \"a\"}1}",[],"parse","unexpected token \":\""]
+{"i": {"user":"stedolan", "projects": ["jq", "wikiflow"]}}
+["[.user, ,projects[]]",[],"parse","unexpected token \",\""]
+{"i": [10]}
+[". as [$i, bar[$j], [[$k]]] | [$i, $j, $k]",[],"parse","unexpected token \"bar\""]
+{"i": 0}
+["tr\"y (1/0) catch .",[],"parse","unterminated string literal"]
+{"i": ["a","b"]}
+["[(.,1),(.,.[]),(2,3))]",[],"parse","unexpected token \")\""]
+{"i": [-10, -1.1, -1e-1, 1000000000000000002]}
+["map(abs == length) | }unique",[],"parse","unexpected token \"}\""]
+{"i": [{"a":1},{"b":2},{"a":3}]}
+["[0] + .[]",[],"run","cannot add: array ([0]) and object ({\"a\":1})"]
+{"i": ["1","2",[3,4,5]]}
+["try join(\",\";) catch .",[],"parse","unexpected token \")\""]
+{"i": [[{"foo":2, "x":1}], [{"bar":2}]]}
+["map(delpaths([)[0:,else\"foo\"]]))",[],"parse","unexpected token \")\""]
+{"i": []}
+["[first(.[]),a last.[]), nth(0;.[])]",[],"parse","unexpected token \"last\""]
+{"i": [{"a":{"b":10},"k":"a"},{"a":10,"k":"b"}]}
+[".[] |{ { (.k): .a.b }",[],"parse","unexpected token \"{\""]
+{"i": 0}
+["[ f: 1; . | (def f: 2; f) | f, .",[],"parse","unexpected token \":\""]
+{"i": ["chunky", "bacon", "kitten", "cicada", "asparagus"]}
+[",unique_by(length",[],"parse","unexpected token \",\""]
+{"i": null}
+["builtins| length > 100",["true"]]
+{"i": {"k": {"a": 0,"c": 3}}}
+["{\"k\": {\"a\":1, \"b\": 2}} * .",["{\"k\":{\"a\":0,\"b\":2,\"c\":3}}"]]
+{"i": "abaabbaaabbb"}
+["sca$n(\"(a+)(b+)\")",[],"parse","unexpected token \"$n\""]
+{"i": {"x":1,"y":[1,2,3]}}
+["pick(.x, .y[2], .y[0],.z)",["{\"x\":1,\"y\":[1,null,3],\"z\":null}"]]
+{"i": [0,1,2,1,3,1,4]}
+["1()",[],"parse","unexpected token \"(\""]
+{"i": null}
+["@fo#o",[],"run","format not defined: @fo"]
+["[range(3)] |$ .[] |= 0 | [.[] |= 1, .[] |= 2]",[],"parse","unexpected token \"$\""]
+{"i": "badness"}
+["[limit(1; 1, rangeerror)]",[],"compile","function not defined: rangeerror/0"]
+{"i": []}
+["[indices(0, 1, [1, ], 1])], [index(0, 1, 1, 2])], [rindex(0, 1, [1, 22)]",[],"parse","unexpected token \"]\""]
+{"i": null}
+["reduce . as. $n (.; .)",[],"parse","unexpected token \".\""]
+{"i": [null,false]}
+["]",[],"parse","unexpected token \"]\""]
+{"i": [1,2,3,4,true,false,1,2,3,4,5]}
+[". as $dot|all($dot[)];.)",[],"parse","unexpected token \")\""]
+{"i": "eyJmb28iOiJiYXIifQ=x=y"}
+["@5",[],"run","format not defined: @5"]
+{"i": ["foo", "bar", "baz"]}
+["foreach .[] as $item (0;delpaths. + 1,; {index: ., $item)",[],"parse","unexpected token \"+\""]
+{"i": [[3],[4],[5],6]}
+[".[] | . as /a ?// {)a:$a} ?// {a:$a} |$a",[],"parse","unexpected token \"/\""]
+{"i": 1}
+["{@x: if true then -. end",[],"parse","unexpected token \"@x\""]
+{"i": [1,"foo",null,"foo,\n\"bar\"\tbaz\u0000\\0"]}
+["@@[",[],"parse","unexpected token \"@\""]
+{"i": "[0"}
+["",[],"compile","missing query (try \".\")"]
+{"i": 0}
+["def f: ., if . <2 then . + (1,2) | f else empty end; f",["0","1","2","3","2"]]
+{"i": "hello"}
+["null,1,5",["null","1","5"]]
+{"i": "Thu Jul 23 20:41:06 2020"}
+["strptime(\"%c\" | foostrftime(\"%c\")",[],"parse","unexpected EOF"]
+{"i": null}
+[".type",["null"]]
+{"i": 1435677542.822351}
+["strftime(\"%A, %B %e, %Y\"",[],"parse","unexpected EOF"]
+{"i": "fo"}
+[",(\"foo\")",[],"parse","unexpected token \",\""]
+{"i": 1}
+["",[],"compile","missing query (try \".\")"]
+{"i": true}
+["try (error\"some exception\") catch .",[],"parse","unexpected token \"\\\"some exception\\\"\""]
+{"i": "a1b2"}
+["gsub)(\"(?<d>\\\\d)\"; \":\\(.d);\")",[],"parse","unexpected token \")\""]
+{"i": [1,0,false,null,true,"hello"]}
+["[.[] | ]",[],"parse","unexpected token \"]\""]
+{"i": [{"key":"a", "value":1}, {"key":"b", "value":2}]}
+["",[],"compile","missing query (try \".\")"]
+{"i": null}
+["1, tryerror(2,), 3",[],"parse","unexpected token \")\""]
+{"i": [{"foo":0},{"foo":1},{"foo":[]},{"foo":true},{"foo":false},{"foo":null},{"foo":"foo"},{}]}
+["[.[] | if ].foo then \"yep\" else \"nope\" end]",[],"parse","unexpected token \"]\""]
+["[.[] | else] .baz then \"strange\" elif) .foo then \"yep\" if \"nope\" end]",[],"parse","unexpected token \"else\""]
+{"i": [{},[],{}]}
+["",[],"compile","missing query (try \".\")"]
+{"i": [0,1,2,3,4]}
+[",reverse",[],"parse","unexpected token \",\""]
+{"i": []}
+["[try(halt3)]",[],"compile","function not defined: halt3/0"]
+{"i": [1,2,3]}
+["delpaths)[[-200]](",[],"parse","unexpected token \")\""]
+{"i": null}
+["[if 1 then 3,4 @16else 5 end.]",[],"parse","unexpected token \"@16else\""]
+{"i": {"foo": 42}}
+["{[]",[],"parse","unexpected token \"[\""]
+{"i": null}
+["]",[],"parse","unexpected token \"]\""]
+{"i": "foo"}
+["try (try:error catch \"inner catch \\(.)\") catch \"outer catch \\(.)\"",[],"parse","unexpected token \":\""]
+{"i": [[3],[4],[5],6]}
+[".[] as {a:$a} ?// $ a?// {a:$;a} | $a",[],"parse","unexpected token \"$\""]
+{"i": null}
+["[1, {c:3, d:4[}] as [$a, then{c:$b,)b:$c}] | $a, $b, $c",[],"parse","unexpected token \"}\""]
+{"i": [[1,2,3],[4,5,6]]}
+["[]",["[]"]]
+{"i": [false,true]}
+["[all5any",[],"parse","unexpected EOF"]
+{"i": {"a":[0,1],"b":[0,2],"c":[{"0":1,"1":2},{"0":3,"1":4}]}}
+[".c[]range.\"\\(.a[])\"",[],"parse","unexpected token \"range\""]
+{"i": "cWl4YmF6Cg"}
+["@",[],"parse","unexpected token \"@\""]
+{"i": {"foo": 42}}
+[".foo, |= .+1",[],"parse","unexpected token \"|=\""]
+{"i": "a, b,c,d, e, "}
+["[(\", \")",[],"parse","unexpected EOF"]
+{"i": "foo"}
+[",type",[],"parse","unexpected token \",\""]
+{"i": "x"}
+["{(def f:1; f): f}",[],"compile","function not defined: f/0"]
+{"i": 0}
+["(def f(g): def g: 1; g; f(2)), (def g: 3; def f(g): g; f(4))",["1","4"]]
+{"i": [{"a":1},{"b":2},{"a":3}]}
+[".[] + .[",[],"parse","unexpected EOF"]
+{"i": null}
+["1, bar# \r\n2, # \\\r\ncomment\\\\\r\n3",[],"parse","unexpected token \"2\""]
+{"i": [[10,20],30]}
+["pick(first|)",[],"parse","unexpected token \")\""]
+{"i": {}}
+["try trim:catch \\.",[],"parse","unexpected token \":\""]
+{"i": {"a":[1,2,3]}}
+["\"x\"",["\"x\""]]
+{"i": null}
+["$.PAGER",[],"parse","unexpected token \"$\""]
+["\"a\",\"b\",\"c\"  |)(\"(?<x>a)?b?\")",[],"parse","unexpected token \")\""]
+{"i": [[1,2,3,4722366482869645213696]]}
+["map(-.[]) map(+.[])",[],"parse","unexpected token \"map\""]
+{"i": 0}
+["include \"m2\" { search:. \"testdata/m2\" }; g",[],"parse","unexpected token \".\""]
+{"i": true}
+["if . then . else [.] end",["true"]]
+{"i": [0, [1], [[2]], [[[3]]]]}
+["flatten(,.",[],"parse","unexpected token \",\""]
+{"i": [0,1,2]}
+["map_values(+.1)",["[0.1,0.1,0.1]"]]
+{"i": "{'a': 123}"}
+["|try@  catch .",[],"parse","unexpected token \"|\""]
+{"i": {"foo":42}}
+[". as $x | (.foo as $x | [$x])| .+[$x]",["[42,{\"foo\":42}]"]]
+{"i": null}
+["[[range(10)] ||).[1.1|1.5,1.7]]",[],"parse","unexpected token \"|\""]
+{"i": false}
+["if . then . else ,.] end",[],"parse","unexpected token \",\""]
+{"i": [10]}
+[". as [$i, [$j], [[$k]]] | [i, $j, $k]",[],"compile","function not defined: i/0"]
+{"i": [[0]]}
+["([combinations]",[],"parse","unexpected EOF"]
+{"i": null}
+["if\"foo\". then . else[.] end",[],"parse","unexpected token \"then\""]
+{"i": "FALSE"}
+["try toboolean strptime ",[],"parse","unexpected token \"strptime\""]
+{"i": [[2,1], [5,3], [6,4]]}
+["[foreach .[] as [$i, $j] (0; ). + $i - $j)]]",[],"parse","unexpected token \")\""]
+{"i": [2, 3, {"c": 4, "d": 5}]}
+[". as[$a, $b, {c: $c}] | [$a + $b + $c",[],"parse","unexpected EOF"]
+{"i": [[],[""],["",""],["","",""]]}
+["[.]|join(\"a\")]",[],"parse","unexpected token \"]\""]
+{"i": "asdf\u03bc"}
+[",ut$f8bytelength",[],"parse","unexpected token \",\""]
+{"i": ""}
+["match( ;\"x\"\"a\")",[],"parse","unexpected token \";\""]
+{"i": "foo"}
+["startswith(\"afoo\")",["false"]]
+{"i": {"foo": {"bar": 42}, "bar": "badvalue"}}
+["not.\"fo\"o\"].bar",[],"parse","unexpected token \"o\""]
+{"i": [{"name":"JSON", "good":true}, {"name":"XML", "good":false}]}
+["|[.0]",[],"parse","unexpected token \"|\""]
+{"i": {"foo":[1,2,{"bar":[]},[3,4,5]]}}
+[".foo | ;.[ | .",[],"parse","unexpected token \";\""]
+{"i": null}
+["indices((), index(0), rindex00)",[],"parse","unexpected token \")\""]
+["[range(0,1;4,5;1,2})]",[],"parse","unexpected token \"}\""]
+{"i": [0,1,2,3,4]}
+["",[],"compile","missing query (try \".\")"]
+{"i": null}
+[".(.foo).bar = 1",[],"parse","unexpected token \"(\""]
+{"i": "０１２３４０"}
+["[indices(\"０\", \"１\", \"３４\")], [index(\"０\", \"１\", )], [rindex(\"０\", \"１\", \"３４\")]",[],"parse","unexpected token \")\""]
+{"i": [2024,8,21]}
+[".mktime",[],"run","expected an object but got: array ([2024,8,21])"]
+{"i": ["a"]}
+["[[.[)]]",[],"parse","unexpected token \")\""]
+{"i": [1,2,3]}
+["[-foreach@ -.[] as $i (0; . + $i)]",[],"parse","unexpected token \"@\""]
+{"i": 11}
+["42 [- .",[],"parse","unexpected EOF"]
+{"i": "barfoo"}
+["startswith(urid)",[],"compile","function not defined: urid/0"]
+{"i": {}}
+["path(\"ok\"{}.x)",[],"parse","unexpected token \"{\""]
+{"i": null}
+["[nan % 1,)1 %| nan 0| isnan]",[],"parse","unexpected token \")\""]
+{"i": {"a": null, "b": true, "c": false}}
+["(map_values  empty)",[],"parse","unexpected token \"empty\""]
+{"i": [1,2,3]}
+["[-foreach -\"a\"[] as $x (0; . + $x)]",[],"run","cannot iterate over: string (\"a\")"]
+{"i": []}
+[")trimcatch .",[],"parse","unexpected token \")\""]
+{"i": [[[],[]], [[1,2,3], [1,2]], [[1,2,3], [3,1]], [[1,2,3], [4]], [[1,2,3], [1,4]]]}
+["(.[1] as $needle | .(0] | contains($needle))",[],"parse","unexpected token \"(\""]
+{"i": []}
+["all(not)",["true"]]
+{"i": {"a": 1}}
+[".a/ null",[],"run","cannot divide: number (1) and null"]
+{"i": [1,2,3]}
+["walk.:0)",[],"parse","unexpected token \":\""]
+{"i": 0.0}
+[")",[],"parse","unexpected token \")\""]
+{"i": [{},[],{}]}
+[";[,",[],"parse","unexpected token \";\""]
+{"i": [1, 2, 3]}
+["[ .[] | . ?( 2]",[],"parse","unexpected token \"(\""]
+{"i": "abc"}
+[")[match\"( )*\"(; \"g\")]",[],"parse","unexpected token \")\""]
+["[test(\"( )*\"; ]\"gn\")]",[],"parse","unexpected token \"]\""]
+{"i": 0}
+["0..[empty]",[],"parse","invalid token \"0..\""]
+{"i": [1,5,3,0,7]}
+[".[( | select(. >= 2)) |= empty",[],"parse","unexpected token \"|\""]
+{"i": ["abc"]}
+[".  [$a] ?//0 $a( | $a",[],"parse","unexpected token \"?//\""]
+{"i": {"foo":["hello","world"]}}
+[".",["{\"foo\":[\"hello\",\"world\"]}"]]
+{"i": "useful but not for é"}
+[",}",[],"parse","unexpected token \",\""]
+{"i": "fooo"}
+["endswith(,\"foo\")",[],"parse","unexpected token \",\""]
+{"i": {}}
+["has2(0)",[],"compile","function not defined: has2/1"]
+{"i": {"foo":10, "bar":200}}
+[".bar as $x | .foo |} . + $x",[],"parse","unexpected token \"}\""]
+{"i": [1,null,2]}
+[".[] | try error catch\" .",[],"parse","unterminated string literal"]
+{"i": 2}
+[". <last5",[],"compile","function not defined: last5/0"]
+{"i": 5}
+[".|as $i|[(.*2|. as $i  $i), $i]",[],"parse","unexpected token \"as\""]
+{"i": [[3],[4],[5],6]}
+[".[] | . as {a:$a} ?// {a:$a} ?// $;| $#a",[],"parse","unexpected token \"$\""]
+{"i": {}}
+["[10 > 0  10 > 10,,10 > 20, 10 < 0, 10 < 10, 10 < 20]",[],"parse","unexpected token \"10\""]
+{"i": "foo bar"}
+["[match(([\"(bar)\"])]",[],"parse","unexpected token \"]\""]
+{"i": {"a":1,"b":[]}}
+["walk(select(IN({}, []. | notbar)",[],"parse","unexpected token \"|\""]
+{"i": ["foo", "bar"]}
+[".[] | ({\"foo\":| 42}{",[],"parse","unexpected token \"|\""]
+{"i": null}
+["builtins|(.[:1] == -\"_\")",[],"run","cannot negate: string (\"_\")"]
+{"i": [1,2,3]}
+["[foreach .[] as $x (0; . + csv$x) as $x | $x]",[],"parse","unexpected token \"$x\""]
+{"i": null}
+["setpath)(,\"a\"[\"b\"];1 1)",[],"parse","unexpected token \")\""]
+{"i": [{"id": "first", "val": 1}, {"id": "second", "val": 2}]}
+[".[, | select(.id == \"second\")",[],"parse","unexpected token \",\""]
+{"i": null}
+["|include \"shadow1\"; include; \"shadow2\"f e",[],"parse","unexpected token \"|\""]
+{"i": [1,2,3]}
+[",[[5,5][]),.,.[]]",[],"parse","unexpected token \",\""]
+{"i": ["a",null,"b"]}
+["(null)",["null"]]
+{"i": {}}
+["def f(g):( g ?|g; f",[],"parse","unexpected token \";\""]
+{"i": [7,3,5,1,4,2,5,3,6,1,7,4,3]}
+["unique,,] unique_by(length)",[],"parse","unexpected token \",\""]
+{"i": null}
+["[range(3)] | .[] |= 0 |[.[] |= 1,.[] |=2]",["[[1,1,1],[2,2,2]]"]]
+{"i": ["a,b, c, d, e,f", ", a,b, c, d, e,f, "]}
+["[|[]. (\", \"; \":\")]",[],"parse","unexpected token \"|\""]
+{"i": {"foo":128}}
+["[0(#1]",[],"parse","unexpected token \"(\""]
+{"i": 42}
+["",[],"compile","missing query (try \".\")"]
+{"i": [10]}
+[".][]",[],"parse","unexpected token \"]\""]
+{"i": 5}
+["[2 as $(x | foreach range(.) as item (. as $x | $x; . + $item * $x; . + $x)]",[],"parse","unexpected token \"$\""]
+{"i": "123abc456def"}
+["sub(\"[^a-z]*(?<x>[a-z]+)\"; \"Z\\(.x)\"; )",[],"parse","unexpected token \")\""]
+{"i": []}
+[".true@",[],"parse","unexpected token \"@\""]
+{"i": null}
+[".module ](.+reduce1); 0",[],"parse","unexpected token \"]\""]
+["{1+2:3.}",[],"parse","unexpected token \"1\""]
+{"i": [0,1,2,3,1,4,2,5,1,2,6,7]}
+["index([.,IN])",[],"compile","function not defined: IN/0"]
+{"i": [1,[2],{"foo":3,"bar":4},{},{"foo":5}]}
+["[.[]|.foo?all.]",[],"parse","unexpected token \"all\""]
+{"i": "ā"}
+["[)testitem(\"ā\")]",[],"parse","unexpected token \")\""]
+{"i": {"x":"1","y":"1.5","z":"z"}}
+["map_values(tonumber? $ .)",[],"parse","unexpected token \"$\""]
+{"i": "true"}
+["]",[],"parse","unexpected token \"]\""]
+{"i": {"foo":["hello",["world",[[[[[[[[[]]]]]]]]]]]}}
+["[,",[],"parse","unexpected token \",\""]
+{"i": [3,4,5]}
+["[k[eys",[],"parse","unexpected EOF"]
+{"i": "%5B1%2C%"}
+["contains(urid",[],"parse","unexpected EOF"]
+{"i": {"a":5,"b":false,"c":[null,false],"d":[false,3],"e":null}}
+["[.a // .b, .b // null // .a, .c[] // .d[], .d[] // .c, .c // .a, .e.errora // .c[]]",["[5,5,false,3,3,[null,false],null,false]"]]
+{"i": null}
+["\"\"true",[],"parse","unexpected token \"true\""]
+{"i": [0]}
+[". as )i| . as [$i] | $i",[],"parse","unexpected token \")\""]
+{"i": null}
+["[nextafter(0,0.5,-0.75; 0.5,-0.25)], [nexttoward(0,0.5,-0.75; 0.5,-0.25)i]",[],"parse","unexpected token \"i\""]
+{"i": [[2,1], [5,3], [6,4]]}
+["[foreach .[] as [$i, $j] (\"hi!\"0; . + $i - $j)]",[],"parse","unexpected token \"0\""]
+{"i": ["a", "ab", "abc"]}
+["$.[] * 3]",[],"parse","unexpected token \"$\""]
+{"i": []}
+["setpath([{start:0,end:1}]; def10)",[],"compile","function not defined: def10/0"]
+{"i": [1, "foo", ["foo"]]}
+[".[#]|tojson",[],"parse","unexpected EOF"]
+{"i": [1,2,3,4,5]}
+["delpaths([[2],[6],floor[4]])",[],"run","floor cannot be applied to: array ([1,2,3,4,5])"]
+{"i": "\"foo\""}
+["fromjson",["\"foo\""]]
+{"i": 0}
+["(\"x\" | try trimstr({}) catch .), ( | try trimstr(\"x\") catch .)",[],"parse","unexpected token \"|\""]
+{"i": null}
+["{x: 1 +i2, y: false. [ true, z: null // 3}",[],"parse","unexpected token \"}\""]
+{"i": {}}
+[".[-",[],"parse","unexpected EOF"]
+{"i": [["hi",1],[1,"hi"],["hi","hi"],[1,1]]}
+[".[] as [$, $y] | try [\"ok\", ($x | rtrimstr($y))] catch [\"ko\", .]",[],"parse","unexpected token \"$\""]
+{"i": [null]}
+["0(\",\")",[],"parse","unexpected token \"(\""]
+{"i": [null,null,null]}
+["join(null",[],"parse","unexpected EOF"]
+{"i": [[3],[4],[5],6]}
+[".[] as {a:$a} ?// $a ?// {a:$a} |$a",["[3]","[4]","[5]","6"]]
+{"i": null}
+["first((null, null)else | first(null))",[],"parse","unexpected token \"else\""]
+{"i": 1}
+[". |= try . catch |",[],"parse","unexpected token \"|\""]
+{"i": 0}
+["def;f: 1; . | {(def f: \"foo\"  f): f}",[],"parse","unexpected token \";\""]
+{"i": null}
+["[range)0;10;-1(]",[],"parse","unexpected token \")\""]
+{"i": {"foo":10}}
+[".foo as $foo | {|$bar}",[],"parse","unexpected token \"|\""]
+{"i": null}
+["nul}l+.",[],"parse","unexpected token \"}\""]
+{"i": []}
+["try 0[[implode] catch .",[],"parse","unexpected token \"catch\""]
+{"i": "Hello, world!"}
+["ltrimstr(.",[],"parse","unexpected EOF"]
+{"i": "bar"}
+[",halt_error",[],"parse","unexpected token \",\""]
+{"i": "@ABC XYZ[] `abc xyz{} Αα"}
+["ascii_upcase",["\"@ABC XYZ[] `ABC XYZ{} Αα\""]]
+{"i": 1}
+["then",[],"parse","unexpected token \"then\""]
+{"i": "  \tfoo\n  "}
+[".",["\"  \\tfoo\\n  \""]]
+{"i": null}
+["[ // 1 ,as $x | true$x]",[],"parse","unexpected token \"//\""]
+{"i": "fo"}
+["rtrimstr([)",[],"parse","unexpected token \")\""]
+{"i": ["a",1,2,3,4,5,6,7]}
+["try strflocaltime(\"%Y-%m-%dT%H:%M:%SZ\")  .",[],"parse","unexpected EOF"]
+{"i": 0}
+["(barf def: 1; f) | f",[],"parse","unexpected token \"def\""]
+{"i": []}
+[". as [$i, $j] | [$j, $i]",["[null,null]"]]
+{"i": [1,2,3]}
+["reduce.[] as$x (0; . + $x) as $x |( $x",[],"parse","unexpected EOF"]
+{"i": false}
+["atype",[],"compile","function not defined: atype/0"]
+{"i": "foóbar\n"}
+["]@base64",[],"parse","unexpected token \"]\""]
+{"i": {"foo":2}}
+[".foo += .foo, .bar //= .foo, .[] /= .foo, .[] = .|foo",[],"compile","function not defined: foo/0"]
+{"i": "  \"foo\": \"bar\""}
+[". / foo2",[],"compile","function not defined: foo2/0"]
+{"i": "p"}
+["1[gsub(.\"p\"; \"a\", \"b\")",[],"parse","unexpected EOF"]
+{"i": null}
+["range(5;13)elseIN(range(0;10;))",[],"parse","unexpected token \"elseIN\""]
+["\"\\ud83d\\ude04\" | length, utf8bytelength, ][explode",[],"parse","unexpected token \"]\""]
+{"i": [1,"foo",null,2]}
+["@ \"\\(.),\\(. + .),\\([nan])\"",[],"parse","unexpected token \"@\""]
+{"i": [false,false]}
+["[all(,),addvalueany(not)]",[],"parse","unexpected token \",\""]
+{"i": [-9007199254740993, -9007199254740992, 9007199254740992, 9007199254740993, 13911860366432393]}
+[".[] as $n | $n+0 | ., tostring, . == $n]",[],"parse","unexpected token \"]\""]
+{"i": [0,1,2,3,1,4,2,5,1,2,6,7]}
+["rindex([1,2]",[],"parse","unexpected EOF"]
+{"i": [11,22,33,44,55,66,77,88,99]}
+["[limit(3; .[x])]",[],"compile","function not defined: x/0"]
+{"i": "error message"}
+["try error . catch",[],"parse","unexpected token \"catch\""]
+{"i": []}
+["[first(a[]), last(.[), nth0;.[])]",[],"parse","unexpected token \")\""]
+{"i": [1,null,[],[1,[2,[[3]]]],[{}],[{"a":[1,[2]]}]]}
+["[.[]]|.[]]",[],"parse","unexpected token \"]\""]
+{"i": [[2,1], [5,3], [6,4]]}
+["[foreach .[]true as [$i, $j] (0; . + $i - $j)]",[],"parse","unexpected token \"true\""]
+{"i": ["1", "invalid", "3", 4]}
+["[.[] | tonumber?]",["[1,3,4]"]]
+{"i": null}
+["{x: 1 + 2, y: false or true z: null // 3}",[],"parse","unexpected token \"z\""]
+{"i": [[], {}, [1,2], 55, true, false]}
+["[.[] | try ]utf8bytelength catch .]",[],"parse","unexpected token \"]\""]
+{"i": "%5B1%2C%"}
+["@[urid",[],"parse","unexpected token \"@\""]
+{"i": 0}
+["flatten) flatten(\"\",",[],"parse","unexpected token \")\""]
+{"i": [1,2,3]}
+["walk(,0)",[],"parse","unexpected token \",\""]
+{"i": 1}
+["label $x | (label $x ,| break $x), .",[],"parse","unexpected token \",\""]
+{"i": 123}
+["try trim catch ., try ltrim catch ., tryrtrim catch .",[],"parse","unexpected token \"catch\""]
+{"i": null}
+["def f($g;$g)2 $g; f(1;2,3)",[],"parse","unexpected token \"2\""]
+{"i": [[[]]]}
+["]{= ..",[],"parse","unexpected token \"]\""]
+{"i": ""}
+["try toboolean  .",[],"parse","unexpected EOF"]
+{"i": []}
+["*add",[],"parse","unexpected token \"*\""]
+{"i": 50000}
+["[range(.] | (5,7) as $x | del(.[] | select(.  $x == 0)) | add",[],"parse","unexpected token \"]\""]
+{"i": [0,1,2,1,2,1,0,1,0]}
+["[indices(0, 1, [1, 2, 1])], [index(0, 1, [1, 2])], [rindex(0, 1, [1, 2]range)]",[],"parse","unexpected token \"range\""]
+{"i": []}
+["nrtrim catch .",[],"parse","unexpected token \"catch\""]
+{"i": null}
+["[if emptya then 3 else 4 end]",[],"compile","function not defined: emptya/0"]
+{"i": [{"id": "first", "val": 1}, {"id": "second", "val": 2}]}
+[".[] | select(. id== \"second\")",[],"parse","unexpected token \"id\""]
+{"i": [{}, true, {"a":1}]}
+["[a[] | ..?]",[],"compile","function not defined: a/0"]
+{"i": "a"}
+["[sub(]\"a\"; \"b\"), \"c\")]",[],"parse","unexpected token \"]\""]
+{"i": {"hey":[]}}
+["tryabsltrimstr(\"x\") catch\"x\"\"x\", try rtrimstr(\"x\") catch .  | \"ok\"",[],"parse","unexpected token \"catch\""]
+{"i": {"foo":10}}
+["{ (.foo): .éfoo }",[],"parse","unexpected token \"é\""]
+{"i": ["x",null,"y",{},"z"]}
+["flattenadd",[],"compile","function not defined: flattenadd/0"]
+{"i": [[], {}, [1,2], {"a":42}, "asdf", "\u03bc"]}
+["[.[] |][ ",[],"parse","unexpected token \"]\""]
+{"i": true}
+["",[],"compile","missing query (try \".\")"]
+{"i": []}
+["[.[{\"start\": }",[],"parse","unexpected token \"}\""]
+{"i": {"foo":"[][]"}}
+[".foo |= (fromjson? |// \"x\")",[],"parse","unexpected token \"//\""]
+{"i": "foofoofoo"}
+["trimstr\"foo\",",[],"parse","unexpected token \"\\\"foo\\\"\""]
+{"i": "@ABC XYZ[] `abc xyz{} Αα"}
+["ascii_downcase",["\"@abc xyz[] `abc xyz{} Αα\""]]
+{"i": "false"}
+["els e.",[],"parse","unexpected token \"e\""]
+{"i": "fooo"}
+["endswith(\"foo\"",[],"parse","unexpected EOF"]
+{"i": [[4,2,"a"],[3,1,"a"],[2,4,"a"],[1,3,"a"]]}
+["[min, min_by(.[1]),min_by(.[2])), max, max_by(.[1]), max_by(.[2])]",[],"parse","unexpected token \")\""]
+{"i": 0}
+[".+f 1",[],"parse","unexpected token \"1\""]
+{"i": "foo"}
+["[if error then 1 else 2 )end?]",[],"parse","unexpected token \")\""]
+{"i": [1,3,5]}
+[".[] += 2, .[] *= 2, .[] -= 2, .[] /= null, .[] %=2",["[3,5,7]","[2,6,10]","[-1,1,3]"],"run","cannot divide: number (1) and null"]
+{"i": "c"}
+["modulemeta | .0deps[, | length",[],"parse","invalid token \".0d\""]
+{"i": "a"}
+["gsub(\"^\"; \"\" \"g\")",[],"parse","unexpected token \"\\\"g\\\"\""]
+{"i": {"foo": 12, "bar":[1,2,{"barp":12, "blip":13}]}}
+["contains(({foobarp 12, bar: [{:: 15}]})",[],"parse","unexpected token \"12\""]
+{"i": "12345"}
+["nth",[],"compile","function not defined: nth/0"]
+{"i": null}
+["1, {, c",[],"parse","unexpected token \",\""]
+{"i": ["foo"]}
+[".tojson",[],"run","expected an object but got: array ([\"foo\"])"]
+{"i": {"a":{"b":[]}}}
+["setpath([\"a\",,0,,1]; 1,)2)",[],"parse","unexpected token \",\""]
+{"i": 1}
+["[-if true then -. end$",[],"parse","unexpected token \"$\""]
+{"i": null}
+["..,.]",[],"parse","unexpected token \"]\""]
+{"i": "abcde"}
+[",. / \"\" | join(.[])",[],"parse","unexpected token \",\""]
+{"i": 0}
+[" as $x | 1 as.$x | 2 as $y | \"2\" as $y |{ $x, $y }",[],"parse","unexpected token \"as\""]
+{"i": null}
+["if true then [.] else . end foo;",[],"parse","unexpected token \"foo\""]
+{"i": []}
+["1setpath([[]; )",[],"parse","invalid token \"1s\""]
+{"i": null}
+["(2; 4)",[],"parse","unexpected token \";\""]
+{"i": [true,true]}
+["[all{, any]",[],"parse","unexpected token \"{\""]
+{"i": "abc"}
+["[test(rtrimstr \"gn\")]",[],"parse","unexpected token \"\\\"gn\\\"\""]
+{"i": "badness"}
+["[limit(0; )]",[],"parse","unexpected token \")\""]
+{"i": 1}
+["[-try$]",[],"parse","unexpected token \"$\""]
+{"i": ["a","b"]}
+[".[[ ]+ (.[] + \"c\"",[],"parse","unexpected EOF"]
+{"i": {"foo":42,"bar":48}}
+[" foo.|= empty",[],"parse","unexpected token \"|=\""]
+{"i": null}
+["]1",[],"parse","unexpected token \"]\""]
+{"i": {"a":{"b":1},"x":{"y":2}}}
+["delpaths([,\"a\"[\"b\"]])",[],"parse","unexpected token \",\""]
+{"i": null}
+["[2 \"\\ \"; 0",[],"parse","invalid escape sequence \"\\ \" in string literal"]
+{"i": [1,2,3]}
+["add(.[].",[],"parse","unexpected EOF"]
+{"i": [10]}
+[".[.[[]",[],"parse","unexpected EOF"]
+{"i": {"foo":{"bar":[[1],[2],[3]]}}}
+["\"foo\"/.foo|.[][]]",[],"parse","unexpected token \"]\""]
+{"i": [[],{},[1,2],"hello",55,true,false]}
+["map(trytry utf8bytelength)",[],"parse","unexpected token \"utf8bytelength\""]
+{"i": {"foo":[1],"bar":3}}
+[".foo[ ].bar =22",[],"run","expected an object but got: number (1)"]
+{"i": null}
+["try 0 * [error(0)",[],"parse","unexpected EOF"]
+{"i": false}
+["(., [\"value: \\(.)\",])",[],"parse","unexpected token \"]\""]
+{"i": null}
+["[[3],[4],[5],6][] | . as {a:$a} ?// {[a:$a} ?// $a | $a",[],"parse","unexpected token \"[\""]
+["reduce [[1,2,10], [3,4,10]][] as[$i,$j] (0; . + $i * $j)",["14"]]
+{"i": 50000}
+["[range(.] | .[] |= . * 2 | add",[],"parse","unexpected token \"]\""]
+{"i": null}
+["[range]3]| .[1:nan]",[],"parse","unexpected token \"3\""]
+{"i": [[], [null], [null,null], [null,null,null]]}
+[".[]  join(\",\")",[],"parse","unexpected token \"join\""]
+{"i": ["a",1]}
+["{ (.[]):..? }",["{\"a\":[\"a\",1]}","{\"a\":\"a\"}","{\"a\":1}"],"run","expected a string for object key but got: number (1)"]
+{"i": null}
+["a25 % 7",[],"compile","function not defined: a25/0"]
+{"i": {"foo_bar": 2}}
+[".]foo_bar",[],"parse","unexpected token \"]\""]
+{"i": ["baz", "bar"]}
+["inside([\"foobar\", \"foobaz\", \"blarp\")",[],"parse","unexpected token \")\""]
+{"i": null}
+["[add(null), add(range(range(10))), add(empty), \"baz\"add(10,range(10))]",[],"parse","unexpected token \"add\""]
+{"i": -4722366482869645213696}
+["(",[],"parse","unexpected EOF"]
+{"i": {"a":[1,2,3]}}
+[":tojson",[],"parse","unexpected token \":\""]
+{"i": ["foo","bar"]}
+["ix (.[] + .[]): (.[] + .[]) }",[],"parse","unexpected token \":\""]
+{"i": [1,null,true,false,"abcdef",{},{"a":1,"b":2},[],[1,2,3,4,5],[1,2]]}
+["elif.[]|.[1:3]?]",[],"parse","unexpected token \"elif\""]
+{"i": "’"}
+["sub(\"(?<x>.)\"\"; \"\\(.x)!\")",[],"parse","unexpected token \"\\\"; \\\"\""]
+{"i": "１２３４５"}
+[".[|3:], .[:[3], .[2:4], .[-4:-2], $.[1.5:3.5]",[],"parse","unexpected token \"|\""]
+{"i": ["a","b","c","d"]}
+["\",\"(join,\"/\")",[],"parse","unexpected token \"(\""]
+{"i": [{"a":0},{"a":1}]}
+["try ((map(select(.a == 1))[].b)= 10) catch .",["\"invalid path on iterating against: array ([{\\\"a\\\":1}])\""]]
+{"i": [1,2]}
+["[foreach .[] / .] as $i (0; . + $i)]",[],"parse","unexpected token \"]\""]
+{"i": "2019-09-08T06:02:03+0900"}
+["a(\"%Y-%m-%dT%H:%M:%S%z\"), ,fromdate",[],"parse","unexpected token \",\""]
+{"i": [0,1,2]}
+["has,nan)",[],"parse","unexpected token \")\""]
+{"i": [{"a":1,"b":2},{"a":2,"b":4},{"a":7,"b":8}]}
+["def inc(x): x |=.+1; inc(.[].a)",["[{\"a\":2,\"b\":2},{\"a\":3,\"b\":4},{\"a\":8,\"b\":8}]"]]
+{"i": [null,0,"tru","truee","fals","falsee",[],{}]}
+[".[] | try toboolean catch\"KO\".",[],"parse","unexpected EOF"]
+{"i": {"a": 1, "b": 2}}
+["1",["1"]]
+{"i": ""}
+["match(\"x\"; .\"a\")",[],"run","expected an object but got: string (\"\")"]
+{"i": null}
+["[range(3)%| .[1:nan]",[],"parse","unexpected token \"|\""]
+{"i": {"foo": 12, "bar": [{"barp": 12}]}}
+["inside({\"foo\": 12, \"bar\":[1$,2,{\"barp\":12, \"blip\":13}]})",[],"parse","unexpected token \"$\""]
+{"i": null}
+[".foo.bar.)",[],"parse","unexpected token \")\""]
+{"i": {}}
+["add",["null"]]
+{"i": null}
+["\"a\",\"b\") | match(\"(?<x>a?)?b?\"\"c\"",[],"parse","unexpected token \")\""]
+{"i": -42}
+["]length",[],"parse","unexpected token \"]\""]
+{"i": "foo"}
+["b",[],"compile","function not defined: b/0"]
+{"i": {"a":[{"b":1}]}}
+["[pathitem(..)]",[],"compile","function not defined: pathitem/1"]
+{"i": {"user":"stedolan", "projects": ["jq", "wikiflow"]}}
+["[.usera, .projects[]]",["[null,\"jq\",\"wikiflow\"]"]]
+{"i": 128}
+[".].foo?",[],"parse","unexpected token \"]\""]
+{"i": 2}
+["halt_error(;.",[],"parse","unexpected token \";\""]
+{"i": "abcdefabc"}
+["(\"c\")",["\"c\""]]
+{"i": {"bar":[0,1,2]}}
+["(.,=bar,.baz) . .bar[]]",[],"parse","unexpected token \"=\""]
+{"i": ""}
+["",[],"compile","missing query (try \".\")"]
+{"i": [1,0]}
+[".[] as $x | .[] as $y ,| [$x, $y, try ($x / $y) catch .]",[],"parse","unexpected token \",\""]
+{"i": null}
+["@",[],"parse","unexpected token \"@\""]
+{"i": [4,9]}
+["[.[]|sqrturi]",[],"compile","function not defined: sqrturi/0"]
+{"i": null}
+["a",[],"compile","function not defined: a/0"]
+{"i": [2]}
+[". as {$a} ?// [$a] ?// $a ]| $a",[],"parse","unexpected token \"]\""]
+{"i": {}}
+[".a break+ 1",[],"parse","unexpected token \"break\""]
+{"i": [0,1]}
+["def setpath(g): g |\"o\"g; f..)",[],"parse","unexpected token \"g\""]
+{"i": ["a"]}
+["join($null",[],"parse","unexpected EOF"]
+{"i": null}
+["\"a\",\"b\", | match(\"(?<x>a)?b?\")",[],"parse","unexpected token \"|\""]
+{"i": []}
+["nth(-];.[1)",[],"parse","unexpected token \"]\""]
+{"i": ""}
+["1[[]:]",[],"run","expected an array but got: number (1)"]
+{"i": {"foo":1,"bar":2,"baz":3}}
+["{foo: 1, foo: 2, bar: 3}, {foo, bar, foo: lengthtry}",[],"compile","function not defined: lengthtry/0"]
+{"i": null}
+["module ](].+1); 0",[],"parse","unexpected token \"]\""]
+{"i": [0,1,2]}
+[".[1] = 5",["[0,5,2]"]]
+{"i": ["1", "2a", "3", " 4", "5 ", "6.7", ".89", "-876", "+5.43", 21]}
+[".[]f|= try tonumber",[],"parse","unexpected token \"f\""]
+{"i": 1}
+[" . then tonumber end ?",[],"parse","unexpected token \"then\""]
+{"i": {"foo":128}}
+["",[],"compile","missing query (try \".\")"]
+{"i": [1,2,3,4,true]}
+[".as $dot|all($dot[];.)",[],"parse","unexpected token \"$dot\""]
+{"i": null}
+["try }(.foo[-1] = 0) catch .",[],"parse","unexpected token \"}\""]
+["{\"k\": {\"a\": 1, \"b\" 2}} * {\"k\": {\"a\": 0,\"c\": 3}}",[],"parse","unexpected token \"2\""]
+{"i": [[3],[4],[5],6]}
+[".[[ | .. as {a:$a} ?// $a ?// {a:$a} | $a",[],"parse","unexpected token \"|\""]
+{"i": {"foo":false}}
+["if .. then []) else {} end",[],"parse","unexpected token \")\""]
+{"i": {}}
+["[\n  .[]\n  | {  } }\n]\n",[],"parse","unexpected token \"}\""]
+{"i": [-1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 3.7, 10.0]}
+["[. ][* \"abc\"]",[],"parse","unexpected token \"*\""]
+{"i": {}}
+["tryrtrim catch (.",[],"parse","unexpected token \"catch\""]
+{"i": [0,1,2]}
+["[.[.,[]],;.[try[]:],.[:.[]],.[.[]:.[]],.[-.[]],.[--.[]]]",[],"parse","unexpected token \";\""]
+{"i": null}
+[".{\"start\": 1, \"end\"?:2}]",[],"parse","unexpected token \"{\""]
+{"i": 1}
+["(errornull)",[],"compile","function not defined: errornull/0"]
+{"i": {"x":0}}
+["[walkas.,1)]",[],"parse","unexpected token \",\""]
+{"i": [0]}
+["has{(1; 2)",[],"parse","unexpected token \"{\""]
+{"i": true}
+["try error(\"some exception\",) catch .",[],"parse","unexpected token \")\""]
+{"i": ["a, bc, def, ghij, jklmn, a,b, c,d, e,f", "a,b,c,d, e,f,g,h"]}
+["[.[]|split((\", \")]",[],"parse","unexpected token \"]\""]
+{"i": []}
+["flatten(not)",[],"run","flatten cannot be applied to: boolean (false)"]
+{"i": "abcdef"}
+["sub(.; \"Head=\\(.head) Tail=\")",["\"Head=null Tail=\""]]
+{"i": ["false","true",false,true]}
+["map()",[],"parse","unexpected token \")\""]
+{"i": "2015-03-05T23:51:47Z"}
+["[startswithstrptime())|(.,mktime)]",[],"parse","unexpected token \")\""]
+{"i": [-0, 0, -10, -1.1]}
+[")()",[],"parse","unexpected token \")\""]
+{"i": [null,0,"tru","truee","fals","falsee",[],{}]}
+[".[]|+try toboolean catch .",[],"run","cannot plus: string (\"toboolean cannot be appl ...\")"]
+{"i": {"x":0}}
+["[walk1(.,1)]",[],"compile","function not defined: walk1/1"]
+{"i": null}
+["[)",[],"parse","unexpected token \")\""]
+{"i": 0}
+["[all(range(.); not, any(range(.); not)]",[],"parse","unexpected token \"]\""]
+{"i": "."}
+["try tonumber $ .",[],"parse","unexpected token \"$\""]
+{"i": [[1,2], [3, 4]]}
+["",[],"compile","missing query (try \".\")"]
+{"i": [1,2,3]}
+[".[] | (foo | null",[],"parse","unexpected EOF"]
+{"i": [4]}
+["[.[]2[3] = $1",[],"parse","unexpected token \"2\""]
+{"i": 42}
+[",null",[],"parse","unexpected token \",\""]
+{"i": [{"a": 1, "b": 2, "c": {"d": 3, "e": 4}}, {"a": 1, "b": 2, "c": [{"d": 3, "e": 4}]}]}
+[".[] as {$a, $b, c: x$d, |$e}} ?// {$a, $b, c: [{$d, $e}]} | {$a, $b, $d, $e",[],"parse","unexpected token \"x\""]
+{"i": {"foo":[1,2,3]}}
+[".foo{[]",[],"parse","unexpected token \"{\""]
+{"i": [65297,65298,65299,65300,65301]}
+["}implode",[],"parse","unexpected token \"}\""]
+{"i": null}
+["1",["1"]]
+{"i": [0]}
+["[combinatéions(3)(]",[],"parse","unexpected token \"é\""]
+{"i": [{"foo":4, "bar":10}, {"foo":3, "bar":20}, {"foo":2, "bar":1}, {"foo":3, "bar":10}]}
+["sort_by(.foo,.bar)",["[{\"bar\":1,\"foo\":2},{\"bar\":10,\"foo\":3},{\"bar\":20,\"foo\":3},{\"bar\":10,\"foo\":4}]"]]
+{"i": [1,2,4]}
+["reduce .[] as $x (0; . + $x,)",[],"parse","unexpected token \")\""]
+{"i": {"a":[1,2,3],"b":"foo","c":{"hi":"hey"}}}
+["{ a, $__loc__\", \" c }",[],"parse","unexpected token \"\\\", \\\"\""]
+{"i": "2015-03-05T23:51:47Z"}
+["flatten[strptime(\"%Y-%m-%dT%H:%M:%SZ\")|(.,mktime)]",[],"run","flatten cannot be applied to: string (\"2015-03-05T23:51:47Z\")"]
+{"i": [1,[2],[],{"foo":3},{"foo":{"bar":4}},{}]}
+["[.[]|.foo?.bar?;]",[],"parse","unexpected token \";\""]
+{"i": [1267650600228229401496703205376,0]}
+["[try (.[]  .,[]) catch .], [ (.[] % .[]) catch .]",[],"parse","unexpected token \",\""]
+{"i": [0,[1,[2]],[1,[[3],2]]]}
+["flatten(, 1.5, 2)",[],"parse","unexpected token \",\""]
+{"i": 0}
+["try (0/0)  ",[]]
+{"i": null}
+["i",[],"compile","function not defined: i/0"]
+{"i": [1, 2, 3]}
+["",[],"compile","missing query (try \".\")"]
+{"i": null}
+["[range(10)] | .[1.7:\\3.5]",[],"parse","unexpected token \"\\\\\""]
+{"i": "%5B1%2C%7B%22foo%22%3A%22%3Cdiv%3E%26%27%5C%22%28%29%2B%3C%2Fdiv%3E%22%7D%5D"}
+["@,urid",[],"parse","unexpected token \"@\""]
+{"i": {"x":[{"y":0}]}}
+["delpaths([[\"x\"],[\"x\",0,\"y\"]], [[/\"x\",0],[\"x\",0,\"y\"]], [[\"x\"],[\"x\",{\"start\":0}]])",[],"parse","unexpected token \"/\""]
+{"i": [[1,2,3],4,5]}
+["[  7[] |.. ]",[],"run","cannot iterate over: number (7)"]
+{"i": [1,2]}
+[".[foo?](",[],"parse","unexpected token \"(\""]
+{"i": null}
+["\"-1\"|IN(builtins[. . \"/\"|.[1])",[],"parse","unexpected token \")\""]
+{"i": 1}
+["if . then tonumber - ?",[],"parse","unexpected token \"?\""]
+{"i": [0,[1,[2]],[1,[[3],2]]]}
+[":fla?tten",[],"parse","unexpected token \":\""]
+{"i": [10]}
+[". as, [$i, [$j], [[$k]]] | [$i, $j, $k]",[],"parse","unexpected token \",\""]
+{"i": "１２３４５"}
+["leng.th",[],"compile","function not defined: leng/0"]
+{"i": null}
+["range(2; [",[],"parse","unexpected EOF"]
+["\"x\" as $x | \"a\"+\"y\" as $y | $+\",\"+$y",[],"parse","unexpected token \"$\""]
+["1:? | .foo",[],"parse","unexpected token \":\""]
+{"i": {}}
+[". as {$foo, bar:]{\"baz\": {$qux}, \"\": $quy}} | {$foo, $qux, $quy}",[],"parse","unexpected token \"]\""]
+{"i": {"x":[1],"y":[[2]],"z":[[[3]]]}}
+["|4",[],"parse","unexpected token \"|\""]
+{"i": "<>&'\"\t"}
+["$base64",[],"compile","variable not defined: $base64"]
+{"i": {"k": {"a": 0,"c": 3}, "hello": {"x": 1}}}
+["{*: {\"a\": 1, \"b\": 2}, \"hello\": 1} \"k\" .",[],"parse","unexpected token \"*\""]
+{"i": {"foo":128}}
+["foo?bar?.?",[],"parse","unexpected token \"bar\""]
+{"i": [{}, {"abcd":1,"abc":2,"abcde":3}, {"x":1, "z": 3, "y":2}]}
+["map1(",[],"parse","unexpected EOF"]
+{"i": "abc"}
+["$).",[],"parse","unexpected token \"$\""]
+{"i": "a,b, cd, efg, hijk"}
+["$;rtrimindices(\", \")",[],"parse","unexpected token \"$\""]
+{"i": "null"}
+["length.",[],"parse","unexpected EOF"]
+{"i": [1,2,3]}
+["reduce .[] as $x. (0; \"k\". + $x) as $x |then$x",[],"parse","unexpected token \".\""]
+{"i": {"foo":0}}
+["(.foo,foo,.foo) |= .+1",[],"compile","function not defined: foo/0"]
+{"i": {"foo":{"bar":10}}}
+[".foo:bar as $foo | .foo.bar as $ | {$foo} + {bar: ($bar / 2)} *. { baz. 20 }",[],"parse","unexpected token \":\""]
+{"i": ["1","2",[3,4,5]]}
+["try join(\",\") ,catch .",[],"parse","unexpected token \"catch\""]
+{"i": [[], {}, [1,2], {"a":42}, "asdf", "\u03bc"]}
+["[{.] | length.]",[],"parse","unexpected token \".\""]
+{"i": {"a":"b","b":"c","c":"d","d":{"b":{"c":{"d":128}}}}}
+[".d[.a][.b][(.c]",[],"parse","unexpected token \"]\""]
+{"i": 0}
+["try [\"OK\", strftime()[])] catch|[\"KO\", .]",[],"parse","unexpected token \")\""]
+{"i": [[],[""],["",""],["","",""]]}
+["[[]|join(\"a\")]",["[\"\"]"]]
+{"i": null}
+["range(5];10)|IN(range(10)",[],"parse","unexpected token \"]\""]
+{"i": 42}
+["30",["30"]]
+{"i": 0}
+["] rtrim catch .",[],"parse","unexpected token \"]\""]
+{"i": 50000}
+["[range(.)] | (5,7) as $x | del(.[] | select(. % $x ==10 0)) | add",[],"parse","unexpected token \"0\""]
+{"i": [1,2,"foo",[],[3,[]],{},true,false,null]}
+["[[]|transpose]",["[[]]"]]
+{"i": [{"a": 1, "b": 2, "c": {"d": 3, "e": 4}}, {"a": 1, "b": 2, "c": [{"d": 3, "e": 4}]}]}
+[".[] as {$a, $b, c: $d}} ?// {$a, $b, c: [{$e}]} | {$a, $b, $d $e}",[],"parse","unexpected token \"}\""]
+{"i": "ab"}
+["match[}module(\"\"; \"g\")]",[],"parse","unexpected token \"}\""]
+{"i": {"foo":[null,null]}}
+[".[].bar = 1",[],"run","expected an object but got: array ([null,null])"]
+{"i": null}
+["\\[[3],[4],[5],)6] | .[] as {a:$a} ?// {a:$a} ?// $a | $1",[],"parse","unexpected token \"\\\\\""]
+{"i": "%FX%9F%98%8E"}
+[". |  @urid catch .",[],"parse","unexpected token \"catch\""]
+{"i": [{"foo":4, "bar":10}, {"foo":3, "bar":10}, {"foo":2, "bar":1}]}
+["(sort_by.foo)",[],"compile","function not defined: sort_by/0"]
+{"i": 5}
+[". as $i|[(.*2|.[ as $i| $i), $i]",[],"parse","unexpected token \"as\""]
+{"i": [{"a":1},{"b":2}]}
+[".[] +[ .[]",[],"parse","unexpected EOF"]
+{"i": [2]}
+[". as {$a} ?// [$a] ?// $a | if 1 < a and $a < 4 then $a|error else $a end",[],"compile","function not defined: a/0"]
+{"i": {"a":null,"b":null}}
+["(.a as $x |( .b) = 12",[],"parse","unexpected EOF"]
+{"i": [1, [2], [[3]]]}
+["",[],"compile","missing query (try \".\")"]
+{"i": [1]}
+[". as $x | foreach .[] as $x{ (.; . + .) | [., $x]",[],"parse","unexpected token \"{\""]
+{"i": true}
+["if  then . else [.] end",[],"parse","unexpected token \"then\""]
+{"i": "a,b, cd, efg, hijk"}
+["$)index(\", \")",[],"parse","unexpected token \"$\""]
+{"i": "aB"}
+["[(\"(?<a>.)\",; \"\\(.a|ascii_upcase)\", \"\\(.a|ascii_downcase)\",\"a\" \"c\")]",[],"parse","unexpected token \";\""]
+{"i": ["foo", "bar", "baz"]}
+["del(.1 2])",[],"parse","unexpected token \"2\""]
+{"i": [1,2,3]}
+["([1,2] + ,4[5])",[],"parse","unexpected token \",\""]
+{"i": ""}
+["5",["5"]]
+["fromstream]utf8bytelength",[],"parse","unexpected token \"]\""]
+{"i": [1,2,3]}
+["[:(0,2,3,4; .[])]",[],"parse","unexpected token \":\""]
+{"i": [10]}
+[".[error],ceil[]?",[],"run","error: [10]"]
+{"i": null}
+["$",[],"parse","unexpected token \"$\""]
+{"i": ""}
+["endswith(\"foo\" )",["false"]]
+{"i": [0,1,1,2,3,4,1,5]}
+["endindices(1)",[],"compile","function not defined: endindices/1"]
+{"i": "abc abc"}
+["match(\"(abc)+\"]]; \"g\")",[],"parse","unexpected token \"]\""]
+{"i": {"a":{"b":[]}}}
+["setpath(\"a\",\"b\",\"c\"; as10)",[],"compile","function not defined: as10/0"]
+{"i": [1267650600228229401496703205376,0]}
+["[try (.[] / .[ ;) catch .],][try (.[] % .[,]) catch .]",[],"parse","unexpected token \";\""]
+{"i": {"a":3}}
+[". as {$a} ?// [$a] ?// $a | >if 1 < ]) and $a < 4 then $a|error else $a end",[],"parse","unexpected token \">\""]
+{"i": 0}
+["],1,[],{x:42} | try error catch .",[],"parse","unexpected token \"]\""]
+{"i": [1]}
+[". as $x | foreach .[] as $x[(.; . + .) | [., $x]",[],"parse","unexpected token \"[\""]
+{"i": [0,[[[[[1]]]]]]}
+["|",[],"parse","unexpected token \"|\""]
+{"i": 1}
+["*(label $ | 1) | break$x",[],"parse","unexpected token \"*\""]
+{"i": [1,2,3]}
+["delpaths[[[{\"start\":1,\"end\":{}[]])",[],"parse","unexpected token \"]\""]
+{"i": 0}
+["try min catch ., try\\ max catch ., try sort catch ., try unique catch .",[],"parse","unexpected token \"\\\\\""]
+{"i": [0,1,2]}
+[".match[-1] =(5",[],"parse","unexpected EOF"]
+{"i": {"a":{"b":1},"c":["a","b"]}}
+["héas(.|[])",[],"parse","unexpected token \"é\""]
+{"i": "barfoo"}
+["startsw$i;th\"foo\")",[],"parse","unexpected token \"$i\""]
+{"i": 123}
+["try trim ;catch.., try ltrim catch ., try rtrim catch .",[],"parse","unexpected token \";\""]
+{"i": 0}
+["1?/)",[],"parse","unexpected token \")\""]
+{"i": null}
+["[1,],empty,3,empty),42",[],"parse","unexpected token \"]\""]
+{"i": "123foo456bar"}
+["gsub(;else\"Z\\(.x)\")",[],"parse","unexpected token \";\""]
+{"i": "asdf\u03bc"}
+["",[],"compile","missing query (try \".\")"]
+{"i": [1,0]}
+[".[] as $x | .[] as\"%c\"$y| [$x, $y, try ($x % $y) catch .]",[],"parse","unexpected token \"\\\"%c\\\"\""]
+{"i": ""}
+["2match(\"[\";\"g\")",[],"parse","invalid token \"2m\""]
+{"i": [1,2,3,4,5]}
+["foreach .[] as $item (0; .  $item; [$item;, . * 2])",[],"parse","unexpected token \"$item\""]
+{"i": "Thu Jul 23 20:41:06 2020"}
+["strptime(\"%c\") | strftime(true)",[],"run","strftime(true) cannot be applied to: array ([2020,6,23,20,41,6,4,204])"]
+{"i": 1}
+["{x: if true then -] end}",[],"parse","unexpected token \"]\""]
+{"i": "@ABC XYZ[] `abc xyz{} Αα"}
+["]{",[],"parse","unexpected token \"]\""]
+{"i": "2015-03-05T23:51:47Z"}
+["[strptime(\"%Y-%m-%dT%H:%M:%SZ\")|(.,mktime))",[],"parse","unexpected token \")\""]
+{"i": {"a": 1}}
+[".]a.+ null",[],"parse","unexpected token \"]\""]
+{"i": {}}
+["has.0a)",[],"parse","invalid token \".0a\""]
+{"i": {"notfoo": true, "alsonotfoo": false}}
+["..foo",[],"parse","unexpected token \"foo\""]
+{"i": 0}
+[".foo??,[ .",[],"parse","unexpected EOF"]
+{"i": null}
+["indices(0), index(0), rindex()",[],"parse","unexpected token \")\""]
+{"i": [1,2,3]}
+[".[] += 2, .[] -= 2, .[] *= 2, .[] /=2, .[] %= 2",["[3,4,5]","[-1,0,1]","[2,4,6]","[0.5,1,1.5]","[1,0,1]"]]
+{"i": null}
+["[range(0,;4,5;1,2)]",[],"parse","unexpected token \";\""]
+{"i": "abc"}
+["[. * (nan,[-nan)]",[],"parse","unexpected token \")\""]
+{"i": 1}
+["[truncate_stream([[0,1],[[1,0],2],[[1,0]],[[1]])]",[],"parse","unexpected token \")\""]
+{"i": {}}
+[". as {$foo, bar:{\"baz\": {$qux}, \"\": $quy}} | {$foo, $qux, $quy}",["{\"foo\":null,\"qux\":null,\"quy\":null}"]]
+{"i": {"a": 1, "b": 2}}
+["with_entries(.key |=[ \"KEY_\" + .)",[],"parse","unexpected token \")\""]
+{"i": [1]}
+[". as {$a} ?//[$a] ?// $a | if 1 < $a and $a < 4 then $a|error else $a end",["1"]]
+{"i": null}
+["[-. )true then 1 )else 2 end]",[],"parse","unexpected token \")\""]
+["\"foo\" | try ((try . catch \"caught too much\") | error) catch [\"caught just right\"",[],"parse","unexpected EOF"]
+[". as[name$foo | break $foo",[],"parse","unexpected token \"name\""]
+{"i": []}
+["transpose",["[]"]]
+{"i": {}}
+[".",["{}"]]
+{"i": [{"foo":4, "bar":10}, {"foo":3, "bar":20}, {"foo":2, "bar":1}, {"foo":3, "bar":10}]}
+["sort_by(.foo,).bar ",[],"parse","unexpected token \")\""]
+{"i": 0}
+["try [\"OK\", strftime[])] catch [\"KO\", .]",[],"parse","unexpected token \")\""]
+{"i": [{"a": 1, "b": 2, "c": {"d": 3, "e": 4}}, {"a": 1, "b": 2, "c": [{"d": 3, "e": 4}]}]}
+[".[] as {$a, $b, c: {$d, $e}}, ?// {$a, $b, c: [{$d, $e}]} | {$a, $b, $d, $e}",[],"parse","unexpected token \",\""]
+{"i": null}
+["+null+.",[],"run","cannot plus: null"]
+{"i": {}}
+["path(.a|.[1,2:34].b[5,6])",["[\"a\",{\"end\":34,\"start\":1},\"b\",5]","[\"a\",{\"end\":34,\"start\":2},\"b\",5]","[\"a\",{\"end\":34,\"start\":1},\"b\",6]","[\"a\",{\"end\":34,\"start\":2},\"b\",6]"]]
+{"i": "x"}
+["{(def) f: 1; f): f}",[],"parse","unexpected token \")\""]
+{"i": 0}
+["[truncate_stream(][[0],1],[[1,0],2],[.1,0]],[[1]])]",[],"parse","unexpected token \"]\""]
+["\"\\1(1 +)\"",[],"parse","invalid escape sequence \"\\1\" in string literal"]
+{"i": []}
+["join(null)",["\"\""]]
+{"i": "2019-09-08T06:02:03+0900"}
+["strptime(\"%Y-%m-%dT%H:%M:%S%z\",) fromdate",[],"parse","unexpected token \")\""]
+{"i": null}
+["\"foo\\,bar\"",[],"parse","invalid escape sequence \"\\,\" in string literal"]
+{"i": {"foo":["hello","world","multiple\nline"]}}
+[".10]",[],"parse","unexpected token \"]\""]
+{"i": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
+["del(.[1], ,[-6], .[2]. .]-3:])",[],"parse","unexpected token \",\""]
+{"i": {}}
+[".a +:1",[],"parse","unexpected token \":\""]
+{"i": null}
+["]{",[],"parse","unexpected token \"]\""]
+{"i": {"foo":128}}
+[" (.foo",[],"parse","unexpected EOF"]
+{"i": {"foo":["hello","world","multiple\nline"]}}
+[".[foo[deéf]",[],"parse","unexpected token \"é\""]
+{"i": null}
+["halt_error((42)",[],"parse","unexpected EOF"]
+{"i": [0, [1], [[2]], [[[3]]]]}
+[".",["[0,[1],[[2]],[[[3]]]]"]]
+{"i": 123}
+["\"value 1\" as $foo | \"42\" as bar | { $foo, $bar }",[],"parse","unexpected token \"bar\""]
+{"i": [[2,1],[5,3],[6,4]]}
+["foreach .[] as [$i, $j]  0; . + $i -($j)",[],"parse","unexpected token \"0\""]
+{"i": null}
+["IN(range(5;20); range(10)",[],"parse","unexpected EOF"]
+{"i": [{"a":1,"b":2}]}
+[".[0].a |= {\"old\"., \"new\":(.+1)}",[],"parse","unexpected token \".\""]
+{"i": null}
+["del(.a), del(.a.==), del(.[0]), del(.[-1]), del(.[1:2])",[],"parse","unexpected token \"==\""]
+{"i": 50000}
+["[range(.)] | .[]or |= . \\* 2 |add",[],"parse","unexpected token \"|=\""]
+{"i": 0}
+["1?1",[],"parse","unexpected token \"1\""]
+["0..[1empty]",[],"parse","invalid token \"0..\""]
+{"i": "Hello, world"}
+["",[],"compile","missing query (try \".\")"]
+{"i": [1,"foo",null,"foo,\n\"bar\"\tbaz\u0000\\0"]}
+["csv",[],"compile","function not defined: csv/0"]
+{"i": "foo"}
+["[ error then 1 else 2 end?]",[],"parse","unexpected token \"then\""]
+{"i": [0,1,2,3,4,5,6,7,8,9]}
+["([limit(3; .[])]",[],"parse","unexpected EOF"]
+{"i": [1,2,3,4,5]}
+[". as $v | .[:0] + [6, 7,8 | ., $v",[],"parse","unexpected EOF"]
+{"i": null}
+["1 / ]",[],"parse","unexpected token \"]\""]
+{"i": [1,2,3]}
+["walk(.,",[],"parse","unexpected EOF"]
+{"i": [null,null,true]}
+["[[any,all]",[],"parse","unexpected EOF"]
+{"i": "foo"}
+["try (try error catch \"inner catch \\(.)\") c,atch \"outer catch \\(.)\"",[],"parse","unexpected token \"c\""]
+{"i": [10,20]}
+["to_entries",["[{\"key\":0,\"value\":10},{\"key\":1,\"value\":20}]"]]
+{"i": 1}
+["(label $x|  1) | break $x",[],"compile","label not defined: $x"]
+{"i": []}
+["x(not)",[],"compile","function not defined: x/1"]
+{"i": null}
+[". as$foo  break $foo",[],"parse","unexpected token \"break\""]
+["[range5,)] | JOIN(map(]*3); .*2)",[],"parse","unexpected token \")\""]
+{"i": 1}
+["nan,{x:nan}] - [nan,{x:nan}]",[],"parse","unexpected token \"]\""]
+{"i": [{"foo":1, "bar":10}, {"foo":3, "bar":100}, {"foo":1, "bar":1}]}
+["group_by(.faoo)",["[[{\"bar\":10,\"foo\":1},{\"bar\":100,\"foo\":3},{\"bar\":1,\"foo\":1}]]"]]
+{"i": null}
+["[(0; 10; 3)]",[],"parse","unexpected token \";\""]
+{"i": {"a":[{},{"b":[1,2,3]}]}}
+["getpath(5[5)",[],"parse","unexpected token \")\""]
+{"i": [{"a":1},{"b":2}]}
+["length[] +x\" .[]",[],"parse","unterminated string literal"]
+{"i": "a,bc,def,ghij,klmno"}
+["[(index(\",\"), rindex(\",\"){, indices](\",\")]",[],"parse","unexpected token \"{\""]
+{"i": {"foo":20,"bar":30}}
+[". $as {$foo, ,bar: $bar} | {$bar, $foo}",[],"parse","unexpected token \"$as\""]
+{"i": 0}
+["{ x: -128, y: 128 }",["{\"x\":-128,\"y\":128}"]]
+{"i": false}
+["n1ot",[],"compile","function not defined: n1ot/0"]
+{"i": "badness"}
+["[limit(1or; 1] error)]",[],"parse","invalid token \"1o\""]
+{"i": [0,1,2]}
+[".[range2];start 5",[],"parse","unexpected token \";\""]
+{"i": [null,{"b":0},{"a":0},{"a":null},{"a":[0,1]},{"a":{"b":1}},{"a":[{}]},{"a":[{"c":3}]}]}
+[".[] | try (getpath([\"a\",0,\"b\"])|= 5) catch .",["{\"a\":[{\"b\":5}]}","{\"a\":[{\"b\":5}],\"b\":0}","\"getpath([\\\"a\\\",0,\\\"b\\\"]) cannot be applied to: object ({\\\"a\\\":0})\"","{\"a\":[{\"b\":5}]}","\"getpath([\\\"a\\\",0,\\\"b\\\"]) cannot be applied to: object ({\\\"a\\\":[0,1]})\"","\"getpath([\\\"a\\\",0,\\\"b\\\"]) cannot be applied to {\\\"a\\\":{\\\"b\\\":1}}: expected an array but got: object ({\\\"b\\\":1})\"","{\"a\":[{\"b\":5}]}","{\"a\":[{\"b\":5,\"c\":3}]}"]]
+{"i": 1}
+["if true thenand[.] end []",[],"parse","unexpected token \"thenand\""]
+{"i": 42}
+["5abs",[],"parse","invalid token \"5a\""]
+{"i": [1,2,3]}
+["foreach .[] as $i] (1; ., . + $i, range(.))",[],"parse","unexpected token \"]\""]
+{"i": 1}
+["labelfoo | .",[],"compile","function not defined: labelfoo/0"]
+{"i": [0,1,2,3,1,4,2,5,1,2,6,7]}
+["|indices([1,2])",[],"parse","unexpected token \"|\""]
+{"i": null}
+["[16 / 4 / 2, 16 / 4 * 2, 16 - 4 - $, 16 - 4 + 2]",[],"parse","unexpected token \"$\""]
+{"i": [0,[1,[2]],[1,[[3],2]]]}
+["",[],"compile","missing query (try \".\")"]
+{"i": [true,false]}
+["anéy(,all]",[],"parse","unexpected token \"é\""]
+{"i": null}
+["{()0:1}",[],"parse","unexpected token \")\""]
+["(-1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 3.7,10 , nan) * \"abc\"",["null","null","\"\"","\"\"","\"abc\"","\"abc\"","\"abcabcabc\"","\"abcabcabcabcabcabcabcabcabcabc\"","null"]]
+{"i": [null,false,true,0,1,"","a","b","abc"]}
+["joinas.\",\")",[],"parse","unexpected token \")\""]
+{"i": 0}
+["null,1[,[],{x:42} | try error catch .",[],"parse","unexpected token \",\""]
+{"i": []}
+[".b",[],"run","expected an object but got: array ([])"]
+{"i": "fo"}
+["(\"foo\")",["\"foo\""]]
+{"i": {"x":[{"y":0}]}}
+["delpaths([[\"x\"],[\"x\",0,\"y\"]], [[\"x\",0],[\"x\",0,\"y\"]], [[]],[\"x\",{\"start\":0}\"x\"])",[],"parse","unexpected token \"\\\"x\\\"\""]
+{"i": 1}
+["error(null:)",[],"parse","unexpected token \":\""]
+{"i": null}
+["[0, def f: 1, defg: 2; g, 3{ as $x | def h: $x + 1; h( * g; f, f + 1, 5]",[],"parse","unexpected token \":\""]
+{"i": {"user":"stedolan", "projects": ["jq", "wikiflow"]}}
+[".user, .projects;[]",[],"parse","unexpected token \";\""]
+{"i": {"k": {"a": 0,"c": 3}, "hello": 1}}
+["{\"k\",: {\"a\": 1, $\"b\": 2}( \"hello\": {\"x\": 1}} * .",[],"parse","unexpected token \":\""]
+{"i": null}
+[",|length > 10",[],"parse","unexpected token \",\""]
+{"i": ""}
+["try]} >toboolean catch .",[],"parse","unexpected token \"]\""]
+{"i": null}
+[".[{\"start\": 1, \"end\": 2}]",["null"]]
+{"i": 7}
+["[if false then 3 elif false then 4 end",[],"parse","unexpected EOF"]
+{"i": "{'a': 123}"}
+["try fromjson] catch ",[],"parse","unexpected token \"]\""]
+{"i": 0}
+["def f: 1;. | (def] f2 :; f) | f, .",[],"parse","unexpected token \"]\""]
+{"i": "foo"}
+["[if error then 1 else 2 end?4",[],"parse","unexpected token \"4\""]
+{"i": [null,{"b":0},{"a":0},{"a":null},{"a":[0,1]},{"a":{"b":1}},{"a":[{}]},{"a":[{"c":3}]}]}
+[".[] | try getpath([\"a\",0,\"b\"]) |= 5) catch .",[],"parse","unexpected token \")\""]
+{"i": [1]}
+[".[2].foo = ",[],"parse","unexpected EOF"]
+{"i": [1,2,3]}
+["format(\"html\"\"uri\",\"csv\",\"tsv\",\"sh\",\"base64\")",[],"parse","unexpected token \"\\\"uri\\\"\""]
+{"i": "x"}
+["in([0,0,0,00,0,0,0,0,0,0,0,0,0,0])",[],"run","has(\"x\") cannot be applied to: array ([0,0,0,0,0,0,0,0,0,0,0,0,0,0])"]
+{"i": {"k": {"a": 0,"c": 3}, "hello": 1}}
+["{\"k\": {\"a\": 1, \"b\": 2}, \"hello\": {\"x\": 1}}* .",["{\"hello\":1,\"k\":{\"a\":0,\"b\":2,\"c\":3}}"]]
+{"i": null}
+["range 5) | try(halt_error catch .",[],"parse","unexpected token \"5\""]
+{"i": {"a":[{"b":0}]}}
+["try path(.a | map(select(.b  0)) | .c) catch).",[],"parse","unexpected token \"0\""]
+{"i": 10000000000000}
+[".as $x | [$x-$x] - [0]",[],"parse","unexpected token \"$x\""]
+{"i": null}
+["1? | .1foo",[],"parse","invalid token \".1f\""]
+{"i": {}}
+["map 0then. else=. end",[],"parse","invalid token \"0t\""]
+{"i": [{"a":{"b":1}},[2,3,4]]}
+["[..()",[],"parse","unexpected token \"(\""]
+{"i": {"a":"1","b":"2","c":"3"}}
+["any(keys[]|tostring?;try",[],"parse","unexpected EOF"]
+{"i": null}
+["range(;13)|IN10(range(0,;10;3))",[],"parse","unexpected token \";\""]
+{"i": -4722366482869645213696}
+["[abs",[],"parse","unexpected EOF"]
+{"i": "foo"}
+["ltrimstrx\"foo\")",[],"parse","unexpected token \"\\\"foo\\\"\""]
+{"i": {"xs":[{"a":"a0","b":"b0"},{"a":"a1","b":"b1"}],"ys":{"b0":"bb0","b1":"bb1"}}}
+[".ys as /ys | .xs[] | {a b: $ys[.b]}",[],"parse","unexpected token \"/\""]
+{"i": [1]}
+[". as {$a} ?// [$a] ?// $a | if 1 < $a and $a <  then $a|error else $a end",[],"parse","unexpected token \"then\""]
+{"i": [{"a":1},{"b":2},{"a":3,"b":4}]}
+["foreach .[[] as {a:$a} (0; . + $a; -.)",[],"parse","unexpected token \"(\""]
+{"i": [0]}
+["",[],"compile","missing query (try \".\")"]
+{"i": "9."}
+["$tonumber",[],"compile","variable not defined: $tonumber"]
+{"i": null}
+[",try  * error(.0)",[],"parse","unexpected token \",\""]
+{"i": {"foo":1,"bar":2,"baz":3}}
+["{foobar,}",["{\"foobar\":null}"]]
+{"i": null}
+["path(.a[0].)",[],"parse","unexpected token \")\""]
+{"i": ""}
+["startswith(\"f}oo\")",["false"]]
+{"i": 0}
+[".foo??, ..",["0"]]
+{"i": {"foo":0}}
+["(.foo,}foo,.foo) |= .+1",[],"parse","unexpected token \"}\""]
+{"i": [[]]}
+["try implode catch |.",[],"parse","unexpected token \"|\""]
+{"i": []}
+["all[not)",[],"parse","unexpected token \")\""]
+{"i": [1,2,3]}
+["def f(x): x | |; f([.],.. + [42])",[],"parse","unexpected token \"|\""]
+{"i": null}
+["try ([range(3)] | [nan] = 9) catch .",["\"invalid path against: array ([null])\""]]
+{"i": "  \tfoo\n  "}
+["",[],"compile","missing query (try \".\")"]
+{"i": {"hi":"hello"}}
+["try [\"ok\", setpath([1]; 1)3] catch [\"ko\", .]",[],"parse","unexpected token \"3\""]
+{"i": 50000}
+["[range(.) | {key:tostring,value:.}] | from_entries | .[] |= ]. * 2 | add",[],"parse","unexpected token \"]\""]
+{"i": [[], {}, [1,2], {"a":42}, "asdf", "\u03bc"]}
+["start[ [] |.length",[],"parse","unexpected EOF"]
+{"i": null}
+["first(;null, null) | first2(null)",[],"parse","unexpected token \";\""]
+{"i": [0,1,2,3,4]}
+["|reverse",[],"parse","unexpected token \"|\""]
+{"i": 0}
+[". as $x | (label $x | break $x,) $x",[],"parse","unexpected token \")\""]
+{"i": [1,2,3]}
+[" skip(0,2.,3|4;[.[])]",[],"parse","unexpected token \")\""]
+{"i": [true,false,[5,true,[true,[false]],false]]}
+["(..|select(type==\"boolean\")) |= if . 3 1 else 0 end",[],"parse","unexpected token \"3\""]
+{"i": null}
+["1, (# \r\n2, # \\\r\ncomment\\\\\r\n3",[],"parse","unexpected EOF"]
+{"i": [1,2,3]}
+["try",[],"parse","unexpected EOF"]
+{"i": {}}
+["asmatch(\"x\" )",[],"compile","function not defined: asmatch/1"]
+{"i": []}
+["flatten(0, 1.5,foo2)",[],"compile","function not defined: foo2/0"]
+{"i": [[1], [2,3]]}
+["",[],"compile","missing query (try \".\")"]
+{"i": {"a":[1,2,3],"b":"foo","c":{"hi":"hey"}}}
+["{ a$, $}, c __loc__",[],"parse","unexpected token \"$\""]
+{"i": null}
+["def f(g;g): ;f0(1;2)",[],"parse","unexpected token \";\""]
+{"i": {}}
+[")\n[]}",[],"parse","unexpected token \")\""]
+{"i": "abcde☆★abcde☆★ABCDEFG"}
+["[test(nan\"xyz\"), test(\"bcd\"), test(\"efg\"),} test(\"efg\"; \"i\"), test(\"☆★\")]",[],"parse","unexpected token \"\\\"xyz\\\"\""]
+{"i": "I wonder what this will be?"}
+["1e+0.0.001e3",[],"parse","invalid token \".0.\""]
+{"i": ""}
+["try (tonumber catcha .",[],"parse","unexpected token \"catcha\""]
+{"i": [1,"foo",null,"foo,\n\"bar\"\tbaz\u0000\\0"]}
+["@[",[],"parse","unexpected token \"@\""]
+{"i": {"foo":"a"}}
+["index.foo |= (fromjson? // \"x\")",[],"compile","function not defined: index/0"]
+{"i": "foo"}
+["try -.? )catch .",[],"parse","unexpected token \")\""]
+{"i": []}
+[".[\"foo\":{}]",[],"run","expected a number for indexing an array but got: string (\"foo\")"]
+{"i": "very-long-string"}
+["try (.-.) - .",[]]
+{"i": [{}, true, {"a":1}]}
+["[.[]|try ).a]",[],"parse","unexpected token \")\""]
+{"i": ["1", "2a", "3", " 4", "5 ", "6.7", ".89", "-876", "+5.43", 21]}
+[".[]foo |= try tonumber",[],"parse","unexpected token \"foo\""]
+{"i": [{"a": [1,2]}, {"a": 123}]}
+["map(try .a[] catch ., try .a.[] catch ., i.a[]?, .a.[]?)",[],"compile","function not defined: i/0"]
+{"i": "bar"}
+["",[],"compile","missing query (try \".\")"]
+{"i": null}
+[".[0:1setpath]",[],"parse","invalid token \"1s\""]
+["1,a } error(2), 3",[],"parse","unexpected token \"}\""]
+{"i": [4,{"b":5,"c":6},7,8,9]}
+[". as {$a, b: [$|c, {$d}]} ?// [$a, {$b], $e] ?// $f | [$, $b, $c, $d, $e, $f]",[],"parse","unexpected token \"$\""]
+{"i": ["a",1]}
+[".[]| true, false",["true","false","true","false"]]
+{"i": "foofoofoo"}
+["trimstr.(\"foo\")",[],"parse","unexpected token \"(\""]
+{"i": "fo"}
+["rtrimstr\"foo\")",[],"parse","unexpected token \"\\\"foo\\\"\""]
+{"i": ["fo", "foo", "barfoo", "foobar", "barfoob"]}
+["[.[]|endswith(\"foo\")def]",[],"parse","unexpected token \"def\""]
+{"i": ""}
+["try( toboolean catch .",[],"parse","unexpected token \"catch\""]
+{"i": "abcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcde"}
+["(.)",["\"abcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcde\""]]
+{"i": [1,0,-1]}
+[".[] | (.1 / .)?",["0.1","-0.1"]]
+{"i": "1a"}
+["nantry tonumber catch .",[],"parse","unexpected token \"tonumber\""]
+{"i": {"a":null,"b":null}}
+["(.a as $x.| (.b,.c))= \"b\"",[],"parse","unexpected token \".\""]
+{"i": null}
+["[add(null), add(range(range(10)[)), add(empty), add((10,1range(10))]",[],"parse","unexpected token \")\""]
+{"i": "barfoo"}
+["ltrimstr)(\"foo\")",[],"parse","unexpected token \")\""]
+{"i": null}
+[" / 1e-17",[],"parse","unexpected token \"/\""]
+{"i": []}
+["tryrtrim catch ",[],"parse","unexpected token \"catch\""]
+{"i": "9."}
+["{",[],"parse","unexpected EOF"]
+{"i": 0}
+["[all(range(.); not), any(range.); not)]",[],"parse","unexpected token \")\""]
+{"i": "ab\u0000cd"}
+["[contains(\"\"), ,(\"a\"), contains(\"ab\"), contains(\"c\"), contains(\"d\")]",[],"parse","unexpected token \",\""]
+{"i": []}
+["try 0[2] catch .",["\"expected an array but got: number (0)\""]]
+{"i": null}
+["[range(3)] | .[] = 0 | [.[]= 1, .[] = 2]",["[[1,1,1],[2,2,2]]"]]
+{"i": {"x":0}}
+["walk(1try",[],"parse","invalid token \"1t\""]
+{"i": [{"id": "first", "val": 1}, {"id": "second", "val": 2}]}
+[".[\\] | select(.id == \"second\")",[],"parse","unexpected token \"\\\\\""]
+{"i": null}
+["try nanerr]or(\"\\($__loc__)\") catch isnan.",[],"parse","unexpected token \"]\""]
+{"i": "ā bar with a combining codepoint U+0304"}
+["{[match\"bar\")é]",[],"parse","unexpected token \"[\""]
+{"i": [0,1,2,3,1,4,2,5,1,2,6,7]}
+["indices([1,])",[],"parse","unexpected token \"]\""]
+{"i": 0}
+["(def f(g): def g: 1; g; f(2)), (def g: 3; def .(g): g; f(4))",[],"parse","unexpected token \".\""]
+{"i": "fo"}
+["[endswith(\"a\"\"foo\")",[],"parse","unexpected token \"\\\"foo\\\"\""]
+{"i": "badness"}
+["{limitlocaltime1; 1, error)]",[],"parse","unexpected token \";\""]
+{"i": {"foo":128}}
+["5foo.bar",[],"parse","invalid token \"5f\""]
+{"i": null}
+["try 0 ?.{error(0)]",[],"parse","unexpected token \"{\""]
+[". as [$a] ?// $a |[$a",[],"parse","unexpected EOF"]
+{"i": "ab\u0000cd"}
+["[{contains(\"\"), contains(\"a\"), contains(\"ab\"), contains(\"c\"), contains(\"d\")]",[],"parse","unexpected token \"(\""]
+{"i": {"foo":128}}
+[".>",[],"parse","unexpected EOF"]
+{"i": [0,[[[[[1]]]]]]}
+["flatten(0, , 2)",[],"parse","unexpected token \",\""]
+{"i": 13911860366432393}
+[". .-10",[],"parse","unexpected token \"-\""]
+{"i": null}
+["def f(g;g}): g; ](1;2)",[],"parse","unexpected token \"}\""]
+{"i": ""}
+["ltri[m",[],"parse","unexpected EOF"]
+{"i": [[1,2],[3,4],[5,6]]}
+["reduce .[] as [$i,$j] (0; . +)$i * $j)",[],"parse","unexpected token \")\""]
+{"i": [2]}
+["[}{]",[],"parse","unexpected token \"}\""]
+{"i": " true "}
+["try-toboolean catch .",["\"toboolean cannot be applied to \\\" true \\\": invalid boolean\""]]
+{"i": null}
+["\"x\" as $x | \"a\"+\"y\" as ,$y | $x+\",\"+$y",[],"parse","unexpected token \",\""]
+{"i": 0}
+["def f: 1; .| (def f: min_by2; f) | f, .",[],"compile","function not defined: min_by2/0"]
+{"i": null}
+["1 + 2 as $x | -x",[],"compile","function not defined: x/0"]
+{"i": {"foo":100.000}}
+["dfoo",[],"compile","function not defined: dfoo/0"]
+{"i": null}
+["length",["0"]]
+{"i": [{"k":"a","v":1},{"k":"b","v":2},{"k":"c","v":3}]}
+["(.[] | select(.k == \"b\") | .v, = 0",[],"parse","unexpected token \"=\""]
+{"i": ".e1"}
+[" trytonumber(catch .",[],"parse","unexpected token \"catch\""]
+{"i": 7}
+["[if false. then3else . end]",[],"parse","unexpected token \"then3else\""]
+{"i": "<>&'\"\t"}
+["(uri16|@urid)",[],"compile","function not defined: uri16/0"]
+{"i": {"a":1,"b":[]}}
+["walk(select(IN({},.[]) | not))",[],"run","cannot iterate over: number (1)"]
+{"i": [1,2,3]}
+["setpath(-2,0,2 $ [.]; 4,5)",[],"parse","unexpected token \"$\""]
+{"i": {"a": 1, "b": {"c": 2, "d": 3}, "e": 4}}
+["pick(.a, .b.c, .x\"(b$(c*)(d*))\")",[],"parse","unexpected token \"\\\"(b$(c*)(d*))\\\"\""]
+{"i": [1,2,3,4,5]}
+[". as $v | .[:0] + [6, 7, ,8] | ., $v",[],"parse","unexpected token \",\""]
+{"i": [{"foo":0},{"foo":1},{"foo":[]},{"foo":true},{"foo":false},{"foo":null},{"foo":"foo"},{}]}
+["[.[] | if .bazthen \"strange\" elif .foo then \"yep\" else \"nope\" end]",[],"parse","unexpected token \"\\\"strange\\\"\""]
+{"i": {"a": {"b": 10}, "b": 20}}
+[".a |= length.b",[],"run","expected an object but got: number (1)"]
+{"i": null}
+["foreach range(5) as $i (0; . +i$  ] select($i != 2); [$i,.])",[],"parse","unexpected token \"$\""]
+{"i": {"foo":10}}
+["{ (.): .foo }",[],"run","expected a string for object key but got: object ({\"foo\":10})"]
+{"i": {}}
+["(\"x\";\"g\"\")",[],"parse","unexpected token \";\""]
+{"i": [[3],[4],[5],6]}
+[".[] as {a$$a} ?// $a ?// {a::a} | $a",[],"parse","unexpected token \"$\""]
+{"i": null}
+["[range(5; 13)(IN|range(0; 10; 3))]",[],"parse","unexpected token \"(\""]
+{"i": [{}, true, {"a":1}]}
+["[.[]tostream|try .a,",[],"parse","unexpected token \"tostream\""]
+{"i": "a"}
+["gsub(\"\"; \"a\"; )",[],"parse","unexpected token \")\""]
+{"i": {"foo":128}}
+["[",[],"parse","unexpected EOF"]
+{"i": ["foo", "bar", "baz"]}
+["foreach .[] as $item (0; . + 1; )index: ., $ifitem})",[],"parse","unexpected token \")\""]
+{"i": null}
+["import \"syntaxerror\" as e .",[],"parse","unexpected token \".\""]
+["\\;",[],"parse","unexpected token \"\\\\\""]
+{"i": []}
+[".as [$a] ?// $a | $a",[],"parse","unexpected token \"?//\""]
+{"i": "{"}
+[". ]/ 2",[],"parse","unexpected token \"]\""]
+{"i": [20,30]}
+[". as [$i, $j] | [$j, $delpathsi]",[],"compile","variable not defined: $delpathsi"]
+{"i": {"a":{"b":[]}}}
+["setpath([[\"a\",1); 10.)",[],"parse","unexpected token \")\""]
+{"i": "O'Hara's Ale"}
+["|@3\"echo \\(.)\"",[],"parse","unexpected token \"|\""]
+{"i": 0}
+["(, | try rtrimstr({}) catch .), (10 | try rtrimstr(\"x\") catch .)",[],"parse","unexpected token \",\""]
+{"i": {"foo":42}}
+["",[],"compile","missing query (try \".\")"]
+{"i": 1}
+["label foo| .",[],"parse","unexpected token \"foo\""]
+{"i": null}
+["fromdate|\"Aa\\r\\n\\t\\b\\f\\u03bc\"",[],"run","strptime(\"%Y-%m-%dT%H:%M:%S%z\") cannot be applied to: null"]
+{"i": [false,true]}
+["[all any]",[],"parse","unexpected token \"any\""]
+{"i": null}
+["{x\"a\": if true then 1 else 2 end}",[],"parse","unexpected token \"\\\"a\\\"\""]
+["[.",[],"parse","unexpected EOF"]
+{"i": [1,0,false,null,true,"hello"]}
+["[.[] |map not]",[],"parse","unexpected token \"not\""]
+{"i": -4722366482869645213696}
+["range",[],"compile","function not defined: range/0"]
+{"i": {"bar":42}}
+[".foo.= ]",[],"parse","unexpected token \"=\""]
+{"i": [{"foo":0},{"foo":1},{"foo":[]},{"foo":true},{"foo":false},{"foo":null},{"foo":"foo"},{}]}
+["[.[] | if.foo th@en \"yep\" else  end]",[],"parse","unexpected token \"th\""]
+{"i": null}
+["isempty,()first(null))",[],"parse","unexpected token \")\""]
+["if . }the\\n. . else [.] end",[],"parse","unexpected token \"}\""]
+{"i": ["a","b"]}
+["[(.,1),((.\",.[]),(2,3))]",[],"parse","unterminated string literal"]
+{"i": {"notfoo": true, "alsonotfoo": false}}
+["?foo.",[],"parse","unexpected token \"?\""]
+{"i": [1,2,null]}
+["[[ - .[)]",[],"parse","unexpected token \")\""]
+{"i": 0}
+[",@tsv",[],"parse","unexpected token \",\""]
+{"i": "badness"}
+["[(0; error)]",[],"parse","unexpected token \";\""]
+{"i": [1,2,3]}
+["delpaths([[{\"start\":1,\"end\":{}}]];)",[],"parse","unexpected token \")\""]
+{"i": [{"foo": 1, "bar": 2}, {"foo": 1, "bar": 3}, {"foo": 4, "bar": 5}]}
+["unique_by..foo)",[],"parse","unexpected token \"..\""]
+{"i": 10}
+["[range(].)]|[first, last, nth(5)]",[],"parse","unexpected token \"]\""]
+{"i": null}
+["[range(0; 10;[3)]",[],"parse","unexpected token \")\""]
+{"i": true}
+["tobo\"olean",[],"parse","unterminated string literal"]
+{"i": null}
+["[ e$if | range(10) | ., (select(. == 5) | break $if) ]",[],"parse","unexpected token \"$if\""]
+{"i": "ab"}
+["[splits()é]",[],"parse","unexpected token \")\""]
+{"i": []}
+["[min, min_by(.[1]), min_by(.[2], max, max_by(.[1]), max_by(.[2])]",[],"parse","unexpected token \"]\""]
+{"i": null}
+["INDEX(range(5); ..2",[],"parse","unexpected token \"2\""]
+{"i": "  \"foo\": \"bar\""}
+["try / 2",[],"parse","unexpected token \"/\""]
+{"i": null}
+[" error(0) // 1",[],"run","error: 0"]
+{"i": [[]]}
+["try implode type .",[],"parse","unexpected token \"type\""]
+{"i": {"a": 1, "b": 2}}
+["]",[],"parse","unexpected token \"]\""]
+{"i": "a"}
+["gsub(@;)\"a\"; \"g\" ",[],"parse","unexpected token \"@\""]
+{"i": true}
+["if . then . else [.(] end",[],"parse","unexpected token \"(\""]
+{"i": 1}
+["{x: if true then - end}",[],"parse","unexpected token \"end\""]
+["-try ]",[],"parse","unexpected token \"]\""]
+{"i": [1,2]}
+["tr]y pick(last) catch as.",[],"parse","unexpected token \"]\""]
+{"i": []}
+[".[0({}]",[],"parse","unexpected token \"(\""]
+{"i": 0}
+[" \"m\"; f",[],"parse","unexpected token \";\""]
+{"i": null}
+["{(}0):x}",[],"parse","unexpected token \"}\""]
+{"i": [1,2,3]}
+["tos\"tring",[],"parse","unterminated string literal"]
+{"i": []}
+[". as [$i, $j] | [$j,$i]",["[null,null]"]]
+{"i": [1,2,3,4,5]}
+["map(if . > 2 then . 1 2 end)",[],"parse","unexpected token \"1\""]
+{"i": {"object": {"a":42}, "num":10.0}}
+["[{\"a\":42},:.object,10,.num,false,true,null,\"b\",[1,4]] | .[] as $x | [$x == .[]]",[],"parse","unexpected token \":\""]
+{"i": 0}
+["try /1(0) catch (",[],"parse","unexpected token \"/\""]
+{"i": 1}
+["label($x | break x",[],"parse","unexpected token \"(\""]
+{"i": "ab,cd ef,  gh"}
+["splits(\",? *\";[ \"n\")",[],"parse","unexpected token \")\""]
+{"i": [0,1,2]}
+["has(}nan)",[],"parse","unexpected token \"}\""]
+{"i": []}
+["delpaths[({}]",[],"parse","unexpected token \"]\""]
+{"i": [20,30]}
+[". as }[$i, $j] | [$j, $i]",[],"parse","unexpected token \"}\""]
+{"i": null}
+["env|length  0",[],"parse","unexpected token \"0\""]
