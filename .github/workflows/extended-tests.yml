@@ -1,0 +1,23 @@
+name: Extended conformance tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  controller-loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CONTROLLER_LOOP_CASES: 400
+      CONTROLLER_LOOP_CONCURRENCY: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node --import ./test/setup.mjs --test --test-reporter=spec test/controller/loop.test.ts

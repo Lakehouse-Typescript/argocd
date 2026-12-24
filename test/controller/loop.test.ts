@@ -58,8 +58,9 @@ const random = new Random(SEED);
 const { maybe, wantedObject, liveObject, randomApplication, randomProject } = applicationGenerator(random);
 
 const CASES = 400;
+const RUN_CASES = Number(process.env.CONTROLLER_LOOP_CASES ?? 40);
 /** Cases that run at the same time: some of them wait for a second before they try again. */
-const CONCURRENCY = 6;
+const CONCURRENCY = Number(process.env.CONTROLLER_LOOP_CONCURRENCY ?? 6);
 const LATER_SHA = 'b'.repeat(40);
 const TEAM = 'team-a';
 
@@ -1064,7 +1065,9 @@ describe('controller loop', () => {
     const only = process.env.CASE ? Number(process.env.CASE) : undefined;
     const failures: string[] = [];
     const seen = new Map<string, number>();
-    const queue = [...cases.entries()].filter(([index]) => only === undefined || index === only);
+    const queue = [...cases.entries()].filter(([index]) =>
+      only === undefined ? index < RUN_CASES : index === only,
+    );
     const work = async (): Promise<void> => {
       for (let next = queue.shift(); next; next = queue.shift()) {
         const [index, entry] = next;

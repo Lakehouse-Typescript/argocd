@@ -22,6 +22,8 @@ const PASSPHRASE = 's3cret';
 function gnupgHome(): string {
   const directory = mkdtempSync('/tmp/argocd-gpg-');
   chmodSync(directory, 0o700);
+  // Fail signing immediately if the cached passphrase is wrong instead of prompting on the desktop.
+  writeFileSync(join(directory, 'gpg.conf'), 'pinentry-mode error\n');
   after(() => {
     command('/', 'gpgconf', ['--homedir', directory, '--kill', 'all']);
     rmSync(directory, { recursive: true, force: true });

@@ -441,6 +441,10 @@ const receive = (socket: Socket): Promise<Buffer> =>
   });
 
 test('an HTTP proxy opens a tunnel for encrypted connections', async (t) => {
+  const clients: KubeClient[] = [];
+  t.after(() => {
+    for (const client of clients) client.close();
+  });
   const { server, port, own } = await startTlsServer(t);
   let status = '200 Connection established';
   const heads: string[] = [];
@@ -452,13 +456,17 @@ test('an HTTP proxy opens a tunnel for encrypted connections', async (t) => {
   });
   const proxyUrl = `http://me:p%40ss@127.0.0.1:${await listen(t, proxy)}`;
   const config = { tlsClientConfig: { insecure: false, caData: base64(own.cert) }, proxyUrl };
-  assert.deepEqual(await clientFor(t, { server, config }).requestJson(VERSION), { user: '' });
+  const allowedClient = clientFor(t, { server, config });
+  clients.push(allowedClient);
+  assert.deepEqual(await allowedClient.requestJson(VERSION), { user: '' });
   const address = server.slice('https://'.length);
   assert.deepEqual(heads, [
     `CONNECT ${address} HTTP/1.1\r\nHost: ${address}\r\nProxy-Authorization: Basic ${base64('me:p@ss')}\r\n\r\n`,
   ]);
   status = '407 Proxy Authentication Required';
-  await assert.rejects(clientFor(t, { server, config }).requestJson(VERSION), {
+  const rejectedClient = clientFor(t, { server, config });
+  clients.push(rejectedClient);
+  await assert.rejects(rejectedClient.requestJson(VERSION), {
     message: `Get "${server}/version": Proxy Authentication Required`,
   });
 });

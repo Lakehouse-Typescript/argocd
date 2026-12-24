@@ -42,6 +42,23 @@ import {
 const FIXTURES = join(import.meta.dirname, '..', '..', 'fixtures', 'server-application');
 const PASSWORD_HASH = '$2b$04$vlalcoPC4EoWBmE.9y/SZ.3Wi9AMWVWGC2K87OKtiEORN76GZHVXy';
 
+/** The digest depends on the tar and gzip versions used to build the test archive. */
+function stableChecksum(answer: Answer): Answer {
+  const body = answer.body;
+  if (body === null || typeof body !== 'object' || !('message' in body) || typeof body.message !== 'string')
+    return answer;
+  return {
+    ...answer,
+    body: {
+      ...body,
+      message: body.message.replace(
+        /file checksum validation error: calc [a-f0-9]{64}/,
+        'file checksum validation error: calc <sha256>',
+      ),
+    },
+  };
+}
+
 const RESOURCES = [
   ...BUILT_IN_RESOURCES,
   ...(
@@ -396,7 +413,11 @@ export async function compareApplications(
     const theirs = expected.answers[index];
     assert.ok(theirs);
     const { as = 'nobody', method = 'GET', path } = step;
-    check(`${index}: ${method} ${path} as ${as}`, actual.answers[index], adjust(theirs, step));
+    check(
+      `${index}: ${method} ${path} as ${as}`,
+      stableChecksum(actual.answers[index]!),
+      stableChecksum(adjust(theirs, step)),
+    );
   }
   for (const [kind, objects] of Object.entries(expected.objects)) check(kind, actual.objects[kind], objects);
   assert.equal(problems.length, 0, `\n${problems.length} differences\n${problems.join('\n\n')}`);
