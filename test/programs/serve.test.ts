@@ -9,7 +9,7 @@ import { Installation, NAMESPACE } from '../controller/support/installation.ts';
 import { until } from '../rpc/support.ts';
 import { runProgram, startProgram, temporaryDirectory } from './support.ts';
 
-const NAME = 'argocd-typescript';
+const NAME = 'argocd';
 const HOME = { env: { HOME: '/nowhere' } };
 
 /** A kubeconfig for a cluster in memory. */
@@ -27,11 +27,17 @@ function kubeconfigOf(t: TestContext, server: string): string {
   return file;
 }
 
-describe('argocd-typescript', () => {
+describe('argocd', () => {
   it('starts the program that the first argument names', async () => {
     const { status, stdout } = await runProgram(NAME, ['argocd-repo-server', '--help']);
     assert.equal(status, 0);
     assert.match(stdout, /^ {2}argocd-repo-server \[flags\]$/m);
+  });
+
+  it('starts the server from the public command', async () => {
+    const { status, stdout } = await runProgram(NAME, ['serve', '--help'], HOME);
+    assert.equal(status, 0);
+    assert.match(stdout, /argocd serve --install/);
   });
 
   it('is the client otherwise', async () => {
@@ -54,20 +60,9 @@ describe('argocd-typescript', () => {
 
   it('tells its version, and that of the original', async () => {
     const { status, stdout } = await runProgram(NAME, ['--version'], HOME);
-    assert.deepEqual(
-      { status, stdout },
-      { status: 0, stdout: `argocd-typescript ${VERSION} (Argo CD 3.6.7)\n` },
-    );
+    assert.deepEqual({ status, stdout }, { status: 0, stdout: `argocd ${VERSION} (Argo CD 3.6.7)\n` });
     const file = readFileSync(join(import.meta.dirname, '../../package.json'), 'utf8');
     assert.equal(VERSION, JSON.parse(file).version);
-  });
-
-  it('knows no other commands than the original under its name', async () => {
-    for (const command of ['serve', 'argocd-server']) {
-      const { status, stderr, stdout } = await runProgram('argocd', [command], HOME);
-      assert.notEqual(status, 0);
-      assert.match(stdout + stderr, new RegExp(`unknown command "?${command}`));
-    }
   });
 });
 
@@ -82,7 +77,7 @@ describe('completion', () => {
     });
 });
 
-describe('argocd-typescript serve', () => {
+describe('argocd serve', () => {
   it('runs everything until it is told to stop', async (t) => {
     const installation = await Installation.start(t);
     installation.putApplication('web', {});

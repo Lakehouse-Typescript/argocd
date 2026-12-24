@@ -26,10 +26,10 @@ export const programNames: readonly string[] = Object.keys(PROGRAMS);
 /** Comes before the help of the client, which only knows its own commands. */
 const INTRODUCTION = `Argo CD in one package.
 
-  argocd-typescript serve       Run all of Argo CD in this process; see: argocd-typescript serve --help
-  argocd-typescript <program>   Run one part of it, as in the pods of an installation:
+  argocd serve       Run all of Argo CD in this process; see: argocd serve --help
+  argocd <program>   Run one part of it, as in the pods of an installation:
                                 ${wrapped(programNames, 80).join(`\n${' '.repeat(32)}`)}
-  argocd-typescript <command>   Use a server, with the commands of the client argocd:
+  argocd <command>   Use a server, with the commands of the client argocd:
 
 `;
 
@@ -58,13 +58,12 @@ export async function loadProgram(name: string): Promise<ProgramRunner> {
     if (load !== undefined) return load();
   }
   const { runCli } = await import('../cli/run.ts');
-  if (name === 'argocd') return runCli;
   return async (args, io) => {
     const [first = '', ...rest] = args;
     if (first === 'serve') return (await import('./serve.ts')).serveProgram(rest, io);
     if (Object.hasOwn(PROGRAMS, first)) return (await loadProgram(first))(rest, io);
     if (args.length === 1 && first === '--version') {
-      io.stdout.write(`argocd-typescript ${VERSION} (Argo CD ${ARGO_CD_VERSION})\n`);
+      io.stdout.write(`argocd ${VERSION} (Argo CD ${ARGO_CD_VERSION})\n`);
       return 0;
     }
     if (isHelp(args)) io.stdout.write(INTRODUCTION);
