@@ -1,11 +1,11 @@
 # The SDK
 
-`import { … } from 'argocd'`. Everything has types and documentation that editors show.
+`import { … } from 'argocd-typescript'`. Everything has types and documentation that editors show.
 
 ## Connect
 
 ```ts
-import { ArgoCdClient } from 'argocd';
+import { ArgoCdClient } from 'argocd-typescript';
 
 // The address decides about encryption. A path is the root path of a server behind a proxy.
 const client = new ArgoCdClient({ server: 'http://localhost:8080' });
@@ -22,7 +22,7 @@ asked before each call. A server with a certificate of its own needs `tls: { ca 
 In TypeScript, and in Node.js 24, `await using` closes a client at the end of its block:
 
 ```ts
-import { ArgoCdClient } from 'argocd';
+import { ArgoCdClient } from 'argocd-typescript';
 
 async function names(server: string, token: string): Promise<string[]> {
   await using client = new ArgoCdClient({ server, token });
@@ -52,7 +52,7 @@ The methods are those of the gRPC API of Argo CD, and so are the names of fields
 What streams is an `AsyncIterable`. Leave the loop to end the call:
 
 ```ts
-import { ArgoCdClient } from 'argocd';
+import { ArgoCdClient } from 'argocd-typescript';
 
 const client = new ArgoCdClient({
   server: 'https://argocd.example.com',
@@ -82,7 +82,7 @@ await client.close();
 Everything that is thrown is an `ArgoError` with a `code`; those of calls are of its subclass `RpcError`.
 
 ```ts
-import { ArgoCdClient, isArgoError } from 'argocd';
+import { ArgoCdClient, isArgoError } from 'argocd-typescript';
 
 const client = new ArgoCdClient({ server: 'http://localhost:8080', timeoutMs: 10_000 });
 try {
@@ -107,7 +107,7 @@ long throws `TIMEOUT`.
 `ArgoCd.start` is what `argocd serve` uses. It suits tests and tools that need the real thing for a moment:
 
 ```ts
-import { ArgoCd, createLogger } from 'argocd';
+import { ArgoCd, createLogger } from 'argocd-typescript';
 
 const argocd = await ArgoCd.start({
   install: true,

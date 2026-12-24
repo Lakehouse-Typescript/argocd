@@ -1,5 +1,5 @@
 {
-  "name": "argocd",
+  "name": "argocd-typescript",
   "version": "0.1.0",
   "description": "Argo CD in TypeScript: GitOps continuous delivery for Kubernetes as a server, a CLI and an SDK.",
   "license": "Apache-2.0",

@@ -34,13 +34,13 @@ Helm charts and Kustomize directories need `helm` and `kustomize` on the path.
 ## Use it from a program
 
 ```sh
-npm install argocd
+npm install argocd-typescript
 ```
 
 `ArgoCd` is all of Argo CD in your process, without Redis and without pods:
 
 ```ts
-import { ArgoCd } from 'argocd';
+import { ArgoCd } from 'argocd-typescript';
 
 const argocd = await ArgoCd.start({ install: true });
 const client = argocd.client();
@@ -70,7 +70,7 @@ await argocd.close();
 `ArgoCdClient` calls any Argo CD server, this one or the original:
 
 ```ts
-import { ArgoCdClient, isArgoError } from 'argocd';
+import { ArgoCdClient, isArgoError } from 'argocd-typescript';
 
 const client = new ArgoCdClient({
   server: 'https://argocd.example.com',

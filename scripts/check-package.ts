@@ -67,7 +67,7 @@ try {
   const names = run('node', [
     '--input-type=module',
     '--eval',
-    'import * as all from "argocd"; console.log(Object.keys(all).join(" "))',
+    'import * as all from "argocd-typescript"; console.log(Object.keys(all).join(" "))',
   ]);
   assert.match(names, /\bArgoCd ArgoCdClient ArgoError\b/);
 
