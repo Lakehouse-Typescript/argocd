@@ -28,7 +28,7 @@ RUN ./download.sh "https://github.com/kubernetes-sigs/kustomize/releases/downloa
 RUN ./download.sh "https://github.com/git-lfs/git-lfs/releases/download/v${GIT_LFS_VERSION}/git-lfs-linux-ARCH-v${GIT_LFS_VERSION}.tar.gz" git-lfs
 
 FROM ${UBUNTU_IMAGE}
-LABEL org.opencontainers.image.source="https://github.com/Lakehouse-Typescript/argocd-typescript" \
+LABEL org.opencontainers.image.source="https://github.com/fallintoplace/argocd-typescript" \
       org.opencontainers.image.description="Argo CD in TypeScript" \
       org.opencontainers.image.licenses="Apache-2.0"
 

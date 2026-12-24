@@ -17,7 +17,7 @@ const GROUPS: readonly [paths: RegExp, name: string][] = [
   [/^multi-namespace/, 'multi-namespace'],
 ];
 
-const directories = readdirSync('/home/user/argoproj/argo-cd/test/e2e/testdata')
+const directories = readdirSync(process.env.TESTDATA ?? '/home/user/argoproj/argo-cd/test/e2e/testdata')
   .filter((name) => !SKIPPED.test(name))
   .sort();
 

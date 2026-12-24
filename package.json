@@ -53,11 +53,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Lakehouse-Typescript/argocd-typescript.git"
+    "url": "git+https://github.com/fallintoplace/argocd-typescript.git"
   },
-  "homepage": "https://github.com/Lakehouse-Typescript/argocd-typescript#readme",
+  "homepage": "https://github.com/fallintoplace/argocd-typescript#readme",
   "bugs": {
-    "url": "https://github.com/Lakehouse-Typescript/argocd-typescript/issues"
+    "url": "https://github.com/fallintoplace/argocd-typescript/issues"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
