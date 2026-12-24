@@ -6,7 +6,7 @@ import (
 	"k8s.io/client-go/rest"
 )
 
-// OracleStore exposes the unexported store of objects for the oracle of argocd-typescript.
+// OracleStore exposes the unexported store of objects for the oracle of argocd.
 type OracleStore struct{ c *clusterCache }
 
 func NewOracleStore(populate OnPopulateResourceInfoHandler) *OracleStore {

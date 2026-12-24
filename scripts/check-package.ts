@@ -67,11 +67,11 @@ try {
   const names = run('node', [
     '--input-type=module',
     '--eval',
-    'import * as all from "argocd-typescript"; console.log(Object.keys(all).join(" "))',
+    'import * as all from "argocd"; console.log(Object.keys(all).join(" "))',
   ]);
   assert.match(names, /\bArgoCd ArgoCdClient ArgoError\b/);
 
-  const program = join(project, 'node_modules/.bin/argocd-typescript');
+  const program = join(project, 'node_modules/.bin/argocd');
   const { version } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { version: string };
   assert.ok(run(program, ['version', '--client', '--short']).includes(version));
   for (const name of ['serve', ...programNames])

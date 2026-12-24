@@ -1,4 +1,4 @@
-/** The command `argocd-typescript serve`: all of Argo CD in one process. The original has nothing like it. */
+/** The command `argocd serve`: all of Argo CD in one process. The original has nothing like it. */
 import { ArgoCd } from '../argo-cd.ts';
 import type { Cli } from '../cli/cli.ts';
 import { bool, type FlagValues, int, text, textList } from '../cli/parser/flags.ts';
@@ -55,7 +55,7 @@ async function start(cli: Cli, options: FlagValues<ReturnType<typeof flags>>): P
   cli.printLine(`Argo CD ${ARGO_CD_VERSION} runs at ${argocd.url}`);
   if (!options['disable-auth'])
     cli.printLine(
-      `Log in as admin. This shows the first password: argocd-typescript admin initial-password -n ${namespace}`,
+      `Log in as admin. This shows the first password: argocd admin initial-password -n ${namespace}`,
     );
 }
 
@@ -65,7 +65,7 @@ export const serveProgram = program(
     short: 'Runs all of Argo CD in one process',
     long: 'Runs the user interface, the API, the repo server and all controllers of Argo CD in this process. It works with the cluster of a kubeconfig and starts nothing there. Settings and applications are the same objects as those of an installation in the cluster.',
     example: `  # Try Argo CD with the current cluster
-  argocd-typescript serve --install`,
+  argocd serve --install`,
     flags,
     start,
   }),

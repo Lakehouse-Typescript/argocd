@@ -400,7 +400,7 @@ export async function startLive({
 }
 
 if (import.meta.main) {
-  const directory = process.argv[2] ?? '/tmp/argocd-typescript-ui';
+  const directory = process.argv[2] ?? '/tmp/argocd-ui';
   const live = await startLive({
     directory,
     isAuthDisabled: process.env.DISABLE_AUTH === '1',

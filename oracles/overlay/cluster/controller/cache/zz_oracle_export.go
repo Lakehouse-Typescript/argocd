@@ -10,7 +10,7 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 )
 
-// OraclePopulate exposes the unexported function for the oracle of argocd-typescript.
+// OraclePopulate exposes the unexported function for the oracle of argocd.
 func OraclePopulate(un *unstructured.Unstructured, customLabels []string) map[string]any {
 	res := &ResourceInfo{}
 	populateNodeInfo(un, res, customLabels)

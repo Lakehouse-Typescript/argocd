@@ -6,7 +6,7 @@ export const VERSION = '0.1.0';
 export const ARGO_CD_VERSION = '3.6.7';
 
 /** What servers answer when they are asked for their version. Clients compare the first part with their own. */
-export const SERVER_VERSION = `v${ARGO_CD_VERSION}+argocd-typescript.${VERSION}`;
+export const SERVER_VERSION = `v${ARGO_CD_VERSION}+argocd.${VERSION}`;
 
 /** The platform in the words of Go, such as `linux/amd64`. */
 export const PLATFORM = `${process.platform === 'win32' ? 'windows' : process.platform}/${process.arch === 'x64' ? 'amd64' : process.arch}`;

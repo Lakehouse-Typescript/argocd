@@ -8,15 +8,15 @@ The manifests in [`manifests/`](../manifests) are those of Argo CD v3.6.7 with t
 There is no published image yet. Build it, and push it to a registry that the cluster can read:
 
 ```sh
-docker build -t registry.example.com/argocd-typescript:0.1.0 .
-docker push registry.example.com/argocd-typescript:0.1.0
+docker build -t registry.example.com/argocd:0.1.0 .
+docker push registry.example.com/argocd:0.1.0
 ```
 
 ## Install
 
 ```sh
 cd manifests
-kustomize edit set image quay.io/argoproj/argocd=registry.example.com/argocd-typescript:0.1.0
+kustomize edit set image quay.io/argoproj/argocd=registry.example.com/argocd:0.1.0
 kubectl create namespace argocd
 kubectl apply --namespace argocd --server-side --force-conflicts --kustomize .
 kubectl --namespace argocd rollout status deployment/argocd-server
@@ -25,7 +25,7 @@ kubectl --namespace argocd rollout status deployment/argocd-server
 The first password of the account `admin` is in the secret `argocd-initial-admin-secret`:
 
 ```sh
-argocd-typescript admin initial-password --namespace argocd
+argocd admin initial-password --namespace argocd
 ```
 
 Other kinds of installation work in the same way: replace the address in `kustomization.yaml` with that of
@@ -57,11 +57,11 @@ Debian, Ubuntu or Fedora have them; Alpine does not work. For such an image, ins
 
 ## Without a cluster of its own
 
-`argocd-typescript serve` runs everything in one process outside the cluster, with your kubeconfig. It is made for
+`argocd serve` runs everything in one process outside the cluster, with your kubeconfig. It is made for
 trying things out, for development and for tests:
 
 ```sh
-argocd-typescript serve --install --port 8080
+argocd serve --install --port 8080
 ```
 
 It refuses to start while an application controller runs in the same namespace. It listens on this machine only; with
@@ -70,7 +70,7 @@ It refuses to start while an application controller runs in the same namespace. 
 ## Single programs
 
 ```sh
-argocd-typescript argocd-repo-server --help
+argocd argocd-repo-server --help
 ```
 
 runs one part on its own. All flags and environment variables have the names of the original.

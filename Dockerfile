@@ -28,7 +28,7 @@ RUN ./download.sh "https://github.com/kubernetes-sigs/kustomize/releases/downloa
 RUN ./download.sh "https://github.com/git-lfs/git-lfs/releases/download/v${GIT_LFS_VERSION}/git-lfs-linux-ARCH-v${GIT_LFS_VERSION}.tar.gz" git-lfs
 
 FROM ${UBUNTU_IMAGE}
-LABEL org.opencontainers.image.source="https://github.com/fallintoplace/argocd-typescript" \
+LABEL org.opencontainers.image.source="https://github.com/Lakehouse-Typescript/argocd" \
       org.opencontainers.image.description="Argo CD in TypeScript" \
       org.opencontainers.image.licenses="Apache-2.0"
 
@@ -58,7 +58,7 @@ COPY --from=build /src/dist /usr/local/lib/argocd/dist
 RUN chmod 0755 /usr/local/lib/argocd/dist/cli/main.js && \
     for name in argocd argocd-server argocd-application-controller argocd-applicationset-controller \
       argocd-repo-server argocd-cmp-server argocd-commit-server argocd-dex argocd-notifications \
-      argocd-git-ask-pass argocd-k8s-auth argocd-typescript; do \
+      argocd-git-ask-pass argocd-k8s-auth argocd; do \
       ln -s ../lib/argocd/dist/cli/main.js "/usr/local/bin/$name"; \
     done
 

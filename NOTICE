@@ -1,4 +1,4 @@
-argocd-typescript
+argocd
 
 This product is an independent TypeScript implementation of Argo CD (https://github.com/argoproj/argo-cd),
 which is licensed under the Apache License 2.0.

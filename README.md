@@ -1,4 +1,4 @@
-# argocd-typescript
+# argocd
 
 [Argo CD](https://github.com/argoproj/argo-cd) in TypeScript: it keeps Kubernetes clusters the way your Git repositories
 describe them. The server, the controllers, the user interface and the command line client are all here, and they work
@@ -10,23 +10,23 @@ replace the original in a cluster.
 You need Node.js 22.18 or newer, Git, and a cluster in your kubeconfig.
 
 ```sh
-npx argocd-typescript serve --install
+npx argocd serve --install
 ```
 
 This creates the kinds and default settings of Argo CD in the namespace `argocd` and starts everything on your machine.
 Nothing else runs in the cluster. Open http://127.0.0.1:8080 and log in as `admin` with the password that this shows:
 
 ```sh
-npx argocd-typescript admin initial-password -n argocd
+npx argocd admin initial-password -n argocd
 ```
 
 Then deploy something, in the user interface or with the client:
 
 ```sh
-npx argocd-typescript login 127.0.0.1:8080 --plaintext --username admin
-npx argocd-typescript app create guestbook --repo https://github.com/argoproj/argocd-example-apps \
+npx argocd login 127.0.0.1:8080 --plaintext --username admin
+npx argocd app create guestbook --repo https://github.com/argoproj/argocd-example-apps \
   --path guestbook --dest-server https://kubernetes.default.svc --dest-namespace default --sync-policy auto
-npx argocd-typescript app wait guestbook
+npx argocd app wait guestbook
 ```
 
 Helm charts and Kustomize directories need `helm` and `kustomize` on the path.
@@ -34,13 +34,13 @@ Helm charts and Kustomize directories need `helm` and `kustomize` on the path.
 ## Use it from a program
 
 ```sh
-npm install argocd-typescript
+npm install argocd
 ```
 
 `ArgoCd` is all of Argo CD in your process, without Redis and without pods:
 
 ```ts
-import { ArgoCd } from 'argocd-typescript';
+import { ArgoCd } from 'argocd';
 
 const argocd = await ArgoCd.start({ install: true });
 const client = argocd.client();
@@ -70,7 +70,7 @@ await argocd.close();
 `ArgoCdClient` calls any Argo CD server, this one or the original:
 
 ```ts
-import { ArgoCdClient, isArgoError } from 'argocd-typescript';
+import { ArgoCdClient, isArgoError } from 'argocd';
 
 const client = new ArgoCdClient({
   server: 'https://argocd.example.com',

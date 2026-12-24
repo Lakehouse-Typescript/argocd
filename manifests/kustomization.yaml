@@ -11,7 +11,7 @@ resources:
   - https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/install.yaml
 images:
   - name: quay.io/argoproj/argocd
-    newName: ghcr.io/lakehouse-typescript/argocd-typescript
+    newName: ghcr.io/lakehouse-typescript/argocd
     newTag: 0.1.0
 patches:
   - path: dex.yaml

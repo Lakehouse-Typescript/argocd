@@ -1,4 +1,4 @@
-// Command oracle-cluster answers calls of the argocd-typescript cluster tests with the original Go code.
+// Command oracle-cluster answers calls of the argocd cluster tests with the original Go code.
 package main
 
 import (

@@ -1,5 +1,5 @@
 {
-  "name": "argocd-typescript",
+  "name": "argocd",
   "version": "0.1.0",
   "description": "Argo CD in TypeScript: GitOps continuous delivery for Kubernetes as a server, a CLI and an SDK.",
   "license": "Apache-2.0",
@@ -8,7 +8,7 @@
     "node": ">=22.18.0"
   },
   "bin": {
-    "argocd-typescript": "./dist/cli/main.js"
+    "argocd": "./dist/cli/main.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -41,7 +41,7 @@
     "check:package": "node scripts/check-package.ts",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "test": "node --test --test-reporter=dot \"test/**/*.test.ts\"",
+    "test": "node --import ./test/setup.mjs --test --test-concurrency=2 --test-reporter=dot \"test/**/*.test.ts\"",
     "prepack": "npm run build"
   },
   "keywords": [
@@ -53,11 +53,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/fallintoplace/argocd-typescript.git"
+    "url": "git+https://github.com/Lakehouse-Typescript/argocd.git"
   },
-  "homepage": "https://github.com/fallintoplace/argocd-typescript#readme",
+  "homepage": "https://github.com/Lakehouse-Typescript/argocd#readme",
   "bugs": {
-    "url": "https://github.com/fallintoplace/argocd-typescript/issues"
+    "url": "https://github.com/Lakehouse-Typescript/argocd/issues"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

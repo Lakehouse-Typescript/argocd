@@ -11,7 +11,7 @@ import { clusterConnection } from '../../cluster/support/k3s.ts';
 /** Namespace of Argo CD. It is the same for both implementations, which run one after the other. */
 export const NAMESPACE = 'e2e-argocd';
 /** A fixed directory, since its name occurs in what we compare. */
-export const DIRECTORY = '/tmp/argocd-typescript-e2e';
+export const DIRECTORY = '/tmp/argocd-e2e';
 export const REPOSITORY = `file://${DIRECTORY}/repository`;
 export const CLUSTER = 'k3s';
 

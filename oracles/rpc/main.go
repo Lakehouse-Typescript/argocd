@@ -5,7 +5,7 @@
 // The Go structs are the source rather than the .proto files, because only they have the JSON names, `omitempty` and
 // the custom marshallers that the REST API uses.
 //
-//	oracle-rpc <argo-cd> <argocd-typescript>
+//	oracle-rpc <argo-cd> <argocd>
 package main
 
 import (

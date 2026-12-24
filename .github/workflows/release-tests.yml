@@ -24,5 +24,5 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: docker build --tag argocd-typescript .
-      - run: docker run --rm --read-only argocd-typescript argocd version --client
+      - run: docker build --tag argocd .
+      - run: docker run --rm --read-only argocd argocd version --client

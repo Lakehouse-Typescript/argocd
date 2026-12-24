@@ -9,7 +9,7 @@ import { bool, text } from '../parser/flags.ts';
 /** What the program says about itself. The fields are those of the original, without what only Go programs have. */
 const CLIENT = {
   /** The version that is followed comes first, because scripts compare it with the one of the server. */
-  Version: `v${ARGO_CD_VERSION}+argocd-typescript.${VERSION}`,
+  Version: `v${ARGO_CD_VERSION}+argocd.${VERSION}`,
   BuildDate: '1970-01-01T00:00:00Z',
   GitCommit: '',
   GitTag: '',

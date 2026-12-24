@@ -239,7 +239,7 @@ export class KubeClient implements AsyncDisposable {
     this.#argoLimiter = new RateLimiter(qps, burst);
     const impersonate = options.impersonate ?? connection.impersonate;
     this.#headers = {
-      'User-Agent': options.userAgent ?? 'argocd-typescript',
+      'User-Agent': options.userAgent ?? 'argocd',
       ...(impersonate ? impersonationHeaders(impersonate) : {}),
     };
   }

@@ -25,7 +25,7 @@ a case, add a line with `t` (and what else it needs) and run the program:
 
 ```sh
 mkdir -p /tmp/oracle/cases && cd /tmp/oracle
-R=/path/to/argocd-typescript/test/fixtures/gotemplate
+R=/path/to/argocd/test/fixtures/gotemplate
 cp $R/oracle/go.mod.txt go.mod
 for f in main argocd notify; do cp $R/oracle/cases-$f.go.txt cases/$f.go; done
 go mod tidy && go build -o cases-bin ./cases
@@ -43,5 +43,5 @@ distribution. To renew it after a Go update, with `oracle/zones-main.go.txt` as 
 ```sh
 go run ./zones > zones.jsonl
 cp $R/oracle/zones-generate.mjs.txt generate.mjs
-node generate.mjs zones.jsonl > /path/to/argocd-typescript/src/gotemplate/zones.ts
+node generate.mjs zones.jsonl > /path/to/argocd/src/gotemplate/zones.ts
 ```

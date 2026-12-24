@@ -84,7 +84,7 @@ export class RpcClient implements AsyncDisposable {
       : new GrpcChannel({ ...common, keepAliveMs: options.keepAliveMs ?? 0 });
     const { metadata = {} } = options;
     this.#metadata = async () => (typeof metadata === 'function' ? metadata() : metadata);
-    this.#userAgent = [options.userAgent ?? '', 'argocd-typescript'].join(' ').trim();
+    this.#userAgent = [options.userAgent ?? '', 'argocd'].join(' ').trim();
     this.#attempts = options.attempts ?? 1;
     this.#timeoutMs = options.timeoutMs;
     this.#exactIntegers = options.exactIntegers ?? true;

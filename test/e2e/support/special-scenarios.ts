@@ -389,18 +389,18 @@ const sources: Scenario[] = [
       ...options('CreateNamespace=true'),
       sources: [
         {
-          repoURL: 'file:///tmp/argocd-typescript-e2e/repositories/several-sources',
+          repoURL: 'file:///tmp/argocd-e2e/repositories/several-sources',
           path: 'chart',
           targetRevision: 'main',
           helm: { valueFiles: ['$values/values/red.yaml'], parameters: [{ name: 'nested.x', value: 'y' }] },
         },
         {
-          repoURL: 'file:///tmp/argocd-typescript-e2e/repositories/several-sources',
+          repoURL: 'file:///tmp/argocd-e2e/repositories/several-sources',
           targetRevision: 'main',
           ref: 'values',
         },
         {
-          repoURL: 'file:///tmp/argocd-typescript-e2e/repositories/several-sources',
+          repoURL: 'file:///tmp/argocd-e2e/repositories/several-sources',
           path: 'plain',
           targetRevision: 'main',
           name: 'plain',
@@ -419,7 +419,7 @@ const sources: Scenario[] = [
     files: chart,
     spec: {
       source: {
-        repoURL: 'file:///tmp/argocd-typescript-e2e/repositories/helm-options',
+        repoURL: 'file:///tmp/argocd-e2e/repositories/helm-options',
         path: 'chart',
         targetRevision: 'main',
         helm: { releaseName: 'other', valuesObject: { color: 'pink' }, kubeVersion: '1.30' },
@@ -441,7 +441,7 @@ const problems: Scenario[] = [
     files: { 'a.yaml': yaml(A) },
     spec: {
       source: {
-        repoURL: 'file:///tmp/argocd-typescript-e2e/repositories/missing-path',
+        repoURL: 'file:///tmp/argocd-e2e/repositories/missing-path',
         path: 'nowhere',
         targetRevision: 'main',
       },
@@ -453,7 +453,7 @@ const problems: Scenario[] = [
     files: { 'a.yaml': yaml(A) },
     spec: {
       source: {
-        repoURL: 'file:///tmp/argocd-typescript-e2e/repositories/missing-revision',
+        repoURL: 'file:///tmp/argocd-e2e/repositories/missing-revision',
         path: '.',
         targetRevision: 'nowhere',
       },
@@ -717,7 +717,7 @@ const kinds: Scenario[] = [
           project: 'default',
           destination: { name: 'k3s', namespace: 'e2e-several-applications' },
           source: {
-            repoURL: 'file:///tmp/argocd-typescript-e2e/repository',
+            repoURL: 'file:///tmp/argocd-e2e/repository',
             path: 'config-map',
             targetRevision: 'main',
           },

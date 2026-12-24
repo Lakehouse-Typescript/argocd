@@ -1,5 +1,5 @@
 /**
- * Error types thrown by argocd-typescript.
+ * Error types thrown by argocd.
  *
  * Every error carries a stable string {@link ArgoError.code}, so callers can branch on the code instead of
  * matching message text.

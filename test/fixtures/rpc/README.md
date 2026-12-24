@@ -23,7 +23,7 @@ SEED=7 node --test test/rpc/codec.test.ts test/rpc/gateway.test.ts
 Both need `oracle-rpc`, a Go program that links the generated code and the gateway of the original, see
 [oracles](../../../oracles/README.md). The same program writes the schema.
 
-With a new version of Argo CD, `oracle-rpc <argo-cd> <argocd-typescript>` writes `assets/rpc-schema.json`,
+With a new version of Argo CD, `oracle-rpc <argo-cd> <argocd>` writes `assets/rpc-schema.json`,
 `assets/rpc-descriptors.json`, `src/rpc/messages.ts` and `src/rpc/services.ts`; run `npx biome check --write src/rpc`
 afterwards.
 
