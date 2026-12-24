@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { text } from 'node:stream/consumers';
 import { test } from 'node:test';
+import { setImmediate as nextTurn } from 'node:timers/promises';
 import { connect as connectTls, TLSSocket } from 'node:tls';
 import { gzipSync } from 'node:zlib';
 import { sleep } from '../../src/async.ts';
@@ -235,7 +236,8 @@ const SETTINGS = frame(4, 0, 0, Buffer.alloc(0));
 async function closeUnused(server: RpcServer): Promise<void> {
   const start = performance.now();
   await server.close(5000);
-  assert.ok(performance.now() - start < 1000, 'connections are still open');
+  // Requests that are not complete get one second.
+  assert.ok(performance.now() - start < 2500, 'connections are still open');
 }
 
 test('clients that send garbage or vanish', async (t) => {
@@ -299,6 +301,26 @@ test('clients that send garbage or vanish', async (t) => {
     assert.match(await talk(connect(port), GET), /^HTTP\/1.1 (200|307)/);
     await closeUnused(server);
   }
+});
+
+test('closes in time at any moment of a new connection', async (t) => {
+  const tls = createCertificate('localhost');
+  const starts = [Buffer.concat([PREFACE, SETTINGS]), 'PRI', 'GET / HTTP/1.1\r\n', ''];
+  const closeAfter = async (turns: number, start: string | Buffer, isSecure: boolean): Promise<void> => {
+    const { server, port } = await startServer(t, services, isSecure ? { tls } : {});
+    const address = { port, host: '127.0.0.1' };
+    const socket = isSecure ? connectTls({ ...address, rejectUnauthorized: false }) : connect(address);
+    socket.on('error', () => {});
+    if (start.length > 0) socket.write(start);
+    socket.resume();
+    await once(socket, isSecure ? 'secureConnect' : 'connect');
+    for (let turn = 0; turn < turns; turn++) await nextTurn();
+    await closeUnused(server);
+    socket.destroy();
+  };
+  for (const isSecure of [false, true])
+    for (const start of starts)
+      await Promise.all(Array.from({ length: 8 }, (_, turns) => closeAfter(turns, start, isSecure)));
 });
 
 /** An endless log that counts what it sends. */

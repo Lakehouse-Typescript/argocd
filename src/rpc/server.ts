@@ -130,6 +130,8 @@ export class RpcServer {
 
   /** Ends the connections whose clients have started a handshake or a request, but have not sent all of it. */
   #destroyUnfinished(): void {
+    // Handshakes that ended after the start of `close`.
+    for (const socket of this.#silent) socket.destroy();
     for (const socket of this.#handshakes.values()) socket.destroy();
     for (const [socket, count] of this.#running) if (count === 0) socket.destroy();
   }
@@ -146,7 +148,7 @@ export class RpcServer {
       this.#handshakes.delete(clientOf(socket));
       socket.on('error', () => socket.destroy());
       this.#sniff(socket, (protocol) => {
-        if (protocol === 'http2') this.#grpc.accept(socket);
+        if (protocol === 'http2') this.#serveGrpc(socket);
         else if (protocol === 'http1' && this.#handler !== undefined) this.#serveHttp(socket);
         else socket.destroy();
       });
@@ -175,10 +177,16 @@ export class RpcServer {
           if (this.#handshakes.get(client) === socket) this.#handshakes.delete(client);
         });
         tls.emit('connection', socket);
-      } else if (protocol === 'http2' && tls === undefined) this.#grpc.accept(socket);
+      } else if (protocol === 'http2' && tls === undefined) this.#serveGrpc(socket);
       else if (protocol === 'http1' && http !== undefined) this.#serveHttp(socket);
       else socket.destroy();
     });
+  }
+
+  /** `close` only waits for the gRPC connections that it has found, so there must not be any new ones after it. */
+  #serveGrpc(socket: Socket): void {
+    if (this.#isClosing) socket.destroy();
+    else this.#grpc.accept(socket);
   }
 
   /** Finds out which protocol a client speaks. */
@@ -187,10 +195,8 @@ export class RpcServer {
     this.#silent.add(socket);
     const stop = (): void => {
       clearTimeout(timer);
-      this.#silent.delete(socket);
       socket.off('readable', onReadable);
       socket.off('end', onEnd);
-      socket.off('close', stop);
     };
     const onEnd = (): void => {
       stop();
@@ -203,12 +209,16 @@ export class RpcServer {
       socket.unshift(start);
       // The socket leaves the reading mode of 'readable' only after the current event.
       setImmediate(() => {
+        this.#silent.delete(socket);
         if (!socket.destroyed) serve(protocolOf(start));
       });
     };
     socket.on('readable', onReadable);
     socket.on('end', onEnd);
-    socket.on('close', stop);
+    socket.once('close', () => {
+      stop();
+      this.#silent.delete(socket);
+    });
   }
 
   #answer(request: IncomingMessage, response: ServerResponse): void {
