@@ -183,7 +183,11 @@ export class GitClient {
       const files = await withContext('failed to list LFS files', this.listLargeFiles());
       // The original only fetches the large files with the next fetch, when it knows the names from this checkout.
       if (files.length > 0) {
-        await withContext('failed to checkout LFS files', this.runWithCredentials(['lfs', 'pull', 'origin']));
+        await withContext('failed to install Git LFS', this.run(['lfs', 'install', '--local']));
+        await withContext(
+          'failed to checkout LFS files',
+          this.runWithCredentials(['lfs', 'pull', 'origin'], { env: { GIT_LFS_SKIP_SMUDGE: '' } }),
+        );
       }
     }
     const hasSubmodules = await stat(join(this.root, '.gitmodules')).then(
@@ -515,7 +519,7 @@ export class GitClient {
       }
       const headers = AUTH_HEADER_VARIABLES.filter((name) => variables[name] !== undefined);
       const config = headers.flatMap((name) => ['--config-env', `http.extraHeader=${name}`]);
-      return await this.run([...config, ...args], { ...options, env: variables });
+      return await this.run([...config, ...args], { ...options, env: { ...options.env, ...variables } });
     } catch (error) {
       if (!(error instanceof CommandError) || !error.message.includes('terminal prompts disabled'))
         throw error;
@@ -546,7 +550,7 @@ export class GitClient {
       ...variables,
       // Keys and settings of the user that runs the server must not have an effect.
       HOME: '/dev/null',
-      GIT_LFS_SKIP_SMUDGE: '1',
+      GIT_LFS_SKIP_SMUDGE: variables['GIT_LFS_SKIP_SMUDGE'] ?? '1',
       GIT_TERMINAL_PROMPT: 'false',
     };
     if (this.#options.builtInConfig ?? true) {
