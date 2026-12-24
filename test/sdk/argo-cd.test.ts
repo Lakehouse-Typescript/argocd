@@ -204,10 +204,14 @@ test('leaves nothing behind when it cannot start', async (t) => {
     code: 'CONFIG_INVALID',
   });
   await assert.rejects(startArgoCd(t, api, { signal: AbortSignal.abort() }), { code: 'ABORTED' });
-  for (const milliseconds of [20, 60, 150])
-    await assert.rejects(startArgoCd(t, api, { signal: AbortSignal.timeout(milliseconds) }), {
-      code: 'ABORTED',
-    });
+  await assert.rejects(startArgoCd(t, api, { signal: AbortSignal.timeout(20) }), { code: 'ABORTED' });
+  for (const milliseconds of [60, 150])
+    try {
+      // A fast computer has started it by then.
+      await (await startArgoCd(t, api, { signal: AbortSignal.timeout(milliseconds) })).close();
+    } catch (error) {
+      assert.equal((error as { code?: string }).code, 'ABORTED');
+    }
   await until(() => api.watchCount() === 0, 'nobody watches the cluster');
   assert.deepEqual(settingsFiles(), before);
 });

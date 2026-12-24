@@ -231,6 +231,7 @@ class World {
 
   outcome(status: number, stdout: string, stderr: string): Outcome {
     const path = join(this.home, CONFIG_PATH);
+    if (this.#item.configMode !== undefined) chmodSync(path, 0o600);
     // The original asks for the version at the start of every connection, and opens several. We need only one.
     const others = ['VersionService/Version', ...(this.#item.otherCalls ?? [])];
     const asked = this.#server.calls.filter(([method]) => !others.includes(method));
@@ -415,6 +416,14 @@ async function recordingFor(name: string, cases: readonly (readonly [string, Cas
   return recording;
 }
 
+/** The recordings were made by root, who may read and write files that others may not. */
+const needsRoot = ({ configMode = 0o600 }: Case): boolean =>
+  (configMode & 0o600) !== 0o600 && process.getuid?.() !== 0 && !process.env.SEED;
+
+/** Messages name the DNS server of the computer. */
+const comparable = (outcome: Outcome | undefined): unknown =>
+  JSON.parse(JSON.stringify(outcome ?? null).replace(/(lookup \S+ on )\S+?:53:/g, '$1{dns}:53:'));
+
 /** Defines one test per case: our client must do the same as the original. */
 export function compareWithOriginal(
   name: string,
@@ -425,14 +434,14 @@ export function compareWithOriginal(
   describe(name, { skip }, () => {
     let recording: Promise<Recording> | undefined;
     list.forEach(([title, item], index) => {
-      it(title, async () => {
+      it(title, { skip: needsRoot(item) && 'was recorded by root' }, async () => {
         recording ??= recordingFor(name, list);
         const { recordedAt, outcomes } = await recording;
         // The certificate of the server is made now, so it is not valid at the time of the recording.
         const now = item.hasTls === true ? Date.now() + 1000 : recordedAt;
         mock.timers.enable({ apis: ['Date'], now });
         try {
-          assert.deepEqual(await runOurs(item), outcomes[index]);
+          assert.deepEqual(comparable(await runOurs(item)), comparable(outcomes[index]));
         } finally {
           mock.timers.reset();
         }

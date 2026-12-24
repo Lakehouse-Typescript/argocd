@@ -2,6 +2,7 @@
 import { deepEqual, equal, match, notEqual, ok, rejects } from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import {
+  chmodSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -414,7 +415,12 @@ test('clones are used again after a restart', async () => {
   const first = await startRepoServer({ rootDirectory });
   await first.generateManifest(request);
   await first.close();
-  const clones = readdirSync(rootDirectory);
+  const list = (): string[] => {
+    // Only its owner may enter the directory, and nobody may list it.
+    chmodSync(rootDirectory, 0o700);
+    return readdirSync(rootDirectory);
+  };
+  const clones = list();
   equal(clones.length, 1);
   mkdirSync(join(rootDirectory, 'packages-left-over'));
   const metrics = new Counter();
@@ -423,7 +429,9 @@ test('clones are used again after a restart', async () => {
   deepEqual(namesOf(await second.generateManifest(request)), ['one']);
   deepEqual(metrics.requests, []);
   await second.close();
-  deepEqual(readdirSync(rootDirectory), clones);
+  deepEqual(list(), clones);
+  // So that the test can delete it.
+  for (const name of clones) chmodSync(join(rootDirectory, name), 0o700);
 });
 
 test('errors do not tell where files are', async () => {

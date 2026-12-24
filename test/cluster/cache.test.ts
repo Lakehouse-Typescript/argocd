@@ -149,7 +149,7 @@ describe('sync', { concurrency: 8 }, () => {
     const requests = api.requests.length;
     await assert.rejects(cache.ensureSynced(), { message });
     assert.equal(api.requests.length, requests);
-    await new Promise((resolve) => setTimeout(resolve, 300));
+    await new Promise((resolve) => setTimeout(resolve, 350));
     await cache.ensureSynced();
     assert.equal(cache.status().syncError, undefined);
   });

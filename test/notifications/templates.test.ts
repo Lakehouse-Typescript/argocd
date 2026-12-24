@@ -133,10 +133,10 @@ function randomMerge(random: Random, index: number): Case {
 const splitParts = (yaml: string): [key: string, part: string][] =>
   yaml.split(/\n(?=[a-z])/).map((part) => [part.split(':', 1).join(), part]);
 
-/** Alerts start at the time of the test. */
-const withoutTimes = ({ result, error }: OracleAnswer = {}): OracleAnswer =>
+/** Alerts start at the time of the test, and `localhost` may be an IPv6 address. */
+const comparable = ({ result, error }: OracleAnswer = {}): OracleAnswer =>
   typeof result === 'string'
-    ? { result: result.replace(/("startsAt":")[^"]*/, '$1') }
+    ? { result: result.replace(/("startsAt":")[^"]*/, '$1').replace('"::1"', '"127.0.0.1"') }
     : { ...(error ? { error } : {}) };
 
 describe('templates', () => {
@@ -185,7 +185,7 @@ describe('templates', () => {
           await apiOf(world).format(appOf(world), templates, destination, signal),
         );
       });
-      assert.deepEqual(withoutTimes(answer), withoutTimes(expected[index]));
+      assert.deepEqual(comparable(answer), comparable(expected[index]));
     });
   }
 

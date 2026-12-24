@@ -123,8 +123,8 @@ test('unpacks what was packed', async () => {
     equal(readFileSync(join(target, 'long-link'), 'utf8').length, 100_000);
     // GNU tar agrees.
     const check = spawnSync('tar', ['-dzf', archive.path, '-C', source], { encoding: 'utf8' });
-    // Times are rounded to seconds.
-    equal((check.stdout + check.stderr).replace(/.*: Mod time differs\n/g, ''), '');
+    // Times are rounded to seconds, and archives do not say who owns the files.
+    equal((check.stdout + check.stderr).replace(/.*: (Mod time|Uid|Gid) differs\n/g, ''), '');
   } finally {
     await archive.close();
   }

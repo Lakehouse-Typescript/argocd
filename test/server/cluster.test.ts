@@ -94,13 +94,18 @@ async function startClusters(t: {
   return { '<one>': one.connection.server, '<two>': two.connection.server };
 }
 
-/** The original lists the clusters in random order. Its messages name the DNS server and a timeout that we leave out. */
+/**
+ * The original lists the clusters in random order. Its messages name the DNS server and a timeout that we leave out.
+ * How a DNS server refuses a name, and whether `localhost` is an IPv6 address, depends on the machine.
+ */
 const comparable = (answer: Answer): Answer => {
   const { items } = answer.body as { items?: { server: string }[] };
   items?.sort((a, b) => (a.server < b.server ? -1 : 1));
   const text = JSON.stringify(answer)
     .replaceAll('?timeout=32s', '')
-    .replace(/(lookup \w+) on [\d.]+:53/g, '$1');
+    .replace(/(lookup \w+) on [\d.]+:53/g, '$1')
+    .replaceAll('server misbehaving', 'no such host')
+    .replaceAll('dial tcp [::1]:80', 'dial tcp 127.0.0.1:80');
   return JSON.parse(text);
 };
 
