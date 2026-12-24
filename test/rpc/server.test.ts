@@ -282,7 +282,8 @@ test('clients that send garbage or vanish', async (t) => {
   for (const { port } of [plain, secure])
     for (const chunks of starts) {
       await resetAfter(connect(port), ...chunks);
-      const polite = connect(port);
+      // Node never sends the end of a client that ends before it has reached one of several addresses.
+      const polite = connect(port, '127.0.0.1');
       polite.on('error', () => {});
       for (const chunk of chunks) polite.write(chunk);
       polite.end();
