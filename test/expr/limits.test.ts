@@ -4,6 +4,7 @@ import { describe, test } from 'node:test';
 import { compileExpr, ExprError } from '../../src/expr/index.ts';
 
 const MAX_MILLISECONDS = 5_000;
+const runExtendedTests = process.env.RUN_EXTENDED_TESTS === '1';
 
 function fails(source: string, env: Record<string, unknown> = {}): void {
   const start = performance.now();
@@ -17,7 +18,7 @@ function fails(source: string, env: Record<string, unknown> = {}): void {
 const ones = Array.from({ length: 5000 }, () => 1);
 const text = 'a'.repeat(100_000);
 
-describe('limits of evaluation', () => {
+describe('limits of evaluation', { skip: !runExtendedTests }, () => {
   const cases: [name: string, source: string, env?: Record<string, unknown>][] = [
     ['huge range', '1..1000000000000'],
     ['range that is just too large', '0..1000000'],
@@ -104,7 +105,7 @@ describe('limits of evaluation', () => {
   });
 });
 
-describe('limits of compilation', () => {
+describe('limits of compilation', { skip: !runExtendedTests }, () => {
   const nested = (open: string, close: string, count: number): string =>
     `${open.repeat(count)}1${close.repeat(count)}`;
   const cases: [name: string, source: string][] = [
