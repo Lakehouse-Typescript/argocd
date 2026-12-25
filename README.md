@@ -1,20 +1,32 @@
 # argocd
 
-Node.js 22.18.0+ · [Setup](#try-it) · [Features](https://github.com/Lakehouse-Typescript/argocd/blob/main/FEATURES.md) · [Ecosystem][lh-hub]
+Node.js 22.18.0+ · [Ecosystem][lh-hub]
 
 [Argo CD](https://github.com/argoproj/argo-cd) in TypeScript: it keeps Kubernetes clusters the way your Git repositories
 describe them. The server, the controllers, the user interface and the command line client are all here, and they work
 with the objects, settings and API of Argo CD v3.6.7. You can run everything in one process, use it from a program, or
 replace the original in a cluster.
 
+[Quick start](#try-it) · [Features](https://github.com/Lakehouse-Typescript/argocd/blob/main/FEATURES.md) · [Client](#use-it-from-a-program) · [License](#license)
+
 ## Try it
 
-Use Node.js 22.18 or newer, Git, and a cluster in your kubeconfig.
-Run these commands from the repository root.
+Use Node.js 22.18 or newer and Git. Build the CLI from a fresh checkout
+and check the available commands locally.
 
 ```sh
+git clone https://github.com/Lakehouse-Typescript/argocd.git
+cd argocd
 npm ci
 npm run build
+node dist/cli/main.js --help
+```
+
+For the deployment example, select a test cluster in your kubeconfig.
+Check the active context before installing the Argo CD resources.
+
+```sh
+kubectl config current-context
 node dist/cli/main.js serve --install
 ```
 
