@@ -6,8 +6,9 @@
  *
  * @packageDocumentation
  */
-export * from './client-api.ts';
+
 export { type ApplicationSetSettings, ArgoCd, type ArgoCdOptions } from './argo-cd.ts';
+export * from './client-api.ts';
 
 export type { ClusterConnection } from './cluster/config.ts';
 export type { ControllerTuning } from './controller/controller.ts';
