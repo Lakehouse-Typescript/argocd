@@ -1,5 +1,7 @@
 # argocd
 
+Node.js 22.18.0+ · [Setup](#try-it) · [Ecosystem][lh-hub]
+
 [Argo CD](https://github.com/argoproj/argo-cd) in TypeScript: it keeps Kubernetes clusters the way your Git repositories
 describe them. The server, the controllers, the user interface and the command line client are all here, and they work
 with the objects, settings and API of Argo CD v3.6.7. You can run everything in one process, use it from a program, or
@@ -7,26 +9,30 @@ replace the original in a cluster.
 
 ## Try it
 
-You need Node.js 22.18 or newer, Git, and a cluster in your kubeconfig.
+Use Node.js 22.18 or newer, Git, and a cluster in your kubeconfig.
+Run these commands from the repository root.
 
 ```sh
-npx argocd serve --install
+npm ci
+npm run build
+node dist/cli/main.js serve --install
 ```
 
 This creates the kinds and default settings of Argo CD in the namespace `argocd` and starts everything on your machine.
 Nothing else runs in the cluster. Open http://127.0.0.1:8080 and log in as `admin` with the password that this shows:
 
 ```sh
-npx argocd admin initial-password -n argocd
+node dist/cli/main.js admin initial-password -n argocd
 ```
 
 Then deploy something, in the user interface or with the client:
 
 ```sh
-npx argocd login 127.0.0.1:8080 --plaintext --username admin
-npx argocd app create guestbook --repo https://github.com/argoproj/argocd-example-apps \
+node dist/cli/main.js login 127.0.0.1:8080 --plaintext --username admin
+node dist/cli/main.js app create guestbook \
+  --repo https://github.com/argoproj/argocd-example-apps \
   --path guestbook --dest-server https://kubernetes.default.svc --dest-namespace default --sync-policy auto
-npx argocd app wait guestbook
+node dist/cli/main.js app wait guestbook
 ```
 
 Helm charts and Kustomize directories need `helm` and `kustomize` on the path.
@@ -34,7 +40,9 @@ Helm charts and Kustomize directories need `helm` and `kustomize` on the path.
 ## Use it from a program
 
 ```sh
-npm install argocd-typescript
+archive="$(pwd)/$(npm pack --silent)"
+cd /path/to/your/application
+npm install "$archive"
 ```
 
 `ArgoCd` is all of Argo CD in your process, without Redis and without pods:
@@ -134,3 +142,5 @@ This is version 0.1.0. Try it on something you can afford to lose first.
 
 Apache-2.0, like Argo CD. [NOTICE](NOTICE) names the works that parts of it come from. This is an independent project; the
 Argo project does not maintain or endorse it.
+
+[lh-hub]: https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs
