@@ -157,7 +157,7 @@ Use the client entry point with a server URL and a token that can read the appli
 ```ts
 import { ArgoCdClient } from 'argocd-typescript/client';
 
-const token = process.env.ARGOCD_TOKEN;
+const token = process.env['ARGOCD_TOKEN'];
 if (!token) throw new Error('Set ARGOCD_TOKEN');
 await using client = new ArgoCdClient({
   server: 'https://argocd.example.com',

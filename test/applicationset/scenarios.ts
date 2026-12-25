@@ -41,6 +41,11 @@ export function compareScenarios(
       assert.equal(answer.error, undefined);
       const show = isUnordered(input) ? (step: StepAnswer) => sorted(comparable(step)) : comparable;
       const expected = (answer.result as StepAnswer[]).map((step) => show(canonical(step)));
+      // Status timestamps keep whole seconds. Fix the fractional part so grace periods
+      // consistently go through the same rounding as the recorded durations.
+      if (input.options?.refreshGraceSeconds) {
+        context.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 0, 1, 0, 0, 0, 500) });
+      }
       const actual = (await runWorld(input)).map(show);
       if (mayAskLess) for (const [step, wanted] of expected.entries()) checkRequests(actual[step], wanted);
       for (const [step, wanted] of expected.entries())
