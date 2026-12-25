@@ -13,6 +13,10 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
+    "./client": {
+      "types": "./dist/client-api.d.ts",
+      "default": "./dist/client-api.js"
+    },
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"

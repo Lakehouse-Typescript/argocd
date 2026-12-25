@@ -150,6 +150,23 @@ Caller cancellation raises `ABORTED` with the signal reason as its cause.
 status to decide whether the deployment needs attention. Both outcomes leave
 the deployment running in Argo CD.
 
+## Read an application from a remote server
+
+Use the client entry point with a server URL and a token that can read the application.
+
+```ts
+import { ArgoCdClient } from 'argocd-typescript/client';
+
+const token = process.env.ARGOCD_TOKEN;
+if (!token) throw new Error('Set ARGOCD_TOKEN');
+await using client = new ArgoCdClient({
+  server: 'https://argocd.example.com',
+  token,
+});
+const app = await client.applications.get({ name: 'guestbook' });
+console.log(app.status?.sync?.status);
+```
+
 ## License
 
 Apache-2.0, like Argo CD. [NOTICE](NOTICE) names the works that parts of it come from. This is an independent project; the
