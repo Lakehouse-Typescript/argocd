@@ -1,6 +1,6 @@
 # argocd
 
-Node.js 22.18.0+ · [Setup](#try-it) · [Ecosystem][lh-hub]
+Node.js 22.18.0+ · [Setup](#try-it) · [Features](https://github.com/Lakehouse-Typescript/argocd/blob/main/FEATURES.md) · [Ecosystem][lh-hub]
 
 [Argo CD](https://github.com/argoproj/argo-cd) in TypeScript: it keeps Kubernetes clusters the way your Git repositories
 describe them. The server, the controllers, the user interface and the command line client are all here, and they work
