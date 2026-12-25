@@ -138,6 +138,18 @@ important ones:
 
 This is version 0.1.0. Try it on something you can afford to lose first.
 
+## Bound a deployment wait
+
+A client `timeoutMs` of 5,000 bounds each single-response attempt, including
+the initial application read. `client.waitForApplication("guestbook",
+{ timeoutMs: 60000, signal })` gives the whole read and watch loop one minute.
+The first applicable deadline wins. Reconnecting a watch uses the time left.
+
+Caller cancellation raises `ABORTED` with the signal reason as its cause.
+`TIMEOUT` means the wait expired. Inspect the application's sync and health
+status to decide whether the deployment needs attention. Both outcomes leave
+the deployment running in Argo CD.
+
 ## License
 
 Apache-2.0, like Argo CD. [NOTICE](NOTICE) names the works that parts of it come from. This is an independent project; the
