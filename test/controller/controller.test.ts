@@ -5,6 +5,7 @@ import type { AppProject } from '../../src/api/types.ts';
 import { needsOperation } from '../../src/controller/reconciler.ts';
 import { cloneJson, getObject } from '../../src/json/index.ts';
 import type { KubernetesObject } from '../../src/kube/types.ts';
+import { SERVER_VERSION } from '../../src/version.ts';
 import { until } from '../cluster/support/cache.ts';
 import { FakeApiServer } from '../cluster/support/fake-api-server.ts';
 import { configMap, Installation, NAMESPACE } from './support/installation.ts';
@@ -118,7 +119,7 @@ suite('application controller', () => {
       info,
       `argocd_app_sync_total{${app},dest_server="${server}",phase="Succeeded",dry_run="false"} 1`,
       `argocd_cluster_connection_status{server="${server}",k8s_version="v1.37.4"} 1`,
-      'argocd_info{version="v3.6.7+argocd.0.1.0"} 1',
+      `argocd_info{version="${SERVER_VERSION}"} 1`,
     ])
       assert.ok(lines.includes(sortLabels(line)), `${line} is missing in\n${lines.join('\n')}`);
     const health = await fetch(`http://127.0.0.1:${controller.metricsPort}/healthz?full=true`);
