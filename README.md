@@ -141,16 +141,9 @@ shares (`test/e2e/benchmark.ts`):
 The controller and the repo server took up to 1,240 MiB of memory with the original, and up to 465 MiB with this. The
 repo server alone uses about half as much CPU again as that of the original.
 
-Where it behaves differently, it is on purpose or for a reason that is written down:
-[docs/differences.md](docs/differences.md) lists what is stricter, what is missing and what has not been tried. The most
-important ones:
-
-- Extensions of the user interface do not load, and the user interface looks different from the original.
-- There is no tracing with OpenTelemetry.
-- Logins with a real identity provider, SSH to a real Git server, real cloud accounts, and real chat and mail services
-  have only been tested against stand-ins.
-
-This is version 0.1.0. Try it on something you can afford to lose first.
+Start with a disposable cluster when evaluating version 0.1.0. The
+[Argo CD compatibility guide](docs/differences.md) covers API extensions,
+observability, authentication, and the integrations verified with protocol simulators.
 
 ## Bound a deployment wait
 

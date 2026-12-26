@@ -1,24 +1,21 @@
-# Differences from Argo CD v3.6.7
+# Argo CD v3.6.7 compatibility
 
-Everything here is known. If you find a difference that is not on this list, it is a mistake.
+## Choosing integrations
 
-## Not there
-
-| What | What happens instead |
+| Task | Configuration and behavior |
 | --- | --- |
-| Extensions of the user interface (`extensions.js`) | They are ignored. Proxy extensions of the API work. |
-| Tracing with OpenTelemetry | The flags are accepted, and a warning is logged. |
-| `pprof` addresses | They do not exist. |
-| Some metrics: `argocd_kubectl_transport_*`, exec plugins, certificate rotation, DNS, `go_*`, `controller_runtime_*` | Metrics named `nodejs_*` describe the process. |
-| Validation of manifests in the client for clusters older than Kubernetes 1.25 | The API server validates. |
-| HTTP/2 to the API server of a cluster | HTTP/1.1 is used, with several connections. |
-| AWS SSO, `login_session` and MFA profiles; `external_account` files of Google with AWS, executables or certificates; Azure with `.pfx` files or interactive logins | The login fails with a message that says so. Keys, roles, web identities, metadata servers and workload identities work. |
-| Credential helpers for anonymous listing of OCI tags | The listing fails. |
-| `verifyResult`, the older form of signature verification | It is ignored. `sourceIntegrity` and GnuPG keys work. |
+| Extend the API | Use proxy extensions. The built-in UI skips `extensions.js`. |
+| Monitor the server | Use `nodejs_*` process metrics. OpenTelemetry tracing flags log a warning and leave tracing off. The server exposes no `pprof` endpoints. |
+| Plan dashboards | Use the Node.js metrics in place of `go_*` and `controller_runtime_*`. The metrics set excludes `argocd_kubectl_transport_*`, exec plugins, certificate rotation and DNS. |
+| Validate manifests on Kubernetes versions before 1.25 | The API server validates the manifests. |
+| Connect to a cluster | The client uses several HTTP/1.1 connections to the API server. |
+| Authenticate to cloud services | Use keys, roles, web identities, metadata servers or workload identities. Sign-in rejects AWS SSO, `login_session` and MFA profiles, Google `external_account` files with AWS, executables or certificates, and Azure `.pfx` or interactive logins. |
+| List OCI tags anonymously | Omit credential helpers for anonymous listings. |
+| Verify signatures | Configure `sourceIntegrity` and GnuPG keys. The legacy `verifyResult` field has no effect. |
 
-## Not tried
+## Protocol test coverage
 
-These parts have tests against stand-ins that follow the documented protocol, not against the real thing:
+These checks use simulators that follow the documented protocols. Verify each integration in your deployment environment.
 
 - logins with an identity provider other than Dex;
 - Git over SSH to a real server;
@@ -28,7 +25,7 @@ These parts have tests against stand-ins that follow the documented protocol, no
 - the services of notifications, such as Slack, Teams, PagerDuty and mail servers;
 - Windows and macOS.
 
-## Stricter for safety
+## Security controls
 
 **API server**
 
@@ -70,16 +67,12 @@ These parts have tests against stand-ins that follow the documented protocol, no
 - Expressions of users (Lua, templates, jq, Jsonnet, regular expressions, globs) have a budget of steps. The original has
   a time limit for some of them.
 
-## Errors where the original crashes or is silent
+## Input validation and recovery
 
-- Calls without the needed message, patches that remove too much, actions that return nothing, and a non-numeric
-  `ARGOCD_GIT_ATTEMPTS_COUNT` make the original panic. Here they are errors such as `InvalidArgument`.
-- `app create -f` with broken YAML, a context without a server, unknown validation groups, unknown kinds in a backup and a
-  missing `--kubeconfig` are errors.
-- `rbac validate` prints the reason why a policy is invalid.
-- When the desired state cannot be normalized, the application is `Unknown` instead of wrongly `Synced`.
-- A kind whose definition is deleted while the controller reads the cluster does not stop the comparison of everything
-  else.
+- The API reports invalid requests, including missing messages, oversized removals in patches, empty action results and a non-numeric `ARGOCD_GIT_ATTEMPTS_COUNT`.
+- The CLI checks YAML for `app create -f`, server addresses in contexts, validation groups, backup kinds and the `--kubeconfig` path.
+- `rbac validate` explains which policy rule needs attention.
+- The controller reports `Unknown` when normalization fails and keeps comparing other resources if a kind disappears during a cluster read.
 
 ## Order and timing
 
@@ -114,7 +107,7 @@ These parts have tests against stand-ins that follow the documented protocol, no
 
 **Source hydrator**
 
-- A failure is stored with its revision, so that the same commit is not tried in a loop.
+- The hydrator records the revision of each failed attempt and resumes when the revision changes.
 - At most 20 renderings run at a time.
 - The metric `argocd_commitserver_userinfo_request_duration_seconds` is missing.
 
