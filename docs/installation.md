@@ -5,7 +5,7 @@ The manifests in [`manifests/`](../manifests) are those of Argo CD v3.6.7 with t
 
 ## Build the image
 
-There is no published image yet. Build it, and push it to a registry that the cluster can read:
+Build the image locally and push it to a registry your cluster can reach.
 
 ```sh
 docker build -t registry.example.com/argocd:0.1.0 .
@@ -52,7 +52,7 @@ Upgrade an older Argo CD to v3.6.7 first, following the notes of the original.
 
 Sidecars for config management plugins run `/var/run/argocd/argocd-cmp-server`, as with the original. The init container
 `copyutil` puts it there, together with Node.js. So the image of a sidecar needs glibc and libstdc++, as images based on
-Debian, Ubuntu or Fedora have them; Alpine does not work. For such an image, install Node.js in it and start
+Debian, Ubuntu or Fedora have them. For Alpine, install Node.js in the image and start
 `/var/run/argocd/lib/argocd-cmp-server` with it.
 
 ## Without a cluster of its own

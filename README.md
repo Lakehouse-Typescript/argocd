@@ -1,11 +1,8 @@
-# argocd
+# Argo CD for TypeScript — Kubernetes GitOps
+
+Deploy applications from Git and keep Kubernetes clusters in sync with an Argo CD server written in TypeScript. Run the controllers, server, web UI, and CLI together or embed the client in your application. The implementation follows the objects, settings, and APIs of [Argo CD v3.6.7](https://github.com/argoproj/argo-cd).
 
 Node.js 22.18.0+ · [Ecosystem][lh-hub]
-
-[Argo CD](https://github.com/argoproj/argo-cd) in TypeScript: it keeps Kubernetes clusters the way your Git repositories
-describe them. The server, the controllers, the user interface and the command line client are all here, and they work
-with the objects, settings and API of Argo CD v3.6.7. You can run everything in one process, use it from a program, or
-replace the original in a cluster.
 
 [Quick start](#try-it) · [Features](https://github.com/Lakehouse-Typescript/argocd/blob/main/FEATURES.md) · [Client](#use-it-from-a-program) · [License](#license)
 

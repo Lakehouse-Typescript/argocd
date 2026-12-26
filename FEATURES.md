@@ -1,4 +1,6 @@
-# Argo CD features
+# Argo CD for TypeScript features
+
+[Quick start](README.md#try-it) · [argocd-typescript](README.md)
 
 ## Deploy from Git
 

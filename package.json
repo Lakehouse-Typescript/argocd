@@ -1,7 +1,7 @@
 {
   "name": "argocd-typescript",
   "version": "0.1.0",
-  "description": "Argo CD in TypeScript: GitOps continuous delivery for Kubernetes as a server, a CLI and an SDK.",
+  "description": "Deploy applications from Git and keep Kubernetes clusters in sync with an Argo CD server written in TypeScript.",
   "license": "Apache-2.0",
   "type": "module",
   "engines": {

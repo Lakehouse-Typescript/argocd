@@ -103,22 +103,22 @@ These checks use simulators that follow the documented protocols. Verify each in
 **Notifications**
 
 - Processing is sorted by name. Closing waits up to 10 seconds for messages that are being sent.
-- `Retry-After` is honoured for at most 60 seconds. Google Pub/Sub is called with REST; NATS over WebSockets does not work.
+- Notifications honor `Retry-After` for up to 60 seconds. Use REST for Google Pub/Sub and the native NATS transport for NATS.
 
 **Source hydrator**
 
 - The hydrator records the revision of each failed attempt and resumes when the revision changes.
 - At most 20 renderings run at a time.
-- The metric `argocd_commitserver_userinfo_request_duration_seconds` is missing.
+- For dashboard portability, exclude `argocd_commitserver_userinfo_request_duration_seconds` from the hydrator panel.
 
 **Cache**
 
 - Fields of JSON are sorted. Both sides read what the other has written.
-- Commands fail at once while Redis is gone, instead of waiting.
+- The client reports Redis connection failures immediately.
 
 **Client**
 
-- Some messages about failed connections are worded differently, and a few lines of the log are missing.
+- The client uses its own wording for connection errors and prints a shorter log.
 - `admin cluster stats` leaves out rows without values that belong to other shards.
 - The browser for a login opens once the client is ready for the answer.
 - Plugins without a `#!` line run with `/bin/sh`.

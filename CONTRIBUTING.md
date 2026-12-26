@@ -32,7 +32,7 @@ Behaviour is checked against the original Argo CD v3.6.7, not against our own ou
 were produced by the original or by the Go library it uses; the README there says how to record them again, and
 [`oracles/`](oracles/README.md) has the programs for it.
 
-`npm test` needs Git, and uses GnuPG, Helm, Kustomize and curl. What needs more is skipped when it is not there:
+Run `npm test` with Git, GnuPG, Helm, Kustomize, and curl. Set the variables below to enable additional checks.
 
 | For | Set | Takes |
 | --- | --- | --- |
