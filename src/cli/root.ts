@@ -99,9 +99,9 @@ const COMMANDS: readonly LazyCommand[] = [
 ];
 
 /** The root of all commands. */
-export const rootCommand = (defaults: Defaults): Command => ({
-  use: 'argocd',
-  short: 'argocd controls an Argo CD server',
+export const rootCommand = (defaults: Defaults, name = 'argocd'): Command => ({
+  use: name,
+  short: `${name} controls an Argo CD server`,
   persistentFlags: globalFlags(defaults),
   commands: [...COMMANDS, helpCommand('argocd'), ...completeCommands],
   complete: (cli) => listPlugins(cli.env),

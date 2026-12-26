@@ -21,8 +21,14 @@ import { rootCommand } from './root.ts';
  * Runs the client with its arguments, without the name of the program, and returns the exit status. Everything it needs
  * comes from `io`; it does not end the process.
  */
-export const runCli = (args: readonly string[], io: CliIo): Promise<number> =>
-  runCommand({ root: rootCommand, args, io, fallback: runPlugin });
+export const runCli = (args: readonly string[], io: CliIo, name?: string): Promise<number> =>
+  runCommand({
+    root: (defaults) => rootCommand(defaults, name),
+    args,
+    io,
+    fallback: runPlugin,
+    commandErrors: name === undefined ? 'stdout' : 'stderr',
+  });
 
 /** Runs a program `argocd-NAME`. Its flags are not read here, so the log has its default settings. */
 async function runPlugin(args: readonly string[], io: CliIo, log: CliLog): Promise<boolean> {
@@ -42,6 +48,8 @@ export interface Program {
   readonly fallback?: Fallback;
   /** Shows how to call the program when the arguments are wrong. */
   readonly showsUsage?: boolean;
+  /** The embedded client follows Argo CD's output convention. The executable keeps stdout for results. */
+  readonly commandErrors?: 'stdout' | 'stderr';
 }
 
 /** Runs one call of any program with commands and flags, and returns the exit status. */
@@ -65,7 +73,8 @@ export async function runCommand(program: Program): Promise<number> {
       const isUnknown = cause instanceof UnknownCommand;
       if (showsUsage && run !== undefined)
         io.stderr.write(`Error: ${message}\n${isUnknown ? '' : `${usageText(run.node)}\n`}`);
-      io.stdout.write(`Error: ${showsUsage && isUnknown ? cause.message : message}\n`);
+      const stream = program.commandErrors ?? 'stdout';
+      io[stream].write(`Error: ${showsUsage && isUnknown ? cause.message : message}\n`);
       return 1;
     }
     log.fatal(errorMessage(error));

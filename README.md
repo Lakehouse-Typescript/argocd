@@ -11,6 +11,8 @@ replace the original in a cluster.
 
 ## Try it
 
+The installed command is `argocd`. Its aliases are `argocd-ts` and `argocd-typescript`.
+
 Use Node.js 22.18 or newer and Git. Build the CLI from a fresh checkout
 and check the available commands locally.
 
