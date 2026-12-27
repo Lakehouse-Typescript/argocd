@@ -129,9 +129,18 @@ test('a server that does not answer is given up', async () => {
   await assert.rejects(client.get('x', {}, { timeoutMs: 30 }));
 });
 
+test('stops a cursor cycle before requesting a page twice', async () => {
+  let count = 0;
+  await assert.rejects(
+    allPages(async () => ({ items: [], next: ++count % 2 })),
+    /repeated a page cursor/,
+  );
+  assert.equal(count, 3);
+});
+
 test('endless lists are given up', async () => {
   let count = 0;
-  await assert.rejects(allPages(async () => ({ items: [++count], next: 1 })));
+  await assert.rejects(allPages(async () => ({ items: [++count], next: count })));
   assert.equal(count, 10_000);
 });
 

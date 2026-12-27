@@ -25,6 +25,14 @@ node dist/cli/main.js version --client --short
 The version command runs offline. It prints the Argo CD version followed by
 the TypeScript package version, for example `argocd: v3.6.7+argocd.0.2.0`.
 
+For a local ApplicationSet check, run the following from the same checkout.
+It exercises source control requests, pagination and cancellation against
+local fixtures. Git LFS is also useful for the full Git client suite.
+
+```sh
+node --import ./test/setup.mjs --test test/applicationset/scm-http.test.ts
+```
+
 ### Connect a test cluster
 
 For the deployment example, select a test cluster in your kubeconfig.

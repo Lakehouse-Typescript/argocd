@@ -144,11 +144,14 @@ export async function allPages<T, Position>(
   read: (position: Position | undefined) => Promise<Page<T, Position>>,
 ): Promise<T[]> {
   const items: T[] = [];
+  const seen = new Set<Position>();
   let position: Position | undefined;
   for (let count = 0; count < MAX_PAGES; count++) {
     const page = await read(position);
-    items.push(...page.items);
+    for (const item of page.items) items.push(item);
     if (page.next === undefined) return items;
+    if (seen.has(page.next)) throw new ArgoError('UNAVAILABLE', 'the server repeated a page cursor');
+    seen.add(page.next);
     position = page.next;
   }
   throw new ArgoError('UNAVAILABLE', `the server answered with more than ${MAX_PAGES} pages`);
