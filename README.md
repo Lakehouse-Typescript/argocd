@@ -191,6 +191,17 @@ With `isArgoError(error, 'NOT_FOUND')`, TypeScript narrows
 `error.code` to `'NOT_FOUND'`. Passing several codes narrows it to
 their union. Calling `isArgoError(error)` keeps the full code type.
 
+## Check repository cache reuse
+
+Concurrent callers can share a reference lookup. The cache tests count
+requests, exercise expiration and show which manifest inputs change the cache
+key.
+
+```sh
+npm ci
+node --import ./test/setup.mjs --test test/repo/cache.test.ts
+```
+
 ## License
 
 Apache-2.0, like Argo CD. [NOTICE](NOTICE) names the works that parts of it come from. This is an independent project; the
