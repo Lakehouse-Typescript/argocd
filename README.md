@@ -187,6 +187,8 @@ console.log(app.status?.sync?.status);
 
 ## Narrow caught errors
 
+Import `isArgoError` from `argocd-typescript` or `argocd-typescript/errors`.
+
 With `isArgoError(error, 'NOT_FOUND')`, TypeScript narrows
 `error.code` to `'NOT_FOUND'`. Passing several codes narrows it to
 their union. Calling `isArgoError(error)` keeps the full code type.
