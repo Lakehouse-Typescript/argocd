@@ -4,7 +4,7 @@ Deploy applications from Git and keep Kubernetes clusters in sync with an Argo C
 
 Node.js 22.18.0+ · [Ecosystem][lh-hub]
 
-[Quick start](#try-it) · [Features](https://github.com/Lakehouse-Typescript/argocd/blob/main/FEATURES.md) · [Client](#use-it-from-a-program) · [License](#license)
+[Quick start](#try-it) · [Deployment timeouts](#bound-a-deployment-wait) · [Features](https://github.com/Lakehouse-Typescript/argocd/blob/main/FEATURES.md) · [Client](#use-it-from-a-program) · [License](#license)
 
 ## Try it
 
@@ -43,14 +43,15 @@ kubectl config current-context
 node dist/cli/main.js serve --install
 ```
 
-This creates the kinds and default settings of Argo CD in the namespace `argocd` and starts everything on your machine.
-Nothing else runs in the cluster. Open http://127.0.0.1:8080 and log in as `admin` with the password that this shows:
+The command installs the Argo CD resource definitions and default settings in the test cluster.
+The server and controllers run on your machine. Keep this terminal open. In a second terminal
+in the checkout, print the initial password and use it to sign in as `admin` at http://127.0.0.1:8080.
 
 ```sh
 node dist/cli/main.js admin initial-password -n argocd
 ```
 
-Then deploy something, in the user interface or with the client:
+Deploy the guestbook in the web UI or use the CLI below. The final command waits for the application to sync and become healthy.
 
 ```sh
 node dist/cli/main.js login 127.0.0.1:8080 --plaintext --username admin
@@ -70,7 +71,7 @@ cd /path/to/your/application
 npm install "$archive"
 ```
 
-`ArgoCd` is all of Argo CD in your process, without Redis and without pods:
+Use `ArgoCd` to run the controllers and server in one process. This example uses the active kubeconfig and installs the Argo CD resources in the selected cluster.
 
 ```ts
 import { ArgoCd } from 'argocd-typescript';
@@ -113,7 +114,7 @@ try {
   await client.applications.sync({ name: 'guestbook', prune: true });
   await client.waitForApplication('guestbook', { timeoutMs: 120_000 });
 } catch (error) {
-  if (isArgoError(error, 'PERMISSION_DENIED')) console.error('The token may not sync guestbook.');
+  if (isArgoError(error, 'PERMISSION_DENIED')) console.error('Use a token with sync access to guestbook.');
   else throw error;
 } finally {
   await client.close();
@@ -132,18 +133,18 @@ repo server with the original controller, or the original client with our server
 
 ## How close it is to the original
 
-The original is the measure for the tests, not our own output. Recorded answers and side by side runs compare:
+The compatibility suite uses Argo CD as its reference. Recorded responses and side-by-side runs cover these cases.
 
-- the results of 112 deployments on a real cluster, for both controllers and both repo servers together (four more are
-  played but not compared, because two runs of the original already differ in them);
+- 112 deployments on a real cluster with both controllers and both repository servers. The suite also runs four
+  additional scenarios for observation because their results vary across reference runs.
 - comparison, sync, health, RBAC, ApplicationSets, notifications, hydration and the API, method by method;
 - every command of the client, with its output and its exit status;
 - the languages inside: Lua, jq, Jsonnet, Go templates, expr and the YAML of Go.
 
-It is not slower either. This is 500 applications with 2,500 objects in one repository, on four cores that the cluster
-shares (`test/e2e/benchmark.ts`):
+The [deployment benchmark](test/e2e/benchmark.ts) measures 500 applications and 2,500 objects in a single repository.
+The cluster shares four CPU cores.
 
-| | Time, original | Time, this | CPU seconds, original | CPU seconds, this |
+| Operation | Argo CD time | TypeScript time | Argo CD CPU seconds | TypeScript CPU seconds |
 | --- | --- | --- | --- | --- |
 | deploy everything | 115 s | 109 s | 237 | 40 |
 | deploy a commit that changes everything | 147 s | 96 s | 361 | 32 |
@@ -206,7 +207,7 @@ node --import ./test/setup.mjs --test test/repo/cache.test.ts
 
 ## License
 
-Apache-2.0, like Argo CD. [NOTICE](NOTICE) names the works that parts of it come from. This is an independent project; the
-Argo project does not maintain or endorse it.
+Licensed under Apache-2.0. [NOTICE](NOTICE) credits the original works. This project is independently maintained
+and unaffiliated with the Argo project.
 
 [lh-hub]: https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs

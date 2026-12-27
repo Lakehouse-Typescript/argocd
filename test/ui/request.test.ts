@@ -55,6 +55,11 @@ describe('readEvents', () => {
     const body = streamOf(...Array.from(bytes, (_, index) => bytes.slice(index, index + 1)));
     assert.deepEqual(await collect(readEvents(body)), ['grüße 🚀']);
   });
+  it('dispatches CR events and empty data fields across split CRLF boundaries', async () => {
+    const body = streamOf('data: a\r', '', '\ndata\rdata: b\r\r', '\ndata\r\n\r\n');
+    assert.deepEqual(await collect(readEvents(body)), ['a\n\nb', '']);
+    assert.equal(body.locked, false);
+  });
   it('closes the connection when the reader stops', async () => {
     let isClosed = false;
     const body = new ReadableStream<Uint8Array>({
@@ -65,6 +70,7 @@ describe('readEvents', () => {
     });
     for await (const _ of readEvents(body)) break;
     assert.ok(isClosed);
+    assert.equal(body.locked, false);
   });
 });
 

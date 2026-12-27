@@ -20,17 +20,15 @@ Node runs the TypeScript sources directly (type stripping), so no build is neede
 - Relative imports carry the `.ts` extension; Node built-ins use the `node:` prefix; type-only imports use `import type`.
 - Files are `kebab-case.ts`. Exported names have a doc comment that says what a caller needs to know.
 - Every thrown error is an `ArgoError` (or a subclass) from `src/errors.ts` with a stable `code`.
-- Kubernetes objects are plain JSON values. Never mutate an argument unless the function name says so.
-- Dynamic keys that come from users go into `Map` or a null-prototype object, never a plain `{}` lookup that can
-  hit `Object.prototype`.
+- Treat Kubernetes objects as plain JSON. Keep arguments intact unless the function name explicitly describes mutation.
+- Store user-supplied keys in a `Map` or a null-prototype object to keep lookups separate from `Object.prototype`.
 - Anything that evaluates user input (Lua, templates, jq, regular expressions, globs) has a step or size budget.
-  User-supplied regular expressions run on RE2 (`re2js`), never on `RegExp`.
+  Run every user-supplied regular expression on RE2 (`re2js`).
 
 ## Tests
 
-Behaviour is checked against the original Argo CD v3.6.7, not against our own output. The answers under `test/fixtures`
-were produced by the original or by the Go library it uses; the README there says how to record them again, and
-[`oracles/`](oracles/README.md) has the programs for it.
+The expected results in `test/fixtures` come directly from Argo CD v3.6.7 or its Go libraries.
+See the fixture README for recording instructions and [`oracles/`](oracles/README.md) for the reference programs.
 
 Run `npm test` with Git, GnuPG, Helm, Kustomize, and curl. Set the variables below to enable additional checks.
 

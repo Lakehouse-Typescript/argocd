@@ -31,20 +31,20 @@ argocd admin initial-password --namespace argocd
 Other kinds of installation work in the same way: replace the address in `kustomization.yaml` with that of
 `ha/install.yaml`, `namespace-install.yaml` or `core-install.yaml` of the original.
 
-The Helm chart of the community starts Dex with a copy of the `argocd` program inside the image of Dex, which does not
-have Node.js. Set `dex.image` to this image, `dex.initContainers` to nothing and the command to
-`/usr/local/bin/argocd-dex rundex`, or switch Dex off.
+The community Helm chart runs `argocd` inside the Dex image. This build needs Node.js, so use this image
+for `dex.image`, empty the `dex.initContainers` list and set the command to `/usr/local/bin/argocd-dex rundex`.
+You can also disable Dex.
 
 ## Change over from the original, and back
 
-Both use the same objects in the cluster and the same data in Redis, so nothing has to be converted:
+Both installations share Kubernetes objects and Redis data. Use the following steps to switch between them.
 
 1. Make a backup: `argocd admin export --namespace argocd > backup.yaml`.
 2. Apply the manifests above over the installation of v3.6.7. The pods are replaced one after another.
 3. To go back, apply the manifests of the original again.
 
-You can also change one part at a time, for example only the image of `argocd-repo-server`. Never run two application
-controllers for the same applications.
+You can switch one component at a time, starting with the `argocd-repo-server` image, for example.
+Keep exactly one application controller active for each set of applications during the transition.
 
 Upgrade an older Argo CD to v3.6.7 first, following the notes of the original.
 

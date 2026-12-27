@@ -1,8 +1,8 @@
 # Oracles
 
-Go programs that run the code of the original, Argo CD v3.6.7. The `oracle-…` programs answer calls in JSON, one per
-line, and the tests record or compare the answers. The `generate-…` programs write assets and source files. Nobody needs
-them to use this package, or to run its tests: the answers are in `test/fixtures`.
+These Go programs run Argo CD v3.6.7. The `oracle-…` programs answer one JSON call per line,
+and the tests record or compare the answers. The `generate-…` programs write assets and source files.
+The package and tests use the recorded answers in `test/fixtures`. Build the programs to refresh those fixtures.
 
 ```sh
 git clone --depth 1 --branch v3.6.7 https://github.com/argoproj/argo-cd
@@ -10,9 +10,9 @@ ARGO_CD=$PWD/argo-cd node oracles/build.ts                      # everything int
 ARGO_CD=$PWD/argo-cd node oracles/build.ts oracle-repo argocd   # only these
 ```
 
-This needs the version of Go that `go.mod` of the original names, about 12 GB of disk space, and the first time about 15
-minutes. The checkout does not change: `overlay/` adds files to its packages, and `patches/` changes a few lines, only
-while Go compiles.
+Use the Go version specified in the upstream `go.mod`. Allow about 12 GB of disk space and 15 minutes
+for the first build. Go applies the extra files in `overlay/` and the edits in `patches/` only during
+compilation, keeping the checkout intact.
 
 | Program | Answers for |
 | --- | --- |

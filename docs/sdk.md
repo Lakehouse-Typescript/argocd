@@ -96,8 +96,8 @@ try {
 }
 ```
 
-Without the project, servers answer `PERMISSION_DENIED` for an application that does not exist, so that nobody can find
-out what others have.
+Include `project` to distinguish a missing application from an access restriction. When the caller omits
+the project, the server returns `PERMISSION_DENIED` for absent applications to protect other projects’ privacy.
 
 Calls take `{ signal, timeoutMs }` as their second argument. An aborted call throws `ABORTED`, and one that takes too
 long throws `TIMEOUT`.
