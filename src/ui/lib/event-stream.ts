@@ -20,8 +20,9 @@ export async function* readEvents(body: ReadableStream<Uint8Array>): AsyncGenera
       let start = skipLF && text.startsWith('\n') ? 1 : 0;
       if (text) skipLF = text.endsWith('\r');
       endings.lastIndex = start;
-      for (let match; (match = endings.exec(text)); ) {
-        if (size + match.index - start > MAX_LINE) throw new RangeError('a message of the server is too long');
+      for (let match = endings.exec(text); match; match = endings.exec(text)) {
+        if (size + match.index - start > MAX_LINE)
+          throw new RangeError('a message of the server is too long');
         const tail = text.slice(start, match.index);
         const line = pending.length ? pending.join('') + tail : tail;
         pending.length = 0;
