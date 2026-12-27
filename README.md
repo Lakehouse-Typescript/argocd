@@ -185,6 +185,12 @@ const app = await client.applications.get({ name: 'guestbook' });
 console.log(app.status?.sync?.status);
 ```
 
+## Narrow caught errors
+
+With `isArgoError(error, 'NOT_FOUND')`, TypeScript narrows
+`error.code` to `'NOT_FOUND'`. Passing several codes narrows it to
+their union. Calling `isArgoError(error)` keeps the full code type.
+
 ## License
 
 Apache-2.0, like Argo CD. [NOTICE](NOTICE) names the works that parts of it come from. This is an independent project; the

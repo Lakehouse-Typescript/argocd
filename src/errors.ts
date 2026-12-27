@@ -45,6 +45,10 @@ export class ArgoError extends Error {
 }
 
 /** True when `value` is an {@link ArgoError}, optionally with one of the given codes. */
+export function isArgoError<Code extends ArgoErrorCode>(
+  value: unknown, code: Code, ...others: Code[]
+): value is ArgoError & { readonly code: Code };
+export function isArgoError(value: unknown, ...codes: ArgoErrorCode[]): value is ArgoError;
 export function isArgoError(value: unknown, ...codes: ArgoErrorCode[]): value is ArgoError {
   return value instanceof ArgoError && (codes.length === 0 || codes.includes(value.code));
 }
