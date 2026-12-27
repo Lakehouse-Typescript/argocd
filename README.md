@@ -19,7 +19,13 @@ cd argocd
 npm ci
 npm run build
 node dist/cli/main.js --help
+node dist/cli/main.js version --client --short
 ```
+
+The version command runs offline. It prints the Argo CD version followed by
+the TypeScript package version, for example `argocd: v3.6.7+argocd.0.2.0`.
+
+### Connect a test cluster
 
 For the deployment example, select a test cluster in your kubeconfig.
 Check the active context before installing the Argo CD resources.
