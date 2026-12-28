@@ -2,11 +2,13 @@
 
 Keep Kubernetes applications in sync with Git. Run the Argo CD server, controllers and web UI in Node.js, or connect to an existing server through the TypeScript SDK. This implementation follows [Argo CD v3.6.7](https://github.com/argoproj/argo-cd).
 
-[`argocd-typescript` on npm](https://www.npmjs.com/package/argocd-typescript) · [Features](https://github.com/Lakehouse-Typescript/argocd/blob/main/FEATURES.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs)
+Node.js 22.18+ · [`argocd-typescript` on npm](https://www.npmjs.com/package/argocd-typescript) · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/argocd/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/argocd/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notice](NOTICE)
 
-## Try it
+<a id="try-it"></a>
 
-Use Node.js 22.18+ and Git. Build the CLI and check its version locally.
+## Quick start
+
+With Git installed, build the CLI and check its version locally.
 
 ```sh
 git clone https://github.com/Lakehouse-Typescript/argocd.git
@@ -25,6 +27,4 @@ Choose a test cluster and check the active kubeconfig context with `kubectl conf
 
 Use the [SDK](docs/sdk.md) to read application status, trigger a sync or [wait for a deployment](https://github.com/Lakehouse-Typescript/argocd/blob/main/GUIDE.md#bound-a-deployment-wait) with a time limit.
 
-[Installation](docs/installation.md) · [Deployment guide](https://github.com/Lakehouse-Typescript/argocd/blob/main/GUIDE.md) · [Compatibility](docs/differences.md) · [Contributing](CONTRIBUTING.md)
-
-[Apache 2.0](LICENSE) · [NOTICE](NOTICE)
+[Installation](docs/installation.md) · [Deployment guide](https://github.com/Lakehouse-Typescript/argocd/blob/main/GUIDE.md) · [Compatibility](docs/differences.md) · [Contributing](https://github.com/Lakehouse-Typescript/argocd/blob/main/CONTRIBUTING.md)

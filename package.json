@@ -35,6 +35,8 @@
     "docs",
     "manifests",
     "README.md",
+    "FEATURES.md",
+    "GUIDE.md",
     "LICENSE",
     "NOTICE"
   ],
