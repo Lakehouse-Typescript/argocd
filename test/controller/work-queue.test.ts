@@ -60,32 +60,6 @@ describe('WorkQueue', { concurrency: true }, () => {
     assert.deepEqual([done.length, peak(), queue.size], [2, 1, 0]);
   });
 
-  test('goes on after a failure, and tells its observer', async (t) => {
-    const seen: string[] = [];
-    const times: number[] = [];
-    const observer = {
-      onAdded: () => void seen.push('added'),
-      onDelayed: () => void seen.push('delayed'),
-      onStarted: (waited: number) => {
-        seen.push('started');
-        times.push(waited);
-      },
-      onDone: (worked: number) => {
-        seen.push('done');
-        times.push(worked);
-      },
-    };
-    const { queue, done } = startQueue(t, { workers: 1, takes: 20, observer });
-    queue.add('bad');
-    queue.add('good');
-    queue.add('good');
-    queue.addAfter('late', 30);
-    await until(() => seen.length === 10);
-    assert.deepEqual(done, ['bad', 'good', 'late']);
-    assert.equal(seen.join(' '), 'added added delayed started done started added done started done');
-    assert.ok(times[1]! >= 19 && times[2]! >= 19, `${times}`);
-  });
-
   test('the earliest time of a delayed key counts', async (t) => {
     const { queue, done } = startQueue(t);
     const started = performance.now();
@@ -137,4 +111,37 @@ describe('WorkQueue', { concurrency: true }, () => {
     await sleep(20);
     assert.deepEqual([done, queue.size], [['a'], 0]);
   });
+});
+
+// Keep the virtual clock separate from the concurrent real-time cases.
+test('WorkQueue goes on after a failure, and tells its observer', async (t) => {
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout'] });
+  t.mock.method(performance, 'now', () => Date.now());
+  const seen: string[] = [];
+  const times: number[] = [];
+  const observer = {
+    onAdded: () => void seen.push('added'),
+    onDelayed: () => void seen.push('delayed'),
+    onStarted: (waited: number) => {
+      seen.push('started');
+      times.push(waited);
+    },
+    onDone: (worked: number) => {
+      seen.push('done');
+      times.push(worked);
+    },
+  };
+  const { queue, done } = startQueue(t, { workers: 1, takes: 20, observer });
+  queue.add('bad');
+  queue.add('good');
+  queue.add('good');
+  queue.addAfter('late', 30);
+  // Each completion resumes the worker through promises before the next tick.
+  for (const elapsed of [0, 20, 10, 10, 20]) {
+    t.mock.timers.tick(elapsed);
+    await new Promise<void>((resolve) => setImmediate(resolve));
+  }
+  assert.deepEqual(done, ['bad', 'good', 'late']);
+  assert.equal(seen.join(' '), 'added added delayed started done started added done started done');
+  assert.deepEqual(times, [0, 20, 20, 20, 10, 20]);
 });

@@ -1,6 +1,6 @@
 /** Ported from the tests of the writing operations in `util/git/client_test.go`. */
 import assert from 'node:assert/strict';
-import { chmodSync, existsSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, utimesSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
 import { GitClient } from '../../src/git/client.ts';
@@ -143,4 +143,21 @@ describe('notes', () => {
     for (const text of conflicts) assert.equal(isNoteConflict(text), true, text);
     assert.equal(isNoteConflict("fatal: Authentication failed for 'https://example.com/a.git'"), false);
   });
+});
+
+test('replacing tracked attributes stages the checked-out line endings even with a clean index', async () => {
+  const { client, publisher } = await setUp();
+  const attributes = join(client.root, '.gitattributes');
+  const document = join(client.root, 'other.yaml');
+  writeFileSync(attributes, '*.yaml text eol=crlf\n');
+  writeFileSync(document, 'kind: Old\r\n');
+  // Use an old timestamp so Git can reliably reuse the cached file.
+  utimesSync(document, 1700000000, 1700000000);
+  await publisher.commit('original');
+  assert.equal(await client.run(['show', 'HEAD:other.yaml']), 'kind: Old');
+  writeFileSync(attributes, '**/README.md linguist-generated=true\n');
+  writeFileSync(join(client.root, 'new.yaml'), 'kind: New\n');
+  await publisher.commit('generated attributes');
+  assert.equal(await client.run(['show', 'HEAD:other.yaml']), 'kind: Old\r');
+  assert.equal(await client.run(['show', 'HEAD:new.yaml']), 'kind: New');
 });

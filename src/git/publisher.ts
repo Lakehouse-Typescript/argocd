@@ -86,6 +86,12 @@ export class GitPublisher {
    * asked for when a change is expected, so then this is an error.
    */
   async commit(message: string, signingKeyId = ''): Promise<void> {
+    // Replacing tracked attributes changes how Git stages existing files. A
+    // plain add may reuse their cached contents depending on checkout mtimes.
+    const changed = await this.#client.run(['diff', '--name-only', '--', '.gitattributes']);
+    if (changed) {
+      await withContext('failed to apply git attributes', this.#client.run(['add', '--renormalize', '.']));
+    }
     await withContext('failed to add files', this.#client.run(['add', '.']));
     if (signingKeyId !== '') {
       const config = ['-c', `user.signingkey=${signingKeyId}`, '-c', 'commit.gpgsign=true'];

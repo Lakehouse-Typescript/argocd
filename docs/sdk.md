@@ -47,6 +47,31 @@ console.log(await names('https://argocd.example.com', process.env['ARGOCD_AUTH_T
 
 The methods are those of the gRPC API of Argo CD, and so are the names of fields.
 
+## Sync a rendered chart
+
+For an application with manual sync, use a client with sync and override access.
+Pass a Helm template stream or an array of rendered YAML and JSON files to
+`prepareSyncManifests`. It expands Kubernetes lists in order, keeps 64-bit
+integers exact and returns one JSON string per resource.
+
+```ts
+import { readFile } from 'node:fs/promises';
+import { ArgoCdClient, prepareSyncManifests } from 'argocd-typescript/client';
+
+const rendered = await readFile('receipts.yaml', 'utf8');
+const manifests = prepareSyncManifests(rendered, { appName: 'receipts', namespace: 'sales' });
+await using client = new ArgoCdClient({
+  server: 'https://argocd.example.com',
+  token: process.env['ARGOCD_AUTH_TOKEN'] ?? '',
+});
+await client.applications.sync({ name: 'receipts', manifests });
+```
+
+The default uses annotation tracking. The destination namespace supplies
+the tracking ID for each resource that omits `metadata.namespace`. Set
+`trackingMethod`, `appLabelKey` and `installationID` to match custom
+installation settings. Use `dryRun: true` on the sync request to preview changes.
+
 ## Watch and read logs
 
 What streams is an `AsyncIterable`. Leave the loop to end the call:

@@ -3,14 +3,11 @@ import { lstat } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative } from 'node:path';
 import type { ApplicationSource } from '../api/types.ts';
 import { throwIfAborted } from '../async.ts';
-import { ArgoError } from '../errors.ts';
 import { fileError } from '../files.ts';
 import { type CredentialContext, gitCredentials } from '../git/creds.ts';
 import { quote } from '../gotemplate/strconv.ts';
-import { isObject, type JsonObject, stringifyJson } from '../json/index.ts';
-import { isCrd } from '../kube/types.ts';
+import type { JsonObject } from '../json/index.ts';
 import { wrapCause } from '../settings/status-error.ts';
-import { setAppInstance } from '../tracking/index.ts';
 import { directoryManifests } from './directory.ts';
 import { buildEnvironment, environmentEntries, pluginEnvironment } from './environment.ts';
 import { isInside, resolveDirectory, type TempPaths, walk } from './files.ts';
@@ -26,6 +23,7 @@ import {
   plainKubeVersion,
   type SourceType,
 } from './source.ts';
+import { encodeManifests } from './sync-manifests.ts';
 import type { ManifestRequest, ManifestResponse } from './types.ts';
 
 /** Where the source is, and what is needed to generate its manifests. */
@@ -65,7 +63,7 @@ export async function generateManifests(
     throw wrapCause('error getting app source type', error);
   });
   const { objects, commands } = await generators[type]({ ...request, applicationSource: source }, context);
-  const manifests = objects.flatMap(expandList).map((object) => stringifyJson(tracked(object, request)));
+  const manifests = encodeManifests(objects, request);
   return { manifests, sourceType: type, commands };
 }
 
@@ -144,38 +142,6 @@ const generators: Record<SourceType, Generator> = {
     return { objects, commands: [] };
   },
 };
-
-/** The items of a list; a list without items has none. */
-function expandList(object: JsonObject): JsonObject[] {
-  const { items } = object;
-  if (Array.isArray(items)) {
-    return items.map((item: unknown) => {
-      if (isObject(item)) return item;
-      throw new ArgoError(
-        'MANIFEST_GENERATION_FAILED',
-        'items member is not an object: map[string]interface {}',
-      );
-    });
-  }
-  const isNullList = items === null && !('spec' in object) && !('status' in object);
-  return isNullList ? [] : [object];
-}
-
-function tracked(object: JsonObject, request: ManifestRequest): JsonObject {
-  const { appLabelKey: labelKey, appName, namespace = '', trackingMethod = '', installationID } = request;
-  if (!labelKey || !appName || isCrd(object)) return object;
-  try {
-    return setAppInstance(object, {
-      labelKey,
-      appName,
-      namespace,
-      trackingMethod,
-      ...(installationID === undefined ? {} : { installationId: installationID }),
-    });
-  } catch (error) {
-    throw wrapCause('failed to set app instance tracking info on manifest', error);
-  }
-}
 
 /** Where to look for the type of a source. */
 export interface DetectionContext extends PluginContext {

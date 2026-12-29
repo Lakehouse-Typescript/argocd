@@ -9,7 +9,8 @@
 export type JsonObject = { [key: string]: unknown };
 
 const MAX_SAFE = BigInt(Number.MAX_SAFE_INTEGER);
-const LONG_INTEGER = /\d{16}/;
+// Only unquoted integer tokens need a reviver. Large string IDs and timestamps are common in manifests.
+const LONG_INTEGER = /(?:^|[\s[,:])-?\d{16}/;
 
 type ReviverContext = { source?: string };
 
