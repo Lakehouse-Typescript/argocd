@@ -21,13 +21,13 @@
     "rules": {
       "preset": "recommended",
       "suspicious": {
-        "noExplicitAny": "error",
+        "noExplicitAny": "warn",
         "noControlCharactersInRegex": "off",
         "noAssignInExpressions": "off"
       },
-      "style": { "noNonNullAssertion": "off", "useImportType": "error", "useNodejsImportProtocol": "error" },
+      "style": { "noNonNullAssertion": "off", "useImportType": "warn", "useNodejsImportProtocol": "warn" },
       "complexity": { "useLiteralKeys": "off" },
-      "correctness": { "noUnusedVariables": "error", "noUnusedImports": "error" }
+      "correctness": { "noUnusedVariables": "warn", "noUnusedImports": "warn" }
     }
   },
   "overrides": [

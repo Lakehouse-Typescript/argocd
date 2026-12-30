@@ -47,7 +47,10 @@
     "build:ui": "node scripts/build-ui.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.ui.json --noEmit",
     "check:package": "node scripts/check-package.ts",
-    "lint": "biome check .",
+    "lint": "node scripts/lint.mjs && npm run lint:biome",
+    "lint:folders": "node scripts/lint.mjs --folders",
+    "lint:code": "oxlint . --disable-nested-config --format unix",
+    "lint:biome": "node scripts/lint-biome.mjs check .",
     "format": "biome check --write .",
     "test": "node --import ./test/setup.mjs --test --test-concurrency=2 --test-reporter=dot \"test/**/*.test.ts\"",
     "prepack": "npm run build"
@@ -77,6 +80,7 @@
     "@types/node": "^22.20.8",
     "@types/ws": "^8.18.2",
     "esbuild": "0.28.2",
+    "oxlint": ">=1.95.0",
     "preact": "11.3.0",
     "typescript": "^7.1.2"
   }
