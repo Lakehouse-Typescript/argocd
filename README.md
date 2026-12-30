@@ -2,7 +2,7 @@
 
 Keep Kubernetes applications in sync with their definitions in Git. Run the server, controllers and web UI in Node.js, or connect to an existing server with the TypeScript SDK. This implementation follows [Argo CD v3.6.7](https://github.com/argoproj/argo-cd).
 
-Node.js 22.18+ · [`argocd-typescript` on npm](https://www.npmjs.com/package/argocd-typescript) · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/argocd/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/argocd/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notice](NOTICE)
+Node.js 22.18+ · [`argocd-typescript` on npm](https://www.npmjs.com/package/argocd-typescript) · [Quick start](#quick-start) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/argocd/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/argocd/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notice](NOTICE)
 
 <a id="try-it"></a>
 
@@ -26,5 +26,9 @@ The version check runs offline. In `argocd: v3.6.7+argocd.0.2.0`, the first vers
 Run `kubectl config current-context` to confirm you’ve selected your test cluster. The [guestbook walkthrough](https://github.com/Lakehouse-Typescript/argocd/blob/main/GUIDE.md#connect-a-test-cluster) installs the resource definitions in that cluster and starts the controllers and web UI on your machine.
 
 Use the [SDK](docs/sdk.md) to read application status, trigger a sync or [wait for a deployment](https://github.com/Lakehouse-Typescript/argocd/blob/main/GUIDE.md#bound-a-deployment-wait) with a time limit.
+
+## Command line
+
+Use `node dist/cli/main.js app --help` to find the commands for comparing and syncing applications. The shorter `--version` flag reports the local build, and `version --client --short` prints the client version in Argo CD format.
 
 [Installation](docs/installation.md) · [Deployment guide](https://github.com/Lakehouse-Typescript/argocd/blob/main/GUIDE.md) · [Compatibility](docs/differences.md) · [Contributing](https://github.com/Lakehouse-Typescript/argocd/blob/main/CONTRIBUTING.md)
