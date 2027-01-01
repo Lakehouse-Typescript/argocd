@@ -1,6 +1,8 @@
 /** Version of this package, and the version of Argo CD that it behaves like. */
 
-export const VERSION = '0.2.0';
+import pkg from '../package.json' with { type: 'json' };
+
+export const VERSION = pkg.version;
 
 /** Argo CD version whose behaviour, API and objects this package follows. */
 export const ARGO_CD_VERSION = '3.6.7';
