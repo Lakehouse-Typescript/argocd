@@ -42,6 +42,7 @@
   ],
   "sideEffects": false,
   "scripts": {
+    "cli": "node dist/cli/main.js",
     "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
     "build": "npm run clean && tsc -p tsconfig.build.json && npm run build:ui",
     "build:ui": "node scripts/build-ui.ts",

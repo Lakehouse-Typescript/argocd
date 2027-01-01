@@ -1,6 +1,10 @@
 # The SDK
 
-`import { … } from 'argocd-typescript'`. Everything has types and documentation that editors show.
+[Project overview](../README.md) · [Quick start](../README.md#quick-start) · [CLI](../README.md#command-line) · [Features](../FEATURES.md) · [Guide](../GUIDE.md)
+
+[Connect](#connect) · [Services](#services) · [Sync a rendered chart](#sync-a-rendered-chart) · [Watch and read logs](#watch-and-read-logs) · [Errors](#errors) · [Run Argo CD in a program](#run-argo-cd-in-a-program)
+
+Import `ArgoCdClient` from `argocd-typescript` to connect to a server. Your editor shows parameter types and documentation as you write each call.
 
 ## Connect
 

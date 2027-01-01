@@ -26,7 +26,7 @@ export const programNames: readonly string[] = Object.keys(PROGRAMS);
 /** Comes before the help of the client, which only knows its own commands. */
 const INTRODUCTION = `Argo CD in one package.
 
-  argocd --version   Show the installed version
+  argocd --version   Print the installed version
   argocd serve       Run all of Argo CD in this process; see: argocd serve --help
   argocd <program>   Run one part of it, as in the pods of an installation:
                                 ${wrapped(programNames, 80).join(`\n${' '.repeat(32)}`)}

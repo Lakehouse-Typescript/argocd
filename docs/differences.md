@@ -1,5 +1,9 @@
 # Argo CD v3.6.7 compatibility
 
+[Project overview](../README.md) · [Quick start](../README.md#quick-start) · [CLI](../README.md#command-line) · [Features](../FEATURES.md) · [Guide](../GUIDE.md)
+
+[Choosing integrations](#choosing-integrations) · [Protocol test coverage](#protocol-test-coverage) · [Security controls](#security-controls) · [Input validation and recovery](#input-validation-and-recovery) · [Order and timing](#order-and-timing) · [In detail](#in-detail)
+
 ## Choosing integrations
 
 | Task | Configuration and behavior |
@@ -29,7 +33,7 @@ These checks use simulators that follow the documented protocols. Verify each in
 
 **API server**
 
-- Patches are limited to 3 MiB, 10,000 operations and 10 MiB of copied data. Messages of a terminal are limited to 1 MiB.
+- Each patch supports up to 3 MiB, 10,000 operations and 10 MiB of copied data. Each terminal message can contain up to 1 MiB.
 - A terminal ends when its token is revoked or its user loses the right to it. Only the token in the cookie counts.
 - Static files are served by path with directory listings disabled.
 - Proxy extensions retain user identity headers even when the client names them in `Connection`.

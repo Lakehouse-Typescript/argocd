@@ -1,6 +1,8 @@
 # Argo CD deployment and SDK guide
 
-[Quick start](README.md) · [Test cluster](#connect-a-test-cluster) · [SDK](#use-it-from-a-program) · [Deployment timeouts](#bound-a-deployment-wait)
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI](README.md#command-line) · [Features](FEATURES.md)
+
+[Test cluster](#connect-a-test-cluster) · [SDK](#use-it-from-a-program) · [Deployment timeouts](#bound-a-deployment-wait)
 
 ## Local checks
 

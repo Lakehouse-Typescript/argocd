@@ -1,7 +1,9 @@
 # Installation in a cluster
 
-The image has all programs of Argo CD under the names of the original, and Git, Git LFS, Helm, Kustomize, GnuPG and Dex.
-The manifests in [`manifests/`](../manifests) are those of Argo CD v3.6.7 with this image and two small patches.
+[Project overview](../README.md) · [Quick start](../README.md#quick-start) · [CLI](../README.md#command-line) · [Features](../FEATURES.md) · [Guide](../GUIDE.md)
+
+The image includes every Argo CD program under its original name, along with Git, Git LFS, Helm, Kustomize, GnuPG and Dex.
+The [deployment manifests](../manifests) use Argo CD v3.6.7 as their base and include this image and two patches.
 
 ## Build the image
 

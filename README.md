@@ -8,7 +8,7 @@ Node.js 22.18+ · [`argocd-typescript` on npm](https://www.npmjs.com/package/arg
 
 ## Quick start
 
-You can build the CLI and check its version before connecting a cluster.
+Build the CLI locally and run the client version check. The output identifies both the Argo CD release and the TypeScript package.
 
 ```sh
 git clone https://github.com/Lakehouse-Typescript/argocd.git
@@ -35,7 +35,18 @@ Use `node dist/cli/main.js app --help` to find the commands for comparing and sy
 
 ## Install from source
 
-From the repository root, install this checkout in a temporary project. The last command prints the version of the installed `argocd` CLI.
+### Run the local CLI
+
+After `npm install` and `npm run build` in the repository root, use these commands to see the options and version for `argocd`.
+
+```sh
+npm run --silent cli -- --help
+npm run --silent cli -- --version
+```
+
+### Test the npm archive
+
+Pack the checkout and install the archive in a temporary project. The final command prints the version of `argocd` from that project.
 
 ```sh
 npm install
