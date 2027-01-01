@@ -2,7 +2,7 @@
 
 Keep Kubernetes applications in sync with their definitions in Git. Run the server, controllers and web UI in Node.js, or connect to an existing server with the TypeScript SDK. This implementation follows [Argo CD v3.6.7](https://github.com/argoproj/argo-cd).
 
-Node.js 22.18+ · [`argocd-typescript` on npm](https://www.npmjs.com/package/argocd-typescript) · [Quick start](#quick-start) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/argocd/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/argocd/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notice](NOTICE)
+Node.js 22.18+ · [`argocd-typescript` on npm](https://www.npmjs.com/package/argocd-typescript) · [Quick start](#quick-start) · [Install from source](#install-from-source) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/argocd/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/argocd/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notice](NOTICE)
 
 <a id="try-it"></a>
 
@@ -32,3 +32,15 @@ Use the [SDK](docs/sdk.md) to read application status, trigger a sync or [wait f
 Use `node dist/cli/main.js app --help` to find the commands for comparing and syncing applications. The shorter `--version` flag reports the local build, and `version --client --short` prints the client version in Argo CD format.
 
 [Installation](docs/installation.md) · [Deployment guide](https://github.com/Lakehouse-Typescript/argocd/blob/main/GUIDE.md) · [Compatibility](docs/differences.md) · [Contributing](https://github.com/Lakehouse-Typescript/argocd/blob/main/CONTRIBUTING.md)
+
+## Install from source
+
+From the repository root, install this checkout in a temporary project. The last command prints the version of the installed `argocd` CLI.
+
+```sh
+npm install
+app=$(mktemp -d)
+npm pack --silent --pack-destination "$app"
+npm --prefix "$app" install "$app"/*.tgz
+"$app/node_modules/.bin/argocd" --version
+```
