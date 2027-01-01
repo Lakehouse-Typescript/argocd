@@ -55,7 +55,9 @@ Sidecars for config management plugins run `/var/run/argocd/argocd-cmp-server`, 
 Debian, Ubuntu or Fedora have them. For Alpine, install Node.js in the image and start
 `/var/run/argocd/lib/argocd-cmp-server` with it.
 
-## Without a cluster of its own
+<a id="without-a-cluster-of-its-own"></a>
+
+## Run locally with your kubeconfig
 
 `argocd serve` runs everything in one process outside the cluster, with your kubeconfig. It is made for
 trying things out, for development and for tests:
@@ -64,8 +66,8 @@ trying things out, for development and for tests:
 argocd serve --install --port 8080
 ```
 
-It refuses to start while an application controller runs in the same namespace. It listens on this machine only; with
-`--address 0.0.0.0` it encrypts connections. There is no Dex; for single sign-on configure `oidc.config`.
+Start it in a namespace free of other application controllers. It listens locally by default and encrypts connections
+with `--address 0.0.0.0`. For single sign-on, configure `oidc.config` directly with your identity provider.
 
 ## Single programs
 

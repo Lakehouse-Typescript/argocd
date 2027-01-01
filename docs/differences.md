@@ -112,9 +112,9 @@ These checks use simulators that follow the documented protocols. Verify each in
 **Client**
 
 - The client uses its own wording for connection errors and prints a shorter log.
-- `admin cluster stats` leaves out rows without values that belong to other shards.
+- `admin cluster stats` skips empty rows from other shards.
 - The browser for a login opens once the client is ready for the answer.
-- Plugins without a `#!` line run with `/bin/sh`.
+- Plugins default to `/bin/sh` unless a `#!` line selects the interpreter.
 
 **User interface**
 

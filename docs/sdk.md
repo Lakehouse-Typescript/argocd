@@ -16,7 +16,7 @@ console.log(username);
 await client.close();
 ```
 
-For programs, use the token of an account or a project role instead of a password. `token` can be a function, which is
+Authenticate programs with an account token or a project role token. `token` can be a function, which is
 asked before each call. A server with a certificate of its own needs `tls: { ca }`.
 
 In TypeScript, and in Node.js 24, `await using` closes a client at the end of its block:
@@ -152,5 +152,5 @@ try {
 }
 ```
 
-Two of them, or one and an installation in the cluster, must not work in the same namespace. `start` notices an
-installation and refuses.
+Give each instance and each in-cluster installation a separate namespace. If `start` detects an existing
+installation in the namespace, it stops before launching another instance.

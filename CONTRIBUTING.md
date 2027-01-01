@@ -11,12 +11,12 @@ npm run build
 npm run check:package
 ```
 
-Node runs the TypeScript sources directly (type stripping), so no build is needed to run a test:
+Node strips types as it runs the source. Run a test directly with
 `node --test test/lua/interpreter.test.ts`.
 
 ## Code conventions
 
-- Strict TypeScript with `erasableSyntaxOnly`: no enums, namespaces or parameter properties. No `any`.
+- Use strict TypeScript with `erasableSyntaxOnly`. Replace enums with literal unions, namespaces with ES modules and parameter properties with explicit class fields. Replace `any` with a concrete type or `unknown` and narrow it.
 - Relative imports carry the `.ts` extension; Node built-ins use the `node:` prefix; type-only imports use `import type`.
 - Files are `kebab-case.ts`. Exported names have a doc comment that says what a caller needs to know.
 - Every thrown error is an `ArgoError` (or a subclass) from `src/errors.ts` with a stable `code`.

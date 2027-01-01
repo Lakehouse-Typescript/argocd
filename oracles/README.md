@@ -34,7 +34,7 @@ compilation, keeping the checkout intact.
 | `oracle-smd` | structured merge and diff |
 | `policy-record` | what the unit tests of the original call, see [project](../test/fixtures/project/README.md) |
 
-The languages have oracles without the code of Argo CD. They are next to their fixtures: [expr](../test/fixtures/expr),
+The language oracles run independently of the Argo CD code. They are next to their fixtures: [expr](../test/fixtures/expr),
 [gotemplate](../test/fixtures/gotemplate), [jq](../test/fixtures/jq), [jsonnet](../test/fixtures/jsonnet),
 [semver](../test/fixtures/semver) and [yaml](../test/fixtures/yaml).
 
