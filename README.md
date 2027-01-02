@@ -1,4 +1,4 @@
-# Argo CD for TypeScript
+# Argo CD for TypeScript - GitOps for Kubernetes deployments in Node.js
 
 Keep Kubernetes applications in sync with their definitions in Git. Run the server, controllers and web UI in Node.js, or connect to an existing server with the TypeScript SDK. This implementation follows [Argo CD v3.6.7](https://github.com/argoproj/argo-cd).
 

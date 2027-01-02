@@ -9,7 +9,7 @@ import type {
   GroupKind,
 } from '../../../api/types.ts';
 import type { DetailedProjectsResponse } from '../../../rpc/messages.ts';
-import { api, linkTo, location, navigate, notify, setParameters } from '../../browser.tsx';
+import { api, linkTo, location, navigate, notify } from '../../browser.tsx';
 import { useClusters, useRepositories } from '../../data.tsx';
 import { useCan, useLoaded, useStore, useTitle } from '../../hooks.tsx';
 import { withoutEmptyRows } from '../../lib/documents.ts';
@@ -32,14 +32,7 @@ import { type Removal, RemovalDialog } from './parts.tsx';
 import { projectLink } from './projects.tsx';
 import { RolesTab } from './roles.tsx';
 import { WindowsTab } from './windows.tsx';
-
-/** What the tabs need to show and change a project. */
-export interface ProjectProps {
-  readonly project: AppProject;
-  readonly canEdit: boolean;
-  /** Changes the newest version of the project and shows the result. */
-  readonly update: (change: (spec: AppProjectSpec) => AppProjectSpec) => Promise<void>;
-}
+import type { ProjectProps } from './project-tab.ts';
 
 const urlOf = (name: string): string => path`/v1/projects/${name}`;
 
@@ -382,7 +375,3 @@ function Form({ project, onChange }: { project: AppProject; onChange: (project: 
     </>
   );
 }
-
-/** Opens a part of a project with the address, so that it can be linked. */
-export const openTabItem = (name: string, value: string | undefined): void =>
-  setParameters({ [name]: value });

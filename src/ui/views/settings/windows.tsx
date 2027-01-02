@@ -13,7 +13,7 @@ import { CheckField, FieldGroup, TextField, TextsEditor } from '../../parts/form
 import { ToneBadge } from '../../parts/status.tsx';
 import { type Column, Table } from '../../parts/table.tsx';
 import { FormDialog, type Removal, RemovalDialog } from './parts.tsx';
-import { openTabItem, type ProjectProps } from './project.tsx';
+import { openTabItem, type ProjectProps } from './project-tab.ts';
 
 interface Row {
   readonly window: SyncWindow;

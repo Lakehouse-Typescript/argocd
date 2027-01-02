@@ -17,7 +17,7 @@ import { Button, IconButton, RelativeTime } from '../../parts/controls.tsx';
 import { Empty } from '../../parts/feedback.tsx';
 import { RowsEditor, TextField, TextsEditor } from '../../parts/form.tsx';
 import { FormDialog, NewTokenDialog, type Removal, RemovalDialog } from './parts.tsx';
-import { openTabItem, type ProjectProps } from './project.tsx';
+import { openTabItem, type ProjectProps } from './project-tab.ts';
 
 export function RolesTab({ project, canEdit, update }: ProjectProps) {
   const { search } = useStore(location);
